@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED1E606A334
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 08:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16ABD606A31C
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 08:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LIi50kYv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQphrC0y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W2ZBxNw8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mu1DEEz8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gx9VQXsDnICAuUOHrzG02eRcuhDnwiUkvgvkiAFO2gw=; b=LIi50kYvMGg58cEMKAFLxoanVe
-	XoXSRnYvEzLKTPcLUMiryhLX9UDHro1g6D8T/7j9RCvq5YjPBV3SFD/7QfpotEVZ5ffsfS61WXwvd
-	OAyIxDJFUTVG/8tIHuyFyywk0qTdXXXITFvexzN0K/354fWjNkZPI5TAroeXsSN2bL5zHsR8uR7tq
-	QEbhCNy8gdz/i0WJFBh9g/OIEjZ9EP2wuEQOXxnbiSiybqe72fxqngTZEgxi0aNaaIRvrxzILQA3e
-	+LZrdsGlTZyzfPACRU+ee6rOiAv7RpyvR3wlcjW0j2bQbKhJZI181Ogmf7DeDe7UI8Ig7he8ZFYCx
-	q1JrIa6Q==;
+	bh=a1n3laf4Rfjtm5ZkUfP/ppht/EEB8pyu0vwrJVyjWlE=; b=W2ZBxNw8kZeN6RKfzV6qnNNIlq
+	nEkhCE5ALXWwdZ1FfP5RM0vpyPR8DQE9WSKCu7FsYJlok6rahf7hKng+yHm8Q9afM6q1gJzFeRBPD
+	euUG4zF6M23anJGSN54kej+BUxa8zCgf8SpGGfsZDEmosh9lbE1O/sh2dLsdm0vInbdN9s9bsT1DH
+	j6W4CjL0lDQWrMlZjcEGf/tWZ9rBhpjKZ3WDl5qy+7xkbuaB07xN0Jn0TjVQ7ORhH2I7ZIfCfp7dH
+	6ubwM7rHMrKfXyppk6Vc8bQWt9fa/ZY59MkQ3wcdJebC0FVDqWHAzMy+fdHg9Wv0FVnVv0V0+rape
+	uTYkGtsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwio-00000003juX-21CP;
-	Mon, 30 Nov 2026 08:26:50 +0000
+	id 1xXwiv-00000003jz9-3M4V;
+	Mon, 30 Nov 2026 08:26:57 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwin-00000003jtv-43Gx
+	id 1xXwis-00000003jxI-43mE
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 08:26:50 +0000
+	Mon, 30 Nov 2026 08:26:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 687B661DD7;
+	by tor.source.kernel.org (Postfix) with ESMTP id 6CB4861DE6;
+	Mon, 30 Nov 2026 08:26:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7451F00897;
 	Mon, 30 Nov 2026 08:26:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AD81F000C1;
-	Mon, 30 Nov 2026 08:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027209;
-	bh=f/f9nuD7GrAz73ebGBe9z4mW2s2EErVQUw5188Xe6wE=;
+	s=k20260515; t=1796027213;
+	bh=1pPilO8dbKfXXHxRsJlkYs9xA3UcmmEgCMUG0tYLQXI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQphrC0ymXbeNhkLuOPLkRZ5ko6T5qjH656RZ2ZBT/UCRNEq1J/uhoPVaTe62hvd/
-	 s03oTAOHlD7VAX2v0ytgZjKCB3mBwzJMrk2wcxGQ9aW+iFM1/zURiouUCpfum57Vu1
-	 AqdpRizX7FFWA1IIITiRCSm8ycjVE5o0q0JqXurJ2wTf2CwwmNZyNrPoAXyv12/wnM
-	 X90pPg9/zA9lebtKLV/0nUmIuBY6bMLf+hMKNUZ6/FR9PkMMu43P/XMrnN0h0Jzkmk
-	 ANTwp3x55goYgzll/UGu859mPUvVnZSaZg54DlaW+UFlRCgAPTxEr60UaG87eXc7FK
-	 ciFghOvjVB/AA==
+	b=mu1DEEz8TPkiSJ2fndmflZBtsanwDPG6CsFuYeO1U3oLnM6fiHuQs+SHuuJYHlscC
+	 RYERA0yzZmOrI1ZosDcPBbgTEQPK/5LZntZspmFwIketLnCbqLORkZ9abkACoqTSXd
+	 fFPxAZgBxMFFF2y2GcpGHV9uo8EY4H1WiYy1yg5Ur9TWF0GV2Ye5PnVA2z5HfNBaaL
+	 ZtIhLrnFI04ak7EmxbYrSWNHFK83wTtEfICGTzXSQ38W/9AfU0rXFxaNnisZi4qczB
+	 +FG49aiPv0dzm15X1rdmUj/XC2yDwPvteNx5sFdtHpME3pJwtMYC05yU4+MayXW55q
+	 I9Au2GhZd+0oQ==
 From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
 To: linux-mtd@lists.infradead.org
 Cc: fuse-devel@lists.linux.dev,
@@ -59,9 +59,9 @@ Cc: fuse-devel@lists.linux.dev,
 	david.oberhollenzer@sigma-star.at,
 	upstream+linux@sigma-star.at,
 	Richard Weinberger <richard@nod.at>
-Subject: [PATCH 01/10] fuse: Share cuse_parse_one() as fuse_kv_parse_one()
-Date: Mon, 30 Nov 2026 09:26:24 +0100
-Message-ID: <20261130082634.2750846-2-rw@kernel.org>
+Subject: [PATCH 02/10] fuse: Add a public header for users outside of fs/fuse/
+Date: Mon, 30 Nov 2026 09:26:25 +0100
+Message-ID: <20261130082634.2750846-3-rw@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
 References: <20261130082634.2750846-1-rw@kernel.org>
@@ -79,234 +79,290 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Richard Weinberger <richard@nod.at>
 
-CUSE_INIT replies with the device parameters as a list of key=value
-strings, cuse_parse_one() walks it. MUSE will describe its MTD in the
-same way.
+A driver which implements a userspace backed device on top of the FUSE
+transport does not have to live in fs/fuse/. So far such a driver would
+need fuse_i.h, and with it every internal data structure of FUSE.
 
-Move the function into the new fs/fuse/helper.c and rename it to
-fuse_kv_parse_one(). The file is built into fuse.ko if FUSE_HELPER is
-selected, which CUSE does now.
+Add <net/fuse.h> and move the bare minimum to it: the request arguments
+(struct fuse_args), the device file operations, fuse_dev_release(),
+fuse_dev_put(), reference counting of struct fuse_conn, and
+fuse_kv_parse_one(). struct fuse_conn and struct fuse_dev are opaque to
+users of this header.
 
-As the function is no longer CUSE only, its two error messages carry
-the prefix "fuse: " instead of "CUSE: ".
+No functional change, the private headers include the new one.
 
 Signed-off-by: Richard Weinberger <richard@nod.at>
 ---
- fs/fuse/Kconfig  |  4 +++
- fs/fuse/Makefile |  1 +
- fs/fuse/cuse.c   | 58 +-------------------------------------
- fs/fuse/fuse_i.h |  4 +++
- fs/fuse/helper.c | 73 ++++++++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 83 insertions(+), 57 deletions(-)
- create mode 100644 fs/fuse/helper.c
+ MAINTAINERS          |  1 +
+ fs/fuse/args.h       | 44 +----------------------
+ fs/fuse/dev.h        | 12 +------
+ fs/fuse/fuse_dev_i.h |  3 +-
+ fs/fuse/fuse_i.h     |  9 -----
+ include/net/fuse.h   | 85 ++++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 89 insertions(+), 65 deletions(-)
+ create mode 100644 include/net/fuse.h
 
-diff --git a/fs/fuse/Kconfig b/fs/fuse/Kconfig
-index 3d1e52896b87..93ead2528ca8 100644
---- a/fs/fuse/Kconfig
-+++ b/fs/fuse/Kconfig
-@@ -19,9 +19,13 @@ config FUSE_FS
- 	  If you want to develop a userspace FS, or if you want to use
- 	  a filesystem based on FUSE, answer Y or M.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..6626e026deea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11039,6 +11039,7 @@ W:	https://github.com/libfuse/
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git
+ F:	Documentation/filesystems/fuse/*
+ F:	fs/fuse/
++F:	include/net/fuse.h
+ F:	include/uapi/linux/fuse.h
+ F:	tools/testing/selftests/filesystems/fuse/
  
-+config FUSE_HELPER
-+	bool
-+
- config CUSE
- 	tristate "Character device in Userspace support"
- 	depends on FUSE_FS
-+	select FUSE_HELPER
- 	help
- 	  This FUSE extension allows character devices to be
- 	  implemented in userspace.
-diff --git a/fs/fuse/Makefile b/fs/fuse/Makefile
-index da9e802d7ae1..adcf912c87a1 100644
---- a/fs/fuse/Makefile
-+++ b/fs/fuse/Makefile
-@@ -17,6 +17,7 @@ fuse-y += iomode.o
- fuse-$(CONFIG_FUSE_VDAX) += dax.o
- fuse-$(CONFIG_FUSE_PASSTHROUGH) += passthrough.o backing.o ext_map.o
- fuse-$(CONFIG_SYSCTL) += sysctl.o
-+fuse-$(CONFIG_FUSE_HELPER) += helper.o
- fuse-$(CONFIG_FUSE_IO_URING) += dev_uring.o
+diff --git a/fs/fuse/args.h b/fs/fuse/args.h
+index 36ef0c6d5999..d9c4fb1a19b3 100644
+--- a/fs/fuse/args.h
++++ b/fs/fuse/args.h
+@@ -4,52 +4,10 @@
+ #define _FS_FUSE_ARGS_H
  
- virtiofs-y := virtio_fs.o
-diff --git a/fs/fuse/cuse.c b/fs/fuse/cuse.c
-index 2538db153991..73512b26da10 100644
---- a/fs/fuse/cuse.c
-+++ b/fs/fuse/cuse.c
-@@ -201,62 +201,6 @@ struct cuse_devinfo {
- 	const char		*name;
- };
+ #include <linux/types.h>
++#include <net/fuse.h>
+ 
+ struct fuse_mount;
+ 
+-/** One input argument of a request */
+-struct fuse_in_arg {
+-	unsigned size;
+-	const void *value;
+-};
+-
+-/** One output argument of a request */
+-struct fuse_arg {
+-	unsigned size;
+-	void *value;
+-};
+-
+-struct fuse_args {
+-	u64 nodeid;
+-	u32 opcode;
+-	u32 uid;
+-	u32 gid;
+-	u32 pid;
+-	u8 in_numargs;
+-	u8 out_numargs;
+-	u8 ext_idx;
+-	bool force:1;
+-	bool noreply:1;
+-	bool nocreds:1;
+-	bool in_pages:1;
+-	bool out_pages:1;
+-	bool user_pages:1;
+-	bool out_argvar:1;
+-	bool page_zeroing:1;
+-	bool may_block:1;
+-	bool is_ext:1;
+-	bool is_pinned:1;
+-	bool invalidate_vmap:1;
+-	bool abort_on_kill:1;
+-	/* server requested io-uring zero-copy for this op */
+-	bool zero_copy:1;
+-	struct fuse_in_arg in_args[4];
+-	struct fuse_arg out_args[2];
+-	void (*end)(struct fuse_args *args, int error);
+-	/* Used for kvec iter backed by vmalloc address */
+-	void *vmap_base;
+-};
+-
+ /** FUSE folio descriptor */
+ struct fuse_folio_desc {
+ 	unsigned int length;
+diff --git a/fs/fuse/dev.h b/fs/fuse/dev.h
+index dbffd5bed2f5..3e4838b32c79 100644
+--- a/fs/fuse/dev.h
++++ b/fs/fuse/dev.h
+@@ -4,6 +4,7 @@
+ #define _FS_FUSE_DEV_H
+ 
+ #include <linux/cleanup.h>
++#include <net/fuse.h>
+ 
+ /** Maximum number of outstanding background requests */
+ #define FUSE_DEFAULT_MAX_BACKGROUND 12
+@@ -59,7 +60,6 @@ void fuse_dev_cleanup(void);
+ 
+ void fuse_dev_install(struct fuse_dev *fud, struct fuse_chan *fch);
+ bool fuse_dev_verify(struct fuse_dev *fud, struct fuse_chan *fch);
+-void fuse_dev_put(struct fuse_dev *fud);
+ bool fuse_dev_is_installed(struct fuse_dev *fud);
+ bool fuse_dev_is_sync_init(struct fuse_dev *fud);
+ struct fuse_dev *fuse_dev_grab(struct file *file);
+@@ -70,16 +70,6 @@ void fuse_init_server_timeout(struct fuse_chan *fch, unsigned int timeout);
+ void fuse_chan_abort(struct fuse_chan *fch, bool abort_with_err);
+ void fuse_chan_wait_aborted(struct fuse_chan *fch);
  
 -/**
-- * cuse_parse_one - parse one key=value pair
-- * @pp: i/o parameter for the current position
-- * @end: points to one past the end of the packed string
-- * @keyp: out parameter for key
-- * @valp: out parameter for value
-- *
-- * *@pp points to packed strings - "key0=val0\0key1=val1\0" which ends
-- * at @end - 1.  This function parses one pair and set *@keyp to the
-- * start of the key and *@valp to the start of the value.  Note that
-- * the original string is modified such that the key string is
-- * terminated with '\0'.  *@pp is updated to point to the next string.
-- *
-- * RETURNS:
-- * 1 on successful parse, 0 on EOF, -errno on failure.
+- * Acquire reference to fuse_conn
 - */
--static int cuse_parse_one(char **pp, char *end, char **keyp, char **valp)
--{
--	char *p = *pp;
--	char *key, *val;
+-struct fuse_conn *fuse_conn_get(struct fuse_conn *fc);
 -
--	while (p < end && *p == '\0')
--		p++;
--	if (p == end)
--		return 0;
+-/**
+- * Release reference to fuse_conn
+- */
+-void fuse_conn_put(struct fuse_conn *fc);
 -
--	if (end[-1] != '\0') {
--		pr_err("info not properly terminated\n");
--		return -EINVAL;
--	}
--
--	key = val = p;
--	p += strlen(p);
--
--	if (valp) {
--		strsep(&val, "=");
--		if (!val)
--			val = key + strlen(key);
--		key = strstrip(key);
--		val = strstrip(val);
--	} else
--		key = strstrip(key);
--
--	if (!strlen(key)) {
--		pr_err("zero length info key specified\n");
--		return -EINVAL;
--	}
--
--	*pp = p;
--	*keyp = key;
--	if (valp)
--		*valp = val;
--
--	return 1;
--}
--
- /**
-  * cuse_parse_devinfo - parse device info
-  * @p: device info string
-@@ -277,7 +221,7 @@ static int cuse_parse_devinfo(char *p, size_t len, struct cuse_devinfo *devinfo)
- 	int rc;
+ dev_t fuse_conn_get_id(struct fuse_conn *fc);
  
- 	while (true) {
--		rc = cuse_parse_one(&p, end, &key, &val);
-+		rc = fuse_kv_parse_one(&p, end, &key, &val);
- 		if (rc < 0)
- 			return rc;
- 		if (!rc)
+ void fuse_end_polls(struct fuse_conn *fc);
+diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+index a8eba46a3e51..82621b8d41e6 100644
+--- a/fs/fuse/fuse_dev_i.h
++++ b/fs/fuse/fuse_dev_i.h
+@@ -12,6 +12,7 @@
+ #include <linux/wait.h>
+ #include <linux/workqueue.h>
+ #include <linux/fs.h>
++#include <net/fuse.h>
+ 
+ /* Ordinary requests have even IDs, while interrupts IDs are odd */
+ #define FUSE_INT_REQ_BIT (1ULL << 0)
+@@ -411,8 +412,6 @@ u64 fuse_get_unique(struct fuse_iqueue *fiq);
+ struct fuse_dev *fuse_dev_alloc_install(struct fuse_chan *fch);
+ struct fuse_dev *fuse_dev_alloc(void);
+ 
+-int fuse_dev_release(struct inode *inode, struct file *file);
+-
+ struct list_head *fuse_pqueue_alloc(void);
+ 
+ /*
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index e0992fcbcc55..b6153db7e76a 100644
+index b6153db7e76a..8bceab59c1ca 100644
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -1410,4 +1410,8 @@ int fuse_ext_map_mmap(struct file *file, struct vm_area_struct *vma);
+@@ -365,8 +365,6 @@ union fuse_file_args {
+ 	struct fuse_release_args release_args;
+ };
+ 
+-#define FUSE_ARGS(args) struct fuse_args args = {}
+-
+ /** The request IO state (for asynchronous processing) */
+ struct fuse_io_priv {
+ 	struct kref refcnt;
+@@ -959,9 +957,6 @@ static inline void fuse_sync_bucket_dec(struct fuse_sync_bucket *bucket)
+ 	rcu_read_unlock();
+ }
+ 
+-/** Device operations */
+-extern const struct file_operations fuse_dev_operations;
+-
+ extern const struct dentry_operations fuse_dentry_operations;
+ 
+ /*
+@@ -1410,8 +1405,4 @@ int fuse_ext_map_mmap(struct file *file, struct vm_area_struct *vma);
  bool fuse_ext_map_is_dax(struct fuse_backing *fb);
  int fuse_ext_map_populate(struct fuse_conn *fc, struct fuse_notify_backing_map_out *arg,
  			  struct fuse_extent *ext);
-+
-+/* helper.c */
-+int fuse_kv_parse_one(char **pp, char *end, char **keyp, char **valp);
-+
+-
+-/* helper.c */
+-int fuse_kv_parse_one(char **pp, char *end, char **keyp, char **valp);
+-
  #endif /* _FS_FUSE_I_H */
-diff --git a/fs/fuse/helper.c b/fs/fuse/helper.c
+diff --git a/include/net/fuse.h b/include/net/fuse.h
 new file mode 100644
-index 000000000000..29db362d930c
+index 000000000000..206193f4653a
 --- /dev/null
-+++ b/fs/fuse/helper.c
-@@ -0,0 +1,73 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/include/net/fuse.h
+@@ -0,0 +1,85 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * Helper functions used by CUSE and MUSE
++ * FUSE transport interface for users outside of fs/fuse/.
 + *
-+ * Copyright (C) 2008-2009  SUSE Linux Products GmbH
-+ * Copyright (C) 2008-2009  Tejun Heo <tj@kernel.org>
-+ *
++ * This is the bare minimum a driver needs to implement a device which is
++ * backed by a userspace server.
 + */
 +
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++#ifndef _NET_FUSE_H
++#define _NET_FUSE_H
 +
-+#include <linux/export.h>
-+#include <linux/printk.h>
-+#include <linux/string.h>
++#include <linux/types.h>
 +
-+#include "fuse_i.h"
++struct file;
++struct file_operations;
++struct fuse_conn;
++struct fuse_dev;
++struct inode;
++struct user_namespace;
++
++/** One input argument of a request */
++struct fuse_in_arg {
++	unsigned size;
++	const void *value;
++};
++
++/** One output argument of a request */
++struct fuse_arg {
++	unsigned size;
++	void *value;
++};
++
++struct fuse_args {
++	u64 nodeid;
++	u32 opcode;
++	u32 uid;
++	u32 gid;
++	u32 pid;
++	u8 in_numargs;
++	u8 out_numargs;
++	u8 ext_idx;
++	bool force:1;
++	bool noreply:1;
++	bool nocreds:1;
++	bool in_pages:1;
++	bool out_pages:1;
++	bool user_pages:1;
++	bool out_argvar:1;
++	bool page_zeroing:1;
++	bool may_block:1;
++	bool is_ext:1;
++	bool is_pinned:1;
++	bool invalidate_vmap:1;
++	bool abort_on_kill:1;
++	/* server requested io-uring zero-copy for this op */
++	bool zero_copy:1;
++	struct fuse_in_arg in_args[4];
++	struct fuse_arg out_args[2];
++	void (*end)(struct fuse_args *args, int error);
++	/* Used for kvec iter backed by vmalloc address */
++	void *vmap_base;
++};
++
++#define FUSE_ARGS(args) struct fuse_args args = {}
++
++/** Device operations */
++extern const struct file_operations fuse_dev_operations;
++
++int fuse_dev_release(struct inode *inode, struct file *file);
++void fuse_dev_put(struct fuse_dev *fud);
 +
 +/**
-+ * fuse_kv_parse_one - parse one key=value pair
-+ * @pp: i/o parameter for the current position
-+ * @end: points to one past the end of the packed string
-+ * @keyp: out parameter for key
-+ * @valp: out parameter for value
-+ *
-+ * *@pp points to packed strings - "key0=val0\0key1=val1\0" which ends
-+ * at @end - 1.  This function parses one pair and set *@keyp to the
-+ * start of the key and *@valp to the start of the value.  Note that
-+ * the original string is modified such that the key string is
-+ * terminated with '\0'.  *@pp is updated to point to the next string.
-+ *
-+ * RETURNS:
-+ * 1 on successful parse, 0 on EOF, -errno on failure.
++ * Acquire reference to fuse_conn
 + */
-+int fuse_kv_parse_one(char **pp, char *end, char **keyp, char **valp)
-+{
-+	char *p = *pp;
-+	char *key, *val;
++struct fuse_conn *fuse_conn_get(struct fuse_conn *fc);
 +
-+	while (p < end && *p == '\0')
-+		p++;
-+	if (p == end)
-+		return 0;
++/**
++ * Release reference to fuse_conn
++ */
++void fuse_conn_put(struct fuse_conn *fc);
 +
-+	if (end[-1] != '\0') {
-+		pr_err("info not properly terminated\n");
-+		return -EINVAL;
-+	}
++/* Helpers for userspace backed devices, see fs/fuse/helper.c */
++int fuse_kv_parse_one(char **pp, char *end, char **keyp, char **valp);
 +
-+	key = val = p;
-+	p += strlen(p);
-+
-+	if (valp) {
-+		strsep(&val, "=");
-+		if (!val)
-+			val = key + strlen(key);
-+		key = strstrip(key);
-+		val = strstrip(val);
-+	} else
-+		key = strstrip(key);
-+
-+	if (!strlen(key)) {
-+		pr_err("zero length info key specified\n");
-+		return -EINVAL;
-+	}
-+
-+	*pp = p;
-+	*keyp = key;
-+	if (valp)
-+		*valp = val;
-+
-+	return 1;
-+}
-+EXPORT_SYMBOL_GPL(fuse_kv_parse_one);
++#endif /* _NET_FUSE_H */
 -- 
 2.55.0
 
