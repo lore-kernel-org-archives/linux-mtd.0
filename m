@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53015606A31C
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 07:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A72606A327
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 07:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fVSrsasl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YjMfJoo4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rFxqFLjw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zNq/abrL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,47 +14,47 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2ICWukgnHTqqM+jYPAMa9y/zdsANvttJZikFa9jLHOw=; b=fVSrsaslj+DlGBtj2XMJQfykXh
-	ca+zCSGQ5y/I5VGgh3hIrxxgOcPZAccvOwgZTiwfr9/BHA9fUNNcdAi26GM2WXMOEppKkyWKUDtvX
-	8ejoRQIh9rKHccjk29QwK2aSqX+2XBqRzL/kUXlgaRF1mFI1yXfzaNitYV88RXLiIYbU+DV1q1TCp
-	sLoQazKf4DRyzqqw3aAtSChfP3sEymzUjHPb8DC2DfKPtB6otsOMCKz2jbl2AhQxQZHO6pGr9f+/j
-	HtNlGTChnEPux6Px0Cqz3BmEElpJK5IYi+XRHPT5Hp90B7HUckhXhjYbf9e2FLBh27BPMzXzbx1YG
-	uTRdmbFA==;
+	bh=+D5Dg6JaXycVSOTZMyQAJbJy8e5LUUjp/Su7OYRsRqg=; b=rFxqFLjw1WicuFRrggtoyRpKr3
+	HuZD4Bhz4y+v6/GJXUF966lQm+ck2aRaGEsRKhWOy3/ARXjKIH8USnTub5pwoK+A49dNTNZK2QECC
+	K+D8NwvxAgZIXsijOksOKFrQLZ+WIxk6BYG1cqkz0k11SyXF0LULJ8I77adbdfBPVVGDhrvbpiMfS
+	qIzSkfAhtKylvuRm0Y6Jxkr2Tb0Jwsz5p8PSd+hNMMrlOwOkez9+WvSEC+NYH7kNJ2vkr/wQV5l0h
+	/tzMuvIHM0L87FKU5Otq73Ym1+Qd6gtWfmoeohHSglcDLCfWnBOckSkpO0IiTLKV6tjuA+J5lmFoF
+	3pENbmyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvyu-00000003bjG-47pl;
-	Mon, 30 Nov 2026 07:39:24 +0000
+	id 1xXvz6-00000003btm-1vWc;
+	Mon, 30 Nov 2026 07:39:36 +0000
 Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvyp-00000003bgk-1Cn5;
-	Mon, 30 Nov 2026 07:39:20 +0000
+	id 1xXvz2-00000003bpq-1tHi;
+	Mon, 30 Nov 2026 07:39:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024359; x=1827560359;
+  t=1796024380; x=1827560380;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=vrwYmM5Vth4AIix4/4mGQ4sTGgffKjR1GLZyy+Li7o0=;
-  b=YjMfJoo4FPKv38GjneyEFjO1msorDTBshSY1Z2oOYsRcPkme1V9DaGf8
-   p4zfYV8xACC7yrUOWCPnaQ2t61+cyWaXcl5bsj/7Y38qGqzgcH2WzTPsB
-   Dd9QuUmaKKDEDj2ZGqzC40+iwKX1eCl4HpkhPzI295CWbOpXAub+U5bPp
-   RiQMO2Zkaq1VZEXeIe9+DK8SoftrbjR9sChNkgU/oy+dLI4K/V5hTDBuY
-   oZ5RB+542tg0Yi0t8iJZK98IG0wNo/cc3TFq3y4DDygrrOXalTeDFBy1v
-   5ceTxtT3UrODFO3TJ05P4nAlNhdt9O0rpGsSBP7EkV/WXtvWE4UPG/jlo
+  bh=CrQ+7PL5630ATgxoE7VYa6LeS6ariIsX+2lERifN+3g=;
+  b=zNq/abrLnmemsD86uBYCqZxYzHS4m2LEAPsTL6CQxuMbc8JUxOiLMVSG
+   hMZ82ZJLXYdNdlFFh5bxfp9UhA2c/uf7Q3ZmOJrk0r19BCnF39Mkgq4R5
+   RP4srmJGLzO4X7H5XVz36jq+u3Hdibhyz0vAglC4FKUcEVLJrP6eSQWvQ
+   Hw/VDrYKDKCUj7xukqkcj1ijRXgl6LKLn/ZieqX9H5Jndd7PVntihfhiF
+   bwz/cRrYvNdbs5IXLra7V6US9rANVhk+M9kzx5UmU93Y+J+5su1dhaGES
+   QveXYKgGl33cuKnH6bqcg53VBGLtRCANb9ggTY3dBZf6SbuQx00QjOuI3
    w==;
-X-CSE-ConnectionGUID: uDUjIOYkQhSCW7xKq8BhDA==
-X-CSE-MsgGUID: 4x1bKAIxTNq0LiKtKwH+pQ==
+X-CSE-ConnectionGUID: izBPJY42QdG43tIk6VRoEA==
+X-CSE-MsgGUID: 8FEUgZx8Rk2x8D5/AF8Jbw==
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="67434566"
+   d="scan'208";a="66225649"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:39:18 -0700
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:39:39 -0700
 Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
  chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:39:17 -0700
+ 15.2.2562.57; Mon, 30 Nov 2026 00:39:30 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:39:05 -0700
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:39:18 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
@@ -69,17 +69,17 @@ To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<netdev@vger.kernel.org>
 CC: <manikandan.m@microchip.com>
-Subject: [PATCH v11 6/8] ARM: dts: microchip: sama5d27_wlsom1: use fixed-partitions for QSPI flash
-Date: Mon, 30 Nov 2026 13:07:29 +0530
-Message-ID: <a0cb6a3daab8e66d5c7547bd0c10027b7dbc2560.1796023049.git.manikandan.m@microchip.com>
+Subject: [PATCH v11 7/8] ARM: dts: microchip: sama5d27_wlsom1: read MAC address from QSPI SFDP
+Date: Mon, 30 Nov 2026 13:07:30 +0530
+Message-ID: <d0896ab2242bbd4b2e68b03049487e33d95aa0e4.1796023049.git.manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
 References: <cover.1796023049.git.manikandan.m@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_233919_401880_03FDED7D 
-X-CRM114-Status: GOOD (  10.11  )
+X-CRM114-CacheID: sfid-20261129_233932_565844_A7268059 
+X-CRM114-Status: GOOD (  10.22  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,94 +100,60 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the QSPI flash partitions under a "partitions" node with the
-"fixed-partitions" compatible, as required by the current MTD partition
-binding, instead of declaring them as direct children of the flash node.
-No functional change.
+Describe the QSPI flash SFDP as an NVMEM provider with the
+microchip,sst26vf-sfdp-eui layout, which exposes the factory-programmed
+EUI-48 as a "mac-address" cell, and point macb0 at it through
+nvmem-cells. This yields a stable MAC address on boards where U-Boot does
+not program one, instead of falling back to a random address.
+
+The sama5d27_wlsom1 SoM is fitted with the factory-programmed
+SST26VF064BEUI, and the QSPI flash node is only enabled on boards carrying
+that part, so the EUI-48 marker and its "mac-address" cell are always
+present. Boards without an EUI-programmed part simply do not reference the
+cell, so macb0 never defers waiting for it.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 ---
- .../dts/microchip/at91-sama5d27_wlsom1.dtsi   | 54 ++++++++++---------
- 1 file changed, 29 insertions(+), 25 deletions(-)
+ arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi | 11 +++++++++++
+ .../boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts    |  2 ++
+ 2 files changed, 13 insertions(+)
 
 diff --git a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
-index 0417f53b3e96..6ce42a42a1bf 100644
+index 6ce42a42a1bf..a4f55b2aa232 100644
 --- a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
 +++ b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
-@@ -229,8 +229,6 @@ &qspi1 {
- 	status = "disabled";
- 
- 	qspi1_flash: flash@0 {
--		#address-cells = <1>;
--		#size-cells = <1>;
- 		compatible = "jedec,spi-nor";
- 		reg = <0>;
- 		spi-max-frequency = <104000000>;
-@@ -240,34 +238,40 @@ qspi1_flash: flash@0 {
+@@ -238,6 +238,17 @@ qspi1_flash: flash@0 {
  		m25p,fast-read;
  		status = "disabled";
  
--		at91bootstrap@0 {
--			label = "at91bootstrap";
--			reg = <0x0 0x40000>;
--		};
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
- 
--		bootloader@40000 {
--			label = "bootloader";
--			reg = <0x40000 0xc0000>;
--		};
-+			at91bootstrap@0 {
-+				label = "at91bootstrap";
-+				reg = <0x0 0x40000>;
-+			};
- 
--		bootloaderenvred@100000 {
--			label = "bootloader env redundant";
--			reg = <0x100000 0x40000>;
--		};
-+			bootloader@40000 {
-+				label = "bootloader";
-+				reg = <0x40000 0xc0000>;
-+			};
- 
--		bootloaderenv@140000 {
--			label = "bootloader env";
--			reg = <0x140000 0x40000>;
--		};
-+			bootloaderenvred@100000 {
-+				label = "bootloader env redundant";
-+				reg = <0x100000 0x40000>;
-+			};
- 
--		dtb@180000 {
--			label = "device tree";
--			reg = <0x180000 0x80000>;
--		};
-+			bootloaderenv@140000 {
-+				label = "bootloader env";
-+				reg = <0x140000 0x40000>;
-+			};
- 
--		kernel@200000 {
--			label = "kernel";
--			reg = <0x200000 0x600000>;
-+			dtb@180000 {
-+				label = "device tree";
-+				reg = <0x180000 0x80000>;
-+			};
++		sfdp {
++			compatible = "jedec,sfdp";
 +
-+			kernel@200000 {
-+				label = "kernel";
-+				reg = <0x200000 0x600000>;
++			nvmem-layout {
++				compatible = "microchip,sst26vf-sfdp-eui";
++
++				mac_address_eui48: mac-address {
++				};
 +			};
- 		};
- 	};
++		};
++
+ 		partitions {
+ 			compatible = "fixed-partitions";
+ 			#address-cells = <1>;
+diff --git a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
+index 35a933eec573..5e87bf04bc47 100644
+--- a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
++++ b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
+@@ -97,6 +97,8 @@ uart6: serial@200 {
+ 
+ &macb0 {
+ 	status = "okay";
++	nvmem-cells = <&mac_address_eui48>;
++	nvmem-cell-names = "mac-address";
  };
+ 
+ &pioA {
 -- 
 2.43.0
 
