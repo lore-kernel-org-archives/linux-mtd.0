@@ -2,102 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81DF606A320
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 17:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0FD606A31A
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 21:35:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y1gzDyVG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTVW5Y64
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SmT5M0q7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=HickNnoF6AeciH9myfnxzUZ0Z/i8dXKGzvihca1VSEY=; b=y1gzDyVGmpleGdlnzTfLDHOpiy
-	bPIcCMu7aNY2JJIFeGk5HVc+Czb4WxaCdSSv8Wokr+eYJK4uqmuvb01cv9pU/y1hAE4wHzPfy1009
-	2efXUPcZ2dvfIGJZMH0aZ+73O7mrjTPM5B9K7UVpb1bcsmjsl3pkFMZG7L3NJyRGlvlj6K9R5xPQg
-	Z+K8oAB4IaTPociAt4mr43FJh3VZg4B5qp5a1cD6K1HrLgjxp/U9Eo27g2b7ChOKf3dZW3wVjjoVO
-	voCSc/GB/ZC6707MQp5QAaVOIMWo3bVOS76qi+a17xUAaEvIlCxW4GD5hA4RTm/Mrx2PU7z4bGYMB
-	i8BzhcpQ==;
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:To:From:Subject:Message-ID:Date:
+	MIME-Version:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=eBKfNV1b4Wr8WdcMKzf+RuRbdtof1fcnVCFxlRBTKfk=; b=SmT5M0q7GFtxXHxoCZpNe35AJG
+	nCkoiTYvrOeM6I/0iqOmHTZXTiT3MDN1D9x3E+edSONFo8bx1MA4mE9W9TGq7A2Z3Iyl44erdMqYt
+	ZSEua978Nmf4HGBZklj3n3THex/wFdoXAyxaP0LWgXWz1kouOrg9sqZYivzYy0fqUF11Ebk7aERyU
+	MGnxPIFhIBpjZUCKoE8+Hbt20xJT+CWLjP/EVTXEX6ICIbY0DVPeLahYJV2br6Kl+vwZFMbX+zw5L
+	7L8detGJJjZV+8OVTF0EcQ6WdRPSrTwOvKgLTesa9EI8pLMbDQrY6Of62ue9+80f0e5X709AiCGnj
+	TUEbpfkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5eK-00000005Xc0-3dNy;
-	Mon, 30 Nov 2026 17:58:48 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xY91f-00000005syO-20bu;
+	Mon, 30 Nov 2026 21:35:07 +0000
+Received: from mail-oi1-f199.google.com ([209.85.167.199])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5eJ-00000005Xbe-193V
+	id 1xY91c-00000005sw7-2SiZ
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 17:58:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 831F642DD5;
-	Mon, 30 Nov 2026 17:58:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796061524;
-	b=sFcdWnkb2f8VCXLGINFGuECJlxV5JsBbDALpm97nPtrT+T7pz86mFCkgmptwSV+xc4B+
-	 m/9OqmerVJTqUMWh7WBSTvCvVmGnkjz4NLhr1/dpLWHOtCIqwqVQaLQxomuEWtvj6C+zL
-	 rxF5upvrid0i45iyrLsANeLqvoqmiC8vLcUNQQcR4W0kIY8UQQERsRLEsXflNpQ3Gg8jo
-	 U/Y/gAqKN7e69YxMkQQa0JsKfEocFhnI496+eDG9twJkynzezooZ6IT5Jpmz0r2S908zy
-	 sCdq35lUDMv0CA6SnzH4dVYeZKdiLcr9Jsq7UE5QmN7X98OMzUPMqxtPpBDPqcZ1y3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796061524;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=vf/8fGRJcpcBeX4O4/qE6j1K7FoaiZUt0/B83gZzrTU=;
-	b=PpIkXX6ghSxzoadzBcI+EWwUr0RV67U1T6aoTL6qFamYLgmedcrQ0aMkskssiRc/Npfh
-	 qD2Fd3r+cdXZoDnIokhiwgAkwtoK6sanmNDRS4xbpOVsgk4Wot87Woyec6w6bFj/HyA0s
-	 UE6J8W1aoi5j5TM19JZgytzy4IOtcai8uYdFuikG1W+aIchoQ+z39Z9YX7BI2jB3bgHDR
-	 MaLli8ZydlB7aU3OQlaiXa+o3Mqi8VxPR2HQd9c7utrJektu6MJwlHtyqVsedZ7ssZUC4
-	 6Ub2EirempXLnSIdTD8CU+Wys75Fz80UOfCwNQHcQ3lVkbpKDx/Zz6MBbyX6D3nxljQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 133CB1F000C1;
-	Mon, 30 Nov 2026 17:58:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061524;
-	bh=vf/8fGRJcpcBeX4O4/qE6j1K7FoaiZUt0/B83gZzrTU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jTVW5Y64U2MljZCFcZFQHq+PhAvoLddui9Y4xv+ILIQjwwtASPL+ad3hd2pp4cSaw
-	 nXIHhz/tKl3BfjC9UBrl4r62OlmPMW3je7iwYVRoxLDGz9eQmOPFo0SBJd6DC7NbQ3
-	 a9M7/d2aWU4FuMUT5zrz2R+FqiABsk4mSRXR42h6pzrPk9g2Pc3z6P+eC4ZrlwcofM
-	 mEEyOau5fTy+Ontuv8dmD09f6C6hVjIR4mHFSowmp4FaO/SFLs3vYc42DMC8+72ewF
-	 cQ7r3p+TJQ4CtcRnEcRi5oooWwCvDKs7M7GPJOU3foRL9/lJefBzxg3y4DiNsJQW4W
-	 Av/aijcTY8jdA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 844A54E96B;
-	Mon, 30 Nov 2026 17:58:39 +0000 (UTC)
-From: Devin Armstrong via B4 Relay <devnull+darmstrong.tantalus.com@kernel.org>
-Date: Mon, 30 Nov 2026 10:58:31 -0700
-Subject: [PATCH v2] ubifs: Bound lpt_gc() retries when LPT GC makes no
- progress
+	Mon, 30 Nov 2026 21:35:06 +0000
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-54dbbf252cdso10815689b6e.2
+        for <linux-mtd@lists.infradead.org>; Mon, 30 Nov 2026 13:35:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796074502; x=1796679302;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JycEzyxQQVrk4aoDI0iib1OiqusWZxuJv9gzl245oik=;
+        b=0E99s4I80Amfu4RvSQ4evSAvLiFMbwvZpa5Pw4mKPu7u6hT5qNmSzvXE5ow0re0+zq
+         ptZxDlSgZcccx6F1nL8fO1nKb0WsRfbFPHehdvn1brkpMyIFUf8JV9Ogb/dENzsoqw2q
+         gpgRJD/qeRVRi2df+jmbea2HE2QJKtBznwI3nip2BVYGfUbVojHpvwyPwNGAzHsF6Ziv
+         cRcBHGUuZEXtJwa7XgLxzldXs5meoSA6Z2DRzjMDeLf5rbs/Ct4zNLmL57A6Qgnh0ZkF
+         6nbiUAew/DE6JVhyNOWZsuUGhOF8no+mKo4QrpPmDWzKoygMCitdGGjTUFWG+5gQq0Sz
+         qd5A==
+X-Forwarded-Encrypted: i=1; AL+hErFRnA24Hk7eBoVNiE8FMKtOC5Oa/2IReAzmuAEeMYOjTZc/ZlEf3aGj1j92HkIE2gv0biEtrkAASCI=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+AiyElkMv2qd7HK+db6g/sg8OSPsmxMAOv38f/cY15wJyYPh81
+	J80OVva0s9w9E/VlPSHUyyZXx7shYBeDpKtuX6w59bc+o1V2kKroBSmRz247JiG4OKalh8sK1Ck
+	snyiBnsf5HJArGKH8Z972rY73QrzfWC+2mdvVk+p4LCGwCxOkVmzFI3U8sjM=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261130-lpt-gc-send-v2-1-01849f3f5d29@tantalus.com>
-X-B4-Tracking: v=1; b=H4sIAEa5DWsC/23Myw6CMBCF4Vchs3ZMWy5VVr6HYVHLAE2wJZ1KN
- IR3t7J2+Z/kfBswRUcMbbFBpNWxCz6HOhVgJ+NHQtfnBiVUI6WqcF4SjhaZfI8lGTFQqRrSAvJ
- jiTS496Hdu9yT4xTi58BX+Vv/O6tEifS46rq6aNv09S0Zn8z84rMNT+j2ff8CNsjMQakAAAA=
-To: Richard Weinberger <richard@nod.at>, 
- Zhihao Cheng <chengzhihao1@huawei.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- jpark@tantalus.com, Devin Armstrong <darmstrong@tantalus.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796061519; l=5604;
- i=darmstrong@tantalus.com; s=20261124; h=from:subject:message-id;
- bh=yUBqMZx3U77kiok7/yWMPo9hjv18OUHfGUotmzY4ioA=;
- b=WDZXgE1eC+XZ0XNq6aL8L7gqyTDxYSLnCAQC5uIbbT8oZ/MjM9B81efhgXoaeX1mnBr18PReX
- bbqoM99f6gdAwhqclNltaC8V8FlHmq87FZEquCaisLlh4sA7sQyIcOV
-X-Developer-Key: i=darmstrong@tantalus.com; a=ed25519;
- pk=jD9P/SgqHx/uS8fXsiq6ZAlPE3b8spE6dAOF7r+On3Y=
-X-Endpoint-Received: by B4 Relay for darmstrong@tantalus.com/20261124 with
- auth_id=1630
-X-Original-From: Devin Armstrong <darmstrong@tantalus.com>
+X-Received: by 2002:a05:6808:4fe3:b0:572:a102:ad54 with SMTP id
+ 5614622812f47-57a0bb79bdemr40599707b6e.40.1796074502329; Mon, 30 Nov 2026
+ 13:35:02 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:35:02 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0dec06.8ccee5ca.1045fd.031e.GAE@google.com>
+Subject: [syzbot] [jffs2?] kernel BUG in __jffs2_dbg_acct_sanity_check_nolock
+From: syzbot <syzbot+93e9646c481467ffdf33@syzkaller.appspotmail.com>
+To: dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mtd@lists.infradead.org, richard@nod.at, 
+	syzkaller-bugs@googlegroups.com
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_133504_726950_76A4D0B6 
+X-CRM114-Status: GOOD (  12.23  )
+X-Spam-Score: -0.7 (/)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,179 +73,158 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: darmstrong@tantalus.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Devin Armstrong <darmstrong@tantalus.com>
+Hello,
 
-ubifs_lpt_start_commit() and ubifs_lpt_post_commit() call lpt_gc() in a
-"while (need_write_all(c))" loop. If lpt_gc_lnum() cannot dirty every
-node of the LEB it was given, that LEB's free + dirty space never
-reaches leb_size, need_write_all() keeps returning 1, lpt_gc() keeps
-selecting the same LEB, and the loop never ends.
+syzbot found the following issue on:
 
-One way to get there is the LPT scanning problem reported in the link
-below: the 0xff padding at the end of an LPT commit followed by the
-first bytes of the next commit's lsave node can form a valid-looking
-node (the 16-bit CRC matches by chance). When this happens, a read-write
-mount or remount spins in the kernel at 100% CPU and can't be killed.
-Read-only mounts never commit, so they are not affected.
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15eb98cd580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d101084bd46d029c
+dashboard link: https://syzkaller.appspot.com/bug?extid=93e9646c481467ffdf33
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
-Track the LEB and its dirty space selected by lpt_gc() in the caller's
-loop. If the same LEB is selected UBIFS_LPT_GC_MAX_RETRIES times in a
-row with unchanged dirty space, return -EUCLEAN. Any pass that makes
-progress changes the dirty space and restarts the count, so the normal
-GC retry cycle is unaffected.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-The error makes the commit fail, which puts UBIFS in read-only mode, so
-the mount or remount fails with an error instead of hanging. This does
-not repair the LPT, it only turns an endless loop into a failure.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/67ba0886e1c6/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/32b7a2fbdce1/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5c78c8a5f337/bzImage-4f069ab1.xz
 
-Link: https://lore.kernel.org/linux-mtd/97ca7fe4-4ad4-edd1-e97a-1d540aeabe2d@huawei.com/
-Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
-Reviewed-by: Zhihao Cheng <chengzhihao1@huawei.com>
-Signed-off-by: Devin Armstrong <darmstrong@tantalus.com>
----
-Tested on a v7.0 based kernel (out-of-tree ubifs.ko built with this patch).
-Remounting a volume with the linked issue as read-write now fails
-immediately with -EUCLEAN and UBIFS goes read-only, instead of spinning 
-in the kernel.
+The issue was bisected by AI to:
 
-Also tested on a 4.19 based kernel on SPI NOR hardware with the same result.
+commit 7807ef7ba2a41c05f6197381f572dd38baa6c1ce
+Author: David Woodhouse <dwmw2@infradead.org>
+Date:   Sun May 21 02:45:27 2006 +0000
 
-On a healthy volume, 2 million commits of mixed xattr/utime workload
-showed no change in behavior and no "LPT GC" errors.
----
-Changes in v2:
-- Add Fixes: tag (suggested by Sashiko)
-- Reviewed-by from Zhihao Cheng
-- No code changes
-- Link to v1: https://lore.kernel.org/r/20261124-lpt-gc-send-v1-1-eb975487c6d5@tantalus.com
----
- fs/ubifs/lpt_commit.c | 51 +++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 47 insertions(+), 4 deletions(-)
+    [JFFS2] Fix summary handling of unknown but compatible nodes.
 
-diff --git a/fs/ubifs/lpt_commit.c b/fs/ubifs/lpt_commit.c
-index f2cb214581..1e583f070c 100644
---- a/fs/ubifs/lpt_commit.c
-+++ b/fs/ubifs/lpt_commit.c
-@@ -1140,14 +1140,39 @@ static int lpt_gc_lnum(struct ubifs_info *c, int lnum)
- 	return 0;
- }
- 
-+/*
-+ * Maximum number of times in a row 'lpt_gc()' may select the same LPT LEB
-+ * without its dirty space changing, before LPT GC is considered stuck.
-+ */
-+#define UBIFS_LPT_GC_MAX_RETRIES 10
-+
-+/**
-+ * struct lpt_gc_leb_retry - state for detecting LPT GC that makes no progress.
-+ * @lnum: LEB selected by the previous 'lpt_gc()' call (-1 if none)
-+ * @dirty: dirty space of @lnum when it was selected
-+ * @count: number of consecutive times @lnum was selected with @dirty unchanged
-+ *
-+ * The caller keeps this on its stack for the duration of its GC loop.
-+ */
-+struct lpt_gc_leb_retry {
-+	int lnum;
-+	int dirty;
-+	int count;
-+};
-+
- /**
-  * lpt_gc - LPT garbage collection.
-  * @c: UBIFS file-system description object
-+ * @retry: LPT GC progress tracking, see 'struct lpt_gc_leb_retry'
-  *
-  * Select a LPT LEB for LPT garbage collection and call 'lpt_gc_lnum()'.
-+ * If the same LEB keeps being selected and its dirty space does not change,
-+ * the LPT is damaged and collecting it again cannot help, so give up instead
-+ * of looping forever.
-+ *
-  * Returns %0 on success and a negative error code on failure.
-  */
--static int lpt_gc(struct ubifs_info *c)
-+static int lpt_gc(struct ubifs_info *c, struct lpt_gc_leb_retry *retry)
- {
- 	int i, lnum = -1, dirty = 0;
- 
-@@ -1165,6 +1190,19 @@ static int lpt_gc(struct ubifs_info *c)
- 	mutex_unlock(&c->lp_mutex);
- 	if (lnum == -1)
- 		return -ENOSPC;
-+
-+	if (lnum == retry->lnum && dirty == retry->dirty) {
-+		if (++retry->count >= UBIFS_LPT_GC_MAX_RETRIES) {
-+			ubifs_err(c, "LPT GC of LEB %d made no progress after %d attempts",
-+				  lnum, retry->count);
-+			return -EUCLEAN;
-+		}
-+	} else {
-+		retry->count = 0;
-+	}
-+	retry->lnum = lnum;
-+	retry->dirty = dirty;
-+
- 	return lpt_gc_lnum(c, lnum);
- }
- 
-@@ -1193,6 +1231,8 @@ int ubifs_lpt_start_commit(struct ubifs_info *c)
- 		goto out;
- 
- 	if (c->check_lpt_free) {
-+		struct lpt_gc_leb_retry retry = { .lnum = -1 };
-+
- 		/*
- 		 * We ensure there is enough free space in
- 		 * ubifs_lpt_post_commit() by marking nodes dirty. That
-@@ -1202,7 +1242,7 @@ int ubifs_lpt_start_commit(struct ubifs_info *c)
- 		c->check_lpt_free = 0;
- 		while (need_write_all(c)) {
- 			mutex_unlock(&c->lp_mutex);
--			err = lpt_gc(c);
-+			err = lpt_gc(c, &retry);
- 			if (err)
- 				return err;
- 			mutex_lock(&c->lp_mutex);
-@@ -1315,14 +1355,17 @@ int ubifs_lpt_post_commit(struct ubifs_info *c)
- 	err = lpt_tgc_end(c);
- 	if (err)
- 		goto out;
--	if (c->big_lpt)
-+	if (c->big_lpt) {
-+		struct lpt_gc_leb_retry retry = { .lnum = -1 };
-+
- 		while (need_write_all(c)) {
- 			mutex_unlock(&c->lp_mutex);
--			err = lpt_gc(c);
-+			err = lpt_gc(c, &retry);
- 			if (err)
- 				return err;
- 			mutex_lock(&c->lp_mutex);
- 		}
-+	}
- out:
- 	mutex_unlock(&c->lp_mutex);
- 	return err;
+reasoning:      https://syzkaller.appspot.com/ai_job?id=53e8b2ef-21fa-41ad-819f-e75603353fed
+
+AI-generated root cause summary:
+In `jffs2_sum_process_sum_data()` (`fs/jffs2/summary.c`), when an eraseblock
+summary contains `REF_UNCHECKED` entries followed by an unsupported compatible
+node type (`default:` branch), the fallback-to-full-scan rollback restores
+`c->free_size` by `c->sector_size - jeb->free_size` and subtracts
+`jeb->wasted_size`, `jeb->used_size`, and `jeb->dirty_size` from the superblock
+counters, but forgets to subtract `jeb->unchecked_size` from `c->unchecked_size`
+or reset `jeb->unchecked_size = 0`. This leaves both `c->unchecked_size` and
+`jeb->unchecked_size` inflated by the previously scanned unchecked nodes
+(`0x0b60` bytes in this report, making the superblock sum `0x020b60 !=
+0x020000`). Because `jffs2_dbg_acct_paranoia_check_nolock()` is disabled when
+`CONFIG_JFFS2_FS_DEBUG=0`, scanning completes silently until
+`jffs2_build_xattr_subsystem()` later finds a corrupted xref node in another
+eraseblock and calls `jffs2_mark_node_obsolete()`, which invokes
+`__jffs2_dbg_acct_sanity_check_nolock()` (`fs/jffs2/debug.c:47`) and hits
+`BUG()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=93e9646c481467ffdf33
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+93e9646c481467ffdf33@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 7807ef7ba2a4 ("[JFFS2] Fix summary handling of unknown but compatible nodes.")
+
+jffs2: error: (10291) verify_xattr_ref: node CRC failed at 0x014c90, read=0xf5b51bf7, calc=0xc505f375
+jffs2: error: (10291) __jffs2_dbg_acct_sanity_check_nolock: eeep, space accounting superblock info is screwed.
+jffs2: error: (10291) __jffs2_dbg_acct_sanity_check_nolock: free 0x003b9c + dirty 0x009000 + used 0x003828 + erasing 0x000000 + bad 0x000000 + wasted 0x00001c + unchecked 0x010780 != total 0x020000.
+------------[ cut here ]------------
+kernel BUG at fs/jffs2/debug.c:47!
+Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 10291 Comm: syz.0.954 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:__jffs2_dbg_acct_sanity_check_nolock.cold+0x409/0x540 fs/jffs2/debug.c:47
+Code: 00 42 54 8c 8b 44 24 08 48 c7 c7 40 41 54 8c 50 8b 44 24 18 50 8b 44 24 38 50 8b 44 24 38 50 44 8b 4c 24 38 e8 1f ad f8 ff 90 <0f> 0b e8 b7 c1 5f 01 e9 1d fc ff ff 4c 89 e7 89 4c 24 20 e8 a6 c1
+RSP: 0018:ffffc900052df7f8 EFLAGS: 00010282
+RAX: 00000000000000c6 RBX: ffff888038134000 RCX: 0000000000000000
+RDX: 00000000000000c6 RSI: ffffffff81ec5519 RDI: fffff52000a5bef0
+RBP: ffff88803813416c R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000200 R11: 0000000000000001 R12: 0000000000009000
+R13: ffff88803560abc0 R14: ffff88803560a580 R15: 0000000000020000
+FS:  00007f906e8176c0(0000) GS:ffff88812245c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa593cade14 CR3: 00000000764eb000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ jffs2_mark_node_obsolete+0x37b/0x1330 fs/jffs2/nodemgmt.c:682
+ jffs2_build_xattr_subsystem.cold+0xcf/0x229 fs/jffs2/xattr.c:800
+ jffs2_build_filesystem fs/jffs2/build.c:214 [inline]
+ jffs2_do_mount_fs+0x16a8/0x22f0 fs/jffs2/build.c:416
+ jffs2_do_fill_super+0x3d4/0xa60 fs/jffs2/fs.c:574
+ jffs2_fill_super+0x283/0x370 fs/jffs2/super.c:290
+ mtd_get_sb+0x2f9/0x4d0 drivers/mtd/mtdsuper.c:59
+ mtd_get_sb_by_nr drivers/mtd/mtdsuper.c:90 [inline]
+ get_tree_mtd+0x6f9/0x8a0 drivers/mtd/mtdsuper.c:143
+ vfs_get_tree+0x92/0x320 fs/super.c:1881
+ fc_mount fs/namespace.c:1282 [inline]
+ do_new_mount_fc fs/namespace.c:3910 [inline]
+ do_new_mount fs/namespace.c:3986 [inline]
+ path_mount+0x7d0/0x2850 fs/namespace.c:4337
+ do_mount fs/namespace.c:4350 [inline]
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount fs/namespace.c:4540 [inline]
+ __x64_sys_mount+0x293/0x310 fs/namespace.c:4540
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f906d9a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f906e817028 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f906dc35fa0 RCX: 00007f906d9a9b59
+RDX: 0000200000000600 RSI: 00002000000005c0 RDI: 0000200000000580
+RBP: 00007f906da3a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000800000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f906dc36038 R14: 00007f906dc35fa0 R15: 00007ffedc9d04a8
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:__jffs2_dbg_acct_sanity_check_nolock.cold+0x409/0x540 fs/jffs2/debug.c:47
+Code: 00 42 54 8c 8b 44 24 08 48 c7 c7 40 41 54 8c 50 8b 44 24 18 50 8b 44 24 38 50 8b 44 24 38 50 44 8b 4c 24 38 e8 1f ad f8 ff 90 <0f> 0b e8 b7 c1 5f 01 e9 1d fc ff ff 4c 89 e7 89 4c 24 20 e8 a6 c1
+RSP: 0018:ffffc900052df7f8 EFLAGS: 00010282
+RAX: 00000000000000c6 RBX: ffff888038134000 RCX: 0000000000000000
+RDX: 00000000000000c6 RSI: ffffffff81ec5519 RDI: fffff52000a5bef0
+RBP: ffff88803813416c R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000200 R11: 0000000000000001 R12: 0000000000009000
+R13: ffff88803560abc0 R14: ffff88803560a580 R15: 0000000000020000
+FS:  00007f906e8176c0(0000) GS:ffff88812245c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa593cade14 CR3: 00000000764eb000 CR4: 00000000003526f0
+
 
 ---
-base-commit: a5e0055eac837a1168c781653943d4a0d9920af3
-change-id: 20261124-lpt-gc-send-3ea0fe326e70
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Best regards,
--- 
-Devin Armstrong <darmstrong@tantalus.com>
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
 
 ______________________________________________________
 Linux MTD discussion mailing list
