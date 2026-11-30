@@ -2,68 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFE8606A31C
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 01:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3173F606A31C
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 04:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2caGn4o;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=f+oKLKBd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R8IITfSI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlz93w7N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NzYMx/cymdynVuCC4QFGNLHM54hmkiAl6Vtt9fxw3m4=; b=U2caGn4onOXCCMDxmNZM1XbRpt
-	l6tphBi3QTYlfxkE9CGQZV628A1SWOqvY2tYOS6ISGWmEFP5CuPwQD8Xrugf0DAKqZna3VLpL6V4B
-	yvmp+0ckOdUDcljRf2FaKaCsX7JvL5eSBjRk65Wnz0TWanzyFUy9q/Yx1bfs+yVzCeX1M/o/0qN8U
-	txyv+wOq69mZ1hfgHzxDUFvtLMKbfvdtpd6+2Nu4rDkH3JsIASm6PtgaJ/dQDQi4TrYpNhOhmNO4p
-	DRCZnOH7w3TMw53CjYKcYl1oPnyYbdz9UXcSEEangEWg8s2q/f/1k7dU1P1GPyBn6aeONBzoeUcxe
-	nM4CRWcw==;
+	bh=GbsFVTT7ibYm9nGceMBOkX+H8gipvO+CeEg5gEo5k/4=; b=R8IITfSI+zhB0YNLcgn7L29TrB
+	q8Qv369YZ15EI6m/NMtYmRhfie4lf7A8jLzuEsYgXUx3X4n7HF6DS+uPbYAAOROpQWrGyRgjPxeaf
+	V18YYaS0W8e1KqaVla6zHYn88bOkoozGYaDejvE0K19T9EFSV5h2+ejrqfbeEB0ngkQ4SfTAacIXb
+	n4QjdfeeINXK/8W+gNh07sX8AlZOToJef5fjiSqEnhFIzfAalF/+6DvMqbkbS8mWOcwNkCLFUTAmL
+	wg4d7WtB94BNDHMRF48t+SGmnZ8JHma+HkYiqA0m/OT7upC5tB3kRm4B0RkOFSUaBq78siTTNHQRV
+	R5V5QUoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqSR-00000002rm5-1FZj;
-	Mon, 30 Nov 2026 01:45:33 +0000
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+	id 1xXtN1-00000003E7A-1WmI;
+	Mon, 30 Nov 2026 04:52:07 +0000
+Received: from mail-dl1-x1235.google.com ([2607:f8b0:4864:20::1235])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqSN-00000002rl8-31Rc
+	id 1xXtMy-00000003E6o-28jg
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 01:45:30 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=o/H0MqsMbVRm3rmTgMMWlOa/Y/wUmJocsX8MRk88s64=;
-	b=f+oKLKBdBGFLpJXkBZ/od5i6dKWWoi28I+UIQEikdvFQfuTsB2NXAHQGznCfb/F8naQxin+Xc
-	EFrX9Ww7zeRhW5wMl/QD02+MMxlse5xcKEt0d0jGq4oSSfKK7AUvTW5d0oeSaJ6mkAL0EQM++TA
-	+0YsHfzBs3sdjG06CP0Bq78=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jd6K91P5KzRhSb;
-	Mon, 30 Nov 2026 09:45:01 +0800 (CST)
-Received: from whupemo200011.china.huawei.com (unknown [7.152.185.179])
-	by mail.maildlp.com (Postfix) with ESMTPS id A0A874057F;
-	Mon, 30 Nov 2026 09:45:22 +0800 (CST)
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemo200011.china.huawei.com (7.152.185.179) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 09:45:21 +0800
-Message-ID: <d7e76c0a-7f1f-41be-a068-55da642bafee@huawei.com>
-Date: Mon, 30 Nov 2026 09:45:20 +0800
+	Mon, 30 Nov 2026 04:52:05 +0000
+Received: by mail-dl1-x1235.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1084346c88.1
+        for <linux-mtd@lists.infradead.org>; Sun, 29 Nov 2026 20:52:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796014324; x=1796619124; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v3JChGl5xnAVZME4/J1n4J0gG2o/MI76noz3vEM7JeM=;
+        b=wlz93w7NydCDrvIf8kWesnk4WvEqUpAbCRKftq5qDwmaKneu6nNuySGhqWLmoRK7YN
+         ZhXBTHYQrRvxDnMCuROgnBarNehanX82g+l14qyufuc/oeEGo3zkyDOSzUEarKDasgZa
+         I8RHxJQ6XroauT/c7i+JHQS0Urf4ZmnbpmHie48uUaz+n4FjercEef1TiN248cXVwUgw
+         cFfr48X7l80kIPlmFKvxgfDsjglZ7dsoni23bp5BnaxMEi3HtX6Vg31RiKjhAg44KRIa
+         7tzN7r7KRgG/yN4WOxH25V+nsC92R7Zm9+S7CaF5RC1anrwxvcswmCfHK3baUCpGRgQ4
+         JLPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014324; x=1796619124;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v3JChGl5xnAVZME4/J1n4J0gG2o/MI76noz3vEM7JeM=;
+        b=s85PKwNJL1duUaYYkY/Ce7Iu2biKUL3vay30MDWMtE+BMCkwBtu8yRzk8QYnrmsq7h
+         IvRP9yZWFbTyfEusuX9ZvttMLSgLWoGuqnVIn0F4XWLqYgs7W7xey46L/IpRHHpJcSF9
+         k63IMaoeeaJS2kotg70VL5PINHIvtM8R/ZbVxGzBSTdVHPtqxVuDw9hMFMXljIcOyXpc
+         7OxrGXeaHcx7YsE8E8SfXUOR6XiUg8zSI2hchTci79S4K5BhH+Ng8E1kgpr6vPtchwiP
+         ipSeUWzbw9+A3qGWOmYXi3tIjIgo1+Xftu1rtOBeW1MJbIEoVihfR1uM0A456aEaJym+
+         8Ntw==
+X-Gm-Message-State: APuU4Z+ezYliJzH2UACneFENQplu/6H0QjCF65cgyJ8vbIsncsXkjwDW
+	RPUKq98m6bOg8OnMfKNJXbKpfFnusEEwSfsNGAqsGEJgUnLtl7IZxdhK
+X-Gm-Gg: AZFdTZfr1BMxo99n6XqB1mp7fhwnmjcDgaQFxPOH9vDqrGnuyZpjnu9kq1CXkNGSChI
+	cLz0zZ/eN8JbL7igRauXliFL1K4IeLkidBYl7s3Ozhn5kYHJvcNdZW+i4dEYhe6ZYXDEtn5ZdQb
+	VLohS7sARFtJk/mJqZvWVvgxRKsHjYAOujRwtVVV3nUwI+qPxdOvlJ2zYWCUQeGTvDJSSXinaAq
+	SayVMRqQjkjJnSjAsFRGn4MEch3ids5FapXp6vzRNLujIJWbewi5EoAE0xlebkDPKMfdGGuL4Nl
+	80NzlPJXqQDPerGMF08EOVUXHcBJr6BSYJFEyh3I2l0l+nwjIoabNbBsD7o+ouX7oruot9byO6I
+	ofZnzuHbzLGsus9Gcsa2E7RbTThM9VfzbQNWV1APw/4tzjtU5QcapYC60bdF4aM7tCoLfpJcjWV
+	wGJNp0fOttcSkdmgyD3O7/JImGaVL8Q2hgpKr2Jtbm2fplrg5BbnE4SLTW3qbproQyQcrJXmbSO
+	DmuWa6q/1m8t8YJ1OipNyLEVj8/yopSafWqVYLYXvuHH9w7jOteyTWa/eC4ES52j5i/VRkBFwqU
+	RZbqfxEhmjZBskaWJOqq8N6TTt6pLNN9bJY+HTUsE0qPfuI=
+X-Received: by 2002:a05:701b:42d1:20b0:1af:d88f:fc51 with SMTP id a92af1059eb24-1b5568edb1dmr34604897c88.30.1796014323569;
+        Sun, 29 Nov 2026 20:52:03 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm83020074c88.13.2026.11.29.20.52.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:52:03 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Keguang Zhang <keguang.zhang@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: loongson: unmap the DMA resource on probe error and remove
+Date: Mon, 30 Nov 2026 11:51:57 +0700
+Message-Id: <20261130045157.642174-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mtd: ubi: fix nvmem-layout reference leak
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>, Richard Weinberger <richard@nod.at>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-CC: Vignesh Raghavendra <vigneshr@ti.com>, <linux-mtd@lists.infradead.org>
-References: <20261126030033.35385-1-zhiqizhangg@gmail.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261126030033.35385-1-zhiqizhangg@gmail.com>
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemo200011.china.huawei.com (7.152.185.179)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_174528_755562_578FE333 
-X-CRM114-Status: GOOD (  15.79  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261129_205204_552324_BCA957D6 
+X-CRM114-Status: GOOD (  10.96  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,45 +98,66 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CgrlnKggMjAyNi8xMS8yNiAxMTowMCwgWmhpcWkgWmhhbmcg5YaZ6YGTOgo+IFdoaWxlIHJldmll
-d2luZyB0aGUgVUJJIE5WTUVNIHByb3ZpZGVyLCBJIGZvdW5kIHRoYXQgdWJpX252bWVtX2FkZCgp
-Cj4gb25seSB1c2VzIG9mX2dldF9jaGlsZF9ieV9uYW1lKCkgdG8gY2hlY2sgd2hldGhlciB0aGUg
-VUJJIHZvbHVtZSBoYXMgYW4KPiBudm1lbS1sYXlvdXQgY2hpbGQgbm9kZS4gVGhlIGhlbHBlciBy
-ZXR1cm5zIGEgcmVmZXJlbmNlZCBkZXZpY2Vfbm9kZSBvbgo+IHN1Y2Nlc3MsIHNvIHRoZSBjdXJy
-ZW50IGNvZGUgbGVha3MgdGhhdCByZWZlcmVuY2Ugd2hlbiB0aGUgY2hpbGQgZXhpc3RzLgo+IAo+
-IEkgZml4ZWQgdGhpcyBieSBzdG9yaW5nIHRoZSBjaGlsZCBub2RlIHBvaW50ZXIgYW5kIGRyb3Bw
-aW5nIHRoZSByZWZlcmVuY2UKPiBvbmNlIHRoZSBleGlzdGVuY2UgY2hlY2sgaGFzIGNvbXBsZXRl
-ZC4KPiAKPiBGaXhlczogM2NlNDg1ODAzZGExICgibXRkOiB1Ymk6IHByb3ZpZGUgTlZNRU0gbGF5
-ZXIgb3ZlciBVQkkgdm9sdW1lcyIpCj4gU2lnbmVkLW9mZi1ieTogWmhpcWkgWmhhbmcgPHpoaXFp
-emhhbmdnQGdtYWlsLmNvbT4KPiAtLS0KPiAgIGRyaXZlcnMvbXRkL3ViaS9udm1lbS5jIHwgNSAr
-KysrLQo+ICAgMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQo+
-IApSZXZpZXdlZC1ieTogWmhpaGFvIENoZW5nIDxjaGVuZ3poaWhhbzFAaHVhd2VpLmNvbT4KPiBk
-aWZmIC0tZ2l0IGEvZHJpdmVycy9tdGQvdWJpL252bWVtLmMgYi9kcml2ZXJzL210ZC91YmkvbnZt
-ZW0uYwo+IGluZGV4IDJkYWRlOTcyNy4uZDZjNWYxOTFkIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMv
-bXRkL3ViaS9udm1lbS5jCj4gKysrIGIvZHJpdmVycy9tdGQvdWJpL252bWVtLmMKPiBAQCAtNjEs
-NiArNjEsNyBAQCBzdGF0aWMgaW50IHViaV9udm1lbV9yZWdfcmVhZCh2b2lkICpwcml2LCB1bnNp
-Z25lZCBpbnQgZnJvbSwKPiAgIHN0YXRpYyBpbnQgdWJpX252bWVtX2FkZChzdHJ1Y3QgdWJpX3Zv
-bHVtZV9pbmZvICp2aSkKPiAgIHsKPiAgIAlzdHJ1Y3QgZGV2aWNlX25vZGUgKm5wID0gZGV2X29m
-X25vZGUodmktPmRldik7Cj4gKwlzdHJ1Y3QgZGV2aWNlX25vZGUgKmxheW91dF9ucDsKPiAgIAlz
-dHJ1Y3QgbnZtZW1fY29uZmlnIGNvbmZpZyA9IHt9Owo+ICAgCXN0cnVjdCB1YmlfbnZtZW0gKnVu
-djsKPiAgIAlpbnQgcmV0Owo+IEBAIC02OCw4ICs2OSwxMCBAQCBzdGF0aWMgaW50IHViaV9udm1l
-bV9hZGQoc3RydWN0IHViaV92b2x1bWVfaW5mbyAqdmkpCj4gICAJaWYgKCFucCkKPiAgIAkJcmV0
-dXJuIDA7Cj4gICAKPiAtCWlmICghb2ZfZ2V0X2NoaWxkX2J5X25hbWUobnAsICJudm1lbS1sYXlv
-dXQiKSkKPiArCWxheW91dF9ucCA9IG9mX2dldF9jaGlsZF9ieV9uYW1lKG5wLCAibnZtZW0tbGF5
-b3V0Iik7Cj4gKwlpZiAoIWxheW91dF9ucCkKPiAgIAkJcmV0dXJuIDA7Cj4gKwlvZl9ub2RlX3B1
-dChsYXlvdXRfbnApOwo+ICAgCj4gICAJaWYgKFdBUk5fT05fT05DRSh2aS0+dXNhYmxlX2xlYl9z
-aXplIDw9IDApIHx8Cj4gICAJICAgIFdBUk5fT05fT05DRSh2aS0+c2l6ZSA8PSAwKSkKCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgg
-TVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
+loongson_nand_probe() maps the "nand-dma" resource with
+dma_map_resource(), but nothing ever unmaps it. Both the probe error
+path and loongson_nand_remove() go through
+loongson_nand_controller_cleanup(), which only releases the DMA
+channel.
+
+Keep the mapped size in the host structure and unmap in
+loongson_nand_controller_cleanup().
+
+Fixes: d2d10ede04b1 ("mtd: rawnand: Add Loongson-1 NAND Controller Driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/mtd/nand/raw/loongson-nand-controller.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mtd/nand/raw/loongson-nand-controller.c b/drivers/mtd/nand/raw/loongson-nand-controller.c
+index 320d009ebf8c..74a3bd384e2f 100644
+--- a/drivers/mtd/nand/raw/loongson-nand-controller.c
++++ b/drivers/mtd/nand/raw/loongson-nand-controller.c
+@@ -125,6 +125,7 @@ struct loongson_nand_host {
+ 	struct regmap *regmap;
+ 	/* DMA Engine stuff */
+ 	dma_addr_t dma_base;
++	size_t dma_size;
+ 	struct dma_chan *dma_chan;
+ 	dma_cookie_t dma_cookie;
+ 	struct completion dma_complete;
+@@ -766,6 +767,9 @@ static void loongson_nand_controller_cleanup(struct loongson_nand_host *host)
+ {
+ 	if (host->dma_chan)
+ 		dma_release_channel(host->dma_chan);
++
++	dma_unmap_resource(host->dev, host->dma_base, host->dma_size,
++			   DMA_BIDIRECTIONAL, 0);
+ }
+ 
+ static int ls2k1000_nand_apbdma_config(struct device *dev)
+@@ -907,6 +911,7 @@ static int loongson_nand_probe(struct platform_device *pdev)
+ 	if (dma_mapping_error(dev, host->dma_base))
+ 		return -ENXIO;
+ 
++	host->dma_size = resource_size(res);
+ 	host->dev = dev;
+ 	host->data = data;
+ 	host->controller.ops = &loongson_nand_controller_ops;
+-- 
+2.25.1
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
