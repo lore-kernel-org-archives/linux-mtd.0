@@ -2,57 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B675D606A31C
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 08:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712C2606A31C
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 08:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=frk3B9LF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/YN/PER
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LxPEMP3T;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLHTXZdW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:To:Subject:From:Message-ID:Cc:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pZ0bTP+ZMxEd5HCQ0Zz4O8gcOhmMYBQpCKMKfDrW44I=; b=frk3B9LFtiJyV05sX5r9HeOq0Q
-	a7tGzjRRhJ+5BZXVOXSl9Wu9euzwSvQkdo+O1UvWG8d/bc8sc3sZ0u+Z9J0+f7n5R6zl6MwnCJSHl
-	3/4QfEtOfSYBVhZjgeDx/l+CrjCp4P3kR5A8jsu/0zUQwlCExYyTzvNAol/JvPXJI9ibn5O6jIJzf
-	jeo85T7Bv6I0Vxf6lbm3Qd2GMGMQdoynJPFHYmN03hIj4J9TuXlRJlioLrvLGspcwVu8WceX76iYc
-	KvDIVat6qjhVQm+qsA3S3vYn5xBPbNgNYGr4XZZKnuOyQHuSxhTCq5VQYiwCE5IOztLiuYs5NPvsX
-	1rnSw7PQ==;
+	bh=/qQkGjXLGp7IOFNZvInophMjze3UoJXLFjPIHUCrVho=; b=LxPEMP3TeKVNmHaadc/GzSjqsx
+	5YOgR1hC3h2bGzsrwMPXdwqMDPu6mVZwaSOqHuQYksugbNRwKKQr3r0hKK8BQNpzEEtBkWFRlo3lS
+	tQ2xuyWGKliCrGuFQxtWQH+43k29vSzG4us5nxh8m9Iqa3jQb+KXmAwypTIl2iuR9JEyw6oyczfPo
+	tfHshrIiJNITuquJMscAlqEiXo1/3lXfj7dGuY/2/SUg9NTdBQEgT7hYAk9tY0TEy5GfF3Hz5lYSn
+	33IZad/a7Z6+1du/Cosh8b+ah15TtVzCQ+L2mJCxPf/yysqSGJTAabjGrKlmUBpaQfM1jpLEiYJxU
+	Tx9EGEPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwZu-00000003igv-07IX;
-	Mon, 30 Nov 2026 08:17:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXwik-00000003jss-3g9p;
+	Mon, 30 Nov 2026 08:26:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwZq-00000003igi-3MNz
+	id 1xXwij-00000003jsj-1Fxy
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 08:17:34 +0000
+	Mon, 30 Nov 2026 08:26:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4A14241FD7;
-	Mon, 30 Nov 2026 08:17:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C911F00896;
-	Mon, 30 Nov 2026 08:17:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 952BE61DC9;
+	Mon, 30 Nov 2026 08:26:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83EFD1F00896;
+	Mon, 30 Nov 2026 08:26:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026654;
-	bh=U/6rKEMG4IMqhtQ/dHE0OkFZkv9/zKqrMNmJSLGMy04=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=a/YN/PERkpV/SVPOuNsgf1djBuONgRxaejJj9sp1pdpeXSA5XbizfYZbBdXJveCkx
-	 ZwbqcYZMwsF1Nae0iB+ACMADC5A9lwRAv8fTfUtIjaRTLqgJCsplW1LCLQsMpbRCUn
-	 9a96rHUKea3jgRUVLUr70HZzWlgVlCCLbkPbDShVo4Yma7l5aebf7O4ak6x50BmQMZ
-	 MF4gtHxPJpqbjlmxx+OiQ/uqer0Caq5GQ11h+amiBf+VGDPd401t/fN0uWEGOUcBFo
-	 fedCPRKfkS2bD7aUaoRH9/Wcc6Li5SpPYFYatSF1/XsP/Q3h7vzcV5JVZb5oFeC9yv
-	 vjyWnQnt6WmOw==
-Message-ID: <sashiko-outbox-240681@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] mtd: spi-nor: drop fw_devlink suppliers below a
- flash that failed to probe
-To: "Manikandan Muralidharan" <manikandan.m@microchip.com>, pratyush@kernel.org, mwalle@kernel.org, takahiro.kuwano@infineon.com, miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, srini@kernel.org, linux-mtd@lists.infradead.org
-In-Reply-To: <fc941df52e1674420774cc6f10859c55ef56d1cc.1796023057.git.manikandan.m@microchip.com>
-References: <cover.1796023057.git.manikandan.m@microchip.com>
- <fc941df52e1674420774cc6f10859c55ef56d1cc.1796023057.git.manikandan.m@microchip.com>
-Date: Mon, 30 Nov 2026 08:17:33 +0000
+	s=k20260515; t=1796027203;
+	bh=MDh1Q5cyXLE1/410czpFSb71Y1aaHCuvP33YxBs59lU=;
+	h=From:To:Cc:Subject:Date;
+	b=ZLHTXZdWuhnqThnGm7ghpCrHx8MIuRCH6r3OwaCJXlqnUQxl0LmpUVhQOnR+it8XY
+	 j7/e/xuHOFARZmvmjL1cz3o3JVRPy2jzY7ASvo3dpUXKDtBaLFLzWEEmDLLcdUCFjn
+	 gT5Tw08l9/NUVAGQwDHBnutYL6oq2XAIiDsOVtIDAxAtdS2EAEk8j7SpvAI/mdmLBi
+	 bez6Cxb5/NygGP2BUhYqNxlu0jMUh4yt50Lu+u0o6zoFPxAXAhO7el3MGRe56PvDI7
+	 wLaFFNrowGStnPCIFRAZPQz8GYuGwQnkvZ64Kg3NHqFNI6OB0avGkOvME+xhN8OExl
+	 LoWPn0GJZepuw==
+From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
+To: linux-mtd@lists.infradead.org
+Cc: fuse-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pabeni@redhat.com,
+	kuba@kernel.org,
+	edumazet@google.com,
+	davem@davemloft.net,
+	miklos@szeredi.hu,
+	vigneshr@ti.com,
+	miquel.raynal@bootlin.com,
+	david.oberhollenzer@sigma-star.at,
+	upstream+linux@sigma-star.at,
+	Richard Weinberger <richard@nod.at>
+Subject: [PATCH 0/10] MUSE: Userspace backed MTD v4
+Date: Mon, 30 Nov 2026 09:26:23 +0100
+Message-ID: <20261130082634.2750846-1-rw@kernel.org>
+X-Mailer: git-send-email 2.55.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,95 +74,125 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBtdGQ6IHNwaS1ub3I6IG1p
-c3NpbmcgZGVmZXJyZWQgcHJvYmUgdHJpZ2dlciBpbiBzcGlfbm9yX3Byb2JlKCkKICBlcnJvciBw
-YXRoCi0gW01lZGl1bV0gbXRkOiBzcGktbm9yOiBpbmNvbXBsZXRlIHN1cHBsaWVyIHB1cmdpbmcg
-aW4gc3BpX25vcl9wcm9iZSgpCiAgb24gZXJyb3IgcGF0aHMKLS0KCmNvbW1pdCBjNjBlOWFiYzYx
-YjU0Yzg5MTA4YjMwMGJhOWZhMTVkZjNjYjRiZDQxCkF1dGhvcjogTWFuaWthbmRhbiBNdXJhbGlk
-aGFyYW4gPG1hbmlrYW5kYW4ubUBtaWNyb2NoaXAuY29tPgoKbXRkOiBzcGktbm9yOiBkcm9wIGZ3
-X2Rldmxpbmsgc3VwcGxpZXJzIGJlbG93IGEgZmxhc2ggdGhhdCBmYWlsZWQgdG8gcHJvYmUKClRo
-aXMgY29tbWl0IGNhbGxzIGZ3X2RldmxpbmtfcHVyZ2VfYWJzZW50X3N1cHBsaWVycygpIG9uIGNo
-aWxkIGZ3bm9kZXMgb2YgYQpTUEkgTk9SIGZsYXNoIHdoZW4gc3BpX25vcl9zY2FuKCkgZmFpbHMg
-d2l0aCBhIG5vbi1kZWZlcnJhbCBlcnJvciBzbyB0aGF0CmNvbnN1bWVycyB3YWl0aW5nIG9uIGNo
-aWxkIG5vZGVzIGFyZSBub3QgYmxvY2tlZCBmb3JldmVyIGJ5IGZ3X2RldmxpbmsuCgo+IGRpZmYg
-LS1naXQgYS9kcml2ZXJzL210ZC9zcGktbm9yL2NvcmUuYyBiL2RyaXZlcnMvbXRkL3NwaS1ub3Iv
-Y29yZS5jCj4gaW5kZXggOTk1ODRlZTBlY2IzMi4uYzI2NjFkYzIzOTViYyAxMDA2NDQKPiAtLS0g
-YS9kcml2ZXJzL210ZC9zcGktbm9yL2NvcmUuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL3NwaS1ub3Iv
-Y29yZS5jClsgLi4uIF0KPiBAQCAtMzYyNCw2ICszNjI1LDI1IEBAIHN0YXRpYyBpbnQgc3BpX25v
-cl9jcmVhdGVfd3JpdGVfZGlybWFwKHN0cnVjdCBzcGlfbm9yICpub3IpCj4gIAlyZXR1cm4gUFRS
-X0VSUl9PUl9aRVJPKG5vci0+ZGlybWFwLndkZXNjKTsKPiAgfQo+ICAKPiArLyoqCj4gKyAqIHNw
-aV9ub3JfcHVyZ2VfYWJzZW50X3N1cHBsaWVycygpIC0gZHJvcCBmd19kZXZsaW5rIGxpbmtzIGJl
-bG93IGEgbWlzc2luZwo+ICsgKiBmbGFzaAo+ICsgKiBAZGV2Oglwb2ludGVyIHRvIHRoZSBmbGFz
-aCAnc3RydWN0IGRldmljZScKPiArICoKPiArICogV2hlbiB0aGUgZmxhc2ggY2Fubm90IGJlIHBy
-b2JlZCAoZS5nLiBpdCBpcyBub3QgcG9wdWxhdGVkIG9yIG5vdAo+ICsgKiByZWFjaGFibGUpLCBu
-b3RoaW5nIGRlc2NyaWJlZCBiZWxvdyBpdHMgbm9kZSwgc3VjaCBhcyB0aGUgU0ZEUCBOVk1FTQo+
-ICsgKiBkZXZpY2Ugb3IgdGhlIHBhcnRpdGlvbnMsIGlzIGV2ZXIgcmVnaXN0ZXJlZC4gTWFyayB0
-aG9zZSBub2RlcyBhcyBuZXZlcgo+ICsgKiBiZWNvbWluZyBkZXZpY2VzIGFuZCBkcm9wIHRoZWly
-IGNvbnN1bWVyIGxpbmtzLCBzbyB0aGF0IGNvbnN1bWVycyBzdWNoIGFzCj4gKyAqIGFuIEV0aGVy
-bmV0IE1BQyB1c2luZyBhbiBOVk1FTSBjZWxsIGFyZSBub3QgZGVmZXJyZWQgZm9yZXZlci4KPiAr
-ICovCj4gK3N0YXRpYyB2b2lkIHNwaV9ub3JfcHVyZ2VfYWJzZW50X3N1cHBsaWVycyhzdHJ1Y3Qg
-ZGV2aWNlICpkZXYpCj4gK3sKPiArCXN0cnVjdCBmd25vZGVfaGFuZGxlICpjaGlsZDsKPiArCj4g
-KwlkZXZpY2VfZm9yX2VhY2hfY2hpbGRfbm9kZShkZXYsIGNoaWxkKQo+ICsJCWZ3X2Rldmxpbmtf
-cHVyZ2VfYWJzZW50X3N1cHBsaWVycyhjaGlsZCk7Cj4gK30KCltTZXZlcml0eTogSGlnaF0KRG9l
-cyBwdXJnaW5nIHRoZSBmd25vZGUgbGlua3Mgb24gYSBmYWlsZWQgcHJvYmUgd2FrZSBjb25zdW1l
-cnMgdGhhdCBhcmUKYWxyZWFkeSBvbiBkZWZlcnJlZF9wcm9iZV9wZW5kaW5nX2xpc3Q/Cgpmd19k
-ZXZsaW5rX3B1cmdlX2Fic2VudF9zdXBwbGllcnMoKSBkcm9wcyB0aGUgY29uc3VtZXIgZndub2Rl
-IGxpbmtzIHZpYQpmd25vZGVfbGlua3NfcHVyZ2VfY29uc3VtZXJzKCksIHdoaWNoIGRvZXMgbm90
-IGNhbGwKZHJpdmVyX2RlZmVycmVkX3Byb2JlX3RyaWdnZXIoKS4gIEJlY2F1c2Ugc3BpX25vcl9w
-cm9iZSgpIHRoZW4gcmV0dXJucyBhCm5vbi16ZXJvIGVycm9yLCByZWFsbHlfcHJvYmUoKSBqdW1w
-cyB0byBwcm9iZV9mYWlsZWQgd2l0aG91dCBjYWxsaW5nCmRyaXZlcl9ib3VuZCgpIG9yIGRyaXZl
-cl9kZWZlcnJlZF9wcm9iZV90cmlnZ2VyKCkuCgpJZiB0aGUgY29uc3VtZXIgYWxyZWFkeSBkZWZl
-cnJlZCBpbiBkZXZpY2VfbGlua3NfY2hlY2tfc3VwcGxpZXJzKCkgYmVmb3JlCnNwaV9ub3JfcHJv
-YmUoKSByYW4gKGZvciBleGFtcGxlLCB3aGVuIHNwaS1ub3Igb3IgdGhlIFNQSSBjb250cm9sbGVy
-IGRyaXZlcgppcyBsb2FkZWQgYXMgYSBtb2R1bGUgYWZ0ZXIgdGhlIGRlZmVycmVkIHByb2JlIHRp
-bWVvdXQsIG9yIHdoZW4gdGhlIGZsYXNoIGlzCnByb2JlZCBhZnRlciB0aGUgY29uc3VtZXIgZHVy
-aW5nIHRoZSBmaW5hbCBkZWZlcnJlZF9wcm9iZV93b3JrX2Z1bmMoKSBwYXNzKSwKbm90aGluZyBt
-b3ZlcyB0aGUgY29uc3VtZXIgZnJvbSBkZWZlcnJlZF9wcm9iZV9wZW5kaW5nX2xpc3QgdG8KZGVm
-ZXJyZWRfcHJvYmVfYWN0aXZlX2xpc3QgdW5sZXNzIGFuIHVucmVsYXRlZCBkZXZpY2UgYmluZHMg
-bGF0ZXIuCgo+ICBzdGF0aWMgaW50IHNwaV9ub3JfcHJvYmUoc3RydWN0IHNwaV9tZW0gKnNwaW1l
-bSkKPiAgewo+ICAJc3RydWN0IHNwaV9kZXZpY2UgKnNwaSA9IHNwaW1lbS0+c3BpOwo+IEBAIC0z
-NjcyLDggKzM2OTIsMTIgQEAgc3RhdGljIGludCBzcGlfbm9yX3Byb2JlKHN0cnVjdCBzcGlfbWVt
-ICpzcGltZW0pCj4gIAkJZmxhc2hfbmFtZSA9IHNwaS0+bW9kYWxpYXM7Cj4gIAo+ICAJcmV0ID0g
-c3BpX25vcl9zY2FuKG5vciwgZmxhc2hfbmFtZSwgJmh3Y2Fwcyk7Cj4gLQlpZiAocmV0KQo+ICsJ
-aWYgKHJldCkgewo+ICsJCS8qIEEgZGVmZXJyZWQgcHJvYmUgKGUuZy4gb24gdGhlIHJlc2V0IEdQ
-SU8pIG1heSBzdGlsbCBzdWNjZWVkLiAqLwo+ICsJCWlmIChyZXQgIT0gLUVQUk9CRV9ERUZFUikK
-PiArCQkJc3BpX25vcl9wdXJnZV9hYnNlbnRfc3VwcGxpZXJzKGRldik7Cj4gIAkJcmV0dXJuIHJl
-dDsKPiArCX0KCltTZXZlcml0eTogTWVkaXVtXQpDYW4gc3BpX25vcl9wdXJnZV9hYnNlbnRfc3Vw
-cGxpZXJzKCkgbWlzcyB0aGUgbnZtZW0tbGF5b3V0IGNoaWxkIG5vZGVzIHdoZW4Kc3BpX25vcl9z
-Y2FuKCkgZmFpbHMgYWZ0ZXIgcmVnaXN0ZXJpbmcgdGhlIFNGRFAgTlZNRU0gZGV2aWNlPwoKSW5z
-aWRlIHNwaV9ub3Jfc2NhbigpLCBzcGlfbm9yX2luaXRfcGFyYW1zKCkgY2FsbHMKc3BpX25vcl9y
-ZWdpc3Rlcl9zZmRwX252bWVtKCkgYmVmb3JlIHNwaV9ub3JfbGF0ZV9pbml0X3BhcmFtcygpLApz
-cGlfbm9yX3NldHVwKCksIHNwaV9ub3JfaW5pdCgpIGFuZCBzcGlfbm9yX3NldF9tdGRfaW5mbygp
-LgpzcGlfbm9yX3JlZ2lzdGVyX3NmZHBfbnZtZW0oKSB1c2VzIGRldm1fbnZtZW1fcmVnaXN0ZXIo
-KSwgd2hpY2ggcG9wdWxhdGVzCnRoZSBudm1lbS1sYXlvdXQgY2hpbGQgZGV2aWNlIGFuZCBzZXRz
-IGZ3bm9kZS0+ZGV2IG9uIHRoZSBudm1lbS1sYXlvdXQKZndub2RlIHZpYSBudm1lbV9sYXlvdXRf
-Y3JlYXRlX2RldmljZSgpLgoKSWYgYSBsYXRlciBzdGVwIGluIHNwaV9ub3Jfc2NhbigpIGZhaWxz
-LCBzcGlfbm9yX3B1cmdlX2Fic2VudF9zdXBwbGllcnMoKQpydW5zIGJlZm9yZSByZWFsbHlfcHJv
-YmUoKSBjYWxscyBkZXZyZXNfcmVsZWFzZV9hbGwoKS4gIEF0IHRoYXQgcG9pbnQKZndub2RlLT5k
-ZXYgaXMgc3RpbGwgbm9uLU5VTEwgb24gdGhlIG52bWVtLWxheW91dCBmd25vZGUsIHNvCmZ3X2Rl
-dmxpbmtfcHVyZ2VfYWJzZW50X3N1cHBsaWVycygpIHJldHVybnMgZWFybHkgYXQgdGhlICJpZiAo
-Zndub2RlLT5kZXYpCnJldHVybjsiIGNoZWNrIHdpdGhvdXQgcHVyZ2luZyBjb25zdW1lciBsaW5r
-cyBvbiB0aGUgbGF5b3V0IG5vZGUgb3IKcmVjdXJzaW5nIGludG8gaXRzIGNoaWxkIGNlbGwgbm9k
-ZXMgKHN1Y2ggYXMgbWFjLWFkZHJlc3MpLgoKQWxzbywgaWYgc3BpX25vcl9wcm9iZSgpIGZhaWxz
-IHdpdGggYSBwZXJtYW5lbnQgZXJyb3Igb3V0c2lkZQpzcGlfbm9yX3NjYW4oKSAoc3VjaCBhcyBp
-biBkZXZtX3JlZ3VsYXRvcl9nZXRfZW5hYmxlKCksIGRpcm1hcCBjcmVhdGlvbiwgb3IKbXRkX2Rl
-dmljZV9yZWdpc3RlcigpKSwgc3BpX25vcl9wdXJnZV9hYnNlbnRfc3VwcGxpZXJzKCkgaXMgbm90
-IGNhbGxlZCBhdAphbGwuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtv
-LmRldi8jL3BhdGNoc2V0L2NvdmVyLjE3OTYwMjMwNTcuZ2l0Lm1hbmlrYW5kYW4ubUBtaWNyb2No
-aXAuY29tP3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlz
-dHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+From: Richard Weinberger <richard@nod.at>
+
+After a long hiatus I finally found some time to work on MUSE again.
+
+Rationale:
+----------
+
+A common task when working with flash devices is emulating them, to run
+tests or to inspect dumps from real hardware. The MTD subsystem has plenty
+of emulators for that: mtdram, block2mtd, nandsim.
+
+Each of them implements an ad-hoc MTD and has various drawbacks.
+Over the last years some developers tried to extend them, but these attempts
+were often rejected because they just added more ad-hoc features instead of
+addressing the overall problems.
+
+MUSE is a novel approach to address the need for advanced MTD emulators.
+Advanced means in this context: supporting different (vendor specific) image
+formats, different ways of fault injection (fuzzing), and recording and
+replaying IO to emulate power cuts.
+
+The core goal of MUSE is to have the complexity on the userspace side and
+only a small MTD driver in kernelspace.
+While playing with different approaches I realized that FUSE offers everything
+we need. So MUSE is a little like CUSE, except that it does not implement a
+bare character device but an MTD.
+
+Users of MUSE:
+--------------
+
+mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently working
+on. So far it can simulate NOR, RAM and NAND style flashes. It can operate in
+memory and read/write nanddump style images. It also supports injecting
+bit-flips, and recording and replaying IO for deterministic power-cut testing
+of the users on top of the MTD.
+
+[0]: https://git.infradead.org/users/rw/mtdsim.git
+
+Changelog:
+----------
+
+Changes since v3:
+- Moved MUSE driver to drivers/mtd/
+- Moved transport related FUSE header defines to include/net/fuse.h,
+  including CUSE specific adoptions.
+- Many minor bug fixes
+- Support for in- and out-band within the same MTD operation
+- Code rebased to 7.4-rc4
+
+Changes since v2 (RFC):
+- OOB support
+- MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
+- MTD partitions support via mtdparts string
+- More code cleanup
+- Code rebased to 5.11-rc4
+
+Changes since v1 (RFC):
+- Rewrote IO path, fuse_direct_io() is no longer used.
+  Instead of cheating fuse_direct_io() use custom ops to implement
+  reading and writing. That way MUSE no longer needs a dummy file object
+  nor a fuse file object.
+  In MTD all IO is synchronous and operations on kernel buffers, this
+  makes IO processing simple for MUSE.
+- Support for bad blocks.
+- No more (ab)use of FUSE ops such as FUSE_FSYNC.
+- Major code cleanup.
+
+This series can also be found at:
+git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
+
+Richard Weinberger (10):
+  fuse: Share cuse_parse_one() as fuse_kv_parse_one()
+  fuse: Add a public header for users outside of fs/fuse/
+  fuse: Add an interface for userspace backed devices
+  fuse: Convert CUSE to the interface for userspace backed devices
+  fuse: Allow three output arguments per request
+  fuse: Add MUSE specific defines to FUSE interface
+  mtd: Add MTD_MUSE flag
+  mtd: Allow passing a custom mtdparts string to the cmdline parser
+  mtd: Implement MUSE - MTD in userspace
+  MAINTAINERS: Add entry for MUSE
+
+ Documentation/ABI/testing/sysfs-class-mtd |   8 +
+ MAINTAINERS                               |   8 +
+ drivers/mtd/Kconfig                       |  15 +
+ drivers/mtd/Makefile                      |   1 +
+ drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
+ drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
+ fs/fuse/Kconfig                           |   4 +
+ fs/fuse/Makefile                          |   1 +
+ fs/fuse/args.h                            |  44 +-
+ fs/fuse/cuse.c                            | 114 +--
+ fs/fuse/dev.h                             |  12 +-
+ fs/fuse/fuse_dev_i.h                      |   3 +-
+ fs/fuse/fuse_i.h                          |   8 +-
+ fs/fuse/helper.c                          | 242 ++++++
+ include/linux/mtd/partitions.h            |   2 +
+ include/net/fuse.h                        |  98 +++
+ include/uapi/linux/fuse.h                 | 249 +++++-
+ include/uapi/mtd/mtd-abi.h                |   1 +
+ 18 files changed, 1736 insertions(+), 168 deletions(-)
+ create mode 100644 drivers/mtd/muse.c
+ create mode 100644 fs/fuse/helper.c
+ create mode 100644 include/net/fuse.h
+
+-- 
+2.55.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
