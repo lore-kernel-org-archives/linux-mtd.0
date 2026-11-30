@@ -2,71 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DF2606A32F
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 08:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20878606A32C
+	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 09:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KymlcJiV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOY/tHMB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bt8qbv9Y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mCurjkJE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Reia/konKmbKg+I7npW+Pnlm/LQdlq7QoXYq2gralBc=; b=KymlcJiVmHVv2HC9z+CtQXyXte
-	V9G+Tvzdhv3s3UlXFsBEzWcxy4NzZjmxfKktmxauJiFWC8N9feAbn0RkYKMn8+6LoHZJ8w9FDYwtV
-	AgSkAtsp0xI7F08grLoLx6P89yVL4CqYMLHRZNgB6NLw5HvDA1G5xj7Mix6bCAbCMERg8RH/OFRHi
-	ndy7f2VgCrv6iM+G3dXyhSUlqrLnmEuFILqQWc8q987LpktomlFWATSk9iDPGp54F4Ramit35DZ6H
-	mVNLrVANA/vSObVq61i46wnflvRiJux/36jLccIr/4XNwAhOviCephiukyZw7zX9EzbstAEw+7sM8
-	3NvTiAhg==;
+	bh=DpBNEwfY/ZiXJB6it7WhH/+kwg8ZLIN3pSxaHa3WeVg=; b=bt8qbv9YEEpMBd2arRssIfGe4c
+	namgJMMXqkrded/zvkIOza69MwgrvYonGav7tHX+oskcKx+Mrgk8hmtJPL8MDO6fTJ9hdCKOxP1uo
+	EAzbj3ZTyL7UKV3Ls73BqSQUKWhxd6VmH2PxOa+vHsG1xeGOFC1gkzbiwwPxbA1nPjBjYASLo0XFn
+	OdEicb0FOem7BG3cdHK/UYyC0/692l5shLjFbtyZrymENtkFsaFk7DtF/JYQIsTVa+y3ze/cVJxZ1
+	+BFhmYeM4/UuMYFz2g0CiXZMgSvwLp7lI3i5vWkXTRuZfZ4s15klBo2qclIDC860uHuGWcQ6IQvgt
+	C0DBQpPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwja-00000003kUL-0MCO;
-	Mon, 30 Nov 2026 08:27:38 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXxND-00000003tn3-3EJC;
+	Mon, 30 Nov 2026 09:08:35 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwjY-00000003kTB-32ti
+	id 1xXxN9-00000003tlV-4C8W
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 08:27:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2FF8460207;
-	Mon, 30 Nov 2026 08:27:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA4D91F008A0;
-	Mon, 30 Nov 2026 08:27:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027255;
-	bh=aPMJi+3bUfmU3er0ckuuS3nuy6gl5/tJ40f6LyAurHE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cOY/tHMBLtoIceCJYZBUoWcp3XpmwpwKGLwvkvfYhbQyxTPZ4y1z6uQ7he5lkwGnT
-	 DvMlkUCPOeRjC5fNJBL578pJh9k6uT7+cAQLiYXG9gjf/wUsMt022Kp1sVJvLwin7+
-	 SnMU0HJumaa4/ViWwG9UxHwLzGa7m/D99it975EqUkfq2r+wNKZc8PvfCbMovgSF2s
-	 yGbvzjXjZuNoWhTStlw7wql6eg423Eay4Hr+u4sWWMTsCwnP170vMhA1G8BkM8yYKW
-	 9ZcrWmjFWDLhXJxHNaCSRYQLxjrEA/nVTfNw2bB2q+iOUO+SaP3uqbQbxecDem8bmu
-	 K7vUUigz/y2mw==
-From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
-To: linux-mtd@lists.infradead.org
-Cc: fuse-devel@lists.linux.dev,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pabeni@redhat.com,
-	kuba@kernel.org,
-	edumazet@google.com,
-	davem@davemloft.net,
-	miklos@szeredi.hu,
-	vigneshr@ti.com,
-	miquel.raynal@bootlin.com,
-	david.oberhollenzer@sigma-star.at,
-	upstream+linux@sigma-star.at,
-	Richard Weinberger <richard@nod.at>
-Subject: [PATCH 10/10] MAINTAINERS: Add entry for MUSE
-Date: Mon, 30 Nov 2026 09:26:33 +0100
-Message-ID: <20261130082634.2750846-11-rw@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
-References: <20261130082634.2750846-1-rw@kernel.org>
+	Mon, 30 Nov 2026 09:08:34 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3E9864E41763;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B5B36007C;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 24A8A11EA0D69;
+	Mon, 30 Nov 2026 10:08:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796029705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=11ash5/WRLSy0/9O5a/kSF9F1RYKbG07Pcze10hweoo=;
+	b=mCurjkJEuLrv4aRkwWVJXNRnwXI7hcoVCgbKL4APAhhFbpMn2fuXvYWyurf9NUCw/j0M7S
+	Li+r5H+mmadkejrDs8iPu1hxSB8xYfHjnFACaADWUiP9vZuSDD6dGibyxVEFIU+y+MSebn
+	58SYDNr/TxGldC9u+Wg+PL9VfR+A7V7He40+R++qoZZ1HFUA7vdY0EhW3sCAnlQXIlfMGJ
+	IpR3xHBkrhJygmny2RuoseAE62PuQ1NDWwWeFa7gy1ME01jUDm8orSCe5ebjpp2SzzpmZn
+	w9zg7LxV5oHSBf74M77Cptwn8JZLrb9/OXPZw/hV0OQGQSWnF+XLShyjFqQv8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Orgad Shaneh <orgads@gmail.com>,  richard@nod.at,  vigneshr@ti.com,
+  tsbogend@alpha.franken.de,  linux-mtd@lists.infradead.org,
+  linux-mips@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  kaloz@kernel.org,  ulli.kroll@googlemail.com,  john@phrozen.org,
+  nico@fluxnic.net,  dwmw2@infradead.org,  corbet@lwn.net,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4 0/4] mtd: point() for cfi_cmdset_0002, on simple maps
+ only
+In-Reply-To: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+	(Linus Walleij's message of "Mon, 30 Nov 2026 01:09:46 +0100")
+References: <20261117214141.3826637-1-orgads@gmail.com>
+	<CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 30 Nov 2026 10:08:20 +0100
+Message-ID: <87mrqq3cvv.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_010832_178798_BC13895A 
+X-CRM114-Status: GOOD (  11.09  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,49 +79,39 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Weinberger <richard@nod.at>
-
-MUSE is an MTD driver which sits on top of the FUSE transport. Make
-sure that both linux-mtd@ and linux-fsdevel@ are CC'ed on patches such
-that MTD and FUSE related aspects of changes can be reviewed.
-
-Signed-off-by: Richard Weinberger <richard@nod.at>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6626e026deea..1bb8c7e90f99 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19186,6 +19186,13 @@ L:	linux-usb@vger.kernel.org
- S:	Maintained
- F:	drivers/usb/musb/
- 
-+MUSE: MTD IN USERSPACE DRIVER
-+M:	Richard Weinberger <richard@nod.at>
-+L:	linux-mtd@lists.infradead.org
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	drivers/mtd/muse.c
-+
- MXL301RF MEDIA DRIVER
- M:	Akihiro Tsukada <tskd08@gmail.com>
- L:	linux-media@vger.kernel.org
--- 
-2.55.0
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+T24gMzAvMTEvMjAyNiBhdCAwMTowOTo0NiArMDEsIExpbnVzIFdhbGxlaWogPGxpbnVzd0BrZXJu
+ZWwub3JnPiB3cm90ZToKCj4gT24gVHVlLCBOb3YgMTcsIDIwMjYgYXQgMTA6NDHigK9QTSBPcmdh
+ZCBTaGFuZWggPG9yZ2Fkc0BnbWFpbC5jb20+IHdyb3RlOgo+Cj4+IGpmZnMyIHNjYW5zIGEgZmxh
+c2ggaW4gcGxhY2UgdGhyb3VnaCBtdGRfcG9pbnQoKSB3aGVuIHRoZSBjaGlwIGRyaXZlcgo+PiBv
+ZmZlcnMgaXQsIGFuZCBjb3BpZXMgZXZlcnkgdXNlZCBlcmFzZWJsb2NrIG90aGVyd2lzZS4gY2Zp
+X2NtZHNldF8wMDAyCj4+IGhhcyBubyBwb2ludCgpLCBzbyBhbiBPY3Rlb24gQ042NjM1IGJvYXJk
+IHdpdGggYSAxMDAgTUIgamZmczIKPj4gcGFydGl0aW9uIG9uIGFuIDgtYml0IE0yOUVXIHNwZW5k
+cyAxNS0zMCBzIG1vdW50aW5nIGl0IGF0IGV2ZXJ5IGJvb3QuCj4+Cj4+IDEvNCBsZXRzIHBvaW50
+KCkgdGhyb3VnaCBvbmx5IGZvciBtYXBzIHJlYWQgdGhyb3VnaCB0aGUgc2ltcGxlCj4+IGFjY2Vz
+c29yczsgY2ZpX2NtZHNldF8wMDAxLCBscGRkciwgbWFwX3JhbSBhbmQgbWFwX3JvbSBwb2ludCB0
+b2RheSBhdAo+PiBtYXBzIHdob3NlIG93biBhY2Nlc3NvcnMgc3dhcCBieXRlcywgc3dpdGNoIHBp
+bnMgb3IgbG9jayB0aGUgYnVzLgo+PiAyLzQgYWRkcyBwb2ludCgpIHRvIGNmaV9jbWRzZXRfMDAw
+MiBiZWhpbmQgdGhhdCBnYXRlLgo+PiAzLzQgZ2l2ZXMgZWFjaCBPY3Rlb24gZmxhc2ggZGV2aWNl
+IGl0cyBvd24gbWFwLgo+PiA0LzQgbGV0cyB0aGF0IG1hcCB1c2UgdGhlIHNpbXBsZSBhY2Nlc3Nv
+cnMgd2hlbiBubyBlTU1DIHNoYXJlcyB0aGUKPj4gYm9vdCBidXMuIDMvNCBhbmQgNC80IGJ1aWxk
+IGFsb25lLCBidXQgNC80IG9ubHkgcGF5cyBvZmYgd2l0aCAxLzQgYW5kCj4+IDIvNCwgc28gdGFr
+aW5nIGFsbCBmb3VyIHRocm91Z2ggbXRkIHdpdGggYW4gYWNrIGZyb20gVGhvbWFzIHNlZW1zCj4+
+IHNpbXBsZXN0Lgo+Cj4gSSBndWVzcyBJIHNob3VsZCB0ZXN0IHRoaXMgb24gdGhlIGl4cDR4eCBi
+dXQgZG9uJ3QgaGF2ZSB0aW1lIHJpZ2h0Cj4gbm93LCB0aGUgcGF0Y2hlcyBzZWVtIHNvdW5kIHNv
+Ogo+IEFja2VkLWJ5OiBMaW51cyBXYWxsZWlqIDxsaW51c3dAa2VybmVsLm9yZz4KCkdyZWF0LCB0
+aGFua3MgZm9yIHRoZSBmZWVkYmFjay4gSSdsbCB3YWl0IGEgYml0IGZvciBWaWduZXNoIHRvIGdp
+dmUgaGlzCmZlZWRiYWNrIGFzIHdlbGwsIGJ1dCBvdGhlcndpc2UgSSdsbCBldmVudHVhbGx5IHRh
+a2UgaXQgdGhlbi4KClRoYW5rcywKTWlxdcOobAoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcg
+bGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10
+ZC8K
