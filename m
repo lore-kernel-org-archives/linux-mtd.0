@@ -2,61 +2,169 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D0D606A320
-	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 12:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6273860A260D
+	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k8DsVKaa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLDb7Eda
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oz9FnxsF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Date:From:
+	References:In-Reply-To:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=esV9AyEso9/+jgIildJE99zFzsSDdolLolq8m7bO0o0=; b=k8DsVKaagkmlSSy/X6oQjiatcX
-	eViEVd2SdxR/4Ilhvi8z91iU0NIZJPy6nKPV/1HHi2Af2e+fQKIiv/kyMAmtr7Ic51c06X3i9HofF
-	aqEa5kIoFP/Ob5pXHbu48WAKIFaCulh/i/Zp7oI1dgCRkpUtrVA4v1PBMHtlZInyv8B+K42v/d1hY
-	4/45cIqYNxsDEyvMU/8aWG02QZ11egNlyAf9YebnOczmBW1UKVnFt8LYze2Er9nuMQqN5xj1Vzo6t
-	1QjXxpSb8rqTQCbrWNyqdrlxCj2S5ZdIKuW1Zkwkjeh1jtGVZduUgAtsPSlY4TuB5qcp1ccCmiYQ0
-	JKKX38ig==;
+	bh=CUuw3+1H+4A5bQO39YChKhoD+C42RIjeYDX0SY/Ytiw=; b=Oz9FnxsFv7bcUECbEoQvxhLRlK
+	n0Yrh5SDYPlYlLNjoIQL+brZFgHbl0Pd8pNltGTXg1PBH8b49wQ+L213Wuk0YImdWye0wySsGOI4d
+	JmWDRJUKn6CSCZsaFi2zMX8xujZ6lZwxVUOWCeFZwnBPhopAeDCHEgqskoYCam1oPHv3tO+XhOwf4
+	2FIzauw9es05Jpm6t6fSpCvyyjSbmfLvFVN3STW7JTFpiwvSh9I6ZYzCPfBKs59hd66CDfk6IyqHC
+	Nv0rM2BJgYfVI21wXlk+g5XqcMyqV4Oe5JSgxwKobXWLOa3ykDLobpPHiRq7fq4ByH5dMsd0qh2CB
+	lFg5COvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNJW-00000007pt9-10DN;
-	Tue, 01 Dec 2026 12:50:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYO1g-00000008HC6-3VQF;
+	Tue, 01 Dec 2026 13:36:08 +0000
+Received: from mail.shopvds.ru ([89.108.82.222])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNJU-00000007psP-33QC
-	for linux-mtd@lists.infradead.org;
-	Tue, 01 Dec 2026 12:50:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 123D5443FA;
-	Tue,  1 Dec 2026 12:50:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7602D1F0089F;
-	Tue,  1 Dec 2026 12:50:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129427;
-	bh=bddljgJPGrh0LWV7srGbVdQvwDxvIsSWemyaPPjE0Qg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aLDb7Eda6UNkPV/eqxFBryJBmG5M5jX4PRUpefd7+852SKTDY2MVMzWqTePAKbdg+
-	 +pCxEnAzG7/DhHlXGnNv5WhbCec6QlzwYP6liA7cjOnReoHyA5r7iMCvDaRSXOYGlQ
-	 3DZv5NxWQxF+Fsm29ektHgcDGJkJeDfTUeHdFXIVyi3qWF3S57mb3vjCVJNMPBiP0p
-	 HmVOtr7KNdSBQqXPhdLyWutJb8e23SpGzigqT1SbugZDpiAFQKo5V0C//pYrwgckdT
-	 nKcSD1+xrcWY4aJxKFjRalQZtx6b5yFY09XBUBmguUIDMrkft7LPSqaWB0kz112ngr
-	 nTJ6zzCW45MWA==
-Message-ID: <sashiko-outbox-243311@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] mtd: spi-nor: Reset flash device on resume
-To: "Srikanth Boyapally" <srikanth.boyapally@amd.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Michael
- Walle" <mwalle@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Miquel
- Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, michal.simek@amd.com, git@amd.com, "Sai
- Krishna Potthuri" <sai.krishna.potthuri@amd.com>
-In-Reply-To: <20261201-ospi_reset_v2-v2-2-ceb06548d531@amd.com>
-References: <20261201-ospi_reset_v2-v2-0-ceb06548d531@amd.com>
- <20261201-ospi_reset_v2-v2-2-ceb06548d531@amd.com>
-Date: Tue, 01 Dec 2026 12:50:27 +0000
+	id 1xYO1Y-00000008H9f-3DEG;
+	Tue, 01 Dec 2026 13:36:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
+	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
+	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
+	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
+	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
+	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
+	FPUs0tFg==;
+Received: from root by panel.shopvds.ru with local (Exim 4.97)
+	(envelope-from <info@massivetech.ru>)
+	id 1xYO0Q-0000000FxHn-1JYi;
+	Tue, 01 Dec 2026 16:34:50 +0300
+Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
+In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
+References: <cover.1796132090.git.info@massivetech.ru>
+From: Konstantin Adzer <info@massivetech.ru>
+Date: Tue, 1 Dec 2026 16:06:10 +0300
+Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+    Christian Brauner <brauner@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    Dan Williams <djbw@kernel.org>,
+    Vishal Verma <vishal.l.verma@intel.com>,
+    Dave Jiang <dave.jiang@intel.com>,
+    Alison Schofield <alison.schofield@intel.com>,
+    Eric Van Hensbergen <ericvh@kernel.org>,
+    Latchesar Ionkov <lucho@ionkov.net>,
+    Dominique Martinet <asmadeus@codewreck.org>,
+    Christian Schoenebeck <linux_oss@crudebyte.com>,
+    David Sterba <dsterba@suse.com>,
+    David Howells <dhowells@redhat.com>,
+    Marc Dionne <marc.dionne@auristor.com>,
+    Luis de Bethencourt <luisbg@kernel.org>,
+    Salah Triki <salah.triki@gmail.com>,
+    Chris Mason <mason@kernel.org>,
+    Ilya Dryomov <idryomov@gmail.com>,
+    Alex Markuze <amarkuze@redhat.com>,
+    Xiubo Li <xiubo.li@clyso.com>,
+    Viacheslav Dubeyko <slava@dubeyko.com>,
+    Jan Harkes <jaharkes@cs.cmu.edu>,
+    coda@cs.cmu.edu,
+    Nicolas Pitre <nico@fluxnic.net>,
+    Tyler Hicks <code@tyhicks.com>,
+    Gao Xiang <xiang@kernel.org>,
+    Chao Yu <chao@kernel.org>,
+    Yue Hu <zbestahu@gmail.com>,
+    Jingbo Xu <jefflexu@163.com>,
+    Sandeep Dhavale <dhavale@google.com>,
+    Hongbo Li <hongbohbli@tencent.com>,
+    Chunhai Guo <guochunhai@vivo.com>,
+    Jan Kara <jack@suse.cz>,
+    "Theodore Ts'o" <tytso@mit.edu>,
+    Andreas Dilger <adilger.kernel@dilger.ca>,
+    Baokun Li <libaokun@linux.alibaba.com>,
+    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+    Zhang Yi <yi.zhang@huawei.com>,
+    Jaegeuk Kim <jaegeuk@kernel.org>,
+    Miklos Szeredi <miklos@szeredi.hu>,
+    Andreas Gruenbacher <agruenba@redhat.com>,
+    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+    Yangtao Li <frank.li@vivo.com>,
+    Richard Weinberger <richard@nod.at>,
+    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+    Johannes Berg <johannes@sipsolutions.net>,
+    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
+    David Woodhouse <dwmw2@infradead.org>,
+    Dave Kleikamp <shaggy@kernel.org>,
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Tejun Heo <tj@kernel.org>,
+    Trond Myklebust <trondmy@kernel.org>,
+    Anna Schumaker <anna@kernel.org>,
+    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+    Namjae Jeon <linkinjeon@kernel.org>,
+    Hyunchul Lee <hyc.lee@gmail.com>,
+    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+    Mark Fasheh <mark@fasheh.com>,
+    Joel Becker <jlbec@evilplan.org>,
+    Joseph Qi <joseph.qi@linux.alibaba.com>,
+    Heming Zhao <heming.zhao@suse.com>,
+    Mike Marshall <hubcap@omnibond.com>,
+    Martin Brandenburg <martin@omnibond.com>,
+    Amir Goldstein <amir73il@gmail.com>,
+    Anders Larsen <al@alarsen.net>,
+    Paulo Alcantara <pc@manguebit.org>,
+    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+    Shyam Prasad N <sprasad@microsoft.com>,
+    Tom Talpey <tom@talpey.com>,
+    Bharath SM <bharathsm@microsoft.com>,
+    Phillip Lougher <phillip@squashfs.org.uk>,
+    Zhihao Cheng <chengzhihao1@huawei.com>,
+    Jori Koolstra <jkoolstra@xs4all.nl>,
+    Damien Le Moal <dlemoal@kernel.org>,
+    Naohiro Aota <naohiro.aota@wdc.com>,
+    Johannes Thumshirn <jth@kernel.org>,
+    Johannes Weiner <hannes@cmpxchg.org>,
+    "Michal Koutný" <mkoutny@suse.com>,
+    linux-doc@vger.kernel.org,
+    nvdimm@lists.linux.dev,
+    linux-cxl@vger.kernel.org,
+    v9fs@lists.linux.dev,
+    linux-fsdevel@vger.kernel.org,
+    linux-afs@lists.infradead.org,
+    linux-kernel@vger.kernel.org,
+    linux-btrfs@vger.kernel.org,
+    ceph-devel@vger.kernel.org,
+    codalist@coda.cs.cmu.edu,
+    ecryptfs@vger.kernel.org,
+    linux-erofs@lists.ozlabs.org,
+    linux-ext4@vger.kernel.org,
+    linux-f2fs-devel@lists.sourceforge.net,
+    fuse-devel@lists.linux.dev,
+    gfs2@lists.linux.dev,
+    linux-um@lists.infradead.org,
+    linux-mtd@lists.infradead.org,
+    jfs-discussion@lists.sourceforge.net,
+    driver-core@lists.linux.dev,
+    linux-nfs@vger.kernel.org,
+    linux-nilfs@vger.kernel.org,
+    ntfs@lists.linux.dev,
+    ntfs3@lists.linux.dev,
+    ocfs2-devel@lists.linux.dev,
+    devel@lists.orangefs.org,
+    linux-unionfs@vger.kernel.org,
+    linux-cifs@vger.kernel.org,
+    samba-technical@lists.samba.org,
+    cgroups@vger.kernel.org
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_053601_772615_5D3B78A4 
+X-CRM114-Status: GOOD (  15.46  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,56 +174,96 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gbXRkOiBzcGktbm9yOiBz
-cGlfbm9yX3Jlc3VtZSgpIGNhbGxzIHNwaV9ub3JfaW5pdCgpIG9uIDQtYnl0ZQogIG1vZGUgZmFp
-bHVyZQotLQoKY29tbWl0IDRjYzg1MWJlZTE2ZTA5MDM0MjNhMGJlNzY5ZGIzY2U5MDM3ZTA2NDcK
-QXV0aG9yOiBTYWkgS3Jpc2huYSBQb3R0aHVyaSA8c2FpLmtyaXNobmEucG90dGh1cmlAYW1kLmNv
-bT4KCm10ZDogc3BpLW5vcjogUmVzZXQgZmxhc2ggZGV2aWNlIG9uIHJlc3VtZQoKVGhpcyBjb21t
-aXQgcmVzZXRzIHRoZSBTUEkgTk9SIGZsYXNoIHZpYSBpdHMgaGFyZHdhcmUgcmVzZXQgR1BJTyBk
-dXJpbmcKcmVzdW1lIGFuZCByZXN0b3JlcyA0LWJ5dGUgYWRkcmVzcyBtb2RlIGlmIGl0IHdhcyBp
-biB1c2UgYmVmb3JlIGNhbGxpbmcKc3BpX25vcl9pbml0KCkuCgo+IGRpZmYgLS1naXQgYS9kcml2
-ZXJzL210ZC9zcGktbm9yL2NvcmUuYyBiL2RyaXZlcnMvbXRkL3NwaS1ub3IvY29yZS5jCj4gaW5k
-ZXggMGUwOTYwYmM2ZjYzZi4uMDE2NmYyYjMzMjQ2OSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL210
-ZC9zcGktbm9yL2NvcmUuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL3NwaS1ub3IvY29yZS5jCgpbIC4u
-LiBdCgo+IEBAIC0zMTg4LDYgKzMxOTEsMjQgQEAgc3RhdGljIHZvaWQgc3BpX25vcl9yZXN1bWUo
-c3RydWN0IG10ZF9pbmZvICptdGQpCj4gIAlzdHJ1Y3QgZGV2aWNlICpkZXYgPSBub3ItPmRldjsK
-PiAgCWludCByZXQ7Cj4gIAo+ICsJLyoKPiArCSAqIFJlc2V0IHRoZSBmbGFzaCB0byBhIGtub3du
-IHN0YXRlIGJlZm9yZSByZWluaXRpYWxpemluZyBpdC4gVGhlIHJlc2V0Cj4gKwkgKiByZXR1cm5z
-IHRoZSBmbGFzaCB0byBpdHMgcG93ZXItb24gYWRkcmVzcyBtb2RlLCB3aGljaCBpcyAzLWJ5dGUK
-PiArCSAqIGFkZHJlc3NpbmcgdW5sZXNzIGNvbmZpZ3VyZWQgb3RoZXJ3aXNlIGluIG5vbi12b2xh
-dGlsZSBtZW1vcnkuCj4gKwkgKiBSZS1lbnRlciA0LWJ5dGUgYWRkcmVzcyBtb2RlIGlmIGl0IHdh
-cyBpbiB1c2UsIHNvIHRoYXQgdGhlIGZsYXNoCj4gKwkgKiBtYXRjaGVzIHRoZSBjYWNoZWQgYWRk
-cmVzcyBtb2RlIHVzZWQgYnkgc3BpX25vcl9pbml0KCkuCj4gKwkgKi8KPiArCWlmIChub3ItPnJl
-c2V0KSB7Cj4gKwkJc3BpX25vcl9od19yZXNldChub3IpOwo+ICsKPiArCQlpZiAobm9yLT5wYXJh
-bXMtPmFkZHJfbW9kZV9uYnl0ZXMgPT0gNCkgewo+ICsJCQlyZXQgPSBzcGlfbm9yX3NldF80Ynl0
-ZV9hZGRyX21vZGUobm9yLCB0cnVlKTsKPiArCQkJaWYgKHJldCkKPiArCQkJCWRldl9lcnIoZGV2
-LCAiZmFpbGVkIHRvIGVudGVyIDQtYnl0ZSBhZGRyZXNzIG1vZGU6ICVkXG4iLAo+ICsJCQkJCXJl
-dCk7Cj4gKwkJfQo+ICsJfQo+ICsKPiAgCS8qIHJlLWluaXRpYWxpemUgdGhlIG5vciBjaGlwICov
-Cj4gIAlyZXQgPSBzcGlfbm9yX2luaXQobm9yKTsKPiAgCWlmIChyZXQpCgpbU2V2ZXJpdHk6IE1l
-ZGl1bV0KU2hvdWxkIHNwaV9ub3JfcmVzdW1lKCkgcmV0dXJuIGVhcmx5IHdoZW4gc3BpX25vcl9z
-ZXRfNGJ5dGVfYWRkcl9tb2RlKCkKZmFpbHM/CgpXaGVuIHNwaV9ub3Jfc2V0XzRieXRlX2FkZHJf
-bW9kZSgpIHJldHVybnMgYW4gZXJyb3IsIHRoZSBmbGFzaCByZW1haW5zIGluCml0cyBwb3dlci1v
-biAzLWJ5dGUgYWRkcmVzcyBtb2RlIHdoaWxlIG5vci0+cGFyYW1zLT5hZGRyX21vZGVfbmJ5dGVz
-IHN0YXlzCjQuICBGYWxsaW5nIHRocm91Z2ggdG8gc3BpX25vcl9pbml0KCkgd2lsbCB0aGVuIGlz
-c3VlIHZvbGF0aWxlIHJlZ2lzdGVyCndyaXRlcyB3aXRoIDQtYnl0ZSBhZGRyZXNzZXMgKHN1Y2gg
-YXMgbWljcm9uX3N0X25vcl9vY3RhbF9kdHJfZW4oKSksCmNhdXNpbmcgdGhlIGZsYXNoIHRvIHRy
-ZWF0IHRoZSBmb3VydGggYWRkcmVzcyBieXRlIGFzIGRhdGEgd3JpdHRlbiB0byB0aGUKd3Jvbmcg
-Y29uZmlndXJhdGlvbiByZWdpc3Rlci4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczov
-L3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDEtb3NwaV9yZXNldF92Mi12Mi0wLWNlYjA2
-NTQ4ZDUzMUBhbWQuY29tP3BhcnQ9MgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApo
-dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+hfs_iget() returns NULL both for a catalog record that is neither a
+file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
+that into -EACCES and hfs_fill_super() into -EINVAL.
+
+Return ERR_PTR(-EIO) for the unexpected record type, the error
+hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
+failed iget5_locked(), and pass the error on in both callers, so that
+hfs_iget() can forward the error of iget5_locked() once that returns
+ERR_PTR().
+
+Signed-off-by: Konstantin Adzer <info@massivetech.ru>
+---
+ fs/hfs/dir.c   | 2 --
+ fs/hfs/inode.c | 8 +++++---
+ fs/hfs/super.c | 4 +++-
+ 3 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
+index f6b97da19788..b6b8945712a9 100644
+--- a/fs/hfs/dir.c
++++ b/fs/hfs/dir.c
+@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
+ 			inode = ERR_PTR(res);
+ 	} else {
+ 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
+-		if (!inode)
+-			inode = ERR_PTR(-EACCES);
+ 	}
+ 	hfs_find_exit(&fd);
+ 	return d_splice_alias(inode, dentry);
+diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
+index 7e590e1308ea..b836b2f8d544 100644
+--- a/fs/hfs/inode.c
++++ b/fs/hfs/inode.c
+@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
+  *
+  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
+  * the catalog B-tree and the 'type' of the desired file return the
+- * inode for that file/directory or NULL.  Note that 'type' indicates
++ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
+  * whether we want the actual file or directory, or the corresponding
+  * metadata (AppleDouble header file or CAP metadata file).
+  */
+@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
+ 		cnid = be32_to_cpu(rec->file.FlNum);
+ 		break;
+ 	default:
+-		return NULL;
++		return ERR_PTR(-EIO);
+ 	}
+ 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
+-	if (inode && (inode_state_read_once(inode) & I_NEW))
++	if (!inode)
++		return ERR_PTR(-ENOMEM);
++	if (inode_state_read_once(inode) & I_NEW)
+ 		unlock_new_inode(inode);
+ 	return inode;
+ }
+diff --git a/fs/hfs/super.c b/fs/hfs/super.c
+index 7abc0e61a222..809da672fb0f 100644
+--- a/fs/hfs/super.c
++++ b/fs/hfs/super.c
+@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	res = -EINVAL;
+ 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
+ 	hfs_find_exit(&fd);
+-	if (!root_inode)
++	if (IS_ERR(root_inode)) {
++		res = PTR_ERR(root_inode);
+ 		goto bail_no_root;
++	}
+ 
+ 	if (is_bad_inode(root_inode)) {
+ 		iput(root_inode);
+-- 
+2.56.1
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
