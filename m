@@ -2,111 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EB8606A320
-	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 19:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FBE606A320
+	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 22:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cP3o9b+A;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=auK+B7Jy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DeKi4l3O;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=faKqHQHH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=19LXMQ6wzApINZSKg7zakA6AcI2HuYUwO0nbaGLFXMo=; b=cP3o9b+A+0e7dcGtCGJJ4L8zoZ
-	g2Y3ng4WXNa3mU6taCNDCMdHM7aymwD2q+9RU90+pPTQG7XNCJTTuGzbov75pFmoeAQa+BRqve0lJ
-	iibnHCJp6R8o2HgnpMkMe/5Z+n6DcZnGL8+k8HUnTvFXnAYpBCioxNWzhIvmka5TYeudD2UIpsf+T
-	JcwUl/4rqLUIDc3cwpzn1ObTSQs5booBTSjPinipl2Thif2qpfz5tLA2m1TNBeCFXMiY7bB7/zie4
-	4OMyeCIpz/4zPJMQ2/R1V16Y4nbDDLj1nuLPkScFdEvxG+sg8cSYm9GvFIskynTkM4MeRthjzaT8+
-	fnKIwjmQ==;
+	bh=v7nLaL5Uhu5aGnm1xRTmyDLc5wu5W2ShGW093R7qmDM=; b=DeKi4l3OmSbOnC7qDf16+NLmM9
+	8pbYJsTpTvtYh7dy4wLPMlqL7pvXRaYnq/czGh4hIUv4I0hK8fLbwdLgn3RVpNfM7uN/Oqtx/TvUe
+	Lqz/SMBr9zKSa++4zHgqtrxLzww4zF4d6ve3EwJVEJdDhN8xGETwj+wZwzaHaBr/apxZjHT8cZ3Er
+	4j/NXEB6YEWPAfyaT8UvGp5ILcKq+qT0XRmLFdrUkikqUrMSly8papTDwErzBUk1hegsEXb9w8cIf
+	VkJRhXeIgQkkiiITehHmWZdfLRWjLBXk/v2B7okEvmU3f2+BirE4iJVbhSxrRX2PFu2kaH+TFb995
+	EnBOYRpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTAM-000000098pr-1gs6;
-	Tue, 01 Dec 2026 19:05:26 +0000
-Received: from mail-vk1-xa61.google.com ([2607:f8b0:4864:20::a61])
+	id 1xYWJt-00000009YQF-3G5q;
+	Tue, 01 Dec 2026 22:27:29 +0000
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTAC-000000098oe-2IZp
+	id 1xYWJo-00000009YPf-3xhU
 	for linux-mtd@lists.infradead.org;
-	Tue, 01 Dec 2026 19:05:18 +0000
-Received: by mail-vk1-xa61.google.com with SMTP id 71dfb90a1353d-5ed2f163a2fso3935802e0c.1
-        for <linux-mtd@lists.infradead.org>; Tue, 01 Dec 2026 11:05:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796151914; x=1796756714;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sj+F8wSBsQp6ZRn46eGfzM1A9YRGUwX3GnRpjlgrIk0=;
-        b=om41ZuJrO3A/tg9CaJvvIQDd1Xp3ndnfy6m/yAMrXzXUPcOzvJ54x+fOif5N1eClMt
-         coElpH6RdLcjqrFBV1tZZmPGpJLLWBSAo40MMq0UWeLcBGpLWwXRt0sJgs/rBOpde6sX
-         tFDCYuWM6fW+AqtfHbSXysHx2cWoeNs1N8s5csLGrQtZI4QLAwdE9eqiksdHsDAI2lJ4
-         jBiuxHpOCZjWedGo2O8XJ7kPQOR02mfmiSBaU1kfcgawM+hANkMvW2lOZdzwStRibChM
-         wvOL/QNmgLWaYywlEDatZ2Rc56BxoaTM/ZGaYks5p33OBuvRvvCJHo+ao8nrtg0GxHVa
-         Do9Q==
-X-Gm-Message-State: APuU4Z+AIRLKEQzRXklx1eRlVMsl/KLLDs+hVnxsB1koXqOxAtwPHxRZ
-	N+km5aagOe1bRDPATNijTPbNKgiJWa6orUMoNSPuWMy9Zxg3a1mlp+7uvPqAf1XSlkJw913rVfe
-	wfJtBNC7f6nQlIVXnF9Uz2v5OXsjS622ouPqb3TanmuMmfHWW57tVD3wxSSA+eRntex3WJwmVib
-	IRtXoAeG3Lp7lvWAUta1Y+ixpSH0Sfo9Bg1YbiR5LJTCZSK8TsOZOEa4rzaHPWbBCKIGTqs5DW9
-	uDnJ5h3CggonyfDRDasVVQP6w==
-X-Gm-Gg: AZFdTZev5iW73mgSoaxP0yS0jBJsMNQGOhBO1E3ut2oiHbWEk0s8wk5m7ndGB0/iwIc
-	cPBuwvaSalvxh6YbPHNUlj1Dff5gIQoUOW6Odva9C3pDUjpT+9SvVyraXmb4jjwLlo6PEWXhTgr
-	Mhypjc2jW3rPqnnwrfcnIyy5bgGcc0qC0e66CUbcPTj/XWpsryceYbd5DdVru/fZbbgE7FEA0TB
-	8ITFVwGgj2Z8CMFJ+IkrcMy7fJ0KFkHdEonmYKmo9CyU1nN+Rlng5xzOR3ToSQUwC94zLU5tSKx
-	BUyAfAp7crtzMZZ3O/ulHYdJtKzLDprneOnPdee0YrTWX1+mCsryD+z79pg73R73TNT67LHgcSL
-	UE+PrRFXaJGtJtOSy66cCwWr/zaXt1Y61llg2AyUW/0BNym6z/oJcSpqKh9/C2v5EKO4ar3ozYW
-	uUtsa7Om5jXuBTzHooBORJIum7EV5zxhVuGy1KaMc0qOI=
-X-Received: by 2002:a05:6122:3d10:b0:5ea:c11b:432c with SMTP id 71dfb90a1353d-5ee8af2e7bamr26020152e0c.15.1796151914186;
-        Tue, 01 Dec 2026 11:05:14 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e11ebabsm2881476241.7.2026.12.01.11.05.13
-        for <linux-mtd@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 11:05:14 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so2632960085a.1
-        for <linux-mtd@lists.infradead.org>; Tue, 01 Dec 2026 11:05:13 -0800 (PST)
+	Tue, 01 Dec 2026 22:27:28 +0000
+Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so92605715e9.3
+        for <linux-mtd@lists.infradead.org>; Tue, 01 Dec 2026 14:27:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796151913; x=1796756713; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sj+F8wSBsQp6ZRn46eGfzM1A9YRGUwX3GnRpjlgrIk0=;
-        b=auK+B7Jya37Ck1ijwdvhBC/afNdBEzFjCIvDLLXtoDlH77r3f/wkMo8KKlU1GowE9o
-         17U7v6vCCQ/9F6CT8lAAyqjUVTnbnr8yXAbKqXJSo/R+7TfRUFvu49kR5afyZKqywiNm
-         tIofQ8nuPyGpluVKpCEiV6uchjLbWrrWdBbQM=
-X-Received: by 2002:a05:620a:462a:b0:949:7472:b845 with SMTP id af79cd13be357-949bab0dc11mr6702278485a.55.1796151913276;
-        Tue, 01 Dec 2026 11:05:13 -0800 (PST)
-X-Received: by 2002:a05:620a:462a:b0:949:7472:b845 with SMTP id af79cd13be357-949bab0dc11mr6702269685a.55.1796151912440;
-        Tue, 01 Dec 2026 11:05:12 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ac11sm2900724385a.14.2026.12.01.11.05.10
+        d=sigma-star.at; s=google; t=1796164042; x=1796768842; darn=lists.infradead.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=h+VbPS7ECE2TfI6nd+2wimYhC0LSXQy4auyTFoi2OhI=;
+        b=faKqHQHHlaRMAuTKASxH43XQgDC3l0k7WjkHtw5bMREXcmZ/RM6nKVVPcg7w3OrhEW
+         eMQFURTQJ8gNJlTGiJluipJmXCjwoe1kiCtpCWkQydO2/YNK5ri6YalWbE/jky8u6wh8
+         9YKyw7QU7YW8Wi2PG2boZBfZSoTNCbYojZFJIDZzWPqJqRSzq9seWh7q4hwpbQSVYKy4
+         7NRiYtDWvtsTCh4kKI2OrtZhYDkjo+BnS8iJWmGSuFJNDRhw58kgC8SZF77/vH7+0g+e
+         3JnpXb8stbIS94j43fkIcocf6PSzwVt+h+ScHn9QaJIUnZkeG8a3RQooy/r/8iVw2gqE
+         3GWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796164042; x=1796768842;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h+VbPS7ECE2TfI6nd+2wimYhC0LSXQy4auyTFoi2OhI=;
+        b=j/hcy24RGdjJO7LvRCT2Ti7KCYw0OiYb8PkzsNI9oie3FV/3+S0k/lhk4nFPIJJHLJ
+         OEXgDdDutpKH/KDTdONW3uidlC6A5p3I2docR/zu2ANiebbRl9ObWepOfz11f78PDvCu
+         5HMGk318yhcCMB7u6Q4r9gfZ4iJTxPH90+9xKsbV5hg6aZ6d9IXMX4uCo2Y0J+Zc3qj1
+         rixZr2S2z+5SQspRQ2FTdoLAezaxLaYwyetdcdP2p0V6vXH2JexKCknEF3Qv0dm8VfPM
+         ySopoD82xp69D4cF1Jn/wahZ3j9b3n1JjicFHBMiO6PYzWmDspFRTyLoO9Po0xw5ZKMP
+         vetw==
+X-Gm-Message-State: APuU4Z8hl2UfSzjL4I9qAE1c3Ewc0t/loLk/ArmVicYNYA81tOxFw5Sh
+	nxduDb1z4Ap44zkojV0MMHFYqtyGhCQg/Ym9bbU5W3jIf2AZ3o7RtMxc6d9j07uF3qhtuktzDhS
+	6wjLm
+X-Gm-Gg: AZFdTZcV4YlNIK0l6yoLbZ6UOvlUWYv/Oi6E44MLQosFMq0iBX6X2G/AFZlYd74dhEH
+	LSohLU3+i3FdfmTW1J9o69/d61M9ymps75Ddr6WkU5/ziaR1edJkImCw4+PH1oZX3Sqmo7592HG
+	Y9EwZGLAgpYUhry1tSIyiv1ppSwT2mUFPI4F6N7z80XVDBPB3q6U6n8pgisDEGgiWNrXXAvomyY
+	YtYn32OP0KZ3FSHzSQ+z+hbzo0/yTc9yGD0ydiWekjAxiEEaFVbsS2n//H60jvYYHT9+rpnSmGW
+	wcfInYsMSEUSVBnrHwOQQSJFloNE3WQpdxtAj4dO79B84ZtxFT4ODSYe7yV+D5ljvrgvcMWvovR
+	pga3aian0HIKxtSyhVH5Hd2xpPDGle1a7N3GwY36ytUI3Rl71PybS3cccu3rvHE6skSZ5BRsCuZ
+	tnt2xydye2WG3XtGdpUxH3St41d6J5UkD4KcN/HybND2MvH46S05mcS8eUgHO/KgukvZviQ1w1P
+	cU4d27rf/1pphyRy8SX04ttN62ZtH3x6iVXD+qNL34QoFZ3AUA5Pskc9SuKf/KcIerHedQepagT
+	6vU2A3UIrrpZJfJV8nuAn67PEW1zHt2r8K5hPE5PkzGr4Bwtilv/A5Sz2GdH8f+HqPjl2g==
+X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr754245135e9.3.1796164041395;
+        Tue, 01 Dec 2026 14:27:21 -0800 (PST)
+Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm75913097f8f.11.2026.12.01.14.27.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:05:11 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: linux-mtd@lists.infradead.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	David Regan <david.regan@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Frieder Schrempf <frieder.schrempf@kontron.de>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Han Xu <han.xu@nxp.com>,
-	David LaPorte <dalaport@amazon.com>,
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v2] mtd: nand: spi: add Etron EM73C044VCF support
-Date: Tue,  1 Dec 2026 11:05:02 -0800
-Message-Id: <20261201190503.4023210-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
+        Tue, 01 Dec 2026 14:27:21 -0800 (PST)
+From: Richard Weinberger <richard@sigma-star.at>
+To: linux-mtd@lists.infradead.org, David Woodhouse <dwmw2@infradead.org>,
+ Richard Weinberger <richard@nod.at>
+Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
+ Artem Sadovnikov <a.sadovnikov@ispras.ru>, Kees Cook <kees@kernel.org>,
+ linux-kernel@vger.kernel.org, Michael Bommarito <michael.bommarito@gmail.com>
+Subject: Re: [PATCH 2/2] jffs2: bound summary entry walks against the payload
+Date: Tue, 01 Dec 2026 23:27:20 +0100
+Message-ID: <mOV3A8U8Q0mjokJUCPhaWA@sigma-star.at>
+In-Reply-To: <20260415124813.246588-3-michael.bommarito@gmail.com>
+References: <20260415124813.246588-1-michael.bommarito@gmail.com>
+ <20260415124813.246588-3-michael.bommarito@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_110516_646564_5D69CF5C 
-X-CRM114-Status: GOOD (  28.05  )
+X-CRM114-CacheID: sfid-20261201_142725_332618_8E92BCB1 
+X-CRM114-Status: GOOD (  16.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,228 +101,51 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Regan <david.regan@broadcom.com>
-
-Add support for the Etron EM73C044VCF SPI-NAND chip (manufacturer ID
-0xD5, 1Gb/3.3V, 4-bit ECC). The device only reports four ECC status
-states on read, so the exact number of corrected bitflips is not known
-for the "some bitflips corrected" state and the maximum for that state
-(3) is reported. The "correction limit reached" state reports 4. With
-a 4-bit ECC strength the MTD bitflip threshold is 3, so any corrected
-bitflip is reported to upper layers as -EUCLEAN.
-
-The ECC-free OOB region starts at offset 2, past the 2 byte bad block
-marker the SPI-NAND core reads and writes.
-
-Per the datasheet the device needs the QE bit (B0[0]) set to use Quad
-SPI, is identified with Read ID followed by an address byte, and uses a
-single dummy byte (2 clock cycles) for Read from Cache Quad IO (EBH).
-
-Signed-off-by: David Regan <david.regan@broadcom.com>
-[florian: forward porting, commit message]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
-Changes in v2:
-
-- Reserve 2 bytes for the BBM in etron_ooblayout_free() (offset 2, length
-  oobsize/2 - 2) so the free OOB region no longer overlaps the 2 byte bad block
-  marker used by the SPI-NAND core.
-- Set SPINAND_HAS_QE_BIT: the datasheet requires B0[0] (QE) to be set for Quad
-  SPI and it defaults to 0.
-- Use 1 dummy byte instead of 2 for Read from Cache Quad IO (EBH), matching the
-  datasheet timing diagram (2 dummy clocks at x4).
-- Use SPINAND_READID_METHOD_OPCODE_ADDR, as the datasheet defines Read ID as
-  9Fh followed by an address byte.
-- Rewrite the ECC status comment and move it above etron_ecc_get_status(). The
-  v1 comment described an 8-bit device and did not match the code. It now
-  explains that both reported values (3 and 4) reach the MTD bitflip threshold of
-  3 and so return -EUCLEAN.
-- Prefix the ECC limit macro with ETRON_ and rename the manufacturer ops to
-  etron_spinand_manuf_ops, as in the other SPI-NAND drivers.
-- Fix the commit message (4-bit ECC, not 8-bit) and document the BBM, QE, dummy
-  byte and Read ID points.
-
- drivers/mtd/nand/spi/Makefile |   2 +-
- drivers/mtd/nand/spi/core.c   |   1 +
- drivers/mtd/nand/spi/etron.c  | 119 ++++++++++++++++++++++++++++++++++
- include/linux/mtd/spinand.h   |   1 +
- 4 files changed, 122 insertions(+), 1 deletion(-)
- create mode 100644 drivers/mtd/nand/spi/etron.c
-
-diff --git a/drivers/mtd/nand/spi/Makefile b/drivers/mtd/nand/spi/Makefile
-index f6b2a094fafc..02c27ec2ea67 100644
---- a/drivers/mtd/nand/spi/Makefile
-+++ b/drivers/mtd/nand/spi/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
- spinand-objs := core.o otp.o
--spinand-objs += alliancememory.o ato.o dosilicon.o esmt.o fmsh.o foresee.o gigadevice.o heyangtek.o
-+spinand-objs += alliancememory.o ato.o dosilicon.o esmt.o etron.o fmsh.o foresee.o gigadevice.o heyangtek.o
- spinand-objs += issi.o macronix.o micron.o paragon.o skyhigh.o toshiba.o winbond.o xtx.o
- obj-$(CONFIG_MTD_SPI_NAND) += spinand.o
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index 0fd5ce99b23b..5fdceae0fc2e 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -1381,6 +1381,7 @@ static const struct spinand_manufacturer *spinand_manufacturers[] = {
- 	&dosilicon_spinand_manufacturer,
- 	&esmt_8c_spinand_manufacturer,
- 	&esmt_c8_spinand_manufacturer,
-+	&etron_spinand_manufacturer,
- 	&fmsh_spinand_manufacturer,
- 	&foresee_spinand_manufacturer,
- 	&gigadevice_spinand_manufacturer,
-diff --git a/drivers/mtd/nand/spi/etron.c b/drivers/mtd/nand/spi/etron.c
-new file mode 100644
-index 000000000000..66f3af1cfb57
---- /dev/null
-+++ b/drivers/mtd/nand/spi/etron.c
-@@ -0,0 +1,119 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2022 Broadcom
-+ *
-+ * Author: David Regan <david.regan@broadcom.com>
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/kernel.h>
-+#include <linux/mtd/spinand.h>
-+
-+#define SPINAND_MFR_ETRON		0xD5
-+
-+#define ETRON_STATUS_ECC_LIMIT_BITFLIPS	(3 << 4)
-+
-+static SPINAND_OP_VARIANTS(read_cache_variants,
-+		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 1, NULL, 0, 0),
-+		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_4S_OP(0, 1, NULL, 0, 0),
-+		SPINAND_PAGE_READ_FROM_CACHE_1S_2S_2S_OP(0, 1, NULL, 0, 0),
-+		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_2S_OP(0, 1, NULL, 0, 0),
-+		SPINAND_PAGE_READ_FROM_CACHE_FAST_1S_1S_1S_OP(0, 1, NULL, 0, 0),
-+		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
-+
-+static SPINAND_OP_VARIANTS(write_cache_variants,
-+		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
-+		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
-+
-+static SPINAND_OP_VARIANTS(update_cache_variants,
-+		SPINAND_PROG_LOAD_1S_1S_4S_OP(false, 0, NULL, 0),
-+		SPINAND_PROG_LOAD_1S_1S_1S_OP(false, 0, NULL, 0));
-+
-+static int etron_ooblayout_ecc(struct mtd_info *mtd, int section,
-+			       struct mtd_oob_region *region)
-+{
-+	if (section)
-+		return -ERANGE;
-+
-+	region->offset = mtd->oobsize / 2;
-+	region->length = mtd->oobsize / 2;
-+
-+	return 0;
-+}
-+
-+static int etron_ooblayout_free(struct mtd_info *mtd, int section,
-+				struct mtd_oob_region *region)
-+{
-+	if (section)
-+		return -ERANGE;
-+
-+	/* Reserve 2 bytes for the BBM. */
-+	region->offset = 2;
-+	region->length = (mtd->oobsize / 2) - 2;
-+
-+	return 0;
-+}
-+
-+static const struct mtd_ooblayout_ops etron_ooblayout = {
-+	.ecc = etron_ooblayout_ecc,
-+	.free = etron_ooblayout_free,
-+};
-+
-+/*
-+ * The EM73C044VCF only reports four ECC status states when reading a page:
-+ * no bitflips, some bitflips corrected, correction limit reached, and
-+ * uncorrectable. The exact bitflip count is not available for the "some
-+ * bitflips corrected" state, so the maximum for that state (3) is reported.
-+ * The "limit reached" state reports the full ECC strength (4).
-+ *
-+ * The MTD bitflip threshold for a 4-bit ECC strength is 3, so both states
-+ * make the MTD core return -EUCLEAN. Any corrected bitflip is therefore
-+ * reported for scrubbing, which may cause more block relocations than
-+ * strictly needed.
-+ */
-+static int etron_ecc_get_status(struct spinand_device *spinand,
-+				u8 status)
-+{
-+	switch (status & STATUS_ECC_MASK) {
-+	case STATUS_ECC_NO_BITFLIPS:
-+		return 0;
-+
-+	case STATUS_ECC_UNCOR_ERROR:
-+		return -EBADMSG;
-+
-+	case STATUS_ECC_HAS_BITFLIPS:
-+		return 3;
-+
-+	case ETRON_STATUS_ECC_LIMIT_BITFLIPS:
-+		return 4;
-+
-+	default:
-+		break;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static const struct spinand_info etron_spinand_table[] = {
-+	/* EM73C 1Gb 3.3V */
-+	SPINAND_INFO("EM73C044VCF",
-+		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_ADDR, 0x25),
-+		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
-+		     NAND_ECCREQ(4, 512),
-+		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants,
-+					      &write_cache_variants,
-+					      &update_cache_variants),
-+		     SPINAND_HAS_QE_BIT,
-+		     SPINAND_ECCINFO(&etron_ooblayout, etron_ecc_get_status)),
-+};
-+
-+static const struct spinand_manufacturer_ops etron_spinand_manuf_ops = {
-+};
-+
-+const struct spinand_manufacturer etron_spinand_manufacturer = {
-+	.id = SPINAND_MFR_ETRON,
-+	.name = "Etron",
-+	.chips = etron_spinand_table,
-+	.nchips = ARRAY_SIZE(etron_spinand_table),
-+	.ops = &etron_spinand_manuf_ops,
-+};
-diff --git a/include/linux/mtd/spinand.h b/include/linux/mtd/spinand.h
-index a51829a8cdea..e9eea7060390 100644
---- a/include/linux/mtd/spinand.h
-+++ b/include/linux/mtd/spinand.h
-@@ -434,6 +434,7 @@ extern const struct spinand_manufacturer ato_spinand_manufacturer;
- extern const struct spinand_manufacturer dosilicon_spinand_manufacturer;
- extern const struct spinand_manufacturer esmt_8c_spinand_manufacturer;
- extern const struct spinand_manufacturer esmt_c8_spinand_manufacturer;
-+extern const struct spinand_manufacturer etron_spinand_manufacturer;
- extern const struct spinand_manufacturer fmsh_spinand_manufacturer;
- extern const struct spinand_manufacturer foresee_spinand_manufacturer;
- extern const struct spinand_manufacturer gigadevice_spinand_manufacturer;
--- 
-2.34.1
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+T24gTWl0dHdvY2gsIDE1LiBBcHJpbCAyMDI2IDE0OjQ4IE1pY2hhZWwgQm9tbWFyaXRvIHdyb3Rl
+Ogo+IGpmZnMyX3N1bV9wcm9jZXNzX3N1bV9kYXRhKCkgaXRlcmF0ZXMgc3VtbWFyeS0+c3VtX251
+bSB0aW1lcywgcmVhZGluZwo+IHRoZSBuZXh0IGVudHJ5J3Mgbm9kZXR5cGUgZnJvbSB0aGUgY3Vy
+cmVudCBzcCBhbmQgZGlzcGF0Y2hpbmcgaW50bwo+IHR5cGUtc3BlY2lmaWMgaGFuZGxlcnMgdGhh
+dCBhZHZhbmNlIHNwIGJ5IGEgZml4ZWQgb3IgbnNpemUtZGVwZW5kZW50Cj4gYW1vdW50LiAgVGhl
+cmUgaXMgbm8gdXBwZXIgYm91bmQgb24gc3VtX251bSBmcm9tIHRoZSB3cml0ZXIgc2lkZSwgYW5k
+Cj4gb24gcmVhZCB0aGUgc2Nhbm5lciB0cnVzdHMgdGhlIG9uLWZsYXNoIHZhbHVlIHVuY2hlY2tl
+ZC4KPiAKPiBBIGNyYWZ0ZWQgZmxhc2ggaW1hZ2UgY2FuIHRoZXJlZm9yZSBzZXQgc3VtX251bSA+
+IChhY3R1YWwgZW50cmllcwo+IHRoYXQgZml0IGluIHRoZSBwYXlsb2FkKS4gIE9uY2Ugc3AgcnVu
+cyBvZmYgdGhlIGVuZCBvZiB0aGUgc3VtbWFyeQo+IGJ1ZmZlciB0aGUgbm9kZXR5cGUgcmVhZCBh
+dCBzdW1tYXJ5LmM6NDA3IGxhbmRzIG9uIGFkamFjZW50IHNsYWIKPiBtZW1vcnkuICBJZiB0aG9z
+ZSBieXRlcyBoYXBwZW4gdG8gZGVjb2RlIGFzIG9uZSBvZiB0aGUga25vd24gdHlwZXMKPiAoSkZG
+UzJfTk9ERVRZUEVfSU5PREUgLyBfRElSRU5UIC8gX1hBVFRSIC8gX1hSRUYpIHRoZSBoYW5kbGVy
+IGNhbGxzCj4gc3VtX2xpbmtfbm9kZV9yZWYoKSB3aXRoIG9mZnNldCAvIHRvdGxlbiBwdWxsZWQg
+ZnJvbSB3aGF0ZXZlciBzbGFiCj4gbmVpZ2hib3IgaXMgbmV4dCB0byB0aGUgc2NhbiBidWZmZXIu
+Cj4gCj4gUmVwcm9kdWNlZCBvbiB2Ny4wLXJjNyB1bmRlciBVTUwgKyBDT05GSUdfS0FTQU49eSB3
+aXRoIGEgY3JhZnRlZAo+IGltYWdlIGNhcnJ5aW5nIG9uZSByZWFsIElOT0RFIGVudHJ5IGFuZCBz
+dW1fbnVtPTI6Cj4gCj4gICBCVUc6IEtBU0FOOiBzbGFiLW91dC1vZi1ib3VuZHMgaW4gamZmczJf
+c3VtX3NjYW5fc3Vtbm9kZSsweDZiZAo+ICAgUmVhZCBvZiBzaXplIDIgYXQgYWRkciAwMDAwMDAw
+MDYyMWZiMDAwIGJ5IHRhc2sgbW91bnQvMzEKPiAgIExvY2F0ZWQgMCBieXRlcyB0byB0aGUgcmln
+aHQgb2YgYWxsb2NhdGVkIDQwOTYtYnl0ZSByZWdpb24KPiAKPiBUaGUgbWF0Y2hpbmcgc3VtX251
+bT0xIGltYWdlIChzYW1lIGJ5dGVzLCBob25lc3Qgc3VtX251bSkgbW91bnRzCj4gd2l0aG91dCBh
+IEtBU0FOIHJlcG9ydCwgc28gdGhlIE9PQiBpcyBzdW1fbnVtLXNwZWNpZmljLgo+IAo+IFBhc3Mg
+c3Vtc2l6ZSBpbnRvIGpmZnMyX3N1bV9wcm9jZXNzX3N1bV9kYXRhKCkgYW5kIGJvdW5kIHNwIGFn
+YWluc3QKPiBzdW1tYXJ5ICsgc3Vtc2l6ZSAtIHNpemVvZihzdHJ1Y3QgamZmczJfc3VtX21hcmtl
+cikgYmVmb3JlIGV2ZXJ5Cj4gbm9kZXR5cGUgcmVhZCBhbmQgYmVmb3JlIGV2ZXJ5IHR5cGUtc3Bl
+Y2lmaWMgZmllbGQgYWNjZXNzLiAgSWYgdGhlCj4gYWR2YW5jZSB3b3VsZCBsZWF2ZSB0aGUgcGF5
+bG9hZCwgd2FybiBhbmQgZmFsbCBiYWNrIHRvIGEgZnVsbCBzY2FuCj4gdmlhIC1FTk9UUkVDT1ZF
+UkFCTEUuCgpJIGZlYXIgdGhpcyBpcyBub3QgY29ycmVjdC4gSWYgeW91IHJldHVybiAtRU5PVFJF
+Q09WRVJBQkxFIHlvdSBoYXZlCnRvIHVuZG8gZmlyc3QgZXZlcnl0aGluZyB3aGF0IHRoZSBzdW1t
+YXJ5IGNvZGUgZGlkIGJlZm9yZS4KU2VlIHRoZSBleGlzdGluZyAtRU5PVFJFQ09WRVJBQkxFIGNh
+c2UsIGl0IHJlc2V0cyB0aGUgY291bnRlcnMgYW5kCmNhbGxzIGpmZnMyX2ZyZWVfamViX25vZGVf
+cmVmcygpLgoKVGhhbmtzLAovL3JpY2hhcmQKCi0tIArigIvigIvigIvigIvigItzaWdtYSBzdGFy
+IGdtYmggfCBFZHVhcmQtQm9kZW0tR2Fzc2UgNiwgNjAyMCBJbm5zYnJ1Y2ssIEFVVCBVSUQvVkFU
+IE5yOgpBVFUgNjY5NjQxMTggfCBGTjogMzc0Mjg3eQoKCgpfX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Npb24gbWFp
+bGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
+dXgtbXRkLwo=
