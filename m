@@ -2,62 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D027C606A31A
-	for <linux-mtd@archiver.kernel.org>; Mon, 30 Nov 2026 23:03:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D482C606A327
+	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 02:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z6KtxFtX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNrfE83M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HB8RAsft;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ohgpMmH/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Subject:Cc:To:From:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rXv7se5/tnN37wAhDsd9Eqwr8RMJAHca6IQwUCq2uvE=; b=Z6KtxFtXqGWTeRlJhG0e1baMY5
-	Nabu0oEU318XYIM3QPKyrhrZPm+mn/KPK2gzksvZ3RIggetoqpmdnngweWx5VvHgu6X2SYbFubFHn
-	OpV+QLkyOgoRKCo+SffA8lBVtL5uvbVVIGghwvdQOZ4TbzN+RyW3+ZtdkG1J3tyx/X2RMeacnwkPG
-	fKn8bJEAWWDlT7K2lWbZD61J0HIGd430ZTUJlEvV4d+WvCcK5XEUD1qN4epexnrrGvvNncN7K7R82
-	LGEPplVy7FnCEyy2F37n2+aqxMe8tv7QI6Gqz/3d9Ue2D8wY9rZzCT6JCLQh+wOelgAjO3/okUcok
-	UH8Mylcg==;
+	bh=Wp+nXD4WTeXvXDhCNOulrrA6O+tA1ExWczMzlsdN2GQ=; b=HB8RAsftNmnkU4riZrSu7l6biu
+	772EWvcp7quEXj9ZbHrR6BFnWl9d1d29Nq3ghZT8cIKdsbop737G3GmMdQTuOkfucaxjq0JrlsdRc
+	FxJGuSlZZf6Kv7SQrvrUFMRlkW/THejQj6duQ/ZMQ6uq6fI8/QC7NQjM4h1ooHKri2nd0xStLm8Vs
+	B5XbJMfwRHyV0sHxfGdKsoq5JhPiBLqoO4onWgmbrg2LEf+gIJDdEnI9Y+AweQk9bHOdjMXpD/Vwn
+	8LeijHu4R2baovqkNRvQKAglxV5rBO8AjGXllXtLW6nx6WeKvhBiEEbhcq7XC8POLPmjvv6oTRv/o
+	EBmdDyuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAOn-0000000623z-15H9;
-	Mon, 30 Nov 2026 23:03:05 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYDdv-00000006Ktq-0YK1;
+	Tue, 01 Dec 2026 02:30:55 +0000
+Received: from out162-62-58-216.mail.qq.com ([162.62.58.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAOl-0000000623t-2cJd
+	id 1xYDdr-00000006KrX-0BLM
 	for linux-mtd@lists.infradead.org;
-	Mon, 30 Nov 2026 23:03:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 22F4644FB8;
-	Mon, 30 Nov 2026 23:03:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282AA1F00923;
-	Mon, 30 Nov 2026 23:03:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079782;
-	bh=steTfez7tNTIEQQqruDee07a5kEnjdIW2TC9SB+bp5w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cNrfE83MVxuhKTHTBvV49hdZ5UJqzrXDm2zUIH1BQ3LGceVY1ZnuWq5azlmgizph0
-	 Y/g4ZkWC4cvF36VxMCoy6inSNRAsgMmi+z8ORdOWPaepKuZm/ULINVkAYYuooYu4jh
-	 4N1SKl6vRl46Q0icgyzVdFqqtKjQsAdenLaVP0sE8bex9YElS0OZjW8xN2yl7qGv7d
-	 S8uejLgdQSzxpAtyTdEOQZqGA1TLbdAuFyclE2TZJWdAaozwHKXsI5vZfd4HE0cFpp
-	 d8sy2BywpiyG4uIa3hwPsy+qf+tQHC/QkgU342v1Cw15uuTU35Bcz14wSrtZ7hLcbm
-	 nVw1oXjawYQ4g==
-Message-ID: <sashiko-outbox-242184@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mtd: nand: spi: add Etron EM73C044VCF support
-To: "Florian Fainelli" <florian.fainelli@broadcom.com>, linux-mtd@lists.infradead.org
-Cc: bcm-kernel-feedback-list@broadcom.com, "David Regan" <david.regan@broadcom.com>, "Miquel
- Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>, "Ahmed Naseef" <naseefkm@gmail.com>, "Aleksei
- Sviridkin" <f@lex.la>, "Jeff Kim" <jekim@issi.com>, "Han Xu" <han.xu@nxp.com>, "Bill
- Lee" <blee@issi.com>, "Tudor Ambarus" <tudor.ambarus@linaro.org>, "Gabor
- Juhos" <j4g8y7@gmail.com>, =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Kees
- Cook" <kees+treewide@kernel.org>, "Frieder Schrempf" <frieder.schrempf@kontron.de>
-In-Reply-To: <20261130225341.1989256-1-florian.fainelli@broadcom.com>
-References: <20261130225341.1989256-1-florian.fainelli@broadcom.com>
-Date: Mon, 30 Nov 2026 23:03:01 +0000
+	Tue, 01 Dec 2026 02:30:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796092242; bh=8s8EScuPMPEl0tpqtI9X0cky5OjPA2+tekbetNVbt70=;
+	h=From:To:Cc:Subject:Date;
+	b=ohgpMmH/0MbAJqQ6AXSS6UhWHPy/cuELKcG2uqBpUfvLdTLKrMp/mzHCQDWcb4sYM
+	 7Lhqsqff+4hs6RF7LxEpykrY3BLaMEo3aNhxtLp4mAdgQAm51fXh+2RGNJlBcWWAS6
+	 n+rxS5HE85ohpTfSdI+Lt2vTK2un1czMkg8KLh74=
+Received: from MYJGMC.localdomain ([218.1.141.174])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 7A82406C; Tue, 01 Dec 2026 10:30:40 +0800
+X-QQ-mid: xmsmtpt1796092240tvw71z0vz
+Message-ID: <tencent_3C5C30A7964DFBBF3EA5CD0136AB5ECDB20A@qq.com>
+X-QQ-XMAILINFO: NUaRPsENHoCK46ljmkBtux4icGwDmYVCCo73XcMHT6lKqbhKQlUvH/TC7P/uj/
+	 rGZ51nWu27zrnqRVxYBZAjwi5brbp6upTHyRErm5yrLFA1t3hEyXpbyZCUnekfJyRb905zPGTsTL
+	 en1oDFzabaUbrkNFwJbl/IOoV/2nFQVu7n1NUSSMAXxbMtTu3lXOhBPy8C5wA/2NOBPPhbFzpa07
+	 L50H+bR0qIz4Q3YAaU6HMdyyYKAfT5y56X+i5xAYcfy91UoCrW11gGBjps6ly0fWqrgAfyrlO7eP
+	 Nf2j9QR7mYVt5pFtX2RXzVQhSeUUwQ202lSST3WomkpuQ0rln4qJOiwH+I0tqEbhJE0N5YzCOhhR
+	 9QWQb8IQrGJ8ba3sgbMJXxaywfBkAYY7kEC8TFT5ZyqRRDxzuA16rjaWB1FwC3VdJhPaXGVjzsOy
+	 s71uWSgOBIop9iV24QL2gxhib4FvVzDB+WW5gCxqT/yR5EQ5ced0QnxYeF/6frMavD96VhTtnkrq
+	 yTz687l+7Rt73jl9yY71CmH6hoGy51yYnduUV6wMykC/sd9WNTuvC8hujv2DcWNSrZs1JUGoNJFE
+	 +MszQhTE77TbooM6r21zxTkInsLaDwqyIvKHbMSZ/i3uxDEs1gxnoTTvzFMfnVRWOCouwkVtM465
+	 PRmL9jDj8KGglbptJTXGKdHuxGjwBSv6otOXfuKmQfbRPYGNzO8qvYDqlt7OustJxwcC0xx2TTNs
+	 EGZH0Q8piw6TGESIJnmBoTDX6DALxYpJfx/X+Xf1yHTICKpDUUEy/6uPT8tbS4u/Z/Wpn9B/oMdL
+	 xU60+RpGoM8Ts9cQbTOeo6EvBxfn/0lYY7HeF8wjVM8RIPU12UYDjWj2IM2PFrQpSbqdYGOLuR80
+	 8cO1skn91Is9nq6a1Ryu/dg/VU3+Q3TqgEBt2E91/7iEBnQNQq5jOSJreydvj/pKhssR28I4pxB5
+	 akUANWLjZDrsx1neAXHfGeu518HxryI5QNoUO+NN+rvCVg7SWsvRkh6WaN4NRH1hwrDaAbjOPQp1
+	 DxUUsxksFW/q+mvhns
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Pengji Li <wjjsn@qq.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	linux-mtd@lists.infradead.org
+Cc: Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Daniel Palmer <daniel@0x0f.com>,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] mtd: spinand: support FS35ND01G-S1Y2 with external ECC
+Date: Tue,  1 Dec 2026 10:30:06 +0800
+X-OQ-MSGID: <20261201023006.549172-1-wjjsn@qq.com>
+X-Mailer: git-send-email 2.56.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_183051_640323_01711988 
+X-CRM114-Status: GOOD (  10.74  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,109 +82,114 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBtdGQ6IHNwaW5hbmQ6IGV0
-cm9uOiBldHJvbl9vb2JsYXlvdXRfZnJlZSgpIG92ZXJsYXBzIDItYnl0ZSBiYWQKICBibG9jayBt
-YXJrZXIKLSBbTWVkaXVtXSBtdGQ6IHNwaW5hbmQ6IGV0cm9uOiBldHJvbl9lY2NfZ2V0X3N0YXR1
-cygpIHRyaWdnZXJzCiAgcHJlbWF0dXJlIC1FVUNMRUFOCi0gW01lZGl1bV0gbXRkOiBzcGluYW5k
-OiBldHJvbjogbWlzc2luZyBTUElOQU5EX0hBU19RRV9CSVQgZmxhZyBmb3IKICBFTTczQzA0NFZD
-RiBxdWFkIG9wcwotLQoKY29tbWl0IGNhMjQxNmIzMzcyNTljYjFhMmQ4NTM1NGExN2UzMTM0ZGM3
-NGFiNWQKQXV0aG9yOiBEYXZpZCBSZWdhbiA8ZGF2aWQucmVnYW5AYnJvYWRjb20uY29tPgoKbXRk
-OiBuYW5kOiBzcGk6IGFkZCBFdHJvbiBFTTczQzA0NFZDRiBzdXBwb3J0CgpUaGlzIGNvbW1pdCBh
-ZGRzIFNQSS1OQU5EIHN1cHBvcnQgZm9yIHRoZSBFdHJvbiBFTTczQzA0NFZDRiAxR2IgMy4zViBm
-bGFzaApjaGlwIHdpdGggNC1iaXQgb24tZGllIEVDQy4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
-bXRkL25hbmQvc3BpL2V0cm9uLmMgYi9kcml2ZXJzL210ZC9uYW5kL3NwaS9ldHJvbi5jCj4gbmV3
-IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAwMDAwMDAwLi43Zjc1Zjg5NjhmYWQwCj4g
-LS0tIC9kZXYvbnVsbAo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQvc3BpL2V0cm9uLmMKPiBAQCAt
-MCwwICsxLDExNiBAQAoKWyAuLi4gXQoKPiArc3RhdGljIFNQSU5BTkRfT1BfVkFSSUFOVFMocmVh
-ZF9jYWNoZV92YXJpYW50cywKPiArCQlTUElOQU5EX1BBR0VfUkVBRF9GUk9NX0NBQ0hFXzFTXzRT
-XzRTX09QKDAsIDIsIE5VTEwsIDAsIDApLAo+ICsJCVNQSU5BTkRfUEFHRV9SRUFEX0ZST01fQ0FD
-SEVfMVNfMVNfNFNfT1AoMCwgMSwgTlVMTCwgMCwgMCksCj4gKwkJU1BJTkFORF9QQUdFX1JFQURf
-RlJPTV9DQUNIRV8xU18yU18yU19PUCgwLCAxLCBOVUxMLCAwLCAwKSwKPiArCQlTUElOQU5EX1BB
-R0VfUkVBRF9GUk9NX0NBQ0hFXzFTXzFTXzJTX09QKDAsIDEsIE5VTEwsIDAsIDApLAo+ICsJCVNQ
-SU5BTkRfUEFHRV9SRUFEX0ZST01fQ0FDSEVfRkFTVF8xU18xU18xU19PUCgwLCAxLCBOVUxMLCAw
-LCAwKSwKPiArCQlTUElOQU5EX1BBR0VfUkVBRF9GUk9NX0NBQ0hFXzFTXzFTXzFTX09QKDAsIDEs
-IE5VTEwsIDAsIDApKTsKPiArCj4gK3N0YXRpYyBTUElOQU5EX09QX1ZBUklBTlRTKHdyaXRlX2Nh
-Y2hlX3ZhcmlhbnRzLAo+ICsJCVNQSU5BTkRfUFJPR19MT0FEXzFTXzFTXzRTX09QKHRydWUsIDAs
-IE5VTEwsIDApLAo+ICsJCVNQSU5BTkRfUFJPR19MT0FEXzFTXzFTXzFTX09QKHRydWUsIDAsIE5V
-TEwsIDApKTsKPiArCj4gK3N0YXRpYyBTUElOQU5EX09QX1ZBUklBTlRTKHVwZGF0ZV9jYWNoZV92
-YXJpYW50cywKPiArCQlTUElOQU5EX1BST0dfTE9BRF8xU18xU180U19PUChmYWxzZSwgMCwgTlVM
-TCwgMCksCj4gKwkJU1BJTkFORF9QUk9HX0xPQURfMVNfMVNfMVNfT1AoZmFsc2UsIDAsIE5VTEws
-IDApKTsKClsgLi4uIF0KCj4gK3N0YXRpYyBpbnQgZXRyb25fb29ibGF5b3V0X2ZyZWUoc3RydWN0
-IG10ZF9pbmZvICptdGQsIGludCBzZWN0aW9uLAo+ICsJCQkJc3RydWN0IG10ZF9vb2JfcmVnaW9u
-ICpyZWdpb24pCj4gK3sKPiArCWlmIChzZWN0aW9uKQo+ICsJCXJldHVybiAtRVJBTkdFOwo+ICsK
-PiArCS8qIFJlc2VydmUgMSBieXRlIGZvciB0aGUgQkJNLiAqLwo+ICsJcmVnaW9uLT5vZmZzZXQg
-PSAxOwo+ICsJcmVnaW9uLT5sZW5ndGggPSAobXRkLT5vb2JzaXplIC8gMikgLSAxOwo+ICsKPiAr
-CXJldHVybiAwOwo+ICt9CgpbU2V2ZXJpdHk6IEhpZ2hdCkRvZXMgcmVzZXJ2aW5nIG9ubHkgMSBi
-eXRlIGZvciB0aGUgYmFkIGJsb2NrIG1hcmtlciBjYXVzZQpldHJvbl9vb2JsYXlvdXRfZnJlZSgp
-IHRvIG92ZXJsYXAgdGhlIDItYnl0ZSBtYXJrZXIgdXNlZCBieSB0aGUgU1BJLU5BTkQKY29yZT8K
-CnNwaW5hbmRfaXNiYWQoKSBhbmQgc3BpbmFuZF9tYXJrYmFkKCkgcmVhZCBhbmQgd3JpdGUgYSAy
-LWJ5dGUgbWFya2VyIGF0Ck9PQiBvZmZzZXRzIDAgYW5kIDEsIGFuZCBzcGluYW5kX2lzYmFkKCkg
-dHJlYXRzIGEgYmxvY2sgYXMgYmFkIGlmIGVpdGhlcgptYXJrZXJbMF0gIT0gMHhmZiBvciBtYXJr
-ZXJbMV0gIT0gMHhmZi4gIEV4cG9zaW5nIE9PQiBvZmZzZXQgMSBhcyB0aGUKZmlyc3QgZnJlZSBP
-T0IgYnl0ZSBtZWFucyBhbnkgTVREX09QU19BVVRPX09PQiB3cml0ZSAoc3VjaCBhcyBKRkZTMgpj
-bGVhbm1hcmtlcnMpIHRoYXQgc3RvcmVzIGEgbm9uLTB4ZmYgYnl0ZSBhdCBmcmVlIE9PQiBvZmZz
-ZXQgMCBvbiB0aGUKZmlyc3QgcGFnZSBvZiBhbiBlcmFzZWJsb2NrIHdpbGwgY2F1c2Ugc3Vic2Vx
-dWVudCBiYWQtYmxvY2sgc2NhbnMgdG8KY2xhc3NpZnkgZ29vZCBlcmFzZWJsb2NrcyBhcyBiYWQu
-CgpTaG91bGQgcmVnaW9uLT5vZmZzZXQgYmUgMiBhbmQgcmVnaW9uLT5sZW5ndGggYmUgKG10ZC0+
-b29ic2l6ZSAvIDIpIC0gMj8KCj4gKwo+ICtzdGF0aWMgY29uc3Qgc3RydWN0IG10ZF9vb2JsYXlv
-dXRfb3BzIGV0cm9uX29vYmxheW91dCA9IHsKPiArCS5lY2MgPSBldHJvbl9vb2JsYXlvdXRfZWNj
-LAo+ICsJLmZyZWUgPSBldHJvbl9vb2JsYXlvdXRfZnJlZSwKPiArfTsKPiArCj4gKy8qCj4gKyAq
-IFRoZSBFTTczQzA0NFZDRiBvbmx5IHJlcG9ydHMgZm91ciBFQ0Mgc3RhdHVzIHN0YXRlcyB3aGVu
-IHJlYWRpbmcgYSBwYWdlOgo+ICsgKiBubyBiaXRmbGlwcywgc29tZSBiaXRmbGlwcyBjb3JyZWN0
-ZWQsIGNvcnJlY3Rpb24gbGltaXQgcmVhY2hlZCwgYW5kCj4gKyAqIHVuY29ycmVjdGFibGUuIFRo
-ZSBleGFjdCBiaXRmbGlwIGNvdW50IGlzIG5vdCBhdmFpbGFibGUgZm9yIHRoZSAic29tZQo+ICsg
-KiBiaXRmbGlwcyBjb3JyZWN0ZWQiIHN0YXRlLCBzbyB0aGUgbWF4aW11bSBmb3IgdGhhdCBzdGF0
-ZSAoMykgaXMgcmVwb3J0ZWQuCj4gKyAqIFRoZSAibGltaXQgcmVhY2hlZCIgc3RhdGUgcmVwb3J0
-cyB0aGUgZnVsbCBFQ0Mgc3RyZW5ndGggKDQpLCB3aGljaCBpcwo+ICsgKiB3aGF0IG1ha2VzIHRo
-ZSBNVEQgY29yZSByZXR1cm4gLUVVQ0xFQU4gYW5kIGFzayBmb3IgdGhlIGRhdGEgdG8gYmUKPiAr
-ICogc2NydWJiZWQuCj4gKyAqLwo+ICtzdGF0aWMgaW50IGV0cm9uX2VjY19nZXRfc3RhdHVzKHN0
-cnVjdCBzcGluYW5kX2RldmljZSAqc3BpbmFuZCwKPiArCQkJCXU4IHN0YXR1cykKPiArewo+ICsJ
-c3dpdGNoIChzdGF0dXMgJiBTVEFUVVNfRUNDX01BU0spIHsKPiArCWNhc2UgU1RBVFVTX0VDQ19O
-T19CSVRGTElQUzoKPiArCQlyZXR1cm4gMDsKPiArCj4gKwljYXNlIFNUQVRVU19FQ0NfVU5DT1Jf
-RVJST1I6Cj4gKwkJcmV0dXJuIC1FQkFETVNHOwo+ICsKPiArCWNhc2UgU1RBVFVTX0VDQ19IQVNf
-QklURkxJUFM6Cj4gKwkJcmV0dXJuIDM7Cj4gKwo+ICsJY2FzZSBFVFJPTl9TVEFUVVNfRUNDX0xJ
-TUlUX0JJVEZMSVBTOgo+ICsJCXJldHVybiA0OwoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgcmV0
-dXJuaW5nIDMgZm9yIFNUQVRVU19FQ0NfSEFTX0JJVEZMSVBTIGNhdXNlIG10ZF9yZWFkX29vYigp
-IHRvCnJldHVybiAtRVVDTEVBTiBldmVuIHdoZW4gb25seSBhIHNpbmdsZSBiaXRmbGlwIHdhcyBj
-b3JyZWN0ZWQ/CgpGb3IgTkFORF9FQ0NSRVEoNCwgNTEyKSwgc3BpbmFuZF9pbml0KCkgc2V0cyBt
-dGQtPmJpdGZsaXBfdGhyZXNob2xkIHRvCkRJVl9ST1VORF9VUChtdGQtPmVjY19zdHJlbmd0aCAq
-IDMsIDQpLCB3aGljaCBpcyAzLiAgQmVjYXVzZQptdGRfcmVhZF9vb2IoKSByZXR1cm5zIC1FVUNM
-RUFOIHdoZW5ldmVyIHJldF9jb2RlID49Cm10ZC0+Yml0ZmxpcF90aHJlc2hvbGQsIHJldHVybmlu
-ZyAzIGZvciBTVEFUVVNfRUNDX0hBU19CSVRGTElQUyB0cmlnZ2VycwotRVVDTEVBTiBhbmQgZXJh
-c2VibG9jayBzY3J1YmJpbmcgYmVmb3JlIEVUUk9OX1NUQVRVU19FQ0NfTElNSVRfQklURkxJUFMK
-aXMgcmVhY2hlZC4KClsgLi4uIF0KCj4gK3N0YXRpYyBjb25zdCBzdHJ1Y3Qgc3BpbmFuZF9pbmZv
-IGV0cm9uX3NwaW5hbmRfdGFibGVbXSA9IHsKPiArCS8qIEVNNzNDIDFHYiAzLjNWICovCj4gKwlT
-UElOQU5EX0lORk8oIkVNNzNDMDQ0VkNGIiwKPiArCQkgICAgIFNQSU5BTkRfSUQoU1BJTkFORF9S
-RUFESURfTUVUSE9EX09QQ09ERV9EVU1NWSwgMHgyNSksCj4gKwkJICAgICBOQU5EX01FTU9SRygx
-LCAyMDQ4LCA2NCwgNjQsIDEwMjQsIDIwLCAxLCAxLCAxKSwKPiArCQkgICAgIE5BTkRfRUNDUkVR
-KDQsIDUxMiksCj4gKwkJICAgICBTUElOQU5EX0lORk9fT1BfVkFSSUFOVFMoJnJlYWRfY2FjaGVf
-dmFyaWFudHMsCj4gKwkJCQkJICAgICAgJndyaXRlX2NhY2hlX3ZhcmlhbnRzLAo+ICsJCQkJCSAg
-ICAgICZ1cGRhdGVfY2FjaGVfdmFyaWFudHMpLAo+ICsJCSAgICAgMCwKPiArCQkgICAgIFNQSU5B
-TkRfRUNDSU5GTygmZXRyb25fb29ibGF5b3V0LCBldHJvbl9lY2NfZ2V0X3N0YXR1cykpLAo+ICt9
-OwoKW1NldmVyaXR5OiBNZWRpdW1dClNob3VsZCB0aGUgZmxhZ3MgYXJndW1lbnQgaGVyZSBpbmNs
-dWRlIFNQSU5BTkRfSEFTX1FFX0JJVD8KCnJlYWRfY2FjaGVfdmFyaWFudHMsIHdyaXRlX2NhY2hl
-X3ZhcmlhbnRzIGFuZCB1cGRhdGVfY2FjaGVfdmFyaWFudHMKaW5jbHVkZSA0LWJpdCBRdWFkIFNQ
-SSBvcGVyYXRpb25zLCBidXQgc3BpbmFuZF9jb25maWd1cmVfY2hpcCgpIG9ubHkgY2FsbHMKc3Bp
-bmFuZF9pbml0X3F1YWRfZW5hYmxlKCkgdG8gc2V0IENGR19RVUFEX0VOQUJMRSBpbiBmZWF0dXJl
-IHJlZ2lzdGVyIDB4QjAKd2hlbiBTUElOQU5EX0hBU19RRV9CSVQgaXMgc2V0LiAgV2l0aG91dCBp
-dCwgUXVhZCBTUEkgdHJhbnNmZXJzIHdpbGwgZmFpbApvbiBxdWFkLWNhcGFibGUgY29udHJvbGxl
-cnMgdW5sZXNzIHRoZSBib290bG9hZGVyIGFscmVhZHkgZW5hYmxlZCB0aGUgUUUKYml0LgoKLS0g
-ClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2
-MTEzMDIyNTM0MS4xOTg5MjU2LTEtZmxvcmlhbi5mYWluZWxsaUBicm9hZGNvbS5jb20/cGFydD0x
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
-TGludXggTVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQu
-b3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
+Add support for the FORESEE FS35ND01G-S1Y2 (CD EA 11). Use the ID,
+geometry, ECC requirement and read-cache variants from Daniel Palmer's v3.
+
+Hardware testing on the TCL T20 Pro with Realtek BCH6/512 verified all
+five single-, dual- and quad-SPI cache-read variants. Each read the same
+8 MiB with no reported bitflips. Single-SPI random program load (0x84),
+quad program load (0x32) and quad random program load (0x34) each passed
+raw and ECC readback of eight programmed pages. Quad tests ran with the
+QE bit set in feature register 0xb0.
+
+Testing on the TCL T20 Pro reproduced the on-die ECC symptom Daniel
+Palmer reported with nandbiterrs in his 2021 v3 submission: a read
+reported as corrected still returned incorrect data. After a raw
+partial program, the chip returned status 0x10, which the driver
+interpreted as four corrected bitflips, but the readback still differed
+from the original data. This suggests a silicon bug, but the test does
+not establish the root cause or the ECC correction limit. Leave on-die
+ECC disabled and require a verified external ECC engine.
+
+Link: https://lore.kernel.org/linux-mtd/20210811084924.52293-1-daniel@0x0f.com/
+Signed-off-by: Pengji Li <wjjsn@qq.com>
+---
+OpenCode assisted with driver and test code, hardware debugging,
+and analysis of raw versus corrected readback.
+
+diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+index 4241ea19d..a238522b2 100644
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -375,6 +375,12 @@ static int spinand_ondie_ecc_init_ctx(struct nand_device *nand)
+ 	struct mtd_info *mtd = nanddev_to_mtd(nand);
+ 	struct spinand_ondie_ecc_conf *engine_conf;
+ 
++	if (spinand->flags & SPINAND_NO_ON_DIE_ECC) {
++		dev_err(&spinand->spimem->spi->dev,
++			"On-die ECC is unsupported; select an external ECC engine\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	nand->ecc.ctx.conf.engine_type = NAND_ECC_ENGINE_TYPE_ON_DIE;
+ 	nand->ecc.ctx.conf.step_size = nand->ecc.requirements.step_size;
+ 	nand->ecc.ctx.conf.strength = nand->ecc.requirements.strength;
+diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
+index 5ff183160..90eddade6 100644
+--- a/drivers/mtd/nand/spi/foresee.c
++++ b/drivers/mtd/nand/spi/foresee.c
+@@ -94,6 +94,21 @@ static int f35sqb002g_ecc_get_status(struct spinand_device *spinand, u8 status)
+ 	return -EINVAL;
+ }
+ 
++static SPINAND_OP_VARIANTS(fs35nd01g_read_cache_variants,
++		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 2, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_4S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_2S_2S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_2S_OP(0, 1, NULL, 0, 0),
++		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
++
++static SPINAND_OP_VARIANTS(fs35nd01g_write_cache_variants,
++		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
++		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
++
++static SPINAND_OP_VARIANTS(fs35nd01g_update_cache_variants,
++		SPINAND_PROG_LOAD_1S_1S_4S_OP(false, 0, NULL, 0),
++		SPINAND_PROG_LOAD_1S_1S_1S_OP(false, 0, NULL, 0));
++
+ static const struct spinand_info foresee_spinand_table[] = {
+ 	SPINAND_INFO("F35SQA002G",
+ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x72, 0x72),
+@@ -125,6 +140,14 @@ static const struct spinand_info foresee_spinand_table[] = {
+ 		     SPINAND_HAS_QE_BIT,
+ 		     SPINAND_ECCINFO(&f35sqa002g_ooblayout,
+ 				     f35sqb002g_ecc_get_status)),
++	SPINAND_INFO("FS35ND01G-S1Y2",
++		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xea, 0x11),
++		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
++		     NAND_ECCREQ(4, 512),
++		     SPINAND_INFO_OP_VARIANTS(&fs35nd01g_read_cache_variants,
++					      &fs35nd01g_write_cache_variants,
++					      &fs35nd01g_update_cache_variants),
++		     SPINAND_NO_ON_DIE_ECC | SPINAND_HAS_QE_BIT),
+ };
+ 
+ static const struct spinand_manufacturer_ops foresee_spinand_manuf_ops = {
+diff --git a/include/linux/mtd/spinand.h b/include/linux/mtd/spinand.h
+index d7c99fcfb..b4d78e79b 100644
+--- a/include/linux/mtd/spinand.h
++++ b/include/linux/mtd/spinand.h
+@@ -492,6 +492,7 @@ struct spinand_ecc_info {
+ #define SPINAND_HAS_READ_PLANE_SELECT_BIT		BIT(3)
+ #define SPINAND_NO_RAW_ACCESS				BIT(4)
+ #define SPINAND_ODTR_PACKED_PAGE_READ			BIT(5)
++#define SPINAND_NO_ON_DIE_ECC				BIT(6)
+ 
+ /**
+  * struct spinand_ondie_ecc_conf - private SPI-NAND on-die ECC engine structure
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
