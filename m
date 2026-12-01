@@ -2,54 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F17D606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 632F960A2616
 	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUWaQRee;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tnQGeCye;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=kvNi+tHE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
 	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Date:From:
-	References:In-Reply-To:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NKy8ZJ/Nvdp9gSMoLJLoL9wiGs8ozllaV0L1gm8SwBw=; b=LUWaQReejurQFm/x9j8fpmmlgn
-	3KVnKhHnqoQnQHWVRk9Ufg9O39elYMNYYOFUiJ2kSLYqYm466kwP+usn6ACC1LvCm5UGGvc1qNqXg
-	L353RrS5BSasISCcVjP6uU2qQGoqJqfKKzo3m7ALPkUy31OoZswxM1+mMiLJT0+pqQQ7gXU2CPuB2
-	l9dduJg/p1wAXWhVXxGXVpCOVabMilVF0e5vb8wIe2SSNZfDcqfCoqNwCSrQP6RxU2qSdVwmaTlTc
-	aPTJLZahLhQ1KsVFh57IHDxLls28vTsZoaQ186dWK+wA5HyZyuZwLO1k0fgJ+nTCOT0QRAdmqjr4q
-	chKqV+Fw==;
+	bh=tRADh5BledjwZW4QMjWIdWlFilVdAtZio3xHTJdjcAk=; b=tnQGeCyeaOFW6xCAQwrNkqC22w
+	4khiZR7R1jv9VKDt8IHQWTzZTYQRKSJ7WV+ttCB0vHdZsOJcSLlQQw9lJLaGG9fMalqDgRgGiZ0Ze
+	iAZwEnP8G3qFr5pdsCHJb2KvHKFkg/t4w7lRH68ok/0yFaUu9gfOuSjEYxvXxLE7IF+gJKNp66/n5
+	k7epZwBUnS/KyVWG6t6s412zmCU2z7kKChNpfKF886r797lAz3ZA1bg1+x83rqbK70EKVbmj6xW0s
+	p7AWcrSvPoJ8xgp2J20PR8TrDu0J9CfXAJl2peSGAaOPQPBgyQU96L3cC9SN4vQSz88CL63i5RQQ4
+	hDAPez7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYO1h-00000008HCO-0Nh1;
+	id 1xYO1h-00000008HDG-2M9f;
 	Tue, 01 Dec 2026 13:36:09 +0000
 Received: from mail.shopvds.ru ([89.108.82.222])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYO1Y-00000008H9h-3DUM;
-	Tue, 01 Dec 2026 13:36:04 +0000
+	id 1xYO1Y-00000008H9i-3AeH;
+	Tue, 01 Dec 2026 13:36:08 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=; b=omG0wX9RG/HU22+JsKLzWFtybJ
-	+FihDn/go8cOI2MmTS5eSfEBU6h/sCM4vE9PaeU3s2zi4FLL/X/vfHIx4/KSVoiFbNyZNwo0drHsC
-	E1PDi3p3a2HQ9bsS3QeESY9fFFBy6VRa8QepDRHElBiQfupaoB9LzhxLzaAye0oExnvlYy1hGYUxt
-	xIm0DolseF7rhB1sBWLqaxhIIA76i9R9fONbjToN4gjBbTPJhTsrh6wiu3GIDxlTzCN2V/1kMMMya
-	FygvfvLqDcJyiwP3atwDTNLL5FySXKnGIw+1/wPBsqvsbTuNJSOvMwh3cXVDroXyXRJqwRLFMhL0U
-	KqiO7sAg==;
+	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:Message-ID:Sender:
+	Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=IQaimoZpQGvNUc5e6erNbY50pbEWpDOhA4y4r7vamhc=; b=kvNi+tHEnuWia8ACZBFQOrKFGY
+	ZYFA51wqSd8HCN8uFiYebS7z2X6XWK1tPB413XLVcOa1rMbbI1reLntcQF2kJ33M73sRXzAB1PCDe
+	+648oLv97ypHMCA76Ff/nYAwiBZ0caFdd3FhGaZ6Z5iCRidprY/M3TiFG3IrqS7jBqJi5NQR+SByp
+	+tSiER7RylVbkvAJhEJNrkosvduJNQPfU47NZu+1TI3McmWUYGhwDpfyPqVPJP2e/JZup55QCd+1u
+	mimDHQ+QaRFghotXDrAz+8mbxO+0vHMsj/52tgIatpGvILu8HGrp3Vmgr+ORezOO33PFChU5dv7Cg
+	FA6vxz+g==;
 Received: from root by panel.shopvds.ru with local (Exim 4.97)
 	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHk-1AH5;
+	id 1xYO0Q-0000000FxHh-10jR;
 	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <1247f80c5e87c61d8a9ee865358106c82f63c498.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
+Message-ID: <cover.1796132090.git.info@massivetech.ru>
 From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:09 +0300
-Subject: [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
+Date: Tue, 1 Dec 2026 16:34:50 +0300
+Subject: [PATCH 0/3] fs: return ERR_PTR() from iget_locked() and friends
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
     Christian Brauner <brauner@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>,
@@ -162,8 +160,8 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
     samba-technical@lists.samba.org,
     cgroups@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_053601_772768_5921AE84 
-X-CRM114-Status: GOOD (  14.09  )
+X-CRM114-CacheID: sfid-20261201_053601_849617_525380B2 
+X-CRM114-Status: GOOD (  16.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -179,139 +177,188 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fuse_iget() returns NULL on any failure, and its callers turn that into
--ENOMEM. Return ERR_PTR(-ENOMEM) instead and pass the error on in the
-callers, so that fuse_iget() can forward the error of iget5_locked()
-once that returns ERR_PTR().
+iget_locked(), iget5_locked(), iget5_locked_rcu() and inode_insert5()
+return NULL for a failed allocation and also for an inode under
+creation, which find_inode() and find_inode_fast() report as -ESTALE.
+Callers read NULL as -ENOMEM. As reported in [1], open_by_handle_at() on
+ext4 then fails with ENOMEM, and nfsd returns a jukebox/DELAY error, for
+the handle of a deleted inode whose number is being reused. Following
+the discussion in [2], this series makes the helpers return ERR_PTR().
 
-No functional change.
+Patches 1 and 2 make fuse_iget() and hfs_iget() return ERR_PTR(), so
+that patch 3 can convert the four helpers and all their callers at once.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
----
- fs/fuse/dir.c     | 13 +++++++------
- fs/fuse/inode.c   | 14 +++++++++-----
- fs/fuse/readdir.c |  4 ++--
- 3 files changed, 18 insertions(+), 13 deletions(-)
+Testing:
+- The reproducer below, in virtme-ng (x86_64 defconfig, 4 CPUs, ext4 on
+  a loop device, 10 seconds): one process creates and unlinks a file in
+  a loop, the other calls open_by_handle_at() with the handle of an
+  earlier, deleted file of that name.
+    vfs.all at 84fb6f8a1ba9: ESTALE 2312698 ENOMEM 637252
+    with this series:        ESTALE 3394396 ENOMEM 0
+  dmesg has no messages from the test in either run.
+- allmodconfig x86_64 builds of every directory the series touches, with
+  all three patches and with patches 1-2 only; ARCH=um for hostfs;
+  sparc64 for openpromfs. No new warnings. checkpatch --strict reports
+  no errors.
+- Not done: run-time tests of filesystems other than ext4 and of the
+  changed error paths in the callers.
 
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index a04d93d5fc44..e6bf99b76993 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -599,8 +599,9 @@ int fuse_lookup_name(struct super_block *sb, u64 nodeid, const struct qstr *name
- 	*inode = fuse_iget(sb, outarg->nodeid, outarg->generation,
- 			   &outarg->attr, ATTR_TIMEOUT(outarg),
- 			   attr_version, evict_ctr);
--	err = -ENOMEM;
--	if (!*inode) {
-+	if (IS_ERR(*inode)) {
-+		err = PTR_ERR(*inode);
-+		*inode = NULL;
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg->nodeid, 1);
- 		goto out;
- 	}
-@@ -903,11 +904,11 @@ static int fuse_create_open(const struct mnt_idmap *idmap, struct inode *dir,
- 	ff->open_flags = outopenp->open_flags;
- 	inode = fuse_iget(dir->i_sb, outentry.nodeid, outentry.generation,
- 			  &outentry.attr, ATTR_TIMEOUT(&outentry), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		flags &= ~(O_CREAT | O_EXCL | O_TRUNC);
- 		fuse_sync_release(NULL, ff, flags);
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outentry.nodeid, 1);
--		err = -ENOMEM;
-+		err = PTR_ERR(inode);
- 		goto out_err;
- 	}
- 	kfree(forget);
-@@ -1030,9 +1031,9 @@ static struct dentry *create_new_entry(const struct mnt_idmap *idmap, struct fus
- 
- 	inode = fuse_iget(dir->i_sb, outarg.nodeid, outarg.generation,
- 			  &outarg.attr, ATTR_TIMEOUT(&outarg), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg.nodeid, 1);
--		return ERR_PTR(-ENOMEM);
-+		return ERR_CAST(inode);
- 	}
- 	fuse_dentry_set_epoch(entry, epoch);
- 	kfree(forget);
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 399e5b28c111..23a4bbf5dfa0 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -498,7 +498,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 
- 		inode = new_inode(sb);
- 		if (!inode)
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 
- 		fuse_init_inode(inode, attr, fc);
- 		fi = get_fuse_inode(inode);
-@@ -506,7 +506,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 		fi->submount_lookup = fuse_alloc_submount_lookup();
- 		if (!fi->submount_lookup) {
- 			iput(inode);
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 		}
- 		/* Sets nlookup = 1 on fi->submount_lookup->nlookup */
- 		fuse_init_submount_lookup(fi->submount_lookup, nodeid);
-@@ -517,7 +517,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- retry:
- 	inode = iget5_locked(sb, nodeid, fuse_inode_eq, fuse_inode_set, &nodeid);
- 	if (!inode)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	is_new_inode = inode_state_read_once(inode) & I_NEW;
- 	if (is_new_inode) {
-@@ -1716,8 +1716,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
- 	fuse_fill_attr_from_inode(&root_attr, parent_fi);
- 	root = fuse_iget(sb, parent_fi->nodeid, 0, &root_attr, 0, 0,
- 			 fuse_get_evict_ctr(fm->fc));
--	if (!root)
--		return -ENOMEM;
-+	if (IS_ERR(root))
-+		return PTR_ERR(root);
- 	/*
- 	 * This inode is just a duplicate, so it is not looked up and
- 	 * its nlookup should not be incremented.  fuse_iget() does
-@@ -1858,6 +1858,10 @@ int fuse_fill_super_common(struct super_block *sb, struct fuse_fs_context *ctx)
- 
- 	err = -ENOMEM;
- 	root = fuse_get_root_inode(sb, ctx->rootmode);
-+	if (IS_ERR(root)) {
-+		err = PTR_ERR(root);
-+		goto err_free_vdax;
-+	}
- 	set_default_d_op(sb, &fuse_dentry_operations);
- 	root_dentry = d_make_root(root);
- 	if (!root_dentry)
-diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index c1e2a8fd834e..880b489ec42c 100644
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -239,10 +239,10 @@ static int fuse_direntplus_link(struct file *file,
- 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
- 				  &o->attr, ATTR_TIMEOUT(o),
- 				  attr_version, evict_ctr);
--		if (!inode) {
-+		if (IS_ERR(inode)) {
- 			d_lookup_done(dentry);
- 			dput(dentry);
--			return -ENOMEM;
-+			return PTR_ERR(inode);
- 		}
- 
- 		fuse_dentry_set_epoch(dentry, epoch);
+The series was written with Claude Code (claude-opus-5-5). I asked it to
+find out why open_by_handle_at() returns ENOMEM to our file scanner and
+to fix the cause in the kernel. It traced the error to iget_locked(),
+wrote the reproducer, the patches, their changelogs and this letter, and
+ran the builds and the tests above.
+
+[1] https://lore.kernel.org/179612584364.3457081.15142720814992093613@massivetech.ru
+[2] https://lore.kernel.org/all/20261201-advent-fahrkarte-zierlich-b5b73df9e312@brauner/
+
+Reproducer, run as root: ./iget-repro <empty directory on ext4> <seconds>
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+int main(int argc, char **argv)
+{
+	long estale = 0, enomem = 0, other = 0, opened = 0;
+	struct file_handle *fh;
+	int mount_id, mfd, fd;
+	time_t end;
+	pid_t pid;
+
+	if (argc != 3) {
+		fprintf(stderr, "usage: %s DIR SECONDS\n", argv[0]);
+		return 2;
+	}
+	if (chdir(argv[1]))
+		return perror("chdir"), 1;
+
+	fh = malloc(sizeof(*fh) + MAX_HANDLE_SZ);
+	fh->handle_bytes = MAX_HANDLE_SZ;
+	fd = open("f", O_CREAT | O_EXCL | O_WRONLY, 0600);
+	if (fd < 0 || name_to_handle_at(AT_FDCWD, "f", fh, &mount_id, 0))
+		return perror("name_to_handle_at"), 1;
+	close(fd);
+	unlink("f");
+
+	mfd = open(".", O_RDONLY | O_DIRECTORY);
+	pid = fork();
+	if (!pid) {
+		for (;;) {
+			fd = open("f", O_CREAT | O_EXCL | O_WRONLY, 0600);
+			if (fd >= 0)
+				close(fd);
+			unlink("f");
+		}
+	}
+
+	end = time(NULL) + atoi(argv[2]);
+	while (time(NULL) < end) {
+		fd = open_by_handle_at(mfd, fh, O_RDONLY);
+		if (fd >= 0) {
+			opened++;
+			close(fd);
+		} else if (errno == ESTALE) {
+			estale++;
+		} else if (errno == ENOMEM) {
+			enomem++;
+		} else {
+			other++;
+		}
+	}
+	kill(pid, SIGKILL);
+	waitpid(pid, NULL, 0);
+	printf("ESTALE %ld ENOMEM %ld other %ld opened %ld\n",
+	       estale, enomem, other, opened);
+	return enomem != 0;
+}
+
+Konstantin Adzer (3):
+  fuse: return ERR_PTR() from fuse_iget()
+  hfs: return ERR_PTR() from hfs_iget()
+  fs: return ERR_PTR() from iget_locked() and friends
+
+ Documentation/filesystems/porting.rst |   9 ++
+ drivers/dax/super.c                   |   8 +-
+ fs/9p/vfs_inode.c                     |   4 +-
+ fs/9p/vfs_inode_dotl.c                |   4 +-
+ fs/affs/inode.c                       |   4 +-
+ fs/afs/dynroot.c                      |  14 +--
+ fs/afs/inode.c                        |  12 +--
+ fs/befs/linuxvfs.c                    |   4 +-
+ fs/btrfs/inode.c                      |  12 +--
+ fs/ceph/inode.c                       |   4 +-
+ fs/coda/cnode.c                       |   4 +-
+ fs/cramfs/inode.c                     |   4 +-
+ fs/ecryptfs/inode.c                   |   4 +-
+ fs/erofs/inode.c                      |   4 +-
+ fs/erofs/ishare.c                     |   6 +-
+ fs/ext2/inode.c                       |   4 +-
+ fs/ext4/inode.c                       |   4 +-
+ fs/f2fs/inode.c                       |   4 +-
+ fs/fuse/dir.c                         |  13 +--
+ fs/fuse/inode.c                       |  16 ++--
+ fs/fuse/readdir.c                     |   4 +-
+ fs/gfs2/inode.c                       |   4 +-
+ fs/hfs/btree.c                        |   2 +-
+ fs/hfs/dir.c                          |   2 -
+ fs/hfs/inode.c                        |   8 +-
+ fs/hfs/super.c                        |   4 +-
+ fs/hfsplus/super.c                    |   4 +-
+ fs/hostfs/hostfs_kern.c               |   4 +-
+ fs/hpfs/dir.c                         |   3 +-
+ fs/hpfs/inode.c                       |   2 +-
+ fs/hpfs/super.c                       |   2 +-
+ fs/inode.c                            | 126 +++++++++++++++-----------
+ fs/isofs/inode.c                      |   4 +-
+ fs/jffs2/fs.c                         |   4 +-
+ fs/jfs/inode.c                        |   4 +-
+ fs/kernfs/inode.c                     |   8 +-
+ fs/kernfs/mount.c                     |   4 +-
+ fs/minix/inode.c                      |   4 +-
+ fs/nfs/inode.c                        |   4 +-
+ fs/nilfs2/cpfile.c                    |   4 +-
+ fs/nilfs2/dat.c                       |   4 +-
+ fs/nilfs2/ifile.c                     |   4 +-
+ fs/nilfs2/inode.c                     |  16 ++--
+ fs/nilfs2/sufile.c                    |   4 +-
+ fs/ntfs/inode.c                       |  12 +--
+ fs/ntfs3/inode.c                      |   4 +-
+ fs/ocfs2/inode.c                      |   3 +-
+ fs/openpromfs/inode.c                 |   5 +-
+ fs/orangefs/inode.c                   |   4 +-
+ fs/overlayfs/inode.c                  |  10 +-
+ fs/qnx4/inode.c                       |   4 +-
+ fs/qnx6/inode.c                       |   4 +-
+ fs/romfs/super.c                      |   4 +-
+ fs/smb/client/file.c                  |   5 +-
+ fs/smb/client/inode.c                 |  12 ++-
+ fs/smb/client/readdir.c               |   2 -
+ fs/squashfs/inode.c                   |   4 +-
+ fs/ubifs/super.c                      |   4 +-
+ fs/udf/inode.c                        |   4 +-
+ fs/ufs/inode.c                        |   4 +-
+ fs/vboxsf/super.c                     |   4 +-
+ fs/zonefs/super.c                     |   8 +-
+ include/linux/kernfs.h                |   2 +-
+ kernel/cgroup/cgroup.c                |   4 +-
+ 64 files changed, 251 insertions(+), 219 deletions(-)
+
+
+base-commit: 84fb6f8a1ba91eee3ffe6aa519686fce851a0e42
 -- 
 2.56.1
 
