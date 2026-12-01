@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6273860A260D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F17D606A69D
 	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oz9FnxsF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUWaQRee;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
@@ -14,42 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CUuw3+1H+4A5bQO39YChKhoD+C42RIjeYDX0SY/Ytiw=; b=Oz9FnxsFv7bcUECbEoQvxhLRlK
-	n0Yrh5SDYPlYlLNjoIQL+brZFgHbl0Pd8pNltGTXg1PBH8b49wQ+L213Wuk0YImdWye0wySsGOI4d
-	JmWDRJUKn6CSCZsaFi2zMX8xujZ6lZwxVUOWCeFZwnBPhopAeDCHEgqskoYCam1oPHv3tO+XhOwf4
-	2FIzauw9es05Jpm6t6fSpCvyyjSbmfLvFVN3STW7JTFpiwvSh9I6ZYzCPfBKs59hd66CDfk6IyqHC
-	Nv0rM2BJgYfVI21wXlk+g5XqcMyqV4Oe5JSgxwKobXWLOa3ykDLobpPHiRq7fq4ByH5dMsd0qh2CB
-	lFg5COvA==;
+	bh=NKy8ZJ/Nvdp9gSMoLJLoL9wiGs8ozllaV0L1gm8SwBw=; b=LUWaQReejurQFm/x9j8fpmmlgn
+	3KVnKhHnqoQnQHWVRk9Ufg9O39elYMNYYOFUiJ2kSLYqYm466kwP+usn6ACC1LvCm5UGGvc1qNqXg
+	L353RrS5BSasISCcVjP6uU2qQGoqJqfKKzo3m7ALPkUy31OoZswxM1+mMiLJT0+pqQQ7gXU2CPuB2
+	l9dduJg/p1wAXWhVXxGXVpCOVabMilVF0e5vb8wIe2SSNZfDcqfCoqNwCSrQP6RxU2qSdVwmaTlTc
+	aPTJLZahLhQ1KsVFh57IHDxLls28vTsZoaQ186dWK+wA5HyZyuZwLO1k0fgJ+nTCOT0QRAdmqjr4q
+	chKqV+Fw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYO1g-00000008HC6-3VQF;
-	Tue, 01 Dec 2026 13:36:08 +0000
+	id 1xYO1h-00000008HCO-0Nh1;
+	Tue, 01 Dec 2026 13:36:09 +0000
 Received: from mail.shopvds.ru ([89.108.82.222])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYO1Y-00000008H9f-3DEG;
-	Tue, 01 Dec 2026 13:36:03 +0000
+	id 1xYO1Y-00000008H9h-3DUM;
+	Tue, 01 Dec 2026 13:36:04 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
 	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
 	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
-	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
-	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
-	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
-	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
-	FPUs0tFg==;
+	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=; b=omG0wX9RG/HU22+JsKLzWFtybJ
+	+FihDn/go8cOI2MmTS5eSfEBU6h/sCM4vE9PaeU3s2zi4FLL/X/vfHIx4/KSVoiFbNyZNwo0drHsC
+	E1PDi3p3a2HQ9bsS3QeESY9fFFBy6VRa8QepDRHElBiQfupaoB9LzhxLzaAye0oExnvlYy1hGYUxt
+	xIm0DolseF7rhB1sBWLqaxhIIA76i9R9fONbjToN4gjBbTPJhTsrh6wiu3GIDxlTzCN2V/1kMMMya
+	FygvfvLqDcJyiwP3atwDTNLL5FySXKnGIw+1/wPBsqvsbTuNJSOvMwh3cXVDroXyXRJqwRLFMhL0U
+	KqiO7sAg==;
 Received: from root by panel.shopvds.ru with local (Exim 4.97)
 	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHn-1JYi;
+	id 1xYO0Q-0000000FxHk-1AH5;
 	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
+Message-ID: <1247f80c5e87c61d8a9ee865358106c82f63c498.1796132090.git.info@massivetech.ru>
 In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
 References: <cover.1796132090.git.info@massivetech.ru>
 From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:10 +0300
-Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
+Date: Tue, 1 Dec 2026 16:06:09 +0300
+Subject: [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
     Christian Brauner <brauner@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>,
@@ -162,8 +162,8 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
     samba-technical@lists.samba.org,
     cgroups@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_053601_772615_5D3B78A4 
-X-CRM114-Status: GOOD (  15.46  )
+X-CRM114-CacheID: sfid-20261201_053601_772768_5921AE84 
+X-CRM114-Status: GOOD (  14.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -186,80 +186,132 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hfs_iget() returns NULL both for a catalog record that is neither a
-file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
-that into -EACCES and hfs_fill_super() into -EINVAL.
+fuse_iget() returns NULL on any failure, and its callers turn that into
+-ENOMEM. Return ERR_PTR(-ENOMEM) instead and pass the error on in the
+callers, so that fuse_iget() can forward the error of iget5_locked()
+once that returns ERR_PTR().
 
-Return ERR_PTR(-EIO) for the unexpected record type, the error
-hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
-failed iget5_locked(), and pass the error on in both callers, so that
-hfs_iget() can forward the error of iget5_locked() once that returns
-ERR_PTR().
+No functional change.
 
 Signed-off-by: Konstantin Adzer <info@massivetech.ru>
 ---
- fs/hfs/dir.c   | 2 --
- fs/hfs/inode.c | 8 +++++---
- fs/hfs/super.c | 4 +++-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+ fs/fuse/dir.c     | 13 +++++++------
+ fs/fuse/inode.c   | 14 +++++++++-----
+ fs/fuse/readdir.c |  4 ++--
+ 3 files changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
-index f6b97da19788..b6b8945712a9 100644
---- a/fs/hfs/dir.c
-+++ b/fs/hfs/dir.c
-@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
- 			inode = ERR_PTR(res);
- 	} else {
- 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
--		if (!inode)
--			inode = ERR_PTR(-EACCES);
+diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
+index a04d93d5fc44..e6bf99b76993 100644
+--- a/fs/fuse/dir.c
++++ b/fs/fuse/dir.c
+@@ -599,8 +599,9 @@ int fuse_lookup_name(struct super_block *sb, u64 nodeid, const struct qstr *name
+ 	*inode = fuse_iget(sb, outarg->nodeid, outarg->generation,
+ 			   &outarg->attr, ATTR_TIMEOUT(outarg),
+ 			   attr_version, evict_ctr);
+-	err = -ENOMEM;
+-	if (!*inode) {
++	if (IS_ERR(*inode)) {
++		err = PTR_ERR(*inode);
++		*inode = NULL;
+ 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg->nodeid, 1);
+ 		goto out;
  	}
- 	hfs_find_exit(&fd);
- 	return d_splice_alias(inode, dentry);
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 7e590e1308ea..b836b2f8d544 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
-  *
-  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
-  * the catalog B-tree and the 'type' of the desired file return the
-- * inode for that file/directory or NULL.  Note that 'type' indicates
-+ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
-  * whether we want the actual file or directory, or the corresponding
-  * metadata (AppleDouble header file or CAP metadata file).
-  */
-@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
- 		cnid = be32_to_cpu(rec->file.FlNum);
- 		break;
- 	default:
--		return NULL;
-+		return ERR_PTR(-EIO);
+@@ -903,11 +904,11 @@ static int fuse_create_open(const struct mnt_idmap *idmap, struct inode *dir,
+ 	ff->open_flags = outopenp->open_flags;
+ 	inode = fuse_iget(dir->i_sb, outentry.nodeid, outentry.generation,
+ 			  &outentry.attr, ATTR_TIMEOUT(&outentry), 0, 0);
+-	if (!inode) {
++	if (IS_ERR(inode)) {
+ 		flags &= ~(O_CREAT | O_EXCL | O_TRUNC);
+ 		fuse_sync_release(NULL, ff, flags);
+ 		fuse_chan_queue_forget(fm->fc->chan, forget, outentry.nodeid, 1);
+-		err = -ENOMEM;
++		err = PTR_ERR(inode);
+ 		goto out_err;
  	}
- 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
--	if (inode && (inode_state_read_once(inode) & I_NEW))
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
- 	return inode;
- }
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 7abc0e61a222..809da672fb0f 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	res = -EINVAL;
- 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
- 	hfs_find_exit(&fd);
--	if (!root_inode)
-+	if (IS_ERR(root_inode)) {
-+		res = PTR_ERR(root_inode);
- 		goto bail_no_root;
-+	}
+ 	kfree(forget);
+@@ -1030,9 +1031,9 @@ static struct dentry *create_new_entry(const struct mnt_idmap *idmap, struct fus
  
- 	if (is_bad_inode(root_inode)) {
- 		iput(root_inode);
+ 	inode = fuse_iget(dir->i_sb, outarg.nodeid, outarg.generation,
+ 			  &outarg.attr, ATTR_TIMEOUT(&outarg), 0, 0);
+-	if (!inode) {
++	if (IS_ERR(inode)) {
+ 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg.nodeid, 1);
+-		return ERR_PTR(-ENOMEM);
++		return ERR_CAST(inode);
+ 	}
+ 	fuse_dentry_set_epoch(entry, epoch);
+ 	kfree(forget);
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 399e5b28c111..23a4bbf5dfa0 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -498,7 +498,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
+ 
+ 		inode = new_inode(sb);
+ 		if (!inode)
+-			return NULL;
++			return ERR_PTR(-ENOMEM);
+ 
+ 		fuse_init_inode(inode, attr, fc);
+ 		fi = get_fuse_inode(inode);
+@@ -506,7 +506,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
+ 		fi->submount_lookup = fuse_alloc_submount_lookup();
+ 		if (!fi->submount_lookup) {
+ 			iput(inode);
+-			return NULL;
++			return ERR_PTR(-ENOMEM);
+ 		}
+ 		/* Sets nlookup = 1 on fi->submount_lookup->nlookup */
+ 		fuse_init_submount_lookup(fi->submount_lookup, nodeid);
+@@ -517,7 +517,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
+ retry:
+ 	inode = iget5_locked(sb, nodeid, fuse_inode_eq, fuse_inode_set, &nodeid);
+ 	if (!inode)
+-		return NULL;
++		return ERR_PTR(-ENOMEM);
+ 
+ 	is_new_inode = inode_state_read_once(inode) & I_NEW;
+ 	if (is_new_inode) {
+@@ -1716,8 +1716,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
+ 	fuse_fill_attr_from_inode(&root_attr, parent_fi);
+ 	root = fuse_iget(sb, parent_fi->nodeid, 0, &root_attr, 0, 0,
+ 			 fuse_get_evict_ctr(fm->fc));
+-	if (!root)
+-		return -ENOMEM;
++	if (IS_ERR(root))
++		return PTR_ERR(root);
+ 	/*
+ 	 * This inode is just a duplicate, so it is not looked up and
+ 	 * its nlookup should not be incremented.  fuse_iget() does
+@@ -1858,6 +1858,10 @@ int fuse_fill_super_common(struct super_block *sb, struct fuse_fs_context *ctx)
+ 
+ 	err = -ENOMEM;
+ 	root = fuse_get_root_inode(sb, ctx->rootmode);
++	if (IS_ERR(root)) {
++		err = PTR_ERR(root);
++		goto err_free_vdax;
++	}
+ 	set_default_d_op(sb, &fuse_dentry_operations);
+ 	root_dentry = d_make_root(root);
+ 	if (!root_dentry)
+diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
+index c1e2a8fd834e..880b489ec42c 100644
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -239,10 +239,10 @@ static int fuse_direntplus_link(struct file *file,
+ 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
+ 				  &o->attr, ATTR_TIMEOUT(o),
+ 				  attr_version, evict_ctr);
+-		if (!inode) {
++		if (IS_ERR(inode)) {
+ 			d_lookup_done(dentry);
+ 			dput(dentry);
+-			return -ENOMEM;
++			return PTR_ERR(inode);
+ 		}
+ 
+ 		fuse_dentry_set_epoch(dentry, epoch);
 -- 
 2.56.1
 
