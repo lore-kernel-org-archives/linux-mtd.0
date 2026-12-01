@@ -2,57 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B00606A31A
-	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 07:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EE8606A331
+	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 08:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kpc0IQ3l;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpkGETgU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ivbpbcZg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNgBhFqx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:To:Subject:From:Message-ID:Cc:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D/fibt4XgW4ulNKVYBdlmTzVGLGZFePzuUG054rvCz8=; b=Kpc0IQ3lPmPQyPTKF8F52ZyQe3
-	5Tk6GsBsNCO8k2ud8A9d5In4hsZ6wdjPR32rhLHG3Xnm4TKfpFiTYv7BlqtfbysBpoyUeukchMVLh
-	4JIG+JnAwAJRYS6nby5nConOF3uN9bM1CTi536TQkAOha+clQMSp4zVTLBdLBKTJHb4y5gPH+Iw5w
-	yht3RNTRVmJLQP5M4UosaC5a59/5bVv/IpNHDSsYpUIr/bIadbHqZ55BVsVAdFfB+PHRVqX0DzTtU
-	5HxaoS+gfgdL63BU4NO0oB0wn1yqVUrU77jDZPZRr1WoaLLyszqG6X1SwFbdc/Dq9y9QzzM3OHltL
-	eybMomdA==;
+	bh=yCcOq31pUHVX4HeS75MZFQx+qOVco3lQ2h3SVXJn7FI=; b=ivbpbcZgW8f+e4LkxVZMsJ/5Op
+	V8+HSvDLipnMPcLUZmVYkgeXXWy7hGqsDwuAVfqV1UlQ31vsk3irSiev3Gm5rw+lztwbTkU9DBTnb
+	Hobpu04QcWYLVK0mfZBi5Ghj55bsgfi5mdC23Zag2rb3DNvtzqvrZzj31i4Q3RDyQ28bybCKOxXsm
+	Ad8pdvipIqDbTPrqAbWCAAlwLa9AkUCoQ02vmDiCs3+NaCRoZRgMFOVnCe7YgV56aBdyVYHYJnvyv
+	aM3FeEOzU5NC+UlG5cdws5MkS3vqIDcMWYywx8eg3Le0Ao/m+x3Er4VisRHRbmlSQI56x9pPUvEpI
+	fpsjQ7Nw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYITF-00000006vgT-0Tgb;
-	Tue, 01 Dec 2026 07:40:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYJIq-000000071n1-3c0r;
+	Tue, 01 Dec 2026 08:33:32 +0000
+Received: from mail-pj2-x0b.google.com ([2607:f8b0:4864:39::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYITD-00000006vg3-0fAj
+	id 1xYJIY-000000071lk-0HH7
 	for linux-mtd@lists.infradead.org;
-	Tue, 01 Dec 2026 07:40:11 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E402A42471;
-	Tue,  1 Dec 2026 07:40:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58431F00899;
-	Tue,  1 Dec 2026 07:40:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110810;
-	bh=BmTn1llSVUndYeCguZNsvV4F/HtIPfb7Hpp5PMAb1Ec=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=DpkGETgUtoRL0dMZRyv8/98Q40ulm5Ewgyn8UVJx5W6ShCYQoVBeG31n4NKRhjf/c
-	 4ieL3ih28QJr8fvyZJzJOBl0eKLRsOdYLaSMMJGNqFUtfGfI90a38DjIIh//v60Gqs
-	 GNbaHB+7eHYvxLFFViKfW1sexmF2ZURKY2euzSXuL3jkTroxsB+ucDQOwkUT+fiavl
-	 IjSGXKZcppoMYa2HhTXd3dAbDr63VipmJz0sLqYe7S8WYdf41z9imuaeAlbJwKRxuz
-	 waH0nMQuUJT90eMHAIrttsvstogIqzZM17XuRPkIpaIjQyFs/s12wgtbUQ/j3nPi68
-	 pdFzwzDU82PRQ==
-Message-ID: <sashiko-outbox-242788@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 5/8] nvmem: layouts: add Microchip/SST SFDP EUI
- layout driver
-To: "Manikandan Muralidharan" <manikandan.m@microchip.com>, pratyush@kernel.org, mwalle@kernel.org, takahiro.kuwano@infineon.com, miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, srini@kernel.org, nicolas.ferre@microchip.com, alexandre.belloni@bootlin.com, claudiu.beznea@tuxon.dev, linux@armlinux.org.uk, richardcochran@gmail.com, arnd@arndb.de, linusw@kernel.org, aaro.koskinen@iki.fi, enelsonmoore@gmail.com, pengpeng@iscas.ac.cn, mathieu.dubois-briand@bootlin.com, gregkh@linuxfoundation.org, michael@walle.cc, linux-mtd@lists.infradead.org, devicetree@vger.kernel.org
-In-Reply-To: <784cd836a85d777f6e43653cda6524411cf78963.1796023049.git.manikandan.m@microchip.com>
-References: <cover.1796023049.git.manikandan.m@microchip.com>
- <784cd836a85d777f6e43653cda6524411cf78963.1796023049.git.manikandan.m@microchip.com>
-Date: Tue, 01 Dec 2026 07:40:09 +0000
+	Tue, 01 Dec 2026 08:33:30 +0000
+Received: by mail-pj2-x0b.google.com with SMTP id d9443c01a7336-2f042b6ef3aso85547225ad.1
+        for <linux-mtd@lists.infradead.org>; Tue, 01 Dec 2026 00:33:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796113993; x=1796718793; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+S8zVbYRRoChnRKuxxLc7MimbxZgxc3ITEIhG+zx1vk=;
+        b=zNgBhFqxAnUT+V1cFCxjoRDgza9eUl32Pl+lFuF4/hyO/5KdZhZntTDiZ/oFXpiKkn
+         UEand1GM39U8JG56VHuNwwI8cunT1RUfhzA4g8SpTI7tsqur5n+Lp9yMMSj0DGb2y/fv
+         3osz0pOUPRKTOJFk3mGde+QWj/s6oaEikjczeyNZPz/eaMillZ+6RwSd1HVScEgLzymy
+         QXlLi/Pk6ln/N7t6ndY0zeJcwQUndjs9cA8XSyYZBrRQ2EL+pnGGbJYXmgjEeNs7BSF2
+         Xebp3Mf0snTTXE6aBdUujYwLl8fm2OjfNo4MdU4yjE2xbCMBo/wSItDcgV+lJ+kMP2Z2
+         tsfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113993; x=1796718793;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+S8zVbYRRoChnRKuxxLc7MimbxZgxc3ITEIhG+zx1vk=;
+        b=zbcBOQsdy3OXZWEsRuFEdGcoP8F/P6vBuCiHOR9trSMxACzqWl6nlHHfC5+bn2M2iW
+         hD+4vBQCo9cUSTSqBCBOPL+y3yDTcYOIWdK7F5l59YtTWqbXsJjd57TpzZPTbqpPPuP0
+         Ba/ylxab2bNfuXMNvw1MJe8/YxhU4SG3ff8QA+kuZuuMWTuL6p2MBrd3OOT8vOHLvY+V
+         s50/DPVHmH56TepSmYTqEalFaTL4zMzIey3pB9HFJuRTfMM8tP4id6QUNzWKpOc5tFqq
+         GIzJSTu9V41tywNZ7IVq68DcjHdDfnztMLZlhcXJBBLf3HSAuIjmJRYyLTqKbK2SRotk
+         w7pA==
+X-Gm-Message-State: APuU4Z98fF8Rypa60hbWv0VyLvvPx3yKRQEaZLJF6ePmbfmXNiBBGOF6
+	w1Zw2AThpTVQPIqLlEem5yn+avtdpO5KcnI32dx5twgUQyRHOxZabu9LFTkaMQFLVf489/BP/EE
+	=
+X-Gm-Gg: AZFdTZeybJk9Y/n66LBKWo2/LHILaITLaMSwKmHepkmbHMJpNfqEjG7YdKktzqLpCw+
+	WX1KFQu730J77ZmzYlDELR4evADs1yPejPg60CF+IyTgrmvtFAhsna0Stw42fIIKkrZq2X/hXTD
+	8x0AvDeso/WvtLNHqf/qkDHy2LoJwVkgpRZPK9wBdrjFMeFBCfRago+5j8OHHHiKiG0AzV+QgIR
+	7cj/VEwN8N+Z0WNDaErWrSKeFtWXQsUAiVLixBgd2YdBx/xMOxeDsesAG8O3m9x04nEVBalRixT
+	FCVSbntFqTBN1OU2YLnzVhD0tG/yqLI1RQbEx0Z0XEZWwAVzuDtdSzKhj5urOiq8Lnzx2170kXa
+	+sctTpXp2dlJ3Xgere1BeusAmNx7PV9xX3M4xPwe+sNXmJ+eRZ9R7GpJIqO+gW9qHrMNuZLKMko
+	Io1nky7hD2nqUcvUVm8fYl3icABK7k30XZl8MYt1OhyBOoBT71sqmuOt9r8d8v0/PhuZj0LuJ9x
+	uq6WYsKTl0SwPN8I4sC8X4ruLQOt/CFHKPh4fBSFU3J+1Jw6b6tm9Dz96wsi0rZffcCpbu6mFVK
+	gGl+wXAEcm1CCAOococ4ZZOV9hDvdhVHU8JgHOAS9CW5XQ==
+X-Received: by 2002:a17:903:240e:b0:2ef:f656:2dc2 with SMTP id d9443c01a7336-2f03f14102emr375343345ad.31.1796113992786;
+        Tue, 01 Dec 2026 00:33:12 -0800 (PST)
+Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:294a:adcf:603c:1c4d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0742996aesm148404315ad.11.2026.12.01.00.33.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:33:12 -0800 (PST)
+From: Thanh Nguyen <thanhnguyxntester@gmail.com>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Richard Weinberger <richard@nod.at>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Thanh Nguyen <thanhnguyxntester@gmail.com>,
+	syzbot+f9e8c522812e12a70ee5@syzkaller.appspotmail.com
+Subject: [PATCH] jffs2: reset unchecked_size on summary fallback to full scan
+Date: Tue,  1 Dec 2026 03:33:03 -0500
+Message-ID: <20261201083303.521-1-thanhnguyxntester@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_003314_128088_838B67AC 
+X-CRM114-Status: GOOD (  10.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,59 +99,63 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gbnZtZW06IGxheW91dHM6
-IG1pc3NpbmcgdGFibGUgbGVuZ3RoIGNoZWNrIGluCiAgc2ZkcF9ldWlfZmluZF92ZW5kb3JfdGFi
-bGUoKQotLQoKY29tbWl0IDc3ODIxMDRjNjA3YmY3MjYyY2NiOTQ4MWUzNmM0MjcyMTU3MGFiMjIK
-QXV0aG9yOiBNYW5pa2FuZGFuIE11cmFsaWRoYXJhbiA8bWFuaWthbmRhbi5tQG1pY3JvY2hpcC5j
-b20+Cgpudm1lbTogbGF5b3V0czogYWRkIE1pY3JvY2hpcC9TU1QgU0ZEUCBFVUkgbGF5b3V0IGRy
-aXZlcgoKVGhpcyBjb21taXQgYWRkcyBhbiBOVk1FTSBsYXlvdXQgZHJpdmVyIHRoYXQgbG9jYXRl
-cyB0aGUgTWljcm9jaGlwL1NTVAp2ZW5kb3IgU0ZEUCBwYXJhbWV0ZXIgdGFibGUgYXQgcnVudGlt
-ZSBhbmQgZXhwb3NlcyBpdHMgZmFjdG9yeS1wcm9ncmFtbWVkCkVVSS00OCBpZGVudGlmaWVyIGFz
-IGEgIm1hYy1hZGRyZXNzIiBOVk1FTSBjZWxsLgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9udm1l
-bS9sYXlvdXRzL3NzdDI2dmYtc2ZkcC1ldWkuYyBiL2RyaXZlcnMvbnZtZW0vbGF5b3V0cy9zc3Qy
-NnZmLXNmZHAtZXVpLmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4IDAwMDAwMDAwMDAw
-MDAuLmM0ZmRkYTM1YjY0YzEKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZHJpdmVycy9udm1lbS9s
-YXlvdXRzL3NzdDI2dmYtc2ZkcC1ldWkuYwo+IEBAIC0wLDAgKzEsMTU4IEBACgpbIC4uLiBdCgo+
-ICtzdGF0aWMgaW50IHNmZHBfZXVpX2ZpbmRfdmVuZG9yX3RhYmxlKHN0cnVjdCBudm1lbV9kZXZp
-Y2UgKm52bWVtLCB1MzIgKnB0cCkKPiArewo+ICsJc3RydWN0IHNmZHBfcGFyYW1ldGVyX2hlYWRl
-ciBwaDsKPiArCXN0cnVjdCBzZmRwX2hlYWRlciBoZHI7Cj4gKwlpbnQgbnBoLCBpLCByZXQ7Cj4g
-Kwo+ICsJcmV0ID0gbnZtZW1fZGV2aWNlX3JlYWQobnZtZW0sIDAsIHNpemVvZihoZHIpLCAmaGRy
-KTsKPiArCWlmIChyZXQgPCAwKQo+ICsJCXJldHVybiByZXQ7Cj4gKwo+ICsJaWYgKGdldF91bmFs
-aWduZWRfbGUzMihoZHIuc2lnbmF0dXJlKSAhPSBTRkRQX1NJR05BVFVSRSkKPiArCQlyZXR1cm4g
-LUVJTlZBTDsKPiArCj4gKwlucGggPSBoZHIubnBoICsgMTsKPiArCj4gKwlmb3IgKGkgPSAwOyBp
-IDwgbnBoOyBpKyspIHsKPiArCQlyZXQgPSBudm1lbV9kZXZpY2VfcmVhZChudm1lbSwgc2l6ZW9m
-KGhkcikgKyBpICogc2l6ZW9mKHBoKSwKPiArCQkJCQlzaXplb2YocGgpLCAmcGgpOwo+ICsJCWlm
-IChyZXQgPCAwKQo+ICsJCQlyZXR1cm4gcmV0Owo+ICsKPiArCQlpZiAoU0ZEUF9QQVJBTV9IRUFE
-RVJfSUQoJnBoKSAhPSBTRkRQX01DSFBfVkVORE9SX0lEKQo+ICsJCQljb250aW51ZTsKPiArCj4g
-KwkJKnB0cCA9IFNGRFBfUEFSQU1fSEVBREVSX1BUUCgmcGgpOwo+ICsJCXJldHVybiAwOwo+ICsJ
-fQo+ICsKPiArCXJldHVybiAtRU5PRU5UOwo+ICt9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KU2hvdWxk
-IHNmZHBfZXVpX2ZpbmRfdmVuZG9yX3RhYmxlKCkgY2hlY2sgdGhhdCB0aGUgdmVuZG9yIHRhYmxl
-IGxlbmd0aAoocGgubGVuZ3RoICogNCkgaXMgYXQgbGVhc3QgU0ZEUF9NQ0hQX0VVSTQ4X09GRlNF
-VCArIEVUSF9BTEVOPwoKU3RhbmRhcmQgbm9uLUVVSSBTU1QyNlZGMDY0QiBmbGFzaGVzIGhhdmUg
-YSAweDAxYmYgdmVuZG9yIHBhcmFtZXRlciB0YWJsZQp3aXRoIHBoLmxlbmd0aCA9IDB4MTggRFdP
-UkRzICgweDYwIGJ5dGVzKSwgYXMgc2VlbiBpbiB0aGUgc3N0MjZ2ZjA2NGIgU0ZEUApkdW1wIGlu
-IERvY3VtZW50YXRpb24vZHJpdmVyLWFwaS9tdGQvc3BpLW5vci5yc3QuICBXaXRob3V0IGEgbGVu
-Z3RoIGNoZWNrLApzZmRwX2V1aV9hZGRfY2VsbHMoKSByZWFkcyBiYXNlICsgU0ZEUF9NQ0hQX0VV
-STQ4X01BUktFUl9PRkZTRVQgKDB4NjApIHBhc3QKdGhlIGVuZCBvZiB0aGUgdGFibGUsIGNhdXNp
-bmcgbnZtZW1fZGV2aWNlX3JlYWQoKSB0byBmYWlsIHdpdGggLUVJTlZBTAoob3IgcmVhZCB1bnJl
-bGF0ZWQgdHJhaWxpbmcgU0ZEUCBkYXRhIGlmIGFub3RoZXIgdGFibGUgZm9sbG93cykgaW5zdGVh
-ZCBvZgpyZXR1cm5pbmcgMCB3aGVuIG5vIEVVSS00OCBpcyBwcmVzZW50LgoKLS0gClNhc2hpa28g
-QUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC9jb3Zlci4xNzk2MDIz
-MDQ5LmdpdC5tYW5pa2FuZGFuLm1AbWljcm9jaGlwLmNvbT9wYXJ0PTUKCl9fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vz
-c2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0
-aW5mby9saW51eC1tdGQvCg==
+In jffs2_sum_process_sum_data(), summary entries for INODE, DIRENT,
+XATTR, and XREF nodes are linked via sum_link_node_ref() with
+REF_UNCHECKED, which increments both c->unchecked_size and
+jeb->unchecked_size while decrementing free_size.
+
+When an unsupported compatible node type is later encountered in the
+same summary, the default branch falls back to a full eraseblock scan
+and restores c->free_size by (c->sector_size - jeb->free_size), while
+subtracting wasted_size, used_size, and dirty_size from the superblock
+counters. However, it fails to subtract jeb->unchecked_size from
+c->unchecked_size or reset jeb->unchecked_size to 0.
+
+This leaves both c->unchecked_size and jeb->unchecked_size inflated by
+the previously scanned unchecked nodes, violating the space-accounting
+invariant and triggering BUG() in __jffs2_dbg_acct_sanity_check_nolock().
+
+Subtract jeb->unchecked_size from c->unchecked_size and reset
+jeb->unchecked_size to 0 before calling jffs2_free_jeb_node_refs().
+
+Fixes: 7807ef7ba2a4 ("[JFFS2] Fix summary handling of unknown but compatible nodes.")
+Reported-by: syzbot+f9e8c522812e12a70ee5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f9e8c522812e12a70ee5
+Cc: stable@vger.kernel.org
+Signed-off-by: Thanh Nguyen <thanhnguyxntester@gmail.com>
+---
+ fs/jffs2/summary.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/jffs2/summary.c b/fs/jffs2/summary.c
+index 4521a7723..94d0ce7bb 100644
+--- a/fs/jffs2/summary.c
++++ b/fs/jffs2/summary.c
+@@ -557,7 +557,9 @@ static int jffs2_sum_process_sum_data(struct jffs2_sb_info *c, struct jffs2_eras
+ 				c->free_size += c->sector_size - jeb->free_size;
+ 				c->used_size -= jeb->used_size;
+ 				c->dirty_size -= jeb->dirty_size;
++				c->unchecked_size -= jeb->unchecked_size;
+ 				jeb->wasted_size = jeb->used_size = jeb->dirty_size = 0;
++				jeb->unchecked_size = 0;
+ 				jeb->free_size = c->sector_size;
+ 
+ 				jffs2_free_jeb_node_refs(c, jeb);
+-- 
+2.56.1
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
