@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD10F606A325
-	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 12:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12D0606A325
+	for <linux-mtd@archiver.kernel.org>; Tue,  1 Dec 2026 12:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xtpRukll;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HJznA228
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OW/j8Gca;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Jb95jLfq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,73 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VpqTQPBwc9pEeTVylOK5KsNmwi0bDwlUXT7yL1Tts70=; b=xtpRukllC6BUGz/PzKP1fF0SBD
-	TR9Nn2yhMtN74tV67qbBzOGTjCjUzNjt2wld22AY5lZPYaBSdj13SJ7rVjr5bEW5Ow9Ae6PM/KzAc
-	qjeLmWHQqI9cjKCa/t6HumcML/S0WNJfQTW+nzNf2ZO1bSUC7VbGegw8GL1WQ62y+oGrYbcqcOIpB
-	tI04F+eJRRJ/zWCVLl5n0Eq5oMcLlnQqhQSbgsAPeJtl5dilaIq2496/XuqzOtqHX05qC10wo1R16
-	+j/LAj1n/8PReJ+v8wlbidc1aMsRq+HN+DOacyMX1pn0QLBX6YOIsM3CSv0iyQyf+n72/NZjxjFX7
-	JZRX+Lmw==;
+	bh=NJVFumxTW5jo8SHxi1zNyA6eSaqFNamkvuFkNaRgnJc=; b=OW/j8Gcaly+kxcOFr6sO9EjBkP
+	o/W1BVIXCljAcvQq6PRnFWmxBL6gjilZcT3m+edEeDAFfBTIHiyMrvdd92dtfxBkKDOsW8d1uZWqv
+	eNVxYVnGbtngvarW9lwNX1g9wnI43wj8xRMPoe52/TatLF2koWqnOcQmbtEzF8YdgEPLp9EZCG/Da
+	4R9YhYgNEp2QX4vq3Cp2lQ6PmNo5Yp/oasnfhXUJpfDty9PdMfxb+1oLjbJkP29xmD3qkSr2O26rG
+	f52z9KQYc4Io2qouXAl9BGPKUwkL7/+fknrAbL9KAP3CN5dg0GqLB2XhLSub6cHZYIbrn7KR812sm
+	Sto7MqCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYN8Y-00000007nid-1QnT;
-	Tue, 01 Dec 2026 12:39:10 +0000
-Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xYN9R-00000007nyy-2M17;
+	Tue, 01 Dec 2026 12:40:05 +0000
+Received: from mail-southcentralusazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c10d::3] helo=SN4PR0501CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYN8T-00000007nhN-2kuz
+	id 1xYN9P-00000007nxo-1NMf
 	for linux-mtd@lists.infradead.org;
-	Tue, 01 Dec 2026 12:39:09 +0000
+	Tue, 01 Dec 2026 12:40:04 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uiucbEKbQuqoHoxzEBnl0bB6btFRyKnHrfra2jV/2FTrgqwhcswWMY1ixcSlIqnNBkAQ0Y5oHnJMBtso+wTBE0Jdqhpd5xsxTah42UaC5MNJA33P2FgGKrYS5G1z9J8kAxckrjI+jZ7ATYf+piLWAXftNMv7F5nV4msPihFtUw/fujThZ7/Gsz6MYzFOfxEfSJ6Q0SHQFOZjntVgNZa3PjctcAWiPSXb3VHn9IVMbgslUxKwag/ySFUHJ2o/f9JhLayxoYF9cKsMPgecJ7ky+dz0Mk2NucMOcOUJcy/Y7CtqciqR88DbOL8NNJNE3WzYVd2M2xGnr20RSZTgD86xSQ==
+ b=HINyFFhne7ulgUNdzLXPCGvpDLvHXy7KGO8JpQTpudZJzyJiQTjOKT6aLmaUVOlkSgUnRqxEa50CQanMTuyILbVUcvR+5tK14zF9c/PnAACXG5EdJtuXtKhPZo7gczG3sjZP3cZJSghluNykL7PyQvKRLA6IOHPZ8yx/rFUP1APnSApkz7s4urf8T/VPXLI+QEEqsDskUvLfrh+V7Fc+8Jn7sk2kYBllS808mDTtgSIBjDKmsHm6JNgihGgpBhEO/IjDRU3DKn4RQjILybecsKIeoxYEDhsElxkCcLYrWqj4i4hmNLVf83Z/V45fjguvGZHghqAbGqyomPJ8IIUpog==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8VKl0ZiKEMygqoIJFz71rrlAAsolj9oF4d1Wc3uuGtE=;
- b=OS53SbCr4FDzlEL84lSuWt1NKlT/UNyzn+qIxSygV+wUF57or5QRzyVcbUH5HQBG5Hs5Ve6UzAdoNuGz35lIuTZLSw5xdgs0VFyb+kU8vYzz5ijfSyWv713folPVnyrS8SumCn2ciECJcoANY0O2ml2GF73Dw3C4pyBG5YR7AYKlAOQF8l6CoqZX5rNqusfzJP54EqaF6LNWlpWlG9sdze6Ap1SY4TJcDEbZNcnRdk7PLe87eIy+3IMy+Lau2TjeS6TMZBeYz21PTU0wYcwrIwk3c97hLO5r5P7hRxoOcPIEgbdqwtWGFngwoHJFJiwKsqn6qxNJStgV/ee23rQLIA==
+ bh=n+e/um50pdi4Z3dXa1fLgXEHk76sxjiCaFQJ9HxMjGM=;
+ b=ptWJ7erdR69amgHca2JGqIh9oTbc8h1x9bAHJ0v8yJG+CLEtgnPg+VjsPoDiwTcrmNfdw+kFAuqY/h8dC7qXYSKNW2IheTJKHjCz5bSic/OY2gvWBfdrHnAoHUWzyPHoI5SkfPYdQDVyiPnuxxhpbTiLIWFa1kSG58BK2hEkuo7+V+ZGgwZCmpqkpXxiQjWWHSt0Kw2YP6ndE33ICVikl7puS9lEa/04cnl0MUrnmpgKJc8JgIIiBabHser6E2Sgyj2wkZBI4XOpyonEPfIR5bSzdGLzoQ7W5oyQvu65qYDI7rpLJkQJMukr+ylrZyDXiogNLTBncuYTFn6FLYE9pw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8VKl0ZiKEMygqoIJFz71rrlAAsolj9oF4d1Wc3uuGtE=;
- b=HJznA228AYzLnp/wyftRsZWEXlXVYVVuQPVepPuPnRm0KDqy4Pj8UMxqj9wSigBxKtsWC7ykL74gjUeo3+Z2GCCuCLSZ90hC8cPhBqSOvTz5RfrizOjQmaNoiasthLz5K6HYvjV9urmwPo7hFt22+2imBrJ1iFAp0CbBu/EOsCs=
-Received: from SJ0PR05CA0056.namprd05.prod.outlook.com (2603:10b6:a03:33f::31)
- by DM6PR12MB4188.namprd12.prod.outlook.com (2603:10b6:5:215::18) with
+ bh=n+e/um50pdi4Z3dXa1fLgXEHk76sxjiCaFQJ9HxMjGM=;
+ b=Jb95jLfqJKh1p6IK1cXqOPgi6tjgjp8iqh/q7tn+tsiq85KSxq2/dn3OqqdivgMu0Nl9UfuO6s3N5I5K4m2hEh97BRo2qFajvNjLii0g492S6sI+fuBatY3xri/1V6VUUG2ussoC2lW02kjVS3eMoz+LSdw85CairJ9QVo8unaQ=
+Received: from PH8PR07CA0023.namprd07.prod.outlook.com (2603:10b6:510:2cd::11)
+ by MW3PR12MB4444.namprd12.prod.outlook.com (2603:10b6:303:5c::10) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 12:38:57 +0000
-Received: from SJ1PEPF00002318.namprd03.prod.outlook.com
- (2603:10b6:a03:33f:cafe::4f) by SJ0PR05CA0056.outlook.office365.com
- (2603:10b6:a03:33f::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 12:38:56 +0000
+Received: from BY1PEPF0001AE1B.namprd04.prod.outlook.com
+ (2603:10b6:510:2cd:cafe::9e) by PH8PR07CA0023.outlook.office365.com
+ (2603:10b6:510:2cd::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 12:38:57 +0000
+ Dec 2026 12:38:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ1PEPF00002318.mail.protection.outlook.com (10.167.242.228) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BY1PEPF0001AE1B.mail.protection.outlook.com (10.167.242.103) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 12:38:56 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 06:38:48 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 06:38:47 -0600
+ 2026 06:38:44 -0600
 Received: from xhdlc220225.xilinx.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 06:38:44 -0600
+ Transport; Tue, 1 Dec 2026 06:38:41 -0600
 From: Srikanth Boyapally <srikanth.boyapally@amd.com>
-Date: Tue, 1 Dec 2026 18:08:25 +0530
-Subject: [PATCH v2 2/2] mtd: spi-nor: Reset flash device on resume
+Date: Tue, 1 Dec 2026 18:08:24 +0530
+Subject: [PATCH v2 1/2] mtd: spi-nor: Store GPIO info for resetting device
+ during resume
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <20261201-ospi_reset_v2-v2-2-ceb06548d531@amd.com>
+Message-ID: <20261201-ospi_reset_v2-v2-1-ceb06548d531@amd.com>
 References: <20261201-ospi_reset_v2-v2-0-ceb06548d531@amd.com>
 In-Reply-To: <20261201-ospi_reset_v2-v2-0-ceb06548d531@amd.com>
 To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
@@ -89,40 +86,40 @@ To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
  Raghavendra" <vigneshr@ti.com>
 CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
 	<michal.simek@amd.com>, <git@amd.com>, Srikanth Boyapally
-	<srikanth.boyapally@amd.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>
+	<srikanth.boyapally@amd.com>, Amit Kumar Mahapatra
+	<amit.kumar-mahapatra@amd.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796128717; l=2092;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796128717; l=2903;
  i=srikanth.boyapally@amd.com; s=20261106; h=from:subject:message-id;
- bh=sdDS4yoHhcJ+oDWqGrEMaSTvqwPo9Q8gmC2zNycGUvA=;
- b=H7fWLt5S0OIYCZCbQyTeg9WdmOTTQgY/zbBEcdCTrRaIm3qo6yKy014RRrCQUVj/Nr3pW+B3u
- pnZ6T+U0lVcBjszu8qBKrdfvCCKLvptMCBz//N6pBHYSBspCSZ6oUR+
+ bh=FRH+Vo9dnqOdnsJODvuv9jlqSeZQ76SOkpzOS2u/TSE=;
+ b=8BO5qBBdIEGwCbvHNr8nwFeht2p/8YNq2nz6+9zEyShGYVnJHp33E+eZw/vGYYm/XSDOF00Yl
+ cr7G9MCDDFnAJyG258DiIai4V6cAlWiVpKXhFtBLdeifW3GNPDQxCfL
 X-Developer-Key: i=srikanth.boyapally@amd.com; a=ed25519;
  pk=VZiIwz5+m6FvZJ+3hzpXDQl0u531OPVeBcB2OVGeZVk=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002318:EE_|DM6PR12MB4188:EE_
-X-MS-Office365-Filtering-Correlation-Id: d847c07c-9bc1-4c2d-8c29-08df4fa810e9
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1B:EE_|MW3PR12MB4444:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9faddbf9-e5c4-4cb1-daa7-08df4fa810cd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|6133799003|22082099003|18002099003|10067099003|56012099006|11063799006|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: TlaR4VioIIXFZltlQwZQ5F+tgjotWUouLI5xn90s0ezIEdpX/krx/V5afGfYfsBFkiIolp2jW6hBG4Zkn+ovk7P8UtKE/PoxjTFwLlwpJI076pcGQ1C3Q38xTS6HG1gPPr1gZ8Mw8j5pAuRewl8ddP57NlnJVXBApFqeNWN2uNLW78RGz3sxPXtPtoyYl76GyowLaKG/H1Ftm4OgiLY/WEz4GKV6CgDfjVhXwqdAf33V2at+ypHPOinNd6aQyYgdTM5dG3nruR7o/myH4aXZ5tUKKPYy5kxdZQ/DrrKOvktYRHgV7uM9jTIl9A0Swpj5XCHJioU/EEWkPtoNu6ouiOV8S7JgMdVI06Vqndag0nV64vpAMzxSXu/TY7kj0kLj6Wd1hDslBDa6KwxJDjvHJBZO1PLtgfn54enBv2Njlz6OAEpA5cWCNctC71ASNh0l31jEHNWG3YSfsZTY7UdZsGslJP5GcDBtTPssNvNCJ+Ih8o3nUzJMVd/XAmkB3jP6j7PYh1cF7qK283439qsZr5f2FCmy9C/qXS4NOtNQwWDiMVIwPO8sbvMWqLZrrgbjbsMOsrIKZ5O0GD9qQ04v1lkxGcF1ICyfr9+pKl1leJlCoMdIVPIHaZeJI5EpOldXXIzlpTWucvxuJMxuEKzT6oNmLeUr96pg3kjXCAhiaz1VyWDWtEQxTbwbECdavrXHuqekxPy90yM9xWjJvizEjg==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|261028144727099003|10067099003|56012099006|11063799006|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261102123227099003|261021123027099003|22082099003|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info: 89OkI5N/Qm/ldmb4uKkdOyQfuTiQO6mVcc1KT1gbhbhmzYKKQV1vJond6cikCaM+M+cEXu9JDA/jZWf7SwqUGODSVEUTASqG7peV96BiuaoVe3rttvdLaCKNZSwpL+vmIv/78ws9csMtRS5J5qimIl7RJGkkhvEB04TY9XGHdqT+RXb4cxbqYpvkM5LKrO+X7Xhkw5TMt4voi2mmeAI3WXvcyA/rO2xEwCMSq1BzEUTTBodo7joSh3svCcrQree5a05pyg0xyAImkzc4shznWUAVmoDg3uu29l2L7XyQLm0f4oZokMi/exVe/ezZJpYCihU9dBz1s090o56Df60hkWGeMssbgAp/5fJJNDfU/9e/HbLpjHiQZ0aaQp4rVG9h2wF53eXqY1wtrvFamOkThCfYbNkXFG2a+FnnCZyqhsr7dVg6NdRpovv8It42BaF9EOAZ6Hk8JLXmDzMWnOZ/SoZMVFcEXMjYyFMLl98LNt/qGWWrc5Tq4C+iZAQiA6mkhMnwquSNiOLApav0ZN7jSJHnm/zG/4zBSiNVtYPjh/k+maIokPnLKJubClUsiBp1RL/eGvtWemQyN1bxAI6OibZq+3Tf7J55tVlBCbGeFYmsGFg15VRYxvO2UB2N2HZAzKaRrh0/t8eWHgwZY68qHrc50brC5TW0XlM+g5qP4p2qyLIk+7I0hN4fpgvA3iLm
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(261028144727099003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261102123227099003)(261021123027099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: xuchP/2M7WRmYa8347uXIZPP60lwvudWxDOcpbKEt1/fDybj/Edz3TRhd2PQUu10PgcTXI1WTtt5qE59czAMGfAIfErx7lIa8Tm/C34AkKTeiBIO+Ims4GRJODbFSSTM3BIcT0nra46HwAxJBhU512Zh4hrZVuciHGw+xUCrmBsr1Mxb67oWZkFB68pMDwW634YZrwRBMusKOTp1NU7h2dA5alARYncW80XS9bJkHZVE4rAFd9CeXnoz12tGtTLBduAA6f58i93pgkFXBnJThO5Q4r3vBhoSvaYw1JwqSeoVSIthwQkrC417SjJdWr6luNkD6G/WCv6y9o+LbOCcSzjMrbnZ8QSDRs0UP8XnGo+ZZC3Va7FJSEMydhxBUMBIfMlHKxtd/QhOQzkimQlL8lGw6fO11OTq/Ez96vPRSN8BgLME8Ws//kM4wJ8lIyeO
+X-MS-Exchange-AntiSpam-MessageData-0: OSbd9K6epraJqkqA3vNFoC5Dn+i40dQRrTPBqBbHRpmHXHJ2QxR0R/xProSBO4b96M5TcjZTYbozaNEh2v0KbUHx5Vai8AzG+wWHvBEBzW+Oua7oBtLj/4zRcqecffpzpnKty8XH8OeNBCA+VXcqGWhDpSCB4kGeuCpVu1TVpfxnyXyTh94tRSTbW66Og+Ydv/NWCsPc+Uzbd7CPITWKBrwNb7XheHUDbGrXD97R5RrRH+brsl5gNq4eewwIuYjdntZBa2zYd8eOZDsH7q55oZvVPkLl5Pnr0BwhAAA+5eCVO1FAxDmalvJWSdqAdYOWL74YhaqijSxlUoSRzQjFIgHSozjrF4PLLKxBF+kyEBx+ltbl70f2NFHr96yPbGHiSyJ/pq6Iml9G6+dcbOIdv2PpiKrXycjHtOqrukaWnJkDcX4tHXRS1E0iHgHWOKyM
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:38:56.5986
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:38:56.3905
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d847c07c-9bc1-4c2d-8c29-08df4fa810e9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9faddbf9-e5c4-4cb1-daa7-08df4fa810cd
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF00002318.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0001AE1B.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4188
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4444
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_043907_378013_3BD741F7 
-X-CRM114-Status: GOOD (  16.38  )
+X-CRM114-CacheID: sfid-20261201_044003_384730_07DC0F44 
+X-CRM114-Status: GOOD (  16.52  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -143,64 +140,90 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+From: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
 
-Reset the SPI NOR device before reinitializing it during resume.
-This ensures that the flash is brought back to a known state before
-spi_nor_init() restores the device configuration.
+Upon resume, SPI-NOR triggers the hardware reset API to reset the flash
+device by toggling the GPIO. This step is necessary because after resume,
+the flash needs to be put in SDR mode. To facilitate this, SPI-NOR needs
+GPIO information to reset the flash device.
 
-The reset returns the flash to its power-on address mode, which is
-3-byte addressing unless the non-volatile configuration says otherwise.
-Flashes such as multi-die Micron parts are put in 4-byte address mode
-at probe time, so re-enter that mode after the reset. Otherwise
-spi_nor_init() would use register accesses with a 4-byte address on a
-flash that expects 3 bytes.
+Acquire the optional reset GPIO once in spi_nor_scan() and retain it in a
+new gpio_desc member of struct spi_nor, so that spi_nor_hw_reset() can
+use it later without looking it up again.
 
-Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
 Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
 ---
- drivers/mtd/spi-nor/core.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/mtd/spi-nor/core.c  | 19 +++++++++----------
+ include/linux/mtd/spi-nor.h |  2 ++
+ 2 files changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index 0e0960bc6f63..0166f2b33246 100644
+index bc9c413df8df..0e0960bc6f63 100644
 --- a/drivers/mtd/spi-nor/core.c
 +++ b/drivers/mtd/spi-nor/core.c
-@@ -45,6 +45,9 @@
- #define SPI_NOR_SRST_SLEEP_MIN 200
- #define SPI_NOR_SRST_SLEEP_MAX 400
+@@ -3383,13 +3383,12 @@ static int spi_nor_set_mtd_info(struct spi_nor *nor)
+ 	return 0;
+ }
  
-+/* Perform a device reset */
-+static void spi_nor_hw_reset(struct spi_nor *nor);
-+
- /**
-  * spi_nor_get_cmd_ext() - Get the command opcode extension based on the
-  *			   extension type.
-@@ -3188,6 +3191,24 @@ static void spi_nor_resume(struct mtd_info *mtd)
- 	struct device *dev = nor->dev;
- 	int ret;
+-static int spi_nor_hw_reset(struct spi_nor *nor)
++static void spi_nor_hw_reset(struct spi_nor *nor)
+ {
+-	struct gpio_desc *reset;
++	struct gpio_desc *reset = nor->reset;
  
-+	/*
-+	 * Reset the flash to a known state before reinitializing it. The reset
-+	 * returns the flash to its power-on address mode, which is 3-byte
-+	 * addressing unless configured otherwise in non-volatile memory.
-+	 * Re-enter 4-byte address mode if it was in use, so that the flash
-+	 * matches the cached address mode used by spi_nor_init().
-+	 */
-+	if (nor->reset) {
-+		spi_nor_hw_reset(nor);
+-	reset = devm_gpiod_get_optional(nor->dev, "reset", GPIOD_OUT_LOW);
+-	if (IS_ERR_OR_NULL(reset))
+-		return PTR_ERR_OR_ZERO(reset);
++	if (!reset)
++		return;
+ 
+ 	/*
+ 	 * Experimental delay values by looking at different flash device
+@@ -3400,8 +3399,6 @@ static int spi_nor_hw_reset(struct spi_nor *nor)
+ 	usleep_range(100, 150);
+ 	gpiod_set_value_cansleep(reset, 0);
+ 	usleep_range(1000, 1200);
+-
+-	return 0;
+ }
+ 
+ int spi_nor_scan(struct spi_nor *nor, const char *name,
+@@ -3434,9 +3431,11 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
+ 	if (!nor->bouncebuf)
+ 		return -ENOMEM;
+ 
+-	ret = spi_nor_hw_reset(nor);
+-	if (ret)
+-		return ret;
++	nor->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(nor->reset))
++		return PTR_ERR(nor->reset);
 +
-+		if (nor->params->addr_mode_nbytes == 4) {
-+			ret = spi_nor_set_4byte_addr_mode(nor, true);
-+			if (ret)
-+				dev_err(dev, "failed to enter 4-byte address mode: %d\n",
-+					ret);
-+		}
-+	}
-+
- 	/* re-initialize the nor chip */
- 	ret = spi_nor_init(nor);
- 	if (ret)
++	spi_nor_hw_reset(nor);
+ 
+ 	info = spi_nor_get_flash_info(nor, name);
+ 	if (IS_ERR(info))
+diff --git a/include/linux/mtd/spi-nor.h b/include/linux/mtd/spi-nor.h
+index b3e3c6b10186..79775d5d8d0a 100644
+--- a/include/linux/mtd/spi-nor.h
++++ b/include/linux/mtd/spi-nor.h
+@@ -374,6 +374,7 @@ struct spi_nor_flash_parameter;
+  *                      settings that can be overwritten by the spi_nor_fixups
+  *                      hooks, or dynamically when parsing the SFDP tables.
+  * @dirmap:		pointers to struct spi_mem_dirmap_desc for reads/writes.
++ * @reset:		optional GPIO descriptor used to reset the flash device.
+  * @priv:		pointer to the private data
+  */
+ struct spi_nor {
+@@ -415,6 +416,7 @@ struct spi_nor {
+ 		struct spi_mem_dirmap_desc *rdesc;
+ 		struct spi_mem_dirmap_desc *wdesc;
+ 	} dirmap;
++	struct gpio_desc	*reset;
+ 
+ 	void *priv;
+ };
 
 -- 
 2.43.0
