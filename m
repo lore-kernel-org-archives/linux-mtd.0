@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26F1606A6A1
-	for <linux-mtd@archiver.kernel.org>; Wed,  2 Dec 2026 20:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303EC606A332
+	for <linux-mtd@archiver.kernel.org>; Wed,  2 Dec 2026 20:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BDevbEQb;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H/b++H0I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rs/2q6hI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzV190/4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WzL+DteWrJSlkjqyrMGpS0quvgeUhx5qoF2zoh1siQA=; b=BDevbEQbCNxU65OyQb9h2XcYJJ
-	KusDQHXAZGMkFl83TrOdxCeMSbwGmRfG0CSiS20X3w7zsHMpKlTF7bxVvdQ5oJTxWufyfR6xSFSHa
-	cXMJbHcDu5S1cJEkfX5cfDtAwuatGPdwWPpcpie/P3/qEOCF2FEiSMX6iXO7maU+FkGr8Ylo0x//B
-	pnUBp6HS6P+PlkFgVYpue0Et3q85yt1Sc/odE+zakeFLOyle3oGircqEiktRZvACtT/MZjqnT7Bd0
-	N05+MkuJcEkdE3UmxEETsR9zFLz1VVqA2JYoPo2gnRtGyo7waHBEYlQoc7edFjhjRf4Js0VXOmdXh
-	WyUa6pNA==;
+	bh=y3BtIm/Ld03/1D81NaE+iqKc7T1yVFKCHkBHrjuIATk=; b=Rs/2q6hItUeuXD3xyEeKHmUzcZ
+	DbXtU3jXTCgbQnb27Ezx0iSojZOuI7kR7rFwxRVO2p2eVN8hODkJxLOnKBYaE7qM6TSWy2XwV8Cok
+	+tdZnJ6reRoR89czev9Fi0eqaa4G+X/5VgBs5t+gSgVIJrM7FSKcJ0MXFyQE+MHE2H9E1FDk24/L+
+	4dQfb/GU25mYAmnV55cI5Bmfr2nwIh9hd9SExcfGeicRlMFWdUjtHEwEY0j1WNG5mxScDrS1ld3tG
+	J19+ISR7+/SBINhqCRNgOLbBYiUdXEPd7qzxqYg2wiDmjDoMxeJjflteqTJJqwR3hCjhkFcQUPcDc
+	jVAfAuBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYr8N-0000000Ckya-1l2V;
-	Wed, 02 Dec 2026 20:40:59 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xYr8O-0000000Ckzl-3jrS;
+	Wed, 02 Dec 2026 20:41:00 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYr8K-0000000Ckve-33tQ
+	id 1xYr8M-0000000CkxG-1wqG
 	for linux-mtd@lists.infradead.org;
-	Wed, 02 Dec 2026 20:40:58 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so69544865e9.3
-        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 12:40:56 -0800 (PST)
+	Wed, 02 Dec 2026 20:40:59 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso137826155e9.1
+        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 12:40:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796244055; x=1796848855; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796244057; x=1796848857; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Oglk1V1GFWh3KPafhTITwboDxd2u2EzKO2XvTRR128=;
-        b=H/b++H0IWfjkP4acrhotStdDPTdLvopxMRmAXK0QNm++GvM2FFBFn3k4f974AWDRKL
-         U8JxOQjUabVL5z7vojkPjhzu8IhiuZ+s1WJhS3KBaMVM5PJ1skUiVtSmcC3L8cPBChpS
-         P4N3h9OuRN4XXGXiUOB8YGu5Crje+MqsJMcPFfaO+4ToFuDfBbk8r5tsq88U1uEh6FoE
-         0VmVSr5Isfi2ySFQxrvBndWFnj9CCgRrXI/e0IxiyB0krTks9iNmKxKpoHYDyJggxdWR
-         g/FqMtd7V+/R/k679HmkeKTGFrx0zS+WmLMq3fLdzA/v2oXkPDSRLqkHAQ2O5EX4TUUy
-         4PTw==
+        bh=InzdEDuX6T7s7C7NL7eBAzuOyu7K5rLpQUKqCvwbsfE=;
+        b=JzV190/4/f1c3R1T7yD2K19eeACdost1QmQFbM55nZZ0kRJRnUGgW+pTOBwmRxwaP4
+         UJmOl3EKb/UJvP37tkJ3mNCiHKSxoZJkZ/jSROIb08JUP1KJU3rA3XBJ988ReN8zHqrF
+         DfX2UirLrzWM9a/xiaH84R1+pJIUZHV32ZwL+4QXFYE72tTCBgOWW+Gy+nR+beu3xGpq
+         QvoC/zsrYWcDLuAKsbe5XLeFRemwEwH7z7S23eU7AyVUGGSNGCsiKd0xJiRzDB34BrkF
+         ewdKBk1dum71MxGTigL2hPMZfgKLNfY66T/8KQyjUnS8PegessrvsXGyuw+qr2Gg6TAZ
+         aUCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244055; x=1796848855;
+        d=1e100.net; s=20260707; t=1796244057; x=1796848857;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0Oglk1V1GFWh3KPafhTITwboDxd2u2EzKO2XvTRR128=;
-        b=KduHp9Sct8pksXOWnmrCO93vJCa2Kaz7dEKt3YltztkD5EapdcwdxoTz1xtjO5mfRT
-         QUSi4JjqwKyUZcSUm+OVo1lqRN+yREKxsERhmdkGNVwg6JN5AlOUAW2mtXErIsQdOjff
-         adNRFZOSq0h1jDdq5WIj1uEVRI65/O8IHTt1UU/W4X7ZmZgA41jmMiANKd/37XXiQ2+b
-         EpNeGaqTfy6sQosPtDRHX9QEdxzcqfsdKjpgExJT93kIaoVvE72sNEoZZK3k4Wq9C8Jv
-         ArYDru+WG7krSZ/GbAfY/VkiSKS/dMU59qmloRyKDcHheMu5W7dLptLUzJGIobdpWZjv
-         sp3A==
-X-Forwarded-Encrypted: i=1; AL+hErE/+NriuuaBHqz8MnA+EdF6CJLAv6Tu78YGm0624DQx7IZKXPH/zHshcxiNpecmjf6BSKjxPnJeQPg=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/7EsZkMdYYX0+db0z6fe0Yg5z36D0wbxAorO/JwuygY6tA4Cb8
-	qU8a6XK5k9UxANp2+njFA/5IIhnlBhvIv+ylXDVqQAr/SrYytHJWm1Fx
-X-Gm-Gg: AZFdTZdlaIfIW8jWVImeZbgrcC7XeQdg3LWkcL8OYiosQlBj33n5Gey/XdqnCfa42jC
-	fBwYGJVoGtLgx/WC8gJpb2gxea2w5/XEuY2Krwx2R01+bt+3N+LGi7TpPH0mjSUMIDKVLwJN0Ab
-	2rQfJw9f5rSz6VP1cR3rKyTR3YQCx+XrNcTC0Z+A9gR05+nYERp5ditHMD+MDsOYZdwjf6viwSW
-	qj3b5gJvhdpyy8gCQCTWviprMlYikKn4KGz+og6awklZG6QvZABikZXzZqOY29BF9uzElGAVqvK
-	8teBhGopYKCPA/si9GSSyx+KzncdniWMh3bfwx8hEzAp/grDHnTWKr+CiaRYk1nOls+3eLFWiXQ
-	t8fdb9CHhVi95muq4mS0OdWLM7Z1S5Iu2Xz+n83AeRTorecF9fsZDpMWtVAYN1wGU4AFhvGRnYO
-	aZa16kL1ntIt6lZuk4Mb3vIY4AScD8R7Z9ySC65PPnkvkjtQEJqmFpoOAeepTVtULnZMfyrvw9B
-	1rQdt+sS/gV1CVa098/+fa0gIktSS7kZnSN1Ig7grL2J9AzZ4afc9pz0qXyEZa4y9CbLpqH+s5/
-	/vHoH6A/YIL1pOMwSAnlS+u+WpYDmH4MwMysdurej6ARnaN+Clt2+IeaRRfU
-X-Received: by 2002:a05:600c:1911:b0:4ba:38a9:85e3 with SMTP id 5b1f17b1804b1-4bb8880eecbmr874597615e9.12.1796244054725;
-        Wed, 02 Dec 2026 12:40:54 -0800 (PST)
+        bh=InzdEDuX6T7s7C7NL7eBAzuOyu7K5rLpQUKqCvwbsfE=;
+        b=nKV8uRdPw2/JVPXmFZDBXzHwoRgXs+IrC8pvt+pofKrsx3trBDRMaCguuCizH7tPgB
+         4XnmHc3ahOwG55QCEuhttk+SWEVRAOTLdTbyV4vNGYJzP04MJtAf6i0TVJoS4VsXCOnA
+         UHMkC3o38XUuXdldN3z290w+4m1O2HjDHfwo09k9We3a321S6Imnz9gfr8Bx+RdhJ0yl
+         Zsfx4WWnnPmGjuclJumLZ9/nrTP7UrRfJMvs0j2cgcI6Y8G32mWJ3vVsAa0GzQvDk6pk
+         BxpMkfgYBq1BxcE+A47qYWnU7iFNp/ifmFBIADuvPWMFCQ+0LU35IMJwHn0M5hrETCGa
+         DdGw==
+X-Forwarded-Encrypted: i=1; AL+hErFnEs/vn6sKGZV+POVQzpyS9tGvX5VlYf/NSvCh6cX7WLR6Gxx5Jy4t9RWkTxnQI2IG4zGFS0Cfseo=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+nQdmFZPl+WLcfNjvr2yYXsJlbTiHiOC02TO9dQr22Th+8jKcV
+	6xPYuR/tVNww5kylHHpRI2C89QGyptb5eqB2YUhXwXUTBsykDMslHu22
+X-Gm-Gg: AZFdTZc6cKKE5og0xF9icqElOwIZkK++rpNo4z7BhHanZ5fZLmuAdHG5/vJbSo/2ceq
+	Dcn324E9tpugWiEz9d1VP2x+08SP9WkLSY57cYC0VzVwJTtyq843im7phatgJJBw3KTVsrTrWxn
+	RPtXh5HWMtzxSQ1WpAJo7uGTKQ3FDnZXXMUGvVDzHdDhf80I5Xdb72iCrv6q87ccbRVmiE9ZZv/
+	tJQeqk0nq7acEY2y9Dd/7PEbH7D0OeEQ+Ke2pHqC6oAhiz2onqZ+Mu+GzM64fwhXZcM/TfgEomq
+	Q5OiyatT1hBKGlgLjEt3E4IF8AlHZsZ7GP3KsQY5+1Py5h52XnE2vwReHf3J8US9KbZPWYqN69k
+	9/PVQael5V/mARWeyuTe0VhV3V5sZFeyBzbUyReTZ56hHjooZ9AO4b0djxoWQmjkbwSyVRThJ94
+	nGpDBpkFwMYraXrfMv8ODOkrGwzljHecTznFAQ/8OntavyXn8UedZW4BspWAge7lEVAzemuE640
+	TILkLysEoYNHywIvdmSQysE8BIBv1s/0qamevZVMsfu4G1JVJ3iXcHmJ688nd7AvBSNUYzSJ4Oc
+	1UQM/I0spgWZl3g+yKUsUY6odi9cWop/nVTLBpcB4zJUSygjy7Svz75/ymQ=
+X-Received: by 2002:a05:600c:a55:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bb88827db0mr878731725e9.30.1796244056811;
+        Wed, 02 Dec 2026 12:40:56 -0800 (PST)
 Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.40.53
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.40.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:40:54 -0800 (PST)
+        Wed, 02 Dec 2026 12:40:55 -0800 (PST)
 From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Wed, 02 Dec 2026 21:40:38 +0100
-Subject: [PATCH v2 3/7] spi: spi-qpic-snand: use the common
- qcom_nandc_config_page_write() function
+Date: Wed, 02 Dec 2026 21:40:39 +0100
+Subject: [PATCH v2 4/7] spi: spi-qpic-snand: use the common
+ qcom_nandc_config_cw_write() function
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-qpic-snand-use-common-functions-v2-3-5dab26aeb815@gmail.com>
+Message-Id: <20261202-qpic-snand-use-common-functions-v2-4-5dab26aeb815@gmail.com>
 References: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
 In-Reply-To: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
 To: Mark Brown <broonie@kernel.org>
@@ -91,8 +91,8 @@ Cc: Md Sadre Alam <md.alam@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_124056_819166_315D9F6E 
-X-CRM114-Status: GOOD (  14.16  )
+X-CRM114-CacheID: sfid-20261202_124058_545663_C9011FE6 
+X-CRM114-Status: GOOD (  11.36  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,64 +122,63 @@ code duplication.
 
 No functional changes intended.
 
-Note: in comparison to the local version, the generic function runs
-additional code when the 'nandc->props->qpic_version2' flag is not
-set, but that does not affect the behaviour of the current driver,
-because the respective flag is set since commit 52efc89ccf66 ("spi:
-spi-qpic-snand: set 'qpic_version2' flag").
-
 Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 ---
 Changes in v2:
 - No change.
 ---
- drivers/spi/spi-qpic-snand.c | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ drivers/spi/spi-qpic-snand.c | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index 23bf86396445f..a3c921f4ff146 100644
+index a3c921f4ff146..e9c1acc328eff 100644
 --- a/drivers/spi/spi-qpic-snand.c
 +++ b/drivers/spi/spi-qpic-snand.c
-@@ -1074,12 +1074,6 @@ static int qcom_spi_read_page(struct qcom_nand_controller *snandc,
+@@ -1074,17 +1074,6 @@ static int qcom_spi_read_page(struct qcom_nand_controller *snandc,
  	return 0;
  }
  
--static void qcom_spi_config_page_write(struct qcom_nand_controller *snandc)
+-static void qcom_spi_config_cw_write(struct qcom_nand_controller *snandc)
 -{
--	qcom_write_reg_dma(snandc, &snandc->regs->addr0, NAND_ADDR0, 2, 0);
--	qcom_write_reg_dma(snandc, &snandc->regs->cfg0, NAND_DEV0_CFG0, 3, 0);
+-	qcom_write_reg_dma(snandc, &snandc->regs->cmd, NAND_FLASH_CMD, 1, NAND_BAM_NEXT_SGL);
+-	qcom_write_reg_dma(snandc, &snandc->regs->exec, NAND_EXEC_CMD, 1, NAND_BAM_NEXT_SGL);
+-	qcom_read_reg_dma(snandc, NAND_FLASH_STATUS, 1, NAND_BAM_NEXT_SGL);
+-
+-	qcom_write_reg_dma(snandc, &snandc->regs->clrflashstatus, NAND_FLASH_STATUS, 1, 0);
+-	qcom_write_reg_dma(snandc, &snandc->regs->clrreadstatus, NAND_READ_STATUS, 1,
+-			   NAND_BAM_NEXT_SGL);
 -}
 -
- static void qcom_spi_config_cw_write(struct qcom_nand_controller *snandc)
+ static int qcom_spi_program_raw(struct qcom_nand_controller *snandc,
+ 				const struct spi_mem_op *op)
  {
- 	qcom_write_reg_dma(snandc, &snandc->regs->cmd, NAND_FLASH_CMD, 1, NAND_BAM_NEXT_SGL);
-@@ -1124,7 +1118,7 @@ static int qcom_spi_program_raw(struct qcom_nand_controller *snandc,
- 	snandc->regs->ecc_bch_cfg = cpu_to_le32(ecc_bch_cfg);
- 	snandc->regs->exec = cpu_to_le32(1);
+@@ -1155,7 +1144,7 @@ static int qcom_spi_program_raw(struct qcom_nand_controller *snandc,
+ 		qcom_write_data_dma(snandc, reg_off, oob_buf, oob_size2, 0);
+ 		oob_buf += oob_size2;
  
--	qcom_spi_config_page_write(snandc);
-+	qcom_nandc_config_page_write(snandc);
+-		qcom_spi_config_cw_write(snandc);
++		qcom_nandc_config_cw_write(snandc);
+ 	}
  
- 	for (i = 0; i < num_cw; i++) {
- 		int data_size1, data_size2, oob_size1, oob_size2;
-@@ -1205,7 +1199,7 @@ static int qcom_spi_program_ecc(struct qcom_nand_controller *snandc,
- 	snandc->regs->ecc_bch_cfg = cpu_to_le32(ecc_bch_cfg);
- 	snandc->regs->exec = cpu_to_le32(1);
+ 	ret = qcom_submit_descs(snandc);
+@@ -1225,7 +1214,7 @@ static int qcom_spi_program_ecc(struct qcom_nand_controller *snandc,
+ 			}
+ 		}
  
--	qcom_spi_config_page_write(snandc);
-+	qcom_nandc_config_page_write(snandc);
+-		qcom_spi_config_cw_write(snandc);
++		qcom_nandc_config_cw_write(snandc);
  
- 	for (i = 0; i < num_cw; i++) {
- 		int data_size, oob_size;
-@@ -1286,7 +1280,7 @@ static int qcom_spi_program_oob(struct qcom_nand_controller *snandc,
- 	/* override new oob content to last codeword */
- 	mtd_ooblayout_get_databytes(snandc->qspi->mtd, snandc->data_buffer + data_size,
+ 		if (data_buf)
+ 			data_buf += data_size;
+@@ -1282,7 +1271,7 @@ static int qcom_spi_program_oob(struct qcom_nand_controller *snandc,
  				    oob_buf, 0, snandc->qspi->mtd->oobavail);
--	qcom_spi_config_page_write(snandc);
-+	qcom_nandc_config_page_write(snandc);
+ 	qcom_nandc_config_page_write(snandc);
  	qcom_write_data_dma(snandc, FLASH_BUF_ACC, snandc->data_buffer, data_size + oob_size, 0);
- 	qcom_spi_config_cw_write(snandc);
+-	qcom_spi_config_cw_write(snandc);
++	qcom_nandc_config_cw_write(snandc);
  
+ 	ret = qcom_submit_descs(snandc);
+ 	if (ret) {
 
 -- 
 2.56.1
