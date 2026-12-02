@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF0F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E278A606A685
 	for <linux-mtd@archiver.kernel.org>; Wed,  2 Dec 2026 06:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GZ48fmGx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECkU+eJF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TgtNUaxp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqK03JvC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SxhDSS0IV+eBzZVpPE9RdtOdohEs0PvnMYgTJvnO4lA=; b=GZ48fmGx8J0AdsB9gdTuoPvV9+
-	vfaRImxTuU9Y6p8UaNHLIojzxPOUuU/P069d4B6Pb9DItiHLPLmuOwftgmTw1lrE4NoZzuQZXursa
-	LAxBPN+mN2stqTZGJzfeIQ9ck3wyFcM6EwMOu515FYK4ns91d3Ub15mDD3vYlZJdOsaToo3AVZkWs
-	j1L2gIwwDcPu7vRgsLl//YF4eCr1a93/Ukno90jgYufMUvo0d3W4ON+4rRy2RTWDg1pt49Q+Z6KIS
-	qyOQyzAVipMowuS6rxkWpONt4gSYgCXnzZuBeDepexy8OfYufy8bLOpL4J0vAJaXEN4fWLi9tHHf6
-	JWFtqnpg==;
+	bh=AYMOjzjDL/++WsV7t8IYusc9LaAMEyX/dw5FX2VvoWA=; b=TgtNUaxpa4J4wXluBgWnHfcAqq
+	QNpOkouPMq5x6sMu5IY3CHAG3zzKURq+lQ3UEdvqiMobtRFeFs1RsBNC4j5dSSMntTnwvTLpSl5fa
+	Y1wdo3dDvqMYTE0nAbsIgXrlCK0wONBrmK4OxestRYO30nrigVKFbE8rSWi61J6fYofKsLfk7B+HE
+	SVTaR/M8Kfk/T8+iEbRAhZ2uWzDGBprZm9lRDAI4rIR73nzK1Nw+J5pOZ0JKWH39y7JPnAqSKUCok
+	Vv2GjRt8uWUBaZEsVcMAIu5TBKZcjVHguoXGt3cwN6E6bpocsWr/sxibZh4nzG13UDdfMArEqpiyG
+	+VE0pOxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeAf-0000000ARfG-3ucl;
-	Wed, 02 Dec 2026 06:50:29 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYeAc-0000000ARe8-2xjW;
+	Wed, 02 Dec 2026 06:50:26 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeAd-0000000AReP-3O0i
+	id 1xYeAb-0000000ARdq-2X7c
 	for linux-mtd@lists.infradead.org;
-	Wed, 02 Dec 2026 06:50:27 +0000
+	Wed, 02 Dec 2026 06:50:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29557452DC;
-	Wed,  2 Dec 2026 06:50:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BE2984058C;
+	Wed,  2 Dec 2026 06:50:23 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796194227;
-	b=I4/mjpgUnkSXOcZxbcAFzhEHiePKrwbgmnuLlre1M9NmhnE0fH29ifciG7Cbql4Q+pQi
-	 yC2ZnrKjDq9zPrPZ1CXxSuj+XJjVS875MQjr1Mh1vnkwVIFG6R+fz8h9G7NLTXAOI/rUH
-	 /nVBQXWZPRnxkQ7uDhjdoNpVYzKUmMsTl4VZ6FAY5A9Q/vH85DoZA+lL1t2PL4hd+qZ9j
-	 rSbF+nozTx3avxq8XGcUr2UnZ/vmnpPhRx1+ww6U6NdcrDreFaTam9kSf+PRc+ex2nhuB
-	 TAJ1kGlu+jannLjW0sgTGbN8Eqay5pFg4xpsxjF9ofFYjQagniHVLrIdxLTes7Y3NMg==
+	t=1796194223;
+	b=C7rwBY8iBbVIcwM4yjBc5/u/Y8X9T1UusURE2dLOf6QHl6h33ROrfw5oMNp426zU8DOt
+	 Yswr3hqks/EjDq+NglooV4X6EinUpqIBUnFe0HVBkezkP2sweTM2Um+PUFNomB/234Nka
+	 0EJkD30pWvaW+lN8PgV2WzvxL8ihj1KnJVgutUq67HxCAhrxo62cC0cKJFG71Z3lZWNzN
+	 w5VC2duCCsSm4r1Gd4ndhNuc8uDKpt0ysYzVEc7cPbLObuuG0u2qmF561XaHrWFpArw/O
+	 kSzh3cD9LM07WSW4K/+3uAoYCugiFlfRa9f9dEUtqI/gOIFM6Vfqmbid+KUhlTxJSIQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796194227;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
-	b=BPQWmlH1CDKGYI5vNKC+W4uBPxS5CV/q3Wn9g8AizPQMO7zxr6sQbnlOzR5kVuXpxL1k
-	 ZSl8RyQCCbiDrbTu6+XN7FCUbdY2Cwy2OLqeaecd5advr4qcCMHwduXt/qaz9Dwmvn7Y4
-	 3/WZKIHO1PwM7HuhXZQXS8kICU8PEmsjk0Nagb0O5fLZElF23W1gHLc/qCowf+n7SJsPY
-	 731iZPH2i/9qdrczX3LkHgP+iShLXHpOX80QR3yZgqEFTXlwTd4eNyjOSVjjDTTc3+fN5
-	 9+4vkqfv6bJQKKjyl3mKU3GGU4vSQ72yzYlAP4diYcAxxook/SASmo5XVMDNkT7cHRA==
+	c=relaxed/relaxed; t=1796194223;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
+	b=ZL31UTkr7lHTNzvyi3ZjmimiwEK6VO7Zi3n67kJFE3yHyFv/KE0pgTOpqIAMVdnjX0jt
+	 XBJP6J8vyPSbu4u7L7Tb+L2iRgPPdjtNfoMd3Wl2wbL7afhSW1/2z8lvoWBMVOkX4Tepp
+	 F45d+0lRf1SOS1PS81KN14zLfseI0NYMUehy0TKWrGI5aeFaEwso6PijY5rHT913yqV9y
+	 eCyeM7INWk6+q+LdbWZX7htTAyijMOki1i2uIcOrKfl2B9+YXbnqibyuFZfNz9XBNsgkK
+	 G3zuXte6sRQE2B8i8y6AoI2RbNns8mGgvnzj1moBWWfbs1rq7AF1xvQ35YO4iQbhg7g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8DCAF1F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D9701F000C1;
 	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796194227;
-	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ECkU+eJFSARBZaYYVcGao4PXw383tJWC46OaQALSwBnNXdjtYMXtxnnaM2QBwOI7k
-	 AL7/pJTX/v2yxruJHHDyO5J7YlsJqI9EeLLcCKcNgttHbMdLgIE7MO+xGV/ylPKsCe
-	 KkNaHblSPrjdNOdnb0qGmTc41/X+BwofyQVhYE5OLliiASNPgNBspsKM9TBQJ2bF3t
-	 eUlIMXeWYIg+CRR75faV95vjkR8alM4gjKeO21Yi7DSvlq7blGSTvNq/hawpOCu/iQ
-	 7LLUT/DkJHCsqreRt1u0LNrgW3QLj1NJBpKzuHdNHQUPbwOKWUvwKcTS2f6LTDJA2W
-	 0HxFHDzSrKvCA==
+	s=k20260515; t=1796194223;
+	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VqK03JvC/iNKJRV8Sp6xXdB+belhc71cvqq/sFP4rLq+cmDeaYLQdhHJHv7pw9R+e
+	 rG6dXdWtgyH04ONpwIakGq0JdSxpYH8ugOZPLTANeunvg6tlypMK3xdWAJooXgVSYX
+	 PDnJj2EbarNGQ9Em1tQa6WQ6DjE8wfiW4XpqfqnOTDa0sASE6IQEGf5G8Ei/5N3ZHP
+	 7+tBQa63nciLmMJhnqyTKpXEiWViZhd+CbXnp+1tm7nGOPGTed1n50u7wGedHapAV2
+	 kQ+33SIaMuDoXU9830BB0HlTq4y6kbW9+k79zu/8KL/LrhDPxqwixSL8XVsAlDusyw
+	 8zvAVP9IUtgYQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A14A4F2AE;
-	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E2C0C4F2AF;
+	Wed,  2 Dec 2026 06:50:15 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:50:02 +0300
-Subject: [PATCH v7 1/3] dt-bindings: mtd: Add Cortina CS7542 NAND
- controller
+Subject: [PATCH v7 0/3] Add Cortina Systems CS7542 NAND controller support
+Date: Wed, 02 Dec 2026 09:50:01 +0300
+Message-Id: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
-References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
-In-Reply-To: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTWrDMBCG4asEraswo39l1XuULixpnKg0drFS0
+ xB898jJosamXX4wzzs3VmjIVNhhd2MDjbnkvqvDvuxYPDXdkXhOdTMBwiAKyYPisVitBO+aLnF
+ nvbckAcB6VtHXQG3+eQTf3p+7fIcPipe5Ml+ccrn0w/XxccT57s/4iBy4jYTWR0Ak8Xo8N/lzH
+ /szm+Oj+J+Lyn3yLTgDTku15nLJ9YbLyiGYhAojgqA1V0tuNlxVLh0p51rTuoBrrpfcbriuXOm
+ AjRchoUxrbn65ANxwUzmZAMnWeO0s+TRNdz0hUon5AQAA
+X-Change-ID: 20261123-b4-cs7542-nand-87997e300079
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -90,11 +93,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=3294;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=6664;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=0qXWSMESZjG+Rrjv+OyLzyU3xQh2VijD/dbwXnwp4EU=;
- b=WELdt9H4P5CSo5Kfz0WDQ4xIjDpES18BgDIuK+8oUj7N+na5ERwSU8KgRSchMPhuTZ96zYI9a
- Fx3bH3kTgFcA+6Yj5M8vF/7y2sAvhoVXMt8qF4y+IOjJdWjklwDN6mc
+ bh=P9yRmOV1VuuoO5fagEpf+P8vVrVfFYKZQEJWg+ZugBE=;
+ b=7r5qnymdYeLooX2YpwJQeSogsxkddpQwL+zHp0f2mffryO8x3hfz1M36nFenYqZ0bE6nPyFDi
+ FoboOObUGryD0kW9RVZOAIkPWaBlKPGm0NZqysfwToGh25QYwx1Yiqc
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -113,128 +116,137 @@ Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Add the CS7542 programmed-I/O NAND controller independently of the
+platform series and ARCH_CORTINA_ACCESS.
 
-Describe the flash controller registers, optional banked data aperture,
-AXI bus clock, flash interrupt and shared flash reset. The controller has
-two chip selects, 8/16-bit bus support and Hamming/BCH hardware, rather
-than only the configuration supported by the initial driver.
+Describe the hardware's two chip selects, 8/16-bit bus and Hamming/BCH
+capabilities in the binding. The initial driver supports one connected
+8-bit target on either CS, on-host Hamming with 256-byte steps, software
+ECC and raw transfers. ECC_NONE is rejected: the core installs split
+raw-page callbacks for that mode, which are not safe for this sequencer. It preserves firmware bus timing by retaining
+the AXI clock rate. The optional flash reset is acquired without a pulse;
+PIO polls completion without claiming the flash IRQ or shared SSP DMA.
 
-Inherit the standard NAND chip ECC properties. The example explicitly
-selects the ROM-compatible 256-byte Hamming layout used on Almond+.
-Firmware initializes the NAND bus timing.
+Validate generic operation descriptors separately from execution. Use
+NAND core page-operation builders in the hardware ECC callbacks instead
+of assembling read/program opcodes independently. Preserve the existing
+Almond+ Hamming/OOB layout.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Retained v4 validation (the on-host Hamming path is unchanged in v5):
+- Full ARM vmlinux/modules builds with the driver =y and =m, without the
+  platform series and with COMPILE_TEST=n; software Hamming enabled.
+- Binding/example validation and strict source checkpatch.
+- Actual NAND core builders and the driver validator: 9815 cases each
+  against native and OpenWrt 6.18 headers, GCC and Clang ASan/UBSan.
+- Actual hardware-ECC sequencing versus v3: 240 cases per compiler,
+  including command/address registers, CS/bank selection, main/ECC/OOB
+  ordering and fault cleanup.
+- Exact driver compilation with the installed OpenWrt 6.18.64 headers.
+
+The v4 NAND driver booted on Almond+ in a combined OpenWrt
+6.18.64 RAM kernel. It read 56 MiB of protected regions with matching
+SHA-256 and matched raw/generic 64-byte OOB reads in all four banks.
+The real UBI stack created a temporary two-LEB volume, wrote/compared
+two 253952-byte patterns, physically erased both LEBs and read back ff.
+The temporary volume was removed and the normal reserve restored to
+80 blocks (free 0/bad 0, original five volumes intact). The independent
+fixed-deadline watchdog returned to installed OpenWrt automatically;
+all 13 protected hashes and all configuration hashes matched, and the
+four LCD services and normal 30-second watchdog were running.
+
+The RAM run tested the retained hardware Hamming layout. Software ECC
+was checked by compilation and the core-operation host tests, rather
+than changing the ECC format of the existing flash. No kernel image
+was installed by the RAM test. Native driver source bytes were identical
+to the tested 6.18 integration; the native full builds are separate.
+
+New v5 checks: full native ARM vmlinux/modules with COMPILE_TEST=n,
+exact Linux 6.18 ARM object compilation with Werror, and 52 actual-source
+attach/child-selection cases per compiler under GCC/Clang ASan/UBSan.
+These cover a disabled CS0 sibling with enabled CS1 and rejection of
+ECC_NONE while retaining software ECC. The board uses a single enabled
+CS0 with on-host Hamming; these changes do not alter that tested path.
+No new hardware write test or installation is claimed for the v5 delta.
+
 ---
- .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+Changes in v7:
+- Keep the 100 ms PIO transfer budget independent of NAND WAITRDY.
+- Use time-based tight polling for generic PIO completion.
+- Reproduce the v6 regression and check full parameter and page reads,
+  readiness errors and a stuck request in mocked MMIO; compile the
+  affected ARM object for Linux and OpenWrt.
+- Share the 100 ms transfer budget across Hamming page data and OOB.
+  Keep separate ECC and ready/busy waits, and the per-word stall limit.
+- Treat a cleared request bit on the final word as completion. Cover
+  expiry at the boundary, a delayed observation of completion and a
+  final request still pending at the deadline in the MMIO model.
+- Before the final-word change, the driver in an OpenWrt RAM kernel
+  on Almond+   matched ECC data and raw/generic OOB for 128 pages across all four
+  banks, with all MTD partitions read-only. The watchdog returned to
+  OpenWrt. The Hamming write and timeout faults were tested in MMIO
+  mocks with GCC and Clang.
+- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-nand-v6-0-e6b0d712745b@gmail.com
 
-diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-new file mode 100644
-index 000000000..3b7fdf6ee
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-@@ -0,0 +1,90 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mtd/cortina,cs7542-nand.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 NAND controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The flash controller has two NAND chip selects and supports 8-bit and
-+  16-bit devices, programmed I/O, hardware Hamming ECC with 256-byte or
-+  512-byte steps, and hardware BCH ECC. It is on the AXI peripheral bus.
-+  The data aperture selects a bank through the controller registers.
-+  The flash controller also has access to the shared SSP DMA engine;
-+  the programmed-I/O interface does not require that DMA resource.
-+  Firmware initializes the NAND bus timing.
-+
-+allOf:
-+  - $ref: nand-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-nand
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: Flash controller registers
-+      - description: Banked NAND data aperture
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: regs
-+      - const: data
-+
-+  clocks:
-+    maxItems: 1
-+    description: AXI bus clock
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Flash controller interrupt
-+
-+  resets:
-+    maxItems: 1
-+    description: Shared flash controller reset
-+
-+patternProperties:
-+  "^nand@[01]$":
-+    type: object
-+    $ref: raw-nand-chip.yaml#
-+    properties:
-+      reg:
-+        minimum: 0
-+        maximum: 1
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    nand-controller@f0050000 {
-+        compatible = "cortina,cs7542-nand";
-+        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-+        reg-names = "regs", "data";
-+        clocks = <&axi_clk>;
-+        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        nand@0 {
-+            reg = <0>;
-+            nand-ecc-mode = "hw";
-+            nand-ecc-algo = "hamming";
-+            nand-ecc-step-size = <256>;
-+            nand-ecc-strength = <1>;
-+        };
-+    };
+Changes in v6:
+- Bound each PIO transfer with one deadline and preserve the cached
+  read position when rejecting a change-column request.
+- Link to v5: https://patch.msgid.link/20261127-b4-cs7542-nand-v5-0-45b1a92bd13d@gmail.com
 
--- 
-2.53.0
+Changes in v5:
+- Select the available NAND child, including CS1 when CS0 is disabled.
+- Reject ECC_NONE; retain software ECC and monolithic raw transfers.
+- Check the changed attach and probe paths with actual-source tests.
+- Link to v4: https://patch.msgid.link/20261126-b4-cs7542-nand-v4-0-38e488f6f8b1@gmail.com
+
+Changes in v4:
+- Address Miquel Raynal's binding and driver review on v2.
+- Describe controller capabilities rather than only the initial driver.
+- Add the AXI clock, flash IRQ, optional reset and data aperture binding.
+- Separate supports_op() and remove the NAND opcode whitelist.
+- Use core page helpers for hardware ECC; allow software ECC/raw transfers.
+- Support either chip select and reject multiple connected targets explicitly.
+- Preserve bus timing through clock rate exclusivity; do not pulse flash reset.
+- Clarify the vendor EXTADDR convention; retain the existing Hamming layout.
+- Link to v3: https://patch.msgid.link/20261125-b4-cs7542-nand-v3-0-0b6d141c102e@gmail.com
+
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Fil Dunsky (3):
+      dt-bindings: mtd: Add Cortina CS7542 NAND controller
+      mtd: rawnand: Add Cortina CS7542 controller support
+      MAINTAINERS: Add Cortina CS7542 NAND controller entry
+
+ .../bindings/mtd/cortina,cs7542-nand.yaml          |  90 +++
+ MAINTAINERS                                        |   7 +
+ drivers/mtd/nand/raw/Kconfig                       |  12 +
+ drivers/mtd/nand/raw/Makefile                      |   1 +
+ drivers/mtd/nand/raw/cs752x_nand.c                 | 767 +++++++++++++++++++++
+ 5 files changed, 877 insertions(+)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-nand-87997e300079
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
 
