@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03BF606A323
-	for <linux-mtd@archiver.kernel.org>; Wed,  2 Dec 2026 14:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F5B606A31A
+	for <linux-mtd@archiver.kernel.org>; Wed,  2 Dec 2026 14:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X778aVZT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRy2v5bA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F1omEZsl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dz95V4ru
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,81 +14,83 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ezsNSAie5WeJ+HAyEFBZQxZzvaRhXKQfsx+8gQw6KMc=; b=X778aVZTZnmT2OsbxoiY0mQ3vW
-	OM5vdes+b1Mj5iEb/Cj3lEKXCYyD8Z+6lKLCzjyMeNnW3xrC9BY7TNrGdM/WbtjGPpPwB6FJCpIwh
-	L5XYT8A1KxIsxsI4AqlFzaAWilb7mcJjf9W5/hKIoc8udnd4FnzkWxjLoqoxMomLzOuxUNTl3XIaC
-	qpuSzgYDEhy5K194UHrQSX31Z7ERE9x8JP6C494Qll0khsRx5hUYYYMH8FR9aFwu8VQ3o0wbmCYEe
-	hkwAyb+qXebfL9lNVwa34ErT6JNzuOZj8Lyx+l7WG3AJZgOSlIYCDpIy9mkUe1k5NvCbx4Yfz1lqR
-	3mpPM76Q==;
+	bh=Q4aRuPC8GxPxd+jzMX0a+LtlCMJeWlJZ3xgpMR/TwXI=; b=F1omEZslLCZ9siS2pzSvm6Teei
+	J3eGCtW8lkPAaOBFEd2ip32nBXLSWjXJOcmCcVJhw90EIq4oPUdNB+b41vHcEo3pmnnGsC93QXFfD
+	UI8LFqnn+IjpKz0wk354zUgPzxqDOVtuzvVK9P8ZLNmHxhqRm0y1LDuN1CNVLMD6PVt4NwZvee4DV
+	yzd2ojQP2SpQtvkZ2DSWVNe1s0i/bFP8YEfA8A2jjMEWvNlGemobM76vhve2DuYUklpi75SStIHfQ
+	yyPIr7RYJeBFnl/ITXcDEo2xUBIsYKYQmxdchCbj+z0VWvYnmaK96z65xW5C9WwyYVQvdezCEiv6U
+	nEMOBZUQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlDb-0000000BjhT-04ck;
-	Wed, 02 Dec 2026 14:21:59 +0000
-Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
+	id 1xYlEL-0000000BjyI-02iD;
+	Wed, 02 Dec 2026 14:22:45 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlDX-0000000Bjgm-1uM5
+	id 1xYlEI-0000000Bjxi-11EJ
 	for linux-mtd@lists.infradead.org;
-	Wed, 02 Dec 2026 14:21:56 +0000
-Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-170135e43c7so6978982c88.0
-        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 06:21:54 -0800 (PST)
+	Wed, 02 Dec 2026 14:22:43 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so100257045e9.3
+        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 06:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796221314; x=1796826114; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796221360; x=1796826160; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yv3Yr0rQM0l8ZplRUdspU9Bm4d2hNfGKgDqqaScli9I=;
-        b=BRy2v5bAoDCQZY0BBh7/7lLFLlpK3Bg/C0nE6nwthclnuJxAl8BlGnCQWTThpuAXqj
-         jrM/rDuypz57Rv2xTJSfvE4dc93jpQ8pcDCuVF9gd69Hn2ZlS/dODHcC7r01Gb3SNv0M
-         gk676EkID9hwrVHzH7A1c6wIv8WWPON/maFI1xX4Ia7KEjYD11st1TFNjbta2g7OgzQI
-         HQo1tOyGV7SjqTCiezgMa/Zhi8QKHp3a54JO+Eapd3O9UNmevVaMZM6thPvLxIXCTRoo
-         DSLhw3onVsEf/Kdsu1d1H1g6ugo7BX0umD/0V1T/EFoW4iOb8FDkLAre1fCkBCWs94J6
-         MoSg==
+        bh=2+VQ7M206y283A8e4gAA/CUE7nJaowcEgmRavJz8q+0=;
+        b=Dz95V4rutGC/VsO8HkWKkLPY/eppMjEk4YQHsMBNQoFC8d6JLB3JFb7M7gypzsuET5
+         3Jp6Gur/hV5/WB0FjNwTkjlThlT3bltOFA4RbQ0css9MuGMx/WdIDiaXV7RyWlR5N/AN
+         xDWdD9AyiVUDsH0ZvTBbXQbAoC8/36h7Slf8ND7pywNlGi8t20VV4uHrjEIRx9I6XT9r
+         VzV0hdaEfBqgbc/8PvK70UwdiEUnl84c9kJN23FvthZCYiyEA37X3qfsNdje9XYVduoT
+         0iyq+8lwKAp7PwYvhILQlDLaBlqOYwju0WXvWFirx6P++TKsE03N1km+J8v8W7YHCMgJ
+         ZFEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796221314; x=1796826114;
+        d=1e100.net; s=20260707; t=1796221360; x=1796826160;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yv3Yr0rQM0l8ZplRUdspU9Bm4d2hNfGKgDqqaScli9I=;
-        b=LOpvegfF761ZEprVzOKwDCjyA4GSIiLooTF6hFdb4r41Ux2/oJYnW8YlMI6z50tfaI
-         5mLtZQ556Piya8tHvVWX2WxbqAJtA0QIoht80tYNvoOuaG8UBR+rRox2MCT1L77tHSGI
-         M/8tNZ1ZNFj66KZt+HuhZU/fCD1ZPN6Xh2hFySGXDX1g6h/o8kLTV8xfJ8TdEd62/CNX
-         nEMvgX3Nxr6eKTOWz0elVw+f+steAKT7zF0Rg5WKudau9Txr8s8CN8/8Kn+urcTMYWsZ
-         4RD87fDG7gwzJLPFDxxe4ITHRENdLBpF2Y0W3bz9674NFIV811p0wu4AcmncjUQQ9+2e
-         oLTQ==
-X-Gm-Message-State: APuU4Z/JAdRNM19NM6L0/m0pt0Z7cy90UjvxL7L0GeUA0cGEZUh+K5je
-	9p1OAXyt3DkUgs/VKFbJycfvRhT7HC6ai7MR3aNHKADgdLPpTQRRkEQB
-X-Gm-Gg: AZFdTZc59FMjGiHUivZHBI4lD4rtmALssnhyTnybwLJaAgrkZsWwEK5/mTZQEMQz35d
-	Q7KVIljvjatn4OI+TQThZbOVoZZkNBrrCq9QOkGbs3RhC9Hv6oYtERfReeYxiS1xO0/cVAczRJd
-	KxxC1T+WDvmeJDyrqixrsxjUmSdy3x4S7UDRYDYd9sxv+th7rLQar2C1qOGDpObC3K5WsgfIeZj
-	jnbDFMMh3iNiLT7FQ6X/c+A093uwxOkZIGpnZzK30wCZVDyuNeUy2HfQrYQw1/OUxbK9HNfb72Z
-	kQv0wJQD8koIVamNAX0SJodu9FhCJ+9Vi2nGS64i6ituEkmNXlCsS7ZvYVSXwUxmJHHxEU8K+en
-	ajpeQbK3ZcsGZql2LZLmpCBkNKwZkYfpjDQ5CcC5Nz5WtocGfrezCzG9pRz3eQU/NU0umrJbxJA
-	XeX+gP6Co7BrtdXlGFLxMeCAplxrx2gRdZ3cLyeNzg4Sksnv4aj/mM8a0fyfb1V2kAknqb1x13a
-	EbzEUg4/4qDofQOufmZ/qi6WqNdiIvuuGszMftwUGvXK2ot0QLLY+tEcNS13aLeZxZN7TP5fLHy
-	6qWZ5fd5oK73rGIxG7W9wsJz5CeDynzHRrIzffRgr/mNZWsxDrrG1v8yHHzTgLsjghgdVQp3HkA
-	akbZONt9Y4TUzXp/EOCcIB0+gR/wPE9M47lcIQkrFDYhdXbX8EJySFPh7Vuy7qnJcpzol3fM0dw
-	E=
-X-Received: by 2002:a05:7300:f483:b0:384:e31e:3c58 with SMTP id 5a478bee46e88-385714160f6mr38842878eec.33.1796221313730;
-        Wed, 02 Dec 2026 06:21:53 -0800 (PST)
-Received: from LAPTOP-97G9G880.domain.name ([106.222.201.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm42506756eec.12.2026.12.02.06.21.50
+        bh=2+VQ7M206y283A8e4gAA/CUE7nJaowcEgmRavJz8q+0=;
+        b=zB5cEn7AoV90depCwHxephpUaxV77y9Q4mWirOvYhGSnCgEFIgpq0+khSZwhFdFwz3
+         /U9azZX3HwMdSStaX69J0OSMm2nJFwTc/WSoQd4Ez1dgUt7598WxagoJCtVTp+SWefvj
+         asn+sts3/cke3Md9VMlYTX8gDUyw8SY6pkpqpQVnde8eDeKW8ymwX/aJeML1SzBWQAFn
+         TGQzCHhZESiRJIw2+8tZjLAD3TlGKHZcKuuxdvOyOs9Qf1EHVGULZR3wj1la2vSLB6aG
+         NnkPJj45T2B5cnbXdt1+VVSxL3Hq20lxr3MPx31OQJQ8NaSHyY3WnJXaJHAPC5JZdeoM
+         7fZw==
+X-Forwarded-Encrypted: i=1; AL+hErFzIkLvFUiG94Vk+fw6U5IyhdA4e4l6YBAl7oXk0s3gE1AtXB7M6IKgUmQ8Fkv3Nn2m4m3NtVnZmZk=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8r7wkx4u0jk2ih3X6mkOPZ1RVJCKvJ6fgiz1ZywysUbaUd8Oex
+	0PPH5yZPOPp/v+GJLBE2Fd2AqB2gfFQdu01/EUDUNzP6zlUZXxdb7TE=
+X-Gm-Gg: AZFdTZc5vgr39Wak7UBE5eX8BcMuGG2qsiafFfUo1/z+wg7pDV5rUx3CBn6IvPm+G7Y
+	sRt+aDvfZxcl85CH5lxGk958wIuqANaT/vLD/SU4+9lTiersRYPJba9Z9XuJVpDnmjUlGe7nEVu
+	lKK62/pzCKwPPCFFwpV8mWxbDE+oWhJ87kEWCAvL7CNKkxHMDJCr8Mb0McfhsnCb71o1QGvJdhw
+	OMcCTDdSCnaYhO5JC5yCIzlG7Qp6r9+cw9D6k04BumtqVBZ7GHfCsWLP6xKZrYgVyn6DNY2pp6w
+	tRhwjfisIM4DXyonNT4yntC9MsbY+Gnmjh40iT5WN2QSVGgjW1ZRIJxUqknoM9UUCFWe2HJgpVa
+	WPMtiS1whCsA1zCXJyVvezM/c7q8HTxtVhQq/Yb3WCYVbzJqECDs2WFEGK/BlUDsYzOi7secOzI
+	+8BLcf90icl673eyC/QOpyQPF/tuaJzh92f2ffHD1cNvUCG+x3VG1SwZHUt9zXlclv6HXeaN+tt
+	v/thBF83lvWdRldGJR9TBRileqoPgE/Dc9WsyLuEjVusKV8oStjpt7mScIM37HfU57oFrnLUFdN
+	nj5YYUq6t4PZQSJFat9HG5Zn6Jpv2XzeuFzs
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr759544385e9.17.1796221359527;
+        Wed, 02 Dec 2026 06:22:39 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm76528647f8f.1.2026.12.02.06.22.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:21:53 -0800 (PST)
-From: Karthikeyan KS <karthiproffesional@gmail.com>
-To: Richard Weinberger <richard@nod.at>,
-	David Woodhouse <dwmw2@infradead.org>
-Cc: linux-mtd@lists.infradead.org,
+        Wed, 02 Dec 2026 06:22:38 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Richard Weinberger <richard@nod.at>
+Cc: Haris Iqbal <haris.iqbal@linux.dev>,
+	KaiGai Kohei <kaigai@ak.jp.nec.com>,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Karthikeyan KS <karthiproffesional@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH RESEND] jffs2: return -EIO when a decompressor reports failure
-Date: Wed,  2 Dec 2026 14:21:44 +0000
-Message-ID: <20261202142144.6358-1-karthiproffesional@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>,
+	syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+Subject: [PATCH v4] jffs2: free xattr refs before deleting inode cache in jffs2_do_clear_inode
+Date: Wed,  2 Dec 2026 14:22:29 +0000
+Message-ID: <20261202142230.2786265-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_062155_500484_0220B677 
-X-CRM114-Status: GOOD (  18.98  )
+X-CRM114-CacheID: sfid-20261202_062242_295606_0552AF51 
+X-CRM114-Status: GOOD (  15.04  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,106 +112,70 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-jffs2_decompress() passes the decompressor's return value straight up.
-The rtime and zlib decompressors report failure by returning a positive
-1. That breaks the kernel's error convention: a function that can fail
-returns 0 or a negative errno, and generic code (the page cache, the
-write path, IS_ERR()) relies on that, so a positive value is read as
-success. JFFS2's own callers only check for non-zero, which hides the
-violation: the value travels unchanged through jffs2_read_dnode(),
-jffs2_read_inode_range() and jffs2_do_readpage_nolock() to that generic
-code.
+From: Tristan Madani <tristan@talencesecurity.com>
 
-On a read, filemap_get_pages() returns 1 without filling its folio
-batch, filemap_read() carries on and dereferences the empty batch:
+jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
+entry still has xattr references.  This can happen during unmount:
+generic_shutdown_super() calls evict_inodes() before put_super(), but
+jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
+only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
+at unmount time, xrefs survive past eviction, and the subsequent
+jffs2_del_ino_cache() hits the BUG_ON.
 
-  jffs2: Decompressor "rtime" returned 1
-  jffs2: Error: jffs2_decompress returned 1
-  Unhandled fault: page domain fault (0x01b) at 0x00000000
-  PC is at filemap_read+0x1d8/0x5b4
-  Call trace:
-   filemap_read from vfs_read+0x23c/0x318
-   vfs_read from ksys_read+0x74/0xf0
-   ksys_read from ret_fast_syscall+0x0/0x54
-  Kernel panic - not syncing: Fatal exception
+Call jffs2_xattr_free_inode() just before jffs2_del_ino_cache() in
+jffs2_do_clear_inode(), where no spinlock is held and the semaphore
+in jffs2_xattr_free_inode() can safely sleep.  This cleans up the
+remaining xrefs for inodes whose nlink was still positive at unmount.
+The earlier jffs2_xattr_delete_inode() call at the top of
+jffs2_do_clear_inode() already handles the nlink == 0 case by writing
+delete markers to flash; jffs2_xattr_free_inode() handles the
+remaining entries without writing to flash, which is appropriate
+since the flash state is reconstructed by the next mount scan.
 
-On a partial write, jffs2_write_begin() has to read the old page in.
-When that fails it returns 1, generic_perform_write() carries on, and
-jffs2_write_end() is called for a folio that is not uptodate:
-
-  jffs2: Error: jffs2_decompress returned 1
-  kernel BUG at fs/jffs2/file.c:270!
-  PC is at jffs2_write_end+0x50/0x3b4
-  Call trace:
-   jffs2_write_end from generic_perform_write+0x144/0x280
-   generic_perform_write from generic_file_write_iter+0x64/0x10c
-   generic_file_write_iter from vfs_write+0x230/0x3e8
-   vfs_write from sys_pwrite64+0xa0/0xc8
-
-Garbage collection has the same problem. read_cache_folio() returns
-ERR_PTR(1), which IS_ERR() does not treat as an error, and the "folio"
-at address 0x1 gets mapped:
-
-  jffs2: Error: jffs2_decompress returned 1
-  Unhandled fault: page domain fault (0x01b) at 0x00000001
-  PC is at __kmap_local_page_prot+0x8/0x5c
-  LR is at jffs2_garbage_collect_dnode+0x1dc/0x518
-  Call trace:
-   __kmap_local_page_prot from jffs2_garbage_collect_dnode+0x1dc/0x518
-   jffs2_garbage_collect_dnode from jffs2_garbage_collect_pass+0xa54/0xec4
-   jffs2_garbage_collect_pass from jffs2_reserve_space+0x12c/0x344
-
-Restore the convention at the one place every decompressor result
-passes through: convert any positive return value into -EIO in
-jffs2_decompress(), the only caller of the decompressors, so that its
-callers get a negative errno. The warning still shows the value the
-decompressor returned. Negative return values (lzo returns -1) are not
-changed.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: fe051552f507 ("jffs2: Prevent rtime decompress memory corruption")
+Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
+Suggested-by: Haris Iqbal <haris.iqbal@linux.dev>
+Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version. 5)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Karthikeyan KS <karthiproffesional@gmail.com>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
+Changes in v4:
+- Move jffs2_xattr_free_inode() call from jffs2_del_ino_cache() (which
+  can be called under spinlock) to jffs2_do_clear_inode() (which holds
+  only the inode mutex), avoiding sleeping-in-atomic (Richard Weinberger).
+- Use Haris Iqbal's approach of placing the call just before
+  jffs2_del_ino_cache() inside the nodes-exhausted check (Haris Iqbal).
+- Dropped patches 1/3 and 3/3 from the original series; this v4 is a
+  standalone single patch replacing the entire series.
 
-Hi Richard,
+Changes in v3:
+- Replace BUG_ON with jffs2_xattr_free_inode() call (v2 downgrade to
+  WARN still triggered syzbot).
 
-Resending the patch I sent on 25 Oct, unchanged, as I have not seen a
-reply. It still applies to mainline and to mtd/next and mtd/fixes.
+Changes in v2:
+- Downgrade BUG_ON to WARN_ON_ONCE (dropped in v3).
 
-How this was found: we backported fe051552f507 ("jffs2: Prevent rtime
-decompress memory corruption") to our kernel without b29bf7119d6b
-("jffs2: Fix rtime decompressor"). On an AST2500 SoC, the off-by-one in
-the rtime bounds check then rejected a valid node. We reproduced the
-resulting failure paths on qemu, using crafted flash images that make an
-rtime or zlib node fail to decompress.
+ fs/jffs2/readinode.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Tested on: qemu ast2500-evb (aspeed_g5_defconfig, v7.3-rc7, 32-bit ARM)
-with images holding an rtime or zlib node that fails to decompress. With
-the patch, read() fails with EIO, a mmap fault raises SIGBUS, pwrite()
-fails with EIO, GC logs "read_cache_folio() returned error: -5", and
-nothing oopses. Valid rtime, zlib, lzo and uncompressed files read and
-write the same as before. We did not test GC with zlib or lzo nodes, or
-on real hardware.
-
- fs/jffs2/compr.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/fs/jffs2/compr.c b/fs/jffs2/compr.c
-index 764f19dec3f0..da317ed3ccdb 100644
---- a/fs/jffs2/compr.c
-+++ b/fs/jffs2/compr.c
-@@ -288,6 +288,8 @@ int jffs2_decompress(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
- 				}
- 				this->usecount--;
- 				spin_unlock(&jffs2_compressor_list_lock);
-+				if (ret > 0)
-+					ret = -EIO;
- 				return ret;
- 			}
- 		}
---
-2.43.0
+diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+index 1caabff9dc910..9ff780e5f65f1 100644
+--- a/fs/jffs2/readinode.c
++++ b/fs/jffs2/readinode.c
+@@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
+ 
+ 	if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
+ 		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
+-		if (f->inocache->nodes == (void *)f->inocache)
++		if (f->inocache->nodes == (void *)f->inocache) {
++			jffs2_xattr_free_inode(c, f->inocache);
+ 			jffs2_del_ino_cache(c, f->inocache);
++		}
+ 	}
+ 
+ 	mutex_unlock(&f->sem);
+-- 
+2.47.3
 
 
 ______________________________________________________
