@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA16E606A32C
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 02:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457CF606A334
+	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 03:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vJcLUWgU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZvnYpGp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RjG3p/6g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQHR8z9V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,85 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5IigxcfcPLp7uNMpOIC16Nim0Zn0DnbQP5cK8DpiXrs=; b=vJcLUWgUdJLHXtKEiC7AgEn/+1
-	9aGd0Uzjd2Lhb6PpExI/Tovs3Bg1Hc6IRc9csbr2NHsf4VIpsjj4E9wF0mf4Bflbqevam3Sd26xlM
-	qbe/FKHYGln2/rd7fzA6YQHz5Os+iOIav/yHfDILEvuFhrDt+R1gVdKYS3F6uVHy8DapYuFnPJIzn
-	pc4Bd+k0utccgaRXZ+Ov6MAdJ2gPjDW3kRk2rerkOV0jyHSaS7RFO9GwvZxPKRhsnRnvvKQLsqGJC
-	LwzketIxXLl8XxRW2rUbiUZSrfmXy5yr4vWkgBalg6uEvlg1F17Kf1702KCc9GQPnPIdQ8o9vBwIj
-	Sx/m2/cA==;
+	bh=bNdxa8CpzYL5lm/0b7uJ2SAb0+wMId8DqiW7D/48ZEU=; b=RjG3p/6gzGg3z5/LAO3M/FyCC5
+	km0AgPvWM2NGalqDadVMztuSmyjpScK7C4jzXGrNblf5ZI0TlVAk07WPI9ecxwcbSWriJrgTcGjHs
+	eIHsn9o60Asp/U//z5wjLEK2mpzV2+zve60uh8NbyXbZj5UIDFng7jgUWAOL9TdLbyEMjP0ZahrOP
+	2CsSuqpegJ6C8uXQuUnV6YEb7cZL6YlkQUs9W5GMaE6P5TGEu1ZY7T3JT2SG6t8HK16Ifu5jPYVJV
+	5a441EUYZtYAwXKjkBt7QT/yFVunmuc9ZzdnEMe7q+fyjwVh19gNaboy0A4s3LALgCorB/bjJohe+
+	Bo1cm8fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwgI-0000000DFQH-2B2g;
-	Thu, 03 Dec 2026 02:36:22 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xYx6R-0000000DIpc-27dA;
+	Thu, 03 Dec 2026 03:03:23 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwg8-0000000DFOr-38hZ
+	id 1xYx6N-0000000DIpE-1p2E
 	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 02:36:19 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f0414c1062so83227125ad.2
-        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 18:36:12 -0800 (PST)
+	Thu, 03 Dec 2026 03:03:21 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-386cf1041cdso15383904eec.0
+        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 19:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796265372; x=1796870172; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796266998; x=1796871798; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m+2mUIz/ByRdOD5vmZ7fsNhzDNrdAl6j8HyOivjZUQ4=;
-        b=oZvnYpGpgzhzVwTp7d8iws1qUZyHuErFq9vzVR8BD9SaTRuzP8qFbj2p9nwoOCZaOE
-         UZm0BLO6fWNpnPqW1AgFaWTlKSh3L+D5NaQPnQvykI2Go5g6ATO6SmfOFm9ZQVm0jLss
-         cudk2dKbPewILv6fy47QmzRpbrwYAu3lrBc8AxxHmcfRctyr+DRiGPhypQ+wDLt5xpsr
-         4AlUSBpQ0ZEge9h6l245G7I6oy0nhSk11DTy+LCpaB/XI0meQRCH2ORbNyOCzfSYUZuW
-         qYGLeUAemuDod7DgYsHjcEzlDJEHzGdHwbHPCUmd9/zZ4Po7Qnr7kkn0wN+I8IYuaBzz
-         y4cg==
+        bh=6TxQdK7Ta5KyRSx70nxLS5ibKLLW8DZi3aa7qErFizE=;
+        b=PQHR8z9Vf1gl+uxIEPGaSMDmoDK/FdBEEdhRmA0G4PblN+Bjlt/dN7N9didsJ34i2M
+         6tptKa0E9SDtOAwTJ5GI4QAdhxhCfsj+a+qDSclqelZtyM3oAMl/fbkMYM1IrjotFJQl
+         xum8id3bFn2T8MKddkNJRPP1Ng1KGHXkmERhQBQn//re4DyLrWdkRcG2X8hLP7PlWSQQ
+         eC0qfU2Z2OL0j8OXYkZ9RJAGKgwU1jHAD8A0SLVf6sOVvn8Ekju36gXkbuy2HkEyO1++
+         sWeXFB/foU06jA1eS0W4lj3cfMXTX1R9jYUr+adoualMLUzuQJH96Lp1bABR3yUbyWPh
+         4PUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265372; x=1796870172;
+        d=1e100.net; s=20260707; t=1796266998; x=1796871798;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m+2mUIz/ByRdOD5vmZ7fsNhzDNrdAl6j8HyOivjZUQ4=;
-        b=z4Fi5vjtAlbwNiapI8GTt+uhFSlgImlVByB00hoaht37tjfGjQF0QJ9CFSj4iOxwUs
-         JNBxH/aWc5w9Pvd3CRZIpUPorLSDwnZQfJIbqpNs/j7IS/h7s3dcUYhQx5Ee1LXJ9A+R
-         yfIAfZezHjE35Wcnp1ZkTWcNCtm9SeWS8e+4nTMH5b0J79dOUuAr66L7uofon/zIpOfa
-         7uKDCpxVMnun5YeKUxVovmaD8gBJJll9xdnmX3K9NeZQgI1cZ9fZUt+jzGdCJVNzrff2
-         JZojX07puk5qNARbOymWU+h0TeOEhbRUhezKdhi0vandDtHCqZespd5ueUgwi1umWuqA
-         V9Ag==
-X-Forwarded-Encrypted: i=1; AL+hErG37VyIoGGINLl6H0yWYuKHyzGhqVvn5AvZZzgRwoIx2xIxBAbHPpk/E6O97iZACIUajeWihSWTI/g=@lists.infradead.org
-X-Gm-Message-State: APuU4Z+k+OkCxnetJV9pk3YsJfA5zcrhk93BQIpeAQHGIYFv8W5UahPM
-	hyDlbrYMm07+RcvdLCqX8QnbwfbJZNsoa0j7DSQKHGwXa+IFikalLjQA
-X-Gm-Gg: AZFdTZfdq+ne4xxHLl9eYt0q00GU/MLzG3WogcWaRSrUIKVypp9W378klGkDgLXi+ZY
-	CBKAtrXavvizCg3evPhEopa0wgBRs77C6EZMSsLt+0am+hOv6KKUMb8aYslQlslk6LumNrlxgES
-	EBuJA9vgUVcfm+k1sMO4cakueVP1pnb76y0vK4LRGCFKkHQPhynAIPCNsEYW0S7TGcVTQuHKTG4
-	78jMlb/JNUFgHm6EY4CruJgWFJQr6GVW2DqqwZFe9RaKscqPg0ScY956B6fPKUgj9X1BK1lcNzj
-	NfwuxaSJD/V5d4cAOUuyG54hzXoIwJKjDeP9d/4eBV/Yu3P5GSyDWfKI54UmUtVzdzM+Z2U2KJO
-	5/FWSRynlUWFXMEFeEZG3YHK5mRtOIcfBZaQBv4duk6i8XT/MBjqhYmcFQ/fY7s1JRADcAjC0IY
-	Ct5lg03YqOReSWn8uu0pFgvSJStLlGnks2WeSYR4cOApCsO+wx/aViQVfOEceiSmOc4/J0pBujS
-	8J7U3nFqRfbFI4/Yr7b5Jqk8RvdnLpdH9OrHPOfUuahOT9bkzvWgfEVzsC7yM0RLfubvFGdI3Ua
-	ZGgzs6OPEqqLxcr2PMEh1nPlQbt+gNp8N8nth/rM5oZ5V8lUKGWgHcnHcmQ5+GszWPl6fQ==
-X-Received: by 2002:a17:902:f546:b0:2f0:3123:8990 with SMTP id d9443c01a7336-2f03f17dfe3mr405058785ad.50.1796265371587;
-        Wed, 02 Dec 2026 18:36:11 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f162738c93sm40213975ad.43.2026.12.02.18.36.08
+        bh=6TxQdK7Ta5KyRSx70nxLS5ibKLLW8DZi3aa7qErFizE=;
+        b=rhmr4AIfpq+KMoxI5gK8Se0BH4Gh87XZOQ8mwovathVFRYrVJLTaen3jZQCzmGd5Oi
+         yyrNy3CHJNIz8VHRS2ViAlQY/0JjQOyNPNj17He1kUTvIvaGK4eIW+TWbanq9PHy0PzM
+         8uUr04wzKLVQbNmjxG37pdMEOvNpy3lwgK1DB6CbDFAtNM/2DE77U3jniE/1q1IaRP5c
+         pdINljyg4Kq7/5Bt77Xp7DZQdcyybk7IEAaRuZgb89BKxqHNSOlu4kYdQjsy/pz3vGSu
+         uYHiHqR/KzzojC6bJWiqgRGQykMwZ5nFbr0qgE3hqmNjTOo0DJsGBHu0LJA3bus6sj/c
+         1cSA==
+X-Gm-Message-State: APuU4Z93pm08jLMNJSYvzFXeOIDkBGIAtneUtU2Ei+udCSgJ9yucFnAh
+	wgxKsWLCeY/By8od8CQ3rB9T3b8IxLId7TAHq9/7RBpP0ST5C/UkCURp
+X-Gm-Gg: AZFdTZfglfKH+wNQi++nt3imr4O8x77QKeLRNMSjuPWObOjWVVCNA2EYdMKqiS7Lsfk
+	LWn03BEf2Ijhp1zWZ73Q2Ffax/Bs7aq7Xt99t+qY85AKqnYa/lBKsKCOJ7O74oOXlv0mU+qNt3k
+	e47XOWFxDCpuOXi6mVyklXKL+Ij5LD4URDo0HFvKhYzWyRXILUah3gfYNtUXG9520PXSXqap8VI
+	us/oEJ6dp/JiPDuYMEVS4P6tYnksgvjEf2I9wHsCy0BzPk1PM9bDRE0Ue32XATTtjPaw1W/aEPP
+	Xq/bz7TMzy/cFihEE7PCfTpZ5iXuVN56JmQo7idXu6AzpI7x85oW9Vo839aatsUgdqSYuI1D4gx
+	L/K+pGImyfv9SbjpQwXdnr6ov6Mgk7r0RWmUcKRfh9B0LE3JYMsIPBIN9bWKCsoq8HiM5DG5htv
+	l2AxhWJ3JInJo+gtnB6wJ8p4i2x1ueIsbUQgvkPu9zhylFEYZW2y37PaLb5ZxnyahAIYLh7G5p9
+	//WDVsEdnPgHjsLnRdUx0WP7JYul9zVCKCiz32xRMSstCVB3p++UlgOXUrEprCNNlxSMeQsx8fE
+	zHrgJd6w9LelUVTHnlrWHPAb+UOOGtYI42GTR7z9n9wfeqCxX8Y6RaIPf7cmKgZbONnll7rp0gQ
+	GCPeBLOhn22eXlA3LQstStqTGqUY4wyxnjDpcRBKv0JSUEq+Q4ecoiF22k3JVsQVM8whLWO8PzW
+	w=
+X-Received: by 2002:a05:7301:5f14:b0:387:428e:611e with SMTP id 5a478bee46e88-387428e6718mr1119850eec.23.1796266998149;
+        Wed, 02 Dec 2026 19:03:18 -0800 (PST)
+Received: from LAPTOP-97G9G880.domain.name ([106.222.201.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm46555084eec.12.2026.12.02.19.03.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:36:10 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>
-Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
+        Wed, 02 Dec 2026 19:03:17 -0800 (PST)
+From: Karthikeyan KS <karthiproffesional@gmail.com>
+To: Richard Weinberger <richard@nod.at>,
+	David Woodhouse <dwmw2@infradead.org>
+Cc: linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	stable@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v2] mtd: spi-nor: sfdp: check the length of the Sector Map Parameter Table
-Date: Thu,  3 Dec 2026 10:35:29 +0800
-Message-ID: <20261203023529.3266848-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Haris Iqbal <haris.iqbal@linux.dev>,
+	Karthikeyan KS <karthiproffesional@gmail.com>
+Subject: [PATCH v2 0/2] jffs2: return -EIO from failing decompressors
+Date: Thu,  3 Dec 2026 03:03:08 +0000
+Message-ID: <20261203030310.261227-1-karthiproffesional@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_183618_146281_F093CDE4 
-X-CRM114-Status: GOOD (  19.46  )
+X-CRM114-CacheID: sfid-20261202_190319_522018_20D1FF08 
+X-CRM114-Status: GOOD (  14.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,108 +102,76 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The spi_nor_parse_smpt() sizes its buffer from the table length the
-flash reports in the SFDP parameter header, and
-spi_nor_get_map_in_use() then walks the table with indices that come
-from the table itself. None of those steps is bounded by the length.
+Hi Richard,
 
-A configuration detection command descriptor is two DWORDs, the
-command and its address. If the last DWORD of the table is a command
-descriptor, the address is read from one DWORD past the end of the
-buffer.
+JFFS2's decompressors report failure in three different ways, and none
+of them is the negative errno that generic code expects. rtime and zlib
+(inflateInit failure) return 1: that crashes the kernel on read, write
+and garbage collection, or makes read() return 1 forever. lzo returns
+-1, which userspace sees as EPERM. zlib returns 0 when a stream breaks
+or ends early, so the read succeeds with stale data from the page.
 
-Each configuration map header is followed by SMPT_MAP_REGION_COUNT()
-region DWORDs, and nothing checks that they are inside the table. For
-the matching map, spi_nor_init_non_uniform_erase_map() then reads up to
-256 DWORDs after the header and builds the erase map from whatever it
-finds there. For a map that does not match, the index skips over the
-regions, and since it is a u8, a region count of 255 adds 256 and
-leaves it unchanged, so the loop never ends.
+Patch 1 is v2 of "jffs2: return -EIO when a decompressor reports
+failure" (v1 [1], resend [2]). v1 converted a positive return value in
+jffs2_decompress(). This version returns -EIO from the decompressors
+themselves. It also fixes the lzo -1 (EPERM) pointed out in the Sashiko
+review.
 
-Reject a table that is too short for what it describes, checking every
-map rather than only the matching one. The other optional table
-parsers already check their length. The table is optional, so this
-isn't fatal. The spi_nor_parse_sfdp() warns and carries on.
+Patch 2 is new. It fixes the zlib cases that the same review pointed out
+as a separate, pre-existing issue, and one more that came up while
+working on it: a stream that is valid but ends early. The two patches
+change different lines and can be applied in either order.
 
-Fixes: b038e8e3be72 ("mtd: spi-nor: parse SFDP Sector Map Parameter Table")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-246907@kernel.org
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-Changes in v2:
-- Check every map descriptor, not only the matching one. A map that
-  does not match can also run past the table, and its region count can
-  wrap the u8 index so the loop never ends (Sashiko AI review).
-- Link to v1: https://lore.kernel.org/r/20261203014046.3154332-1-ericyunlinchiang@gmail.com
+How this was found: we backported fe051552f507 ("jffs2: Prevent rtime
+decompress memory corruption") to our kernel without b29bf7119d6b
+("jffs2: Fix rtime decompressor"). On an AST2500 SoC, the off-by-one in
+the rtime bounds check then rejected a valid node. We reproduced the
+resulting failure paths on qemu, using crafted flash images that make a
+node fail to decompress.
 
-Notes (not for the changelog):
+Tested on qemu ast2500-evb (ARM, TCG) with mainline 693c2e04e3f1 and
+both patches. The kernel is an aspeed_g5 configuration with
+CONFIG_JFFS2_ZLIB, CONFIG_JFFS2_LZO, CONFIG_JFFS2_RTIME and
+CONFIG_JFFS2_RUBIN enabled:
 
-- Testing: I have no flash with a Sector Map table (the part on my
-  board, an mx66l1g45g, has none), so this is not runtime tested on
-  hardware. spi_nor_get_map_in_use() was extracted unmodified, before
-  and after this change, into a userspace harness built with
-  AddressSanitizer, followed by the reads that
-  spi_nor_init_non_uniform_erase_map() makes:
-  - a table whose last DWORD is a command descriptor, and a matching
-    map whose region count runs past the end: heap-buffer-overflow
-    (READ of size 4) before, -EINVAL after;
-  - a non-matching map with a region count of 255: the loop never
-    ends before, -EINVAL after;
-  - a non-matching map whose regions run past the end: -EINVAL before
-    and after;
-  - three well-formed tables (a detection command and two maps,
-    selecting the first or the second map, and a map that exactly
-    fills the table): the same map and region values before and after.
-  Built for ARM (aspeed_g5_defconfig) with W=1, no warnings.
-- Tool use: found, and this change and its test drafted, with the help
-  of an AI coding assistant (Claude).
+ - rtime, zlib (inflateInit failure) and lzo nodes that fail: read() and
+   pwrite() fail with EIO, a mmap fault raises SIGBUS, nothing oopses.
+   The four failures listed under patch 1 (read panic, read() returning 1
+   forever, BUG in jffs2_write_end(), GC fault) no longer happen.
+ - A zlib node whose stream breaks partway, and one whose stream is
+   valid but ends after 2240 of 2560 bytes: read() and pwrite() fail
+   with EIO. Without patch 2 the broken stream was read successfully and
+   returned incomplete data.
+ - Valid rtime, zlib, lzo and uncompressed files read and write as
+   before. Nine valid zlib files (270 kB, 58 zlib nodes written by
+   mkfs.jffs2) read back with the expected checksums.
 
- drivers/mtd/spi-nor/sfdp.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Not tested: garbage collection with zlib or lzo nodes, and real hardware.
 
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index a9668c83ac5e..f2ac82420384 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -774,6 +774,12 @@ static const u32 *spi_nor_get_map_in_use(struct spi_nor *nor, const u32 *smpt,
- 		if (smpt[i] & SMPT_DESC_TYPE_MAP)
- 			break;
- 
-+		/* A command descriptor is two DWORDs. */
-+		if (i + 1 >= smpt_len) {
-+			ret = ERR_PTR(-EINVAL);
-+			goto out;
-+		}
-+
- 		read_data_mask = SMPT_CMD_READ_DATA(smpt[i]);
- 		nor->addr_nbytes = spi_nor_smpt_addr_nbytes(nor, smpt[i]);
- 		nor->read_dummy = spi_nor_smpt_read_dummy(nor, smpt[i]);
-@@ -804,6 +810,14 @@ static const u32 *spi_nor_get_map_in_use(struct spi_nor *nor, const u32 *smpt,
- 	 */
- 	ret = ERR_PTR(-EINVAL);
- 	while (i < smpt_len) {
-+		/*
-+		 * The map header is followed by one DWORD per region. Checking
-+		 * every map, not only the matching one, also keeps the u8 index
-+		 * below from wrapping.
-+		 */
-+		if (i + SMPT_MAP_REGION_COUNT(smpt[i]) >= smpt_len)
-+			break;
-+
- 		if (SMPT_MAP_ID(smpt[i]) == map_id) {
- 			ret = smpt + i;
- 			break;
+[1] https://lore.kernel.org/20261025173152.147123-1-karthiproffesional@gmail.com
+[2] https://lore.kernel.org/20261202142144.6358-1-karthiproffesional@gmail.com
+
+Karthikeyan KS (2):
+  jffs2: return -EIO when a decompressor reports failure
+  jffs2: return -EIO when a zlib node does not decode completely
+
+ fs/jffs2/compr_lzo.c   |  2 +-
+ fs/jffs2/compr_rtime.c |  2 +-
+ fs/jffs2/compr_zlib.c  | 12 ++++++++----
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 -- 
-2.53.0
+2.43.0
 
 
 ______________________________________________________
