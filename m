@@ -2,98 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E84B606A336
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 03:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA00606A322
+	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 03:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MFEjEzrg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wk8+kJwb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dbxvzDGj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0JxODAa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3ai82cIHQAR5SC/U4xeIm4hGDtn/s4Tvq8DcEHjKHHg=; b=MFEjEzrg7N0hvVQYu7h/Cb7F3g
-	UXdk35gBj3bmW52UDw5OcKEda9xI14I5kCeTZIwkrwqgrnfqEUtP0HduTNzVMJlzQVu2I++JB2FMt
-	fTRUzAl1XQAn7zMZmfsW8NPIFPekbGW9PqTxH9r5kCAyUMgnRhGDJpWphsDZ+6sEL9y8FbxNWr+5U
-	oO9PYSzQ/pp7l1dXDB8oMZYuV9eT10jyhZQ0depAfGzYXHtEOuMwSgpeopkVl76B2+/1qMvq6LDkZ
-	75HodP9w3mFnJKkGK0ghA4UswJY+ajEdCmHjFxtzpO+G9Ggd3hXUjI//iG0HgWSF6tkT4b5TnQuva
-	gL1Uj7Kw==;
+	bh=17+C+1931S+clLM9mIxBO5fsplpH7Rl2wSWi5d5XVM0=; b=dbxvzDGj8UPLufXW515NuTP4rh
+	eGy2eUBSyZeM2XOcu1d6zKWz9YIU1K3Mwcd1bK8+umD1RMk2U8MSgicyh4kpXaezCJdww6LJPkcYh
+	RDC/7bHr02Joq3EWwbpqnidBjNv9oAKtRjRp8rddAG3q1xGgTyuV7ZDhcH2c/G1kxxhqoRFlDvDND
+	GiXV4t0OybudFH0el6ZFuBWaoA3d6TdHOoI96obSktv7RkkXwnlgMJImwcHV1r375D0bzE9fipcW/
+	rRv0jPbipdGg8l+uRumHZ4tqDCvnH/g6ZTe6zFfe3qnYsbbleMdg4Hs71MUh2sbXhWwk+NLd7QPvo
+	rnX6Yy8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYx6c-0000000DItM-06UW;
-	Thu, 03 Dec 2026 03:03:34 +0000
-Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
+	id 1xYxKL-0000000DLUX-0Ghl;
+	Thu, 03 Dec 2026 03:17:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYx6Z-0000000DIrU-1xl9
+	id 1xYxKJ-0000000DLU9-3pDp
 	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 03:03:32 +0000
-Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso4250177c88.0
-        for <linux-mtd@lists.infradead.org>; Wed, 02 Dec 2026 19:03:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796267010; x=1796871810; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ja74287Cqdko3N7gipo0TvCyklCsJxvOxWyK3rFrAJw=;
-        b=wk8+kJwbxYz9DyV8uaYKaNVnfzU23nnBcjVEUJ1+yf0M1xu7OVBAtBG4/Fvc3m0hp2
-         YuLi+YnxG/1llfJmBNJ7bKqYRULgdHYkxjVL5mg83pKSYrKlXpci92areMNiN9CCN3Wz
-         UVrHcNyCvJMv/VS4v/0/cPcXSJvn41OCDWMJjJgO00+6soudguechJ+5ZoNwPKetEe6G
-         bYzAxG3gvCL3rk5/XLXc67RDESFcUO1ftheN5pHrSAQ4lMxCkv9F4D/Ex3QcX9mmxmx3
-         38Aibylt+WjcfRHShzgm5kuWlXR0otakRdSxP/J884+Vouv2a23vogkGLM/6vNiWHLNS
-         nDLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796267010; x=1796871810;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ja74287Cqdko3N7gipo0TvCyklCsJxvOxWyK3rFrAJw=;
-        b=LHQxnQzEbT/aj4y8VCJHurS7GOXpd6PMj47lCVB2AwTGILEeXCLankEQFRxD3SMex6
-         xOR4RGTv8BYa9Vmfh4MDdoZ20qhcPgoFABNmFQCPuDH1B95LD0lbtTOM3q1wL7+BElRO
-         pkzgz1zI7P4OMZiDgYnFCsA5tLljItJtAYU8gAyG4cUoLWVVsNp0OqKbM61b3QOweuEe
-         bXQpvLCB0T2AAk3sHsJUxb2adouGLEp5RzUG41HE4IFroxf4CIpFxpc4guFw6nxaVW0v
-         Cbj/00QMBNaik/40qnI+g/pZSu9bKLdCXXTcbzaGO1Rk8UlbQD4ncOPB/NbnjSw2I/DF
-         h9WA==
-X-Gm-Message-State: APuU4Z/ruH9omaQFNWLWxolu0g/on7J7zfYdMUa7M+koztPm3pG+yl1m
-	NGhvLSSGpI0+TjJYHIwy/cspDpNbljTDtcXYaXuOXH7fqX3C5lzPq6HPGXhPedO4
-X-Gm-Gg: AZFdTZeBS1hzHhvl5xWmtqq5BeiLAsyBHrD9l/e2C9ZZRKD/ZRo6f/1bueKpVgs1NOJ
-	kqMeBZUvadv+EOJR/x06PL3BZGsgUV64N7hpFb+uIc1XnISit+PMRJtXt9O3+2tL0YxkK8SCpq7
-	9rZq9Vy+Z2xkBXqC8GSkNzjEg6q6liXyFu+CQEZxF9itHxNQelUqpnbtwoMj742RqJ/cCVxkzf9
-	fbzm//SdVdLvBO/8N5ztwhXTqngPL5XPPS0XHUnxoK9DtxFOpbXBEOeP70NSIobdFp6/MdZUInJ
-	jyCSUu9ltyIyaUnUWM0b0az1WPbE9//u5kovNdeY6U8XQiFhs+RlR0NjH74XIYp6YRMl6pvDIm7
-	niDtYZKRoelMY8rQNW7KlgyCUdtyOjy28RCIWtPEkdiM/RoiQZ7f3ZohrcWypsngAApnZh//zSl
-	IZmkcrrSr9Nw52q5N1TYt1sot0eodFXGtB5euVgS1gALdPECuga/A0FITiqEqN7qaCItmtbbQ1Q
-	V6JuyrERsyHLES4RiZoLeFP9cP4rtTTgg0uhKCzuF9D7Evt0hQoI0zgM1o/a10YaS3G6IBLc7Gq
-	OGkP+/kQFB1uzwzKxZ7EMJzZ31pCh+8k6A4uTubvtEy39AmB7WDRH/HsSd5qT1EARhwqzgh3WPd
-	yLHggWjMual094G4qPRHMOmWeFLPZ2Co5Xs4zVBmT5Zcg+3n4VYGa/8qn4xK4BABP7U8jOsj1rn
-	W6
-X-Received: by 2002:a05:7301:4b10:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-386ab5ad528mr32160084eec.19.1796267010272;
-        Wed, 02 Dec 2026 19:03:30 -0800 (PST)
-Received: from LAPTOP-97G9G880.domain.name ([106.222.201.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm46555084eec.12.2026.12.02.19.03.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 19:03:29 -0800 (PST)
-From: Karthikeyan KS <karthiproffesional@gmail.com>
-To: Richard Weinberger <richard@nod.at>,
-	David Woodhouse <dwmw2@infradead.org>
-Cc: linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Haris Iqbal <haris.iqbal@linux.dev>,
-	Karthikeyan KS <karthiproffesional@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] jffs2: return -EIO when a zlib node does not decode completely
-Date: Thu,  3 Dec 2026 03:03:10 +0000
-Message-ID: <20261203030310.261227-3-karthiproffesional@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203030310.261227-1-karthiproffesional@gmail.com>
-References: <20261203030310.261227-1-karthiproffesional@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_190331_516752_67337B4F 
-X-CRM114-Status: GOOD (  17.89  )
-X-Spam-Score: -2.1 (--)
+	Thu, 03 Dec 2026 03:17:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F2F1E61FAA;
+	Thu,  3 Dec 2026 03:17:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71E121F000C1;
+	Thu,  3 Dec 2026 03:17:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267862;
+	bh=yHgqQh14XnqMfys+1Nrhc4CK1e/7/cabB5GAyVUgvdQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n0JxODAaYsBiiwx+PeD9K5cPBVmrTGypgJwdwmdjC6L/D2T+OseUnMQJtyFxkgGfn
+	 2ljWzB9QbF4mzfd2ELZ8mN/XtUMuout/Zs9e8aOzGwEEqKyA9B7fGJLEVlODhngekV
+	 htXjwCII/aJ/DtK39i3k6TuCQkkLXNRxFkDhQmL2YdQxamZRV0Ch4oKCLWdKyqYBW8
+	 je6GqQwQyJsr5al1z1YqH3iU75KvWv2xfXUWVdFWMmxz41pI5PdSwBN2IL80pkHyqJ
+	 cAxs3mMBhD9N2Ye6dLsuS/YWgt+28lwxqZm4dAHafRyEYzfMHpjo64d+9K22m4uSpG
+	 vGnygU1Aiqx6Q==
+Message-ID: <sashiko-outbox-247074@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 02/13] mtd: mtdswap: Initialise mtdswap_ops with
+ a page size variable
+To: "Eric Curtin" <ericcurtin17@gmail.com>
+Cc: "Eric Curtin" <eric.curtin@docker.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, linux-mtd@lists.infradead.org
+In-Reply-To: <20261202031647.1690622-3-ericcurtin17@gmail.com>
+References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+ <20261202031647.1690622-3-ericcurtin17@gmail.com>
+Date: Thu, 03 Dec 2026 03:17:42 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,83 +64,47 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-jffs2_zlib_decompress() returns 0 when decoding did not finish: when the
-stream breaks, or when it ends properly but produces fewer than destlen
-bytes. The caller then returns the unwritten part of the buffer as file
-data. For a read of a whole node, that is old page contents.
-
-Return -EIO in both cases, as lzo already does for a short result. A
-valid node always decodes to exactly destlen bytes: jffs2_zlib_compress()
-and mtd-utils' mkfs.jffs2 both store total_in as its data size.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karthikeyan KS <karthiproffesional@gmail.com>
----
-New in v2. Independent of patch 1: it changes different lines of
-compr_zlib.c and does not need patch 1.
-
-Examples, both with a valid data CRC:
-- A stream that breaks after 2240 of its 2560 bytes. Without this patch
-  read() returns all 2560 bytes without an error and the log only says
-  "jffs2: inflate returned -3". In a test that read another file and
-  evicted its page from the page cache just before the read, the last
-  320 bytes were that file's bytes. With init_on_alloc=1 they are zeros,
-  but the read still succeeds.
-- A valid stream that ends properly after 2240 of 2560 bytes. It is also
-  caught, by the total_out check.
-
-Tested on qemu ast2500-evb with crafted flash images (details in the
-cover letter): with this patch both cases make read() and pwrite() fail
-with EIO and no data is returned. Nine valid zlib files (58 zlib nodes
-written by mkfs.jffs2) read back with the expected checksums.
-
-Behaviour change: a node that does not decode completely used to be read
-without an error and now fails with -EIO. Nodes written by
-jffs2_zlib_compress() or mkfs.jffs2 are not affected.
-
- fs/jffs2/compr_zlib.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/fs/jffs2/compr_zlib.c b/fs/jffs2/compr_zlib.c
-index 856728ed3..282811da1 100644
---- a/fs/jffs2/compr_zlib.c
-+++ b/fs/jffs2/compr_zlib.c
-@@ -179,12 +179,16 @@ static int jffs2_zlib_decompress(unsigned char *data_in,
- 
- 	while((ret = zlib_inflate(&inf_strm, Z_FINISH)) == Z_OK)
- 		;
--	if (ret != Z_STREAM_END) {
--		pr_notice("inflate returned %d\n", ret);
-+	if (ret != Z_STREAM_END || inf_strm.total_out != destlen) {
-+		pr_notice("inflate returned %d, %lu of %u bytes\n",
-+			  ret, inf_strm.total_out, destlen);
-+		ret = -EIO;
-+	} else {
-+		ret = 0;
- 	}
- 	zlib_inflateEnd(&inf_strm);
- 	mutex_unlock(&inflate_mutex);
--	return 0;
-+	return ret;
- }
- 
- static struct jffs2_compressor jffs2_zlib_comp = {
--- 
-2.43.0
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIG10ZDogbXRkc3dhcDogYnVp
+bGQgZmFpbHVyZSBkdWUgdG8gdW5kZWZpbmVkCiAgREVGSU5FX0dMT0JBTF9QQUdFX1NJWkVfVkFS
+KCkKLS0KCmNvbW1pdCBiMTc4NTk2YzhmZjc2MDBiZjNhZDczMjdmYzk4ZWYxZjE2MzUzNDY4CkF1
+dGhvcjogRXJpYyBDdXJ0aW4gPGVyaWMuY3VydGluQGRvY2tlci5jb20+CgptdGQ6IG10ZHN3YXA6
+IEluaXRpYWxpc2UgbXRkc3dhcF9vcHMgd2l0aCBhIHBhZ2Ugc2l6ZSB2YXJpYWJsZQoKVGhpcyBj
+b21taXQgd3JhcHMgdGhlIG10ZHN3YXBfb3BzIGRlZmluaXRpb24gaW4gREVGSU5FX0dMT0JBTF9Q
+QUdFX1NJWkVfVkFSKCkKc28gdGhhdCBpdHMgLmJsa3NpemUgZmllbGQgY2FuIGJlIGluaXRpYWxp
+emVkIHdoZW4gUEFHRV9TSVpFIGlzIG5vdCBhCmNvbXBpbGUtdGltZSBjb25zdGFudC4KCj4gZGlm
+ZiAtLWdpdCBhL2RyaXZlcnMvbXRkL210ZHN3YXAuYyBiL2RyaXZlcnMvbXRkL210ZHN3YXAuYwo+
+IGluZGV4IDkyZTM4ZWNlODkzMTcuLjhkMzIyMGE5Yzk1OTggMTAwNjQ0Cj4gLS0tIGEvZHJpdmVy
+cy9tdGQvbXRkc3dhcC5jCj4gKysrIGIvZHJpdmVycy9tdGQvbXRkc3dhcC5jCj4gQEAgLTE0NzIs
+NyArMTQ3Miw3IEBAIHN0YXRpYyB2b2lkIG10ZHN3YXBfcmVtb3ZlX2RldihzdHJ1Y3QgbXRkX2Js
+a3RyYW5zX2RldiAqZGV2KQo+ICAJa2ZyZWUoZCk7Cj4gIH0KPiAgCj4gLXN0YXRpYyBzdHJ1Y3Qg
+bXRkX2Jsa3RyYW5zX29wcyBtdGRzd2FwX29wcyA9IHsKPiArc3RhdGljIERFRklORV9HTE9CQUxf
+UEFHRV9TSVpFX1ZBUihzdHJ1Y3QgbXRkX2Jsa3RyYW5zX29wcywgbXRkc3dhcF9vcHMsIHsKPiAg
+CS5uYW1lCQk9ICJtdGRzd2FwIiwKPiAgCS5tYWpvcgkJPSAwLAo+ICAJLnBhcnRfYml0cwk9IDAs
+Cj4gQEAgLTE0ODUsNyArMTQ4NSw3IEBAIHN0YXRpYyBzdHJ1Y3QgbXRkX2Jsa3RyYW5zX29wcyBt
+dGRzd2FwX29wcyA9IHsKPiAgCS5hZGRfbXRkCT0gbXRkc3dhcF9hZGRfbXRkLAo+ICAJLnJlbW92
+ZV9kZXYJPSBtdGRzd2FwX3JlbW92ZV9kZXYsCj4gIAkub3duZXIJCT0gVEhJU19NT0RVTEUsCj4g
+LX07Cj4gK30pOwo+ICAKPiAgbW9kdWxlX210ZF9ibGt0cmFucyhtdGRzd2FwX29wcyk7CgpbU2V2
+ZXJpdHk6IEhpZ2hdCkRvZXMgdGhpcyBicmVhayB0aGUgYnVpbGQgd2hlbiBDT05GSUdfTVREX1NX
+QVAgaXMgZW5hYmxlZD8KREVGSU5FX0dMT0JBTF9QQUdFX1NJWkVfVkFSKCkgaXMgbm90IGRlZmlu
+ZWQgYW55d2hlcmUgaW4gdGhlIGtlcm5lbCB0cmVlLCBzbwpjb21waWxpbmcgZHJpdmVycy9tdGQv
+bXRkc3dhcC5jIGZhaWxzIGFuZCBsZWF2ZXMgbXRkc3dhcF9vcHMgdW5kZWNsYXJlZCBmb3IKbW9k
+dWxlX210ZF9ibGt0cmFucyhtdGRzd2FwX29wcykuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcg
+aHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjAyMDMxNjQ3LjE2OTA2MjItMS1l
+cmljY3VydGluMTdAZ21haWwuY29tP3BhcnQ9MgoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcg
+bGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10
+ZC8K
