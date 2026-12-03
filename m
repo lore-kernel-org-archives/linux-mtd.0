@@ -2,70 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1BC606A322
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 11:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09362606A32F
+	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 11:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2HQptvHk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m0kwu/AV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VYMb4UYM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RkeDnRsY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dJZvczdc1uCmW3pByIjkH8vldSWZBX4NeEQUpA7bnw4=; b=2HQptvHksRGuhmnGAhxelO2eMK
-	mRmzyQDUsqB0M0QDWvTDV/UhMS6rxE2r+LPT4HBvW0Eo0lzUep5EcJY87gwKZWCft9Il7fZpLKzug
-	HqbjC953qZq7uQr8ySDEaC91DBkNTTULvjQpEK+OFQs257kiJW/oBc0IHzsZ94empDbk8+eVkaFSc
-	lQjpgu5vmMMdDB56osgfy46VXUJHgd0PGH0noFXL+raSPM7dNiZlYOsUiasyeDT1GkKDChfj0K6zm
-	rRzdMBwRjZSoNzmQefvEJ+bGsdkcKEgUNGcZUiOuC7UjJBgHlHv3P2e86vVup19qye4UiNQQzaiDo
-	5C/S4mtg==;
+	bh=/+BCj4ojES2ppO7hyc20O5xgOyYLpnOF7UPf/nR6Pwc=; b=VYMb4UYMfz6HfvVws52023rvsg
+	jWL3JT0tPJ3tZLGipQ5HczdlGZyQDd1j2aKjqCPFT9tI578n2uvDTCrzKKLqLOuycbgCDoXbKR6wp
+	p5MxFd6l9dA+xVzhRE6MjT63rZh6QstD2lATXIYG6s0OZYboHDXr9guVWx0q2x/eO4FiNOEsAsRtV
+	UeF/nxb2wbC2nK9rujUZyIit8cXrPbXLHhOG4F4rCpHubOgNwnVkjAkorGp+64o1iH6Ki3BIEpPxH
+	ff9M8leew6j6cccY/4eH3dASiU/x1AykGoK8oWnSEIcHtIG5xFSpxLzLCvBwB4gigcl7DTs/WgEjj
+	V/EdhtaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4nI-0000000EMYe-0wLN;
-	Thu, 03 Dec 2026 11:16:08 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xZ574-0000000EOxk-40JK;
+	Thu, 03 Dec 2026 11:36:34 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4nE-0000000EMVq-2FbT
+	id 1xZ571-0000000EOwy-3984
 	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 11:16:07 +0000
+	Thu, 03 Dec 2026 11:36:34 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A76BAC0133E
-	for <linux-mtd@lists.infradead.org>; Thu,  3 Dec 2026 11:16:13 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 780B34E41840;
+	Thu,  3 Dec 2026 11:36:27 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 180D6604ED;
-	Thu,  3 Dec 2026 11:16:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2056811EA04BD;
-	Thu, 03 Dec 2026 12:15:55 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 435E8604ED;
+	Thu,  3 Dec 2026 11:36:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 783FE11EA18F7;
+	Thu, 03 Dec 2026 12:36:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796296561; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=Fe5Tml8OLHYzZTSZlVItwAKvXzLeef8yKgRTEhRhxoA=;
-	b=m0kwu/AVCyYu3lvDNY56gfdXnRY2IaFRagfzH+GjuIhEW0eL+ZYaiuu/i8VpDvKpchH+5+
-	mQzuqYxqJIad9bZuopoDWj+eBA79oecc9kXXk6l990M1i7KfInxmaFIo6g3cBXXwg8eHjj
-	ag0qSlQdiAXFycyPzwKtDy5lDUUtLQdY1deZryL5IHqNe72F12/kik3/DOxsCAqNagrUGD
-	2/rMoujwod/YgQjLHMt+5KRs0jcR0cwdbXMrFl0evKHvHpM7Paw7PX/9XRf3gDLcONV2TN
-	CADXqC+v+er/78ZGgjcuTz4yiTUjs+H1v+OFOiwiw+vQArgDLTQrN513Xsd+oQ==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	linux-mtd@lists.infradead.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH] mtd: spi-nor: Ignore octal PP bits on < JESD216F
-Date: Thu,  3 Dec 2026 12:15:45 +0100
-Message-ID: <20261203111545.55678-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	t=1796297782; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=dYwIBCEncQrDfTTlUzWGoie4xOvXtVZbkg5ttPiKjNI=;
+	b=RkeDnRsY8ztvGj5KzGFb2g5yfQD1QZtfRaB4AROxgX3Wg1wW/Akmv1WYNWwf7Aczvy9H78
+	R1LdNe11zFarQJppp/4UR2KhAnmLlUAMRfJO/TM8xYS7BJS/eWr2CiPN4hc4LdgDNeUJz3
+	kMfZ/Xv2qOMnCYx1pT6hnJ3tSm5UmVLP0EYGhFt5cMecyRIOUVizVkimxTXGxNigQgG6Wd
+	eOjSGWDJo9To9AsWE74+gqMZEac/ByyiPXIf8v/fwIsS9cw/dpr0tDC+qf08Y5p3t0YIU+
+	oY72XC31NusYKDatSJA6OHsVurHe9hDTmqYtw515++jJ+XUbptGxbxXGc9IrkA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org
+Cc: "Pengji Li" <wjjsn@qq.com>,  linux-mtd@lists.infradead.org,
+  sashiko-reviews@lists.linux.dev,  "Richard Weinberger" <richard@nod.at>,
+  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Daniel Palmer"
+ <daniel@0x0f.com>
+Subject: Re: [RFC PATCH] mtd: spinand: support FS35ND01G-S1Y2 with external ECC
+In-Reply-To: <sashiko-outbox-242390@kernel.org> (sashiko-bot@kernel.org's
+	message of "Tue, 01 Dec 2026 02:44:35 +0000")
+References: <tencent_3C5C30A7964DFBBF3EA5CD0136AB5ECDB20A@qq.com>
+	<sashiko-outbox-242390@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 12:36:17 +0100
+Message-ID: <87ld66iojy.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_031604_887754_1DAC43F8 
-X-CRM114-Status: GOOD (  12.92  )
+X-CRM114-CacheID: sfid-20261203_033631_927250_CDCE1394 
+X-CRM114-Status: GOOD (  12.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,72 +78,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Octal page program support was added in JESD216F. Before that, the bits
-were marked as reserved. Some chips like the Winbond W25Q256JW have some
-of these bits set, which caused octal PP support to be incorrectly
-detected.
+On 01/12/2026 at 02:44:35 GMT, sashiko-bot@kernel.org wrote:
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mtd: spinand: foresee: duplicate write/update cache variants for
+>   FS35ND01G
+> --
+>
+> commit e64d1c9825a2af5d412fa5cb7462af483e0672e1
+> Author: Pengji Li <wjjsn@qq.com>
+>
+> mtd: spinand: support FS35ND01G-S1Y2 with external ECC
+>
+> This commit adds a SPINAND_NO_ON_DIE_ECC flag to reject on-die ECC
+> initialization when unsupported and adds support for the FORESEE
+> FS35ND01G-S1Y2 SPI NAND flash using external ECC.
+>
+> Link: https://lore.kernel.org/linux-mtd/20210811084924.52293-1-daniel@0x0f.com/
+>
+>> diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
+>> index 5ff18316092cd..90eddade6b47a 100644
+>> --- a/drivers/mtd/nand/spi/foresee.c
+>> +++ b/drivers/mtd/nand/spi/foresee.c
+>> @@ -94,6 +94,21 @@ static int f35sqb002g_ecc_get_status(struct spinand_device *spinand, u8 status)
+>>  	return -EINVAL;
+>>  }
+>>  
+>> +static SPINAND_OP_VARIANTS(fs35nd01g_read_cache_variants,
+>> +		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 2, NULL, 0, 0),
+>> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_4S_OP(0, 1, NULL, 0, 0),
+>> +		SPINAND_PAGE_READ_FROM_CACHE_1S_2S_2S_OP(0, 1, NULL, 0, 0),
+>> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_2S_OP(0, 1, NULL, 0, 0),
+>> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
+>> +
+>> +static SPINAND_OP_VARIANTS(fs35nd01g_write_cache_variants,
+>> +		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
+>> +		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
+>> +
+>> +static SPINAND_OP_VARIANTS(fs35nd01g_update_cache_variants,
+>> +		SPINAND_PROG_LOAD_1S_1S_4S_OP(false, 0, NULL, 0),
+>> +		SPINAND_PROG_LOAD_1S_1S_1S_OP(false, 0, NULL, 0));
+>
+> [Severity: Low]
+> This isn't a bug, but fs35nd01g_write_cache_variants and
+> fs35nd01g_update_cache_variants are identical to write_cache_variants and
+> update_cache_variants already defined at the top of this file.  Could the
+> FS35ND01G-S1Y2 entry reuse write_cache_variants and update_cache_variants
+> directly?
 
-This replaces my other patch sent recently:
-"[PATCH] mtd: spi-nor: winbond: Drop octal PP support for W25Q256JW"
----
- drivers/mtd/spi-nor/sfdp.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index 4d77354ee1b2..a7b3fdb8f24e 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -1065,12 +1065,15 @@ static int spi_nor_parse_smpt(struct spi_nor *nor,
- /**
-  * spi_nor_parse_4bait() - parse the 4-Byte Address Instruction Table
-  * @nor:		pointer to a 'struct spi_nor'.
-+ * @bfpt_header:	pointer to the 'struct sfdp_parameter_header' describing
-+ *			the Basic Flash Parameter Table length and version.
-  * @param_header:	pointer to the 'struct sfdp_parameter_header' describing
-  *			the 4-Byte Address Instruction Table length and version.
-  *
-  * Return: 0 on success, -errno otherwise.
-  */
- static int spi_nor_parse_4bait(struct spi_nor *nor,
-+			       const struct sfdp_parameter_header *bfpt_header,
- 			       const struct sfdp_parameter_header *param_header)
- {
- 	static const struct sfdp_4bait reads[] = {
-@@ -1162,6 +1165,12 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
- 			pp_hwcaps |= program->hwcaps;
- 	}
- 
-+	/* The octal page program bits are reserved before JESD216F. */
-+	if (bfpt_header->minor < SFDP_JESD216F_MINOR) {
-+		discard_hwcaps |= SNOR_HWCAPS_PP_OCTAL;
-+		pp_hwcaps &= ~SNOR_HWCAPS_PP_OCTAL;
-+	}
-+
- 	/*
- 	 * Compute the subset of Sector Erase commands for which the 4-byte
- 	 * version is supported.
-@@ -1683,7 +1692,7 @@ int spi_nor_parse_sfdp(struct spi_nor *nor)
- 			break;
- 
- 		case SFDP_4BAIT_ID:
--			err = spi_nor_parse_4bait(nor, param_header);
-+			err = spi_nor_parse_4bait(nor, bfpt_header, param_header);
- 			break;
- 
- 		case SFDP_PROFILE1_ID:
--- 
-2.47.3
-
+Yes, please.
 
 ______________________________________________________
 Linux MTD discussion mailing list
