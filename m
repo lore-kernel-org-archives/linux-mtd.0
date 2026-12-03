@@ -2,75 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1620A606A322
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 15:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A1D606A333
+	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 16:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ubud5Tpn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OO8q0BGf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hq9ean7R;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClQ+Qy44
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uB68oCglBaZQUtr3+C9bT4y4Z3BAzkABwz96xfllIPI=; b=ubud5TpnH2tVLTUouTYsoUROKq
-	6VCQSyv0GFla3KKXKCZNab1WWbC47MMMbWAlYFfFvjFiFjZl+rl9A3dyQAAuLmfnZ7TymFl8JedC7
-	P8k/PDNkuwORcPfTt+gilcDjAEe76+oaK1teRZRFl74Q2NKNadJVmpNWVYOktXjzyFtxsOSIW3uAv
-	XBNbGPuqp2+pxFRhIRayGKst8lR7YuwyUOKz6tUATY7S3FLatNP+eHyyZe597BNQHcEKYRM0byBsF
-	9BG9lRR0mzI8D0OaVWkmboRDPJc1CyFzoXBHZBX5dpT9EWp3rfMQyMhAqcX77tQ/KdCQF1z8lYVBw
-	tsOR6EiA==;
+	bh=95VD4giDg+V9Rrn9rq9na+0meJEj7DaMA/CNwrzTCtA=; b=hq9ean7RZnpxMZbsyGZWBMJ/U/
+	yInfh31I3Ticdkpv+NAONtx7PILSgrV0TvpD7hKOKi5FoQQAGEw0u/YnzeskiXPhfxqNvXDi5jpsS
+	uBemPF7qIrbywf8GYrsVPuaBv4Y2274p/dKggHDmoHvmCRQzRmd9XAl95O+aflhJZFdqh3lYZsdys
+	2Pgy1eOavAVlxQNk+OtKfcu9+a75dk9OAhRU3V/guUPdlA5DWGDr2xsSPQHI1OZwW3mfyv5zlQOxv
+	kmjp9AYiKBtMSpnQVw/nm4ps8x8YZgogB6Yu5Q+fY+opYiNHmy2+OY0p26BjDr3czZ2tDyh35RekT
+	SP/mIN/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ91g-0000000FC99-2adt;
-	Thu, 03 Dec 2026 15:47:16 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xZ9af-0000000FGW8-0TRg;
+	Thu, 03 Dec 2026 16:23:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ91a-0000000FC8b-2fow
+	id 1xZ9ad-0000000FGVU-1hLG
 	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 15:47:15 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DB28C4E4186C;
-	Thu,  3 Dec 2026 15:47:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A29C7604C0;
-	Thu,  3 Dec 2026 15:47:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9589611EA18B9;
-	Thu, 03 Dec 2026 16:46:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796312820; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=fFGN+GiXSWmHz+STm3KKc9ew812um0M9w9m/wsMR+og=;
-	b=OO8q0BGfIr1hxY6QcVXf7xww4r8l0OgXrau69mhFfHNiauBSEVVenrdDILP97JVzrwJRDQ
-	jE1YUTGZIhshKrM678qcRMHINH4RHxENCJsur3ds08EYp3WhQwuhKQUwAPVLjLln0QP/TZ
-	gQqa9SvOv2QGpuucYLBuzHvwno7KlZYgIC6MSuM5BsCeZpKylvnIm5AIxwVI3GQIzF7Roc
-	rlsw3f+ZWk1C4PcUX6cve6R+OYb6AWj5eKAq+U6uLNKQj8a75ZeEJYAWfuVbiwZ13FBkhg
-	zighEASaxp2JE/dZfScTNm/iTozwyUHjCuSo7TGWhtd2TYJ2AQr2sA1ZHk9XIA==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Thu, 03 Dec 2026 16:23:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9AEFF62BE1;
+	Thu,  3 Dec 2026 16:23:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10ECB1F0089C;
+	Thu,  3 Dec 2026 16:23:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796315002;
+	bh=cKjkfM+4s4fjSCckXO1+/wcjTsxTvididb0blzZRq64=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ClQ+Qy44rmO6OUIxDYRMJgD7fVbxEzLtQVh0siPv4rCRMyjuk3RYxJfnCmLkx1vZM
+	 xro75dW4UJNaSsFB/TjfSzQCvpIwqPgnuSlBXDZX9/zju3eRly1YEqBItniNHx1ZNB
+	 f7px1Hax57vg2Mz1HWsLAhZD01TXtyknvnJ1SPQCUYL4unihjHVpyq0KK99i13rpNy
+	 nQh//xQVwS5DyDuHTe1AaMdDLyDI5P8zDihYLfiNKVbOV05VpEzAUX0qSrTM4kaZrH
+	 7nGLiHFKvXnURoQwXNStdukFBD1J6aprF2zjmFmabaEjYXEx1Atav0vJsxK1j5cjMx
+	 i9J11hCf3c6gw==
+Date: Thu, 3 Dec 2026 10:23:20 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-mtd@lists.infradead.org,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	linux-mtd@lists.infradead.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] mtd: spi-nor: Ignore octal PP bits on < JESD216F
-Date: Thu,  3 Dec 2026 16:46:44 +0100
-Message-ID: <20261203154644.144198-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org, Richard Weinberger <richard@nod.at>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 1/3] dt-bindings: mtd: Add Cortina CS7542 NAND
+ controller
+Message-ID: <179631499878.3171059.5206980281632306801.robh@kernel.org>
+References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+ <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_074710_837917_E0F52581 
-X-CRM114-Status: GOOD (  10.89  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,62 +74,31 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Octal page program support was added in JESD216F. Before that, the bits
-were marked as reserved. Some chips like the Winbond W25Q256JW have some
-of these bits set, which caused octal PP support to be incorrectly
-detected.
 
-Fixes: 68d7115d77a8 ("mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+On Wed, 02 Dec 2026 09:50:02 +0300, Fil Dunsky wrote:
+> Describe the flash controller registers, optional banked data aperture,
+> AXI bus clock, flash interrupt and shared flash reset. The controller has
+> two chip selects, 8/16-bit bus support and Hamming/BCH hardware, rather
+> than only the configuration supported by the initial driver.
+> 
+> Inherit the standard NAND chip ECC properties. The example explicitly
+> selects the ROM-compatible 256-byte Hamming layout used on Almond+.
+> Firmware initializes the NAND bus timing.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
+>  1 file changed, 90 insertions(+)
+> 
 
-Changelog:
-
-v2:
-- Skip these bits when parsing the 4BAIT.
-- Check the top-level SFDP header version rather than the BFPT header
-- Added Fixes: tag
----
- drivers/mtd/spi-nor/sfdp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index 4d77354ee1b2..f86dae8019fc 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -1103,6 +1103,7 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
- 	struct spi_nor_pp_command *params_pp = params->page_programs;
- 	struct spi_nor_erase_map *map = &params->erase_map;
- 	struct spi_nor_erase_type *erase_type = map->erase_type;
-+	struct sfdp_header *sfdp_header = spi_nor_sfdp_get_header(nor);
- 	u32 *dwords;
- 	size_t len;
- 	u32 addr, discard_hwcaps, read_hwcaps, pp_hwcaps, erase_mask;
-@@ -1156,7 +1157,14 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
- 		 * SFDP table that indicates support for Page Program Commands.
- 		 * Bypass the params->hwcaps.mask and consider 4BAIT the biggest
- 		 * authority for specifying Page Program support.
-+		 *
-+		 * The octal page program bits are reserved before JESD216F,
-+		 * so skip them entirely.
- 		 */
-+		if ((program->hwcaps & (SNOR_HWCAPS_PP_1_1_8 | SNOR_HWCAPS_PP_1_8_8)) &&
-+		    sfdp_header->minor < SFDP_JESD216F_MINOR)
-+			continue;
-+
- 		discard_hwcaps |= program->hwcaps;
- 		if (dwords[SFDP_DWORD(1)] & program->supported_bit)
- 			pp_hwcaps |= program->hwcaps;
--- 
-2.47.3
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
 ______________________________________________________
