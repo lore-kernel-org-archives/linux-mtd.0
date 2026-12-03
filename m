@@ -2,11 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9372B606A32C
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 03:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51110606A32F
+	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 04:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LFnBv+GP;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeVuU0CX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nFFYHPxX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,55 +13,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZXoOZcFft2mLzvX18AUsbZGLVfbs8anAN6BiNeVyhqk=; b=LFnBv+GPGh3/NqmlvE1Z7U3wYx
-	JoGsxjgpmCCrypDglYJoC9c6phwgS+T8he1OFMP6Aonic+V+oxQlPMkgMvTsof+o+29CVS7IxTvHa
-	7smj/H6RrzEPnH39iBZLwnMAgKSq0AHRw6pvZEZwT9x2aVr9O1ASk5ZkxkdY3pbPP/xjBUKnI0r70
-	Fgo6T6aGI2YfGJFp2x4pyYHZUmdNgza8d0+x9u7q2QOykUKWNUsrHJW5etOnytAhOg9ZuFa3p7FJI
-	YKRIkx5sAK7/8XGlgDmvkS0nl5JyJt4QwefJi14TREl9fO6jnUW9rJYHZy8iLf/Xf6oRmJHb2gDGd
-	fPpEwsGw==;
+	bh=VzReMGfKbtclih7QUyuTXAHeFEH5sZ0jQ2bb9nU8wjE=; b=nFFYHPxXbOb1AEeP28545r2QHu
+	z3JREPm1tUz21YElMRI/nNMXVIqpOin/YaeT3+lLS2E2y4/oi1uKZBsep8IxtzwE4nLe41oYJTpfx
+	/HLCCAZalV7TkLaZod++YL4f7mLWcyPFpX5loMlJeL/akdzhxUU0rCKvBUQ8rVpa8aWaCOD0dpp3a
+	KOeptAvkBeqZhfsBr+uc06JrTp5pSoyLTkD9my2b6qltcqxinzVeg3tIfT28EM2oHDYBoBsFERu0B
+	D/SSBLlch+R2qoRxt5K7DLeYDKDuv70hIdhUSeSvG709A/BtewefXor3xzbl7tH9OmCC+tyQC3uNx
+	27NgL4GA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxY3-0000000DNuA-3yRU;
-	Thu, 03 Dec 2026 03:31:55 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xYy5Y-0000000DTWZ-3i0T;
+	Thu, 03 Dec 2026 04:06:32 +0000
+Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxXz-0000000DNt1-22hf
-	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 03:31:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=CZmObGf8BpAqS3syfTOnuHGAkenKqyh8aMf39c9YeU8=;
-	b=AeVuU0CXkuQpxXUVTtW08F1agWsSWSQDWv3FkW/9alOQSDlB+WVgEm9VGF7kdi
-	Ou0+J2p7/dcAhtO6kcyqvpeN/c63H3iVTPq49SsW2iuk38HledRurayIFGhjw1/x
-	l6wZX1FNnOfB1nWFq1x/odO8c34RW2VFo+pZ7uEcRxVt8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCnQzeX4hBrAbUEMA--.33804S2;
-	Thu, 03 Dec 2026 11:31:36 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: miquel.raynal@bootlin.com
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	richard@nod.at,
-	vigneshr@ti.com,
+	id 1xYy5R-0000000DTVp-2ajB;
+	Thu, 03 Dec 2026 04:06:31 +0000
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAAXIpO56hBr1wFGAg--.2146S2;
+	Thu, 03 Dec 2026 12:06:17 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jorge Ramirez-Ortiz <jorge.ramirez-ortiz@linaro.org>,
+	Boris Brezillon <bbrezillon@kernel.org>,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Andrew Davis <afd@ti.com>
-Subject: [PATCH v2] mtd: nand: realtek: select REGMAP_MMIO
-Date: Thu,  3 Dec 2026 11:31:33 +0800
-Message-ID: <20261203033133.56889-1-hppiscas@163.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] mtd: nand: mtk-ecc: drop inline from mtk_ecc_wait_idle()
+Date: Thu,  3 Dec 2026 12:06:15 +0800
+Message-ID: <20261203040615.73775-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wCnQzeX4hBrAbUEMA--.33804S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry5AF47Ww1fGryDJF43Wrg_yoW8Cr1Upr
-	Wvka4j9r4xGrWrG3yY93WUCFWrGwsxtryUuan5J34Ivas8Za45Ca90qay2q3WDA393u3yj
-	qryrWFnY9a1DA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR-zVUUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Ri9hmsQ4phnRwAA3v
+X-CM-TRANSID: rQCowAAXIpO56hBr1wFGAg--.2146S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7XryUKF1kCF1fuw13Gr1kAFb_yoWDKrc_ur
+	1SgrW0kF1UCrs7KF1Skw1fZFWY9340gFy0qFyqq34av39xt3s7C34kWrnxJF4DCr409rs8
+	Cw1UZa4Iywn7ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
+	6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6r
+	yUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJb
+	IYCTnIWIevJa73UjIFyTuYvjfU5byZUUUUU
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_193151_976272_2E6E319C 
-X-CRM114-Status: UNSURE (   9.78  )
+X-CRM114-CacheID: sfid-20261202_200626_369322_21216A39 
+X-CRM114-Status: UNSURE (   8.29  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,61 +84,42 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Realtek ECC engine uses devm_regmap_init_mmio() but does not select
-REGMAP_MMIO. Select the backend so the driver can link without depending
-on another driver to enable it.
+mtk_ecc_wait_idle() is local to this translation unit. Drop the
+inline hint and let the compiler decide whether to inline the poll.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 3148d0e5b1c5 ("mtd: nand: realtek-ecc: Add Realtek external ECC engine support")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
 ---
-Changes since v1:
-Use Kconfig tab indentation throughout the affected entry, as Andrew
-Davis suggested.
-Previous version: https://lore.kernel.org/r/20261130130844.79829-1-hppiscas@163.com
+Follow-up to Miquel's request after the idle-timeout fix:
+https://lore-kernel.gnuweeb.org/linux-mtd/87se6dmjrx.fsf@bootlin.com/
+Patch preparation and review: Codex (Assisted-by: gpt 5).
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+ drivers/mtd/nand/ecc-mtk.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
- drivers/mtd/nand/Kconfig | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/mtd/nand/Kconfig b/drivers/mtd/nand/Kconfig
-index 1e57c8de857825d7ff87519b5b0d9a768aa293cc..7a7e8854a2bf7ec0120eaf56e23252e863344aac 100644
---- a/drivers/mtd/nand/Kconfig
-+++ b/drivers/mtd/nand/Kconfig
-@@ -62,12 +62,13 @@ config MTD_NAND_ECC_MEDIATEK
- 	  This enables support for the hardware ECC engine from Mediatek.
+diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
+index f26097dab049..b6ecc95185ee 100644
+--- a/drivers/mtd/nand/ecc-mtk.c
++++ b/drivers/mtd/nand/ecc-mtk.c
+@@ -123,8 +123,7 @@
+ 	[ECC_DECIRQ_STA] =      0x144,
+ };
  
- config MTD_NAND_ECC_REALTEK
--        tristate "Realtek RTL93xx hardware ECC engine"
--        depends on HAS_IOMEM && HAS_DMA
--        depends on MACH_REALTEK_RTL || COMPILE_TEST
--        select MTD_NAND_ECC
--        help
--          This enables support for the hardware ECC engine from Realtek.
-+	tristate "Realtek RTL93xx hardware ECC engine"
-+	depends on HAS_IOMEM && HAS_DMA
-+	depends on MACH_REALTEK_RTL || COMPILE_TEST
-+	select MTD_NAND_ECC
-+	select REGMAP_MMIO
-+	help
-+	  This enables support for the hardware ECC engine from Realtek.
- 
- endmenu
- 
+-static inline int mtk_ecc_wait_idle(struct mtk_ecc *ecc,
+-				    enum mtk_ecc_operation op)
++static int mtk_ecc_wait_idle(struct mtk_ecc *ecc, enum mtk_ecc_operation op)
+ {
+ 	struct device *dev = ecc->dev;
+ 	u32 val;
 
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
 
 
 ______________________________________________________
