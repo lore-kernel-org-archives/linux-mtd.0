@@ -2,100 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B5B606A322
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 22:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E81606A339
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 22:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AKbZUnk7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GPWvp/Rq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2noc8RCh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jgAFDJdS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RVwcCtkbZuJQi9286uZSMVsLXC2ZqYCkqnhla2pRX1I=; b=AKbZUnk7D5TuDX98ENmyBMnYi/
-	xhFs1eV8YV/EV0JV2EQeUqvK5sXsCZgVP2b1toImlC/PdE+mlLjYtYozvymLzNYiAKD7h9u6IQspj
-	bELpeKeNCGuOMczAFVCcDWiuKJ4KBBSsh+AaMv/qje+2dQdg4Ulq4RhwOA7Tv1udroPlE/s9KHm5Q
-	pX++s9oT8XJebXmLk2C3ggcvATaNqp8nkFDK4ujGa5nM152Z0IRcrt2r304rCnGVSzPKsxoLVTRGT
-	bP6XsRkH/d6j1/tp9DmK/5ahomnSgeSAkP9DNNRa6ckB/hFnda0GYznyTzL1Z3HlGIr5nrVE0AurO
-	ot9y/FcQ==;
+	bh=vxfAt4cLWc//8TvfeUFj+QeowVgqxb4CxSjpdlw8s/Y=; b=2noc8RCh2SBSVJBdOKeWoG6N5j
+	ejtWTVEnHTFW0KFpPJ8Bd41QLfQ7IyU1z6QtCGtjX4Cxdy6AtiDzrFn69DfrEZnXu4GtdWPJS7smk
+	NSYOmDLgoNhJSkwQZYq2ByMAFyVBQLLW1JOqa8R4Pee8BEpwKf/QasdXayRYdgL3MSx8NgVo4Wujl
+	9gulHji+MCwXwHHywoPGNQzYPlUWnuHpPEZ45kQmeOdAqS9NR6KgzpnZJ9kPL0OLXBfvd/352Osuj
+	NFXPkMy4tSbU63Cc88XvwZ/dY8krdTaXeMk9+w5NTQbQUsmvJfk4Qd6B6lh7iw5pZnIOBlsRnJTjm
+	Bq246Pzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZblI-00000001fWZ-2fHg;
-	Fri, 04 Dec 2026 22:28:16 +0000
-Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
+	id 1xZblw-00000001ffA-3fuM;
+	Fri, 04 Dec 2026 22:28:56 +0000
+Received: from mail-ot1-x329.google.com ([2607:f8b0:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZblD-00000001fUn-3OSq
+	id 1xZblu-00000001feI-1Nf3
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 22:28:14 +0000
-Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-86288992de5so1226891a34.1
-        for <linux-mtd@lists.infradead.org>; Fri, 04 Dec 2026 14:28:11 -0800 (PST)
+	Fri, 04 Dec 2026 22:28:55 +0000
+Received: by mail-ot1-x329.google.com with SMTP id 46e09a7af769-86156cf8a7eso1927643a34.1
+        for <linux-mtd@lists.infradead.org>; Fri, 04 Dec 2026 14:28:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423290; x=1797028090; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0RoDpXKihy0m0eE8eaR3PRpGL9mwDqhVFzBp2hDW0qA=;
-        b=GPWvp/Rqp/U5vwNt0mqyJzPqeP/dSKdqEtAntMCOgirWC7N3Utq1ksDwdQXLESANVL
-         i1FoZf3YufBpjvLG0mPp6wt8XnceXSY/oOcbgPMJILJG/0bTqZJ3h0D9SWX9bNShpcmr
-         3S7JUqsXJz4f6bKGptFgX1NgKcdNlk8+9mpTQMbNG7dk0+oDGNDRFi41UfNdVwf9jZQK
-         rIsC4mrNMiXdBnTljX2zuO42wsB0oAnv9K9VqkxzT7cdW8cKkEMfZipZwJErIlJiqHh0
-         Gvl3JkvlZTn5fbKjf3korr8aT+zFxQeNqP+miF6HNJvDE5ACjjy59a+/dr7lQ4KUo3+s
-         IrOA==
+        d=gmail.com; s=20260707; t=1796423333; x=1797028133; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nuIGcyxmSpNXOHo2KMHjzufZDILVm9+cs2o1aI45GKw=;
+        b=jgAFDJdS4SPMu9dfygaJkgEQk/eRBl1G7Yj/5iqXl+KZqRgWhkOxk9ZmhuRu+hF9nh
+         mIvzjfu5hdN92oKGvulp9zN+wIlnpUKHjpugev3Id+T54yYSLGp8+ZcwiyiNYMJUgku7
+         DnmbXGWWYfPPKOs2D+SDX6M+k0aEkVwkXfSJ1XCPiV+Yfe7GoB+TQ9W8WSXtemfWxL8n
+         eOFf5cgsdQJRc729ec43AnZEfsStSVFYguVW24V1fgkeGHyOMg5itzT2APOEqIHgodWR
+         8ATGlDKSqCWdzuATG7A8MUkR/KhmYZHgvPvSWG/Uc6rRxOr7LgOWqXAt9eJf7iUoZOvi
+         NrXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423290; x=1797028090;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0RoDpXKihy0m0eE8eaR3PRpGL9mwDqhVFzBp2hDW0qA=;
-        b=YuX9yrdltr4HfB2AxJ2rwnoJIXW4CYdpKmAVXxVat6BAfDrznjnWlfw3S3tJv79gUE
-         epLEXd2TF4jVxVRXvoSvgx+BSqFyX3WavfAz6trkvcsbwx+MGnv1tZAvgfYLu7RqYdaY
-         E/L5q3H0045DDx9oamyR3xD0eEV/T5sCFy/rWJJqtA0t4OpLf7rGtPFI1pQo64mAykNE
-         NV8zcLkXE0zHGcEPHlueYfBYQhV2/pbG4ZDu3Fhff5KPCqMmIMQMKltAJIdb+X8s8VdR
-         ssmWS63o9hMyYR/BaeKf2s9704132VRKo8Rf3SMgJ7qcmWlKZKg0hb1CIESO5M6wuoyc
-         ACXA==
-X-Gm-Message-State: APuU4Z/iwpOchcl38WuuLWaoJ+0V2ei+Xj3cHoALxmEKV//hqicUMPz/
-	/3fBw6O2C0mGcHj91c7GD5BI+rUow82J79PTTGXvilgAlQAzw5UiwesF
-X-Gm-Gg: AZFdTZf3Rwlh9Dm7jrElN6qqgiCLqsGJDWELD1FiqH3GPl9qTlgf3hxq5C4GpqFzqwV
-	AzbTcud3hzT01KcpFYTVsCo0rx+8T0DjoiSHdp1HbhZ5GjibLhgpgKCAzRzbNaEtYF9Y0upgwNk
-	mUaZ9mUMbeTL1Kwd/C78mfSbVReoBe9OJ+2fyX3kyDZOBSI471h3XPDK7bECWb9a5DUxDonFPn0
-	W4HI02tiL7guDXnl8Ki7m1LzwZmsdKH9K/sQWZJ096qa8nrpagnzs4YxgYK+xwIGLGNjK7XBQs9
-	/rZmw8lZAXac5743H/FMvG2CQeS1k4HeK2Z/d3pERIQAJ3AcgLyRSf5zMHuZjIsmaSPUuwjFL9N
-	52s2P3P8SWcOxajXprFchNiBLnvHxcEnW6r/TB5YGvh0lYAVKm67KhPUGC7uDB1Gewicht2cMr3
-	5nZ3HKYZJJ57/SeXs5IngIGcn9xMVRQf0IhV1u2mr6cf/ArJLGi4Fsc21A3q0wrYCYKkgQObXmo
-	PPX+UNtKtlENbnGLgEpEb00L5onwtf4NdigB1PekyiO8GVv5kocTUoHi9B6Qp6lo75rSWFlCIoM
-	vswfm7RrCsvCEhQXWKg+ewVGaFHIre9irEat7tuikzS2qboGdkEuHYpOhDHq2hEDSQmRmZwoREz
-	uoneq9TRbr3XID49Bq3v0xoQGo0o7iz2kJMXPIwXGYJ7+wHotIMj2RbovvKzuPdAW01F0aeGu7t
-	bYP6teQX+LyuncXs8bsl0defIX9BHgQT1pxmlktqhKwlhb1D1l82xgFvQ=
-X-Received: by 2002:a05:6830:3d8f:b0:862:ba03:74ff with SMTP id 46e09a7af769-863ec0d5da3mr5616031a34.8.1796423289803;
-        Fri, 04 Dec 2026 14:28:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796423333; x=1797028133;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=nuIGcyxmSpNXOHo2KMHjzufZDILVm9+cs2o1aI45GKw=;
+        b=rlqEacp8nYe3Kr++9g+cTSzch5+uQAmBVXTl8KhrxM634nxJnfaNtpk0CAzPtu1EgL
+         hXeDIHVYyBIT8yiLtPkuMGqvfIW1afHuFLdkIr5PN2/1ebYTowmR7iBtG6wm8OHsr+eq
+         cc8WwDd4Ciunu9hMjv1R9dOcD02vOr6keHJbIFqUZ+6geOblNt7+98+6/s+5Zw3ZhOlI
+         EsgWKtBBLNBtP0qO19GE085dSiMZgRwDfN7N7VYwkEG2VZ7sMvwBFPuD0xWYoaITfBmT
+         JiSk5xJ41az0YnAMJMsvIxdE4pexxgQHIdcAadS0ABGtoHqe9rPbbHMI9yZ4ZyqaHSao
+         YroA==
+X-Gm-Message-State: APuU4Z/GyG99tlG0qS7V8VOie5+csOgDonvrbM50mulyDzjNkDAbHv9Z
+	rS7FefFasCL2Muvo48XEUJUUgKUTRsFpELRiR/jeNoCsabszXMGEg66v
+X-Gm-Gg: AZFdTZdX74tIiRjixLFKcLKdFmLa4pwPuwqzMm04wRKYC9Kl+i1CsWoHA8oQzR8lHZx
+	Vj+I0gPqjDMSoIiDzrt2Zs0PpbopHeOaPmo1Y3WjFdfATKmvMoWV3R63yo4Yeo5rsYcaYrkb3mU
+	A+ZjGDnNf5OFYWn9mVJCjXRBzX2ud5Ddv64MIsKfGAHKJhbh2BD+24w/YLEXoGeZuDfkAS3tMJE
+	C6KVvDQ7/dqv99I/lrQ+t8y9BF7YL2voDmKLGNePh3LIfkO1eYzpfV/vr9wIKnGS28tfj3D3UWA
+	09Ivj/Q1gUih/lEjCpO7Fay0DRsc3m+93PE65dQoOrPTKEf6SxG6MCmQs8qh7rLYvxa6rhnnE8A
+	LuSepFrb4cs/Od8MUn2vraEeoGXQ5tbN+BRgD0/Eii0QVmbRDLhjcrFgV5QuDWV5DivuRtgZREG
+	3OvE3ZlhyDHqt0PTNEH5WHqix42I6ePY3MkbACJXtXj2sWkisAG49S6twXTXLoninrIB7ivyUpc
+	ZW35o3JOX/OOLK4oBSDnT6f1WPGVRRXCk7BfCEPw5JP4OEC183t7J4EwpkvQm+6i2iqM3YUr3DD
+	3N1tVReOSdhEaHh6X1vKPaxaj96++dB9QE6qCAVwtgqVPPLB1zVzlB5ruhEQM8iFLliF0shljX5
+	+8nXMLANzsHg5jeIwSkj/NBl0N8ELruNCUoYAAL1MSX6mXz4JdD91OjDNW/4T+tsdIEX2Pmn2Rx
+	GpYHQUv8sBTpm7FoZ1W0aGwQ4BKWV76DaywTrzBnsR636oiWzZzJFaxA==
+X-Received: by 2002:a05:6820:81ca:b0:71a:f4ed:7022 with SMTP id 006d021491bc7-71bdf734545mr4953162eaf.52.1796423333147;
+        Fri, 04 Dec 2026 14:28:53 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815f24dsm3380060a34.3.2026.12.04.14.28.08
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815f267sm3422501a34.2.2026.12.04.14.28.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:28:09 -0800 (PST)
+        Fri, 04 Dec 2026 14:28:52 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 15:28:02 -0700
-Subject: [PATCH v4 2/2] mtd: rawnand: serialize bad-block marker writes
- during BBT recovery
+Date: Fri, 04 Dec 2026 15:28:36 -0700
+Subject: [PATCH v3] mtd: leave the device type unset when naming fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-submit-rawnand-operation-locking-v1-v4-2-8478be1637dd@gmail.com>
-References: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
-In-Reply-To: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
+Message-Id: <20261204-submit-mtd-devname-retry-v1-v3-1-fdde839e3d32@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOuw4CIRAF0F8x1I4u4D608j+MBY/BxQhrAInG7
+ L8L2lhqwhQXhpP7JBGDxUh2iycJmG20ky+BLxdEjcKfEKwumbCGdZQ2A8SbdDaBSxo0Zi8cQsA
+ UHpApcNMryVAPzcBJEa4Bjb2/9cPxk8v3M6pUybohRUSQQXg11quirut4vKf6PNqYpvB4t8u0M
+ r8VKYeC6HrDOVPtRuv9yQl7WanJkVoksz8sVqxma9q+k0q11Hxb8zy/AN3Df0ZDAQAA
+X-Change-ID: 20261108-submit-mtd-devname-retry-v1-3f7cb2ed8083
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
- Kyle Roeschley <kyle.roeschley@ni.com>, 
- Boris Brezillon <bbrezillon@kernel.org>
+ Jens Axboe <axboe@kernel.dk>, Jan Kara <jack@suse.cz>, 
+ Edward Adam Davis <eadavis@qq.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_142811_896753_A2B81A5C 
-X-CRM114-Status: GOOD (  13.53  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261204_142854_376863_17D0D894 
+X-CRM114-Status: GOOD (  13.62  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,93 +108,66 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When erasing or writing a flash-based BBT fails, write_bbt() marks the
-failed block bad before trying another reserved block. The erase and
-write helpers release the NAND locks before returning, but
-mark_bbt_block_bad() calls nand_markbad_bbm() without acquiring them.
+add_mtd_device() uses dev.type to reject a second registration of the
+same MTD. It sets that field before dev_set_name(), but the failure path
+for the name allocation leaves it set even though no device was
+registered. Retrying registration then warns and fails with -EEXIST.
 
-A BBT update triggered by a bad-block marking request can therefore
-issue the recovery marker commands concurrently with other NAND I/O or
-while the chip is suspended. The chip selection and shared page/OOB
-buffers are not protected on this path.
+Set the type only after naming succeeds. The later registration error
+paths already clear it before releasing the device.
 
-Take the chip and controller locks around the recovery marker write,
-as nand_block_markbad_lowlevel() already does for normal marker writes.
-Expose the raw NAND lock helpers through the internal header for this
-cross-file use.
-
-Fixes: 10ffd570f117 ("mtd: nand_bbt: scan for next free bbt block if writing bbt fails")
+Fixes: 6697dae1e2da ("mtd: capture device name setting failure when adding mtd")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/nand/raw/internals.h | 2 ++
- drivers/mtd/nand/raw/nand_base.c | 4 ++--
- drivers/mtd/nand/raw/nand_bbt.c  | 2 ++
- 3 files changed, 6 insertions(+), 2 deletions(-)
+Changes in v3:
+- Rebase on mtd/next after the partition-node lookup change.
+- Link to v2: https://patch.msgid.link/20261108-submit-mtd-devname-retry-v1-v2-1-09f576bcc51f@gmail.com
 
-diff --git a/drivers/mtd/nand/raw/internals.h b/drivers/mtd/nand/raw/internals.h
-index b8b29341b88c..2668f527e637 100644
---- a/drivers/mtd/nand/raw/internals.h
-+++ b/drivers/mtd/nand/raw/internals.h
-@@ -81,6 +81,8 @@ extern const struct nand_manufacturer_ops toshiba_nand_manuf_ops;
- extern const struct mtd_pairing_scheme dist3_pairing_scheme;
- 
- /* Core functions */
-+void nand_get_device(struct nand_chip *chip);
-+void nand_release_device(struct nand_chip *chip);
- const struct nand_manufacturer_desc *nand_get_manufacturer_desc(u8 id);
- int nand_bbm_get_next_page(struct nand_chip *chip, int page);
- int nand_markbad_bbm(struct nand_chip *chip, loff_t ofs);
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index 5c877e2536e4..886512cf87bc 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -207,7 +207,7 @@ EXPORT_SYMBOL_GPL(nand_deselect_target);
-  *
-  * Release chip lock and wake up anyone waiting on the device.
-  */
--static void nand_release_device(struct nand_chip *chip)
-+void nand_release_device(struct nand_chip *chip)
- {
- 	/* Release the controller and the chip */
- 	mutex_unlock(&chip->controller->lock);
-@@ -336,7 +336,7 @@ static int nand_isbad_bbm(struct nand_chip *chip, loff_t ofs)
-  *
-  * Lock the device and its controller for exclusive access
-  */
--static void nand_get_device(struct nand_chip *chip)
-+void nand_get_device(struct nand_chip *chip)
- {
- 	/* Wait until the device is resumed. */
- 	while (1) {
-diff --git a/drivers/mtd/nand/raw/nand_bbt.c b/drivers/mtd/nand/raw/nand_bbt.c
-index a18e10284b9f..a56597dfcea0 100644
---- a/drivers/mtd/nand/raw/nand_bbt.c
-+++ b/drivers/mtd/nand/raw/nand_bbt.c
-@@ -721,10 +721,12 @@ static void mark_bbt_block_bad(struct nand_chip *this,
- 	loff_t to;
- 	int res;
- 
-+	nand_get_device(this);
- 	bbt_mark_entry(this, block, BBT_BLOCK_WORN);
- 
- 	to = (loff_t)block << this->bbt_erase_shift;
- 	res = nand_markbad_bbm(this, to);
-+	nand_release_device(this);
- 	if (res)
- 		pr_warn("error %d while marking block %d bad\n",
- 			res, block);
+Changes in v2:
+- Correct the Fixes tag to identify the commit that added the
+  device-name allocation error path.
+- Link to v1: https://patch.msgid.link/20261108-submit-mtd-devname-retry-v1-v1-1-a67f332c54dd@gmail.com
+---
+ drivers/mtd/mtdcore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
--- 
-2.53.0
+diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+index 0d041892e173..50f63a86de49 100644
+--- a/drivers/mtd/mtdcore.c
++++ b/drivers/mtd/mtdcore.c
+@@ -790,12 +790,12 @@ int add_mtd_device(struct mtd_info *mtd)
+ 	/* Caller should have set dev.parent to match the
+ 	 * physical device, if appropriate.
+ 	 */
+-	mtd->dev.type = &mtd_devtype;
+ 	mtd->dev.class = &mtd_class;
+ 	mtd->dev.devt = MTD_DEVT(i);
+ 	error = dev_set_name(&mtd->dev, "mtd%d", i);
+ 	if (error)
+ 		goto fail_devname;
++	mtd->dev.type = &mtd_devtype;
+ 	dev_set_drvdata(&mtd->dev, mtd);
+ 	mtd_set_of_node(mtd, mtd_find_of_node(mtd));
+ 	error = device_register(&mtd->dev);
+
+---
+base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261108-submit-mtd-devname-retry-v1-3f7cb2ed8083
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
 
 ______________________________________________________
