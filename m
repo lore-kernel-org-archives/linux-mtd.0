@@ -2,101 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4AE606A322
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 22:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2365E606A334
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 22:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zmd8tgNk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/6/n1dZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l2Nb3E0E;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/L/8fA3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J4OUS0+5FcwXnWGpl/RoyU2w+KqvFCfogjQFSxUUO3g=; b=Zmd8tgNkhJDJ4VEWHOO+LjT+Tu
-	K90PGabE8t5rCr+lgGgrZcyG/XMkC7lAGlXNGi+gxiBM9e/pvdD3T01PWE0rw4Wlm3ILLs1G6WR7m
-	B1tAjqcGfYg7tnBq+bfrY7+Wmc8es95xtVS0EMf9/3js8Srx40dpSBJzSuOtMxfTnoVehWkHhkg6M
-	qUSlrcqvXzCJi/wqM2gswZ7pcScnRAbxqc8H3m3LOM2Vx7UyHZrhWfjB9M6jvwXIA0uFLiSazAJBP
-	RUEhJEkPJGCbs/v4dGtNHnnnafhJmBc6LHirujL71bsDG7HDIvxuH61h6JahfeXi+RSYBWRryNtZE
-	JL4Fj3zQ==;
+	bh=MlowU/AHTUjdr7T6c1aHglg/1+wR9WsYD242S6w1XPk=; b=l2Nb3E0EouDLqxHlwVkSI3kI1u
+	JLMEd/VDSKTbI3GYxfuvnpidfpLUJhqi8R1LCzCchNUXw3urD1e6FN9KD2YxSL4mWgMUQTn+JcGGV
+	3NGPEQNHsQU7e/gXxT0qI84xHRCiwlbYJjedmXkDh/+HcMcStcBROwQoIJCvbT+PhFSNtlCe8rUK4
+	s4DdL8p+Ed1O3aMlGN16lbkJUiKHfgYcFDNDf8Y322+loB5MPHCjiIyky9z3tDuo6Vm7q+IEBsvmA
+	8lnf2/9g2zqPzJQe3tuc2GES3hjHvjaaqlJcRDa185TY38bwD4U+gGQ9f9whVC2bOwkzVS098pN5w
+	/30+NqKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbkL-00000001fL3-05uA;
-	Fri, 04 Dec 2026 22:27:17 +0000
-Received: from mail-oi1-x233.google.com ([2607:f8b0:4864:20::233])
+	id 1xZblE-00000001fVL-3SV6;
+	Fri, 04 Dec 2026 22:28:12 +0000
+Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbkA-00000001fKO-3aGk
+	id 1xZblA-00000001fUT-3npu
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 22:27:08 +0000
-Received: by mail-oi1-x233.google.com with SMTP id 5614622812f47-57ed77076aaso594928b6e.1
-        for <linux-mtd@lists.infradead.org>; Fri, 04 Dec 2026 14:27:06 -0800 (PST)
+	Fri, 04 Dec 2026 22:28:10 +0000
+Received: by mail-ot1-x32e.google.com with SMTP id 46e09a7af769-86210f31496so960848a34.2
+        for <linux-mtd@lists.infradead.org>; Fri, 04 Dec 2026 14:28:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423225; x=1797028025; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796423288; x=1797028088; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=GqomdsyHsCGVHH/3Fy7vWmtZLMQxUVRhXYQFqsTUomw=;
-        b=N/6/n1dZNtGLrLFW6kAUTxia/gpCKdz0fE5mapfSIqCzniRnkBOY47IdgjvyMz28f9
-         649+Omw69OvSJ/0sC7RTuSlOLzjGLYXfOHM2DCTAGSE9JbZWIoZ7T5vNZI3QeN73FnQR
-         k7PToebAJsfA/f7KTZi0cLxyNrlDwEeFwXAuPF1Lh21bb1gIHepYGQtENOt70Zk4tHou
-         /p3R8CTP7hFjvUfEIaTuYo2TbzKgm5nJVESimL9DVZxOyYmRnPr1M6mFfT1WqHqGh90c
-         gRViYyGDFhzraz926COoKGh2yhSfq1thHJRE5EA4zDE+6+peoMXr66WvXTkH7oJSmG/W
-         zZVQ==
+        bh=2gjuRXdRg3Ue47V394WvSlgLvU4ndEdoBTZjHHjsEwA=;
+        b=V/L/8fA3DQSdhrJuP1hYnPzvOPh4RxONv/q3Kc+7YpJoTUNEmK6PYqh3kNXqCLz7sB
+         lEce8vApxN3yUASaOVfzB71VCEmIwykikhAqXRbDZ9Xssyk+BPXgcvDrqtfoDDflDCuF
+         ZcxQNJLeuexQC/Zuu1myrbD1hOBPqIDvYWkTc0rkFCLh9Sa6FqMtV08rqgu0KF51v4F3
+         iHGachS/3eIYuNF1QGjLA5ZPZCMtsE7UiVgGEUXmqJn7TCMb2gxCi7+yqRAMt1Yzwkh3
+         /SFV59PJPuXs5b7QcjSs0M9/FPrE4idt0c5E4ZD2P/kM6QeKs/r6v2SqC9/WOxn5sFri
+         Fnsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423225; x=1797028025;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GqomdsyHsCGVHH/3Fy7vWmtZLMQxUVRhXYQFqsTUomw=;
-        b=PYD9imq+GsDglmmIKaQlPZR0n3rpHyy8yN/SDAT5XgtE3y/+d+LibhkYSEtJWC+vvX
-         jCojqFO7VGfLEhtNwG2a/TD3Ve5wsGt15rrnadJPyF+5cdIZYI1zeSqIVfNLg+WVwFNS
-         zUoudGimo9flMa1pCPXt3Fz29I4Tkxf91G1P+IiuPCOdIpPHoQzPFrNv8TxjrqKY274U
-         wT7+gn9Z5yeBomzePLHta3y52bZAhe3UvsKnd+asdpYD4PmEUgpan3BEcZ8wabhiu1q4
-         MZFWTFytyCfjGaz/XNgYEwl58oFCY1mh20FJ9UlKPNxX5B2lcxfVGF0T69RxbXGqUYDs
-         av0Q==
-X-Gm-Message-State: AB4q+uEOhDm4akLpDD2ZKLnzSuK4TEGhKlpe5Jl7RKtIS897Ug1/TPV1
-	vpvTberZq/lIerItoeLt2v+jz7V2GaD2LiHLj4FYuX1l7a/ASNZDVUYColRFOiNuORE=
-X-Gm-Gg: AZFdTZe8vrgUY+5gJpf5EDDYFbh2RnoTASfIenrQIOAOIhMs2BNkyHPYj6OW4EeHmPs
-	S+AZODxGTWlJiWmAEl8aMSZ9njPpGlY1UxFEfX1ZAeyAVcRKlWsOlgz4SVsmLY9ktOiUVW4iYXb
-	jaiX9iaVSDWkFab3ihO5gtAcVIpcNx/bhNfz3QIvpacOvDJtc0kOtJ2zStrDlc72jM4/ZsQJKG9
-	DbYNb0JlthpfNWP4mnshgBelrEZ+NpORwLGHwJM3teTH8AG5YAkOMJzuUtb1jJvIaNZudgWFLTy
-	Hnm+Sfhv4Y+5rakohrE/E8QhyWpMuu0OIh7VmKXFmVtW35bKEUMVHtnabVycgwnKpf1M9q66jWC
-	g73hWdm7gYSmcM4AztkhAfJcIBlqlVAgVWhThJ+r9Bsjmyuw+FZaZ7EVL9OPKHRjKZxUBLANnwQ
-	9jAQE/3ySEjT/V0fXoK6oy54iZiz0HfUymt892ZtPYGnwR62nyGpfUkvQNomrOvYv8iCHpshEtV
-	QYmUiwG+tVb30t2E55KOQTot9tlZKuxoCTn86D6Vj9yFxZzgz0DEO7PPyoECxtAya/5cCOnCR3o
-	rAtlaNas31T1qScKIiqEwdqKacuizLAOl7pTzPMuVyhdw2NqdwZqsG+BdVNJNZWBn/5pGBhSc7w
-	VGjBX5L9XGs9HTx/KNq89bXzb2N9pOSBSG0SOE6zzBDAZ+Biw9vXdjUMG5P5V62QlF7R5qn6qWy
-	uF3it/IRJzsOLtrODqMCAVesUjgfiJ+vdLy421+fKBSC7AX3NaGMG6duk=
-X-Received: by 2002:a05:6808:1383:b0:571:3ee4:9a89 with SMTP id 5614622812f47-57f207adab8mr4107581b6e.26.1796423225280;
-        Fri, 04 Dec 2026 14:27:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796423288; x=1797028088;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2gjuRXdRg3Ue47V394WvSlgLvU4ndEdoBTZjHHjsEwA=;
+        b=Su8uR7tb4HGx9tZscNYGrb++IsWJEqj9YkvgKvK54tlglPqlpZ8vlQvzgvECiRXrAf
+         jRCQWDZbylnPbb9K2xHMT3p0q/k+5XFF02bQnjzIBIHmr8OQdFw83+svxscJy7gb7VoE
+         G2uIMI6TA3Zx4OsdNjRg4e7zaOS3e8iZiMnV6qG9zP6+V1ts6IKtK+9i87CC8Ok4BJPp
+         ZZwwKPnyC72eCuQXJrbf6EX5KqC70MHhYwj9tBXi0bguvQ2kyOCyJAcDu0YmnUBvTCMF
+         L29DdsSKEDFCY3uyB4zxBrjK+3V7FMAL6r93RY3fenWFbqmqV/NjHsCpvk3WsL8+KBxE
+         tBWw==
+X-Gm-Message-State: APuU4Z+ksuDIqvWSuLdgxUP+Hb97LpGTU/u5AB9SQZd4/qdVlPPsWfju
+	5K9sZF22XSF0VPPbi/BZZNSS43WsO4TBesDEFYtk1FNOI1mZzMVQ/uMH
+X-Gm-Gg: AZFdTZe8OK8sXQfDzg6OAuMDUrxmxLYZQXtsKqMXfM8z/FaTnzNTlRObw6WvfmgZWuN
+	jxS8s2bMTSfOFN5DPbyWz8MrMj0yzXEulz2buTnj/s9vkh6d2JJ/MFzd3mD+EXyRbz29nk8k25L
+	HAhfEeeWY5lh4B/Jjx8yaWq9Sv3ANBkaMrPeIgi/VL2d2cz8U3UsF8o4oBLL76S36d+kEOhOvUs
+	a9yQOf1inl+KOFKxua8cDK0Zi9r82lTm3LyvqLV0b2LNp57Oa9BQwJE7f9QUVFBZPAnNgRQyzgm
+	8Lk4df2mjg1TPRnV9MxZU42S4IfUNxJjriEkbNuPAfjw1Pk2j/BbIu0P6V8j2mqk025OWWmPBQQ
+	aLrMON0gLWcx3h2ADSogCFnX+7SMhypxzj7hgKqIYof8AKj164+PJthTt+IBWQSldITrB8Lrxz2
+	B2s5KXITwCZVAziASbdLggVE+Aa567nVU6OPCX8E4g7khDiLtTbe+di124yB9A0zy4WJRvomueh
+	ntTk2xTHVw6RfA9OovIflZYvGOfmw3ThXNcH6zMbYrBoGygbXHucBrb9+CmhNH25YQu1Aw8yeie
+	drOwRjk+91G3UJF9f30bIiVempDBGC6zohJidUSJAAAyEDGJjsQ8QAYudm2ihBP1uMVM14x9m9/
+	DDRXI+ndHovRtLbocqsONbDVBnLUS1uVr8SPiL/kXwf389H/lU2/pVf/ehy8G2IGv0+kvn/zqAN
+	TanSi4qJ5KkMDLE57lSi+7cCkgjWRhjDyZHe+T7B8nJSVPy0xUV3WtZBwB3l/uh1R7dGxzRPWyy
+	4ks
+X-Received: by 2002:a05:6830:912:b0:863:f35e:bf85 with SMTP id 46e09a7af769-863f8993cc9mr3831507a34.8.1796423287656;
+        Fri, 04 Dec 2026 14:28:07 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65fed6sm2407306b6e.4.2026.12.04.14.27.04
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815f24dsm3380060a34.3.2026.12.04.14.28.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:27:04 -0800 (PST)
+        Fri, 04 Dec 2026 14:28:07 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 15:26:58 -0700
-Subject: [PATCH v2] mtd: rawnand: r852: disable the engine when card
- registration fails
+Subject: [PATCH v4 0/2] mtd: rawnand: serialize OTP and BBT recovery
+ operations
+Date: Fri, 04 Dec 2026 15:28:00 -0700
+Message-Id: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-submit-r852-registration-unwind-v1-v2-1-dd0e9ccfe31d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOTQ6CMBCFr0K6dpQ2FIgr72FYtGWAMVJMWxBDu
- LstnsBkMsmbn++9jXl0hJ5ds405XMjTZKMQp4yZQdkegdqomchFyXleg5/1SAFcLQU47MkHp0J
- 8gtm+ybawcJCmMtgVWqoqZxH0ctjRepjcm5+OlAeakMjpQiuPoJ2yZkijMbQXq2xsuIa0H6LN5
- D5HyoUnzl+BYnFAWWgUppTCiFs/KnqezTSyZt/3L+Lzb0sGAQAA
-X-Change-ID: 20261108-submit-r852-registration-unwind-v1-5c7cef4b5a70
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XRQW7DIBAF0KtErEs1gI1pVr1H1QXGgzNtDCkQt
+ 1XkuxcnXVhdpRKbLw3vo+HCMibCzPa7C0s4U6YYamgedswdbBiR01AzkyC1EGB4PvcTFZ7sZ7B
+ h4PGEyZZ6iR+je6cw8llwYaE3Hjujh4ZV6ZTQ09e15eX1livzhq6s9DpxoFxi+r4+Yxbr3P8a6
+ wHe6hYEeNd60z+Pk6Xjo4sTWxtnuTGlvM+U1QQFvTO68+C6v6bamvo+U1XTDap7apSSXqqtudx
+ Wk/DjXP+h/O5rWX4AwgHGq6UBAAA=
+X-Change-ID: 20261108-submit-rawnand-operation-locking-v1-1a0b8fe786d4
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Maxim Levitsky <maximlevitsky@gmail.com>, 
- David Woodhouse <David.Woodhouse@intel.com>
+ Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
+ Kyle Roeschley <kyle.roeschley@ni.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_142706_907983_00D3EB16 
-X-CRM114-Status: UNSURE (   9.69  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261204_142809_028524_5661965F 
+X-CRM114-Status: GOOD (  10.10  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,48 +121,52 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-r852_register_nand_device() enables the NAND engine before scanning and
-registering the card. If sm_register_device() or device_create_file()
-fails, the error path leaves the engine enabled while card_registered
-remains clear.
+Macronix OTP reads and writes switch the chip into a special mode.
+Another NAND operation can reach the chip before it leaves that mode.
+Run OTP callbacks under the same chip and controller locks as normal
+I/O, including the wait for a suspended chip to resume.
 
-A subsequent removal work item sees no registered card and skips
-unregistration. The device removal path also returns immediately from
-r852_unregister_nand_device() in this state, so neither path disables
-the engine.
+Bad-block table recovery also issues NAND commands outside the normal
+read/write wrappers. Take the same locks when writing a bad-block marker
+after a table write or erase fails.
 
-Disable the engine in the common registration-failure path after any
-required NAND cleanup.
-
-Fixes: 67e054e91924 ("mtd: nand: Add driver for Ricoh xD/SmartMedia reader")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-204169@kernel.org/
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
 ---
+Changes in v4:
+- Rebase on the accepted Macronix OTP error fix and drop the external
+  prerequisite.
+- Link to v3: https://patch.msgid.link/20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com
+
+Changes in v3:
+- Run raw NAND OTP callbacks under core-managed chip/controller locking
+  and resume handling; keep target selection in the device-specific
+  callbacks.
+- Keep helper visibility changes with the BBT recovery patch that uses
+  them.
+- Link to v2: https://patch.msgid.link/20261122-submit-rawnand-operation-locking-v1-v2-0-030bc867f0c7@gmail.com
+
 Changes in v2:
-- Rebase the registration error path on the accepted card-detection fix.
-- Link to v1: https://patch.msgid.link/20261108-submit-r852-registration-unwind-v1-v1-1-e54be2c652c2@gmail.com
+- Rebase on nand/next after the BBT logging change.
+- Apply the Macronix locking change on top of the posted OTP error
+  propagation fix; both touch the OTP cleanup path.
+- Link to v1: https://patch.msgid.link/20261108-submit-rawnand-operation-locking-v1-v1-0-565010fc5f8b@gmail.com
+
 ---
- drivers/mtd/nand/raw/r852.c | 1 +
- 1 file changed, 1 insertion(+)
+James Hilliard (2):
+      mtd: rawnand: serialize OTP operations in the core
+      mtd: rawnand: serialize bad-block marker writes during BBT recovery
 
-diff --git a/drivers/mtd/nand/raw/r852.c b/drivers/mtd/nand/raw/r852.c
-index 4d95795e1c3a..84d9c60d7909 100644
---- a/drivers/mtd/nand/raw/r852.c
-+++ b/drivers/mtd/nand/raw/r852.c
-@@ -655,6 +655,7 @@ static int r852_register_nand_device(struct r852_device *dev)
- 	WARN_ON(mtd_device_unregister(nand_to_mtd(dev->chip)));
- 	nand_cleanup(dev->chip);
- error1:
-+	r852_engine_disable(dev);
- 	/* Force card redetect */
- 	spin_lock_irqsave(&dev->irqlock, flags);
- 	if (!dev->card_unstable)
-
+ drivers/mtd/nand/raw/internals.h     |   2 +
+ drivers/mtd/nand/raw/nand_base.c     | 110 ++++++++++++++++++++++++++++++++++-
+ drivers/mtd/nand/raw/nand_bbt.c      |   2 +
+ drivers/mtd/nand/raw/nand_macronix.c |  32 +++++-----
+ include/linux/mtd/rawnand.h          |  24 ++++++++
+ 5 files changed, 151 insertions(+), 19 deletions(-)
 ---
 base-commit: dab547f4666f6649360053a95104b8c4480f46a8
 base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
-change-id: 20261108-submit-r852-registration-unwind-v1-5c7cef4b5a70
+change-id: 20261108-submit-rawnand-operation-locking-v1-1a0b8fe786d4
 
 Best regards,
 --  
