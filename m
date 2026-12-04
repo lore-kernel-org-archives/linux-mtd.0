@@ -2,58 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FD1606A322
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 06:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD90F606A338
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 07:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c3B2TPZf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTAaWzKi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FgWA4F2v;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=eNoDQ+LB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:From:CC
+	:Date:To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vVuay1qmH90BRipCvUk4w5HKfIZA5OfqpY61psW9LA0=; b=c3B2TPZfNt4Aw4EgGarxPuDHQI
-	+FkQxYtb8nPr+cmcYhHJeHZ9myBxVe5rlFPvm8mGf4kgB+2Gz/vmbp+hAFyEc3ZtmliUsMKrfTe/s
-	xF6XK36iez9nN9xagFKjAUR4U0Xhhfwnhge5QJ1WWOmYSELBjq2rGa04tpEYGUQPJn1preMedzPSU
-	1YSod04aHi7cyHhMcvQ8GoThAYpDiYUs7h59+Mmec9Tyk9/WU3102bwgjKwWcb2splrBAvWDfSfL9
-	RVqr6Gtk2PepmEoiUg7ofrd42qndT4QOUy3OhI7OCHLWLXaxCjkuesUlSx9WkC06F6uHv/HhTA2vg
-	1PPMTQVg==;
+	bh=7Pud68bTAeoAq5brxiAGEpMRc6Ee4HNxFYoBDPFkXQE=; b=FgWA4F2vEgRYL605bTpptQV1a3
+	FdZQLRDPKl4chx31uC4O9kh1Nc55MLrliYgHsKn2sBhZUvZesnQwOAqt1JDJVQnA5ihR45jTO/HQE
+	SNgkezaQ/BWRLXa1ZIfgQ2i8/Aa04EhsPvqwCbfLvSbjrV0D65NgvnpzJuv0s3CJ/2Y+iCtUcbL85
+	5a+sQcPmygRjHbmD+SRg2nBc9mFkkyws4hvWV+vTk4HLcagGaLuxTd/MGl+s9E0cdK3SuSgD5AOF2
+	LdyVSaXjgAbAwXxMatLzm6bqbzrRuAoq+2N7sjozDJZxc5TWsFaVhNgQA1P+hIdJ2k8mEWevxCY+t
+	ZsEh5d3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMP9-0000000Gkbv-2eI2;
-	Fri, 04 Dec 2026 06:04:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZO3z-0000000H1MJ-0KwP;
+	Fri, 04 Dec 2026 07:50:39 +0000
+Received: from spam01.horizon.auto ([42.62.85.75])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMP6-0000000GkbI-0lPp
+	id 1xZO3n-0000000H1HI-1YGK
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 06:04:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9EFD762090;
-	Fri,  4 Dec 2026 06:04:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF5D1F000C2;
-	Fri,  4 Dec 2026 06:04:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364259;
-	bh=gbSsmtUyoYyxT13VBro+VsxJyU14Vr8kFrq6x410AWI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZTAaWzKige0HrlVMnLZD6tNzLIcRw+gkCCbkbON+gcXskPDBiIBxJtudZe1N4SX9z
-	 FsWZateWqjN7I9Uz0PkftUs9X15aQO2nqbaMlyeBe3UAC1kTbfJW9X/Sfu+0b6wCLM
-	 JWKSnuo9Lip3M2hdTnsV/9IpSCNhuCvrnrLp/wTQLiYuSF+pkRi1QJslbvKvrOalNh
-	 +QChzc5oHUQdn8q0tgFZrPbe8Tdftitxtgl0JGzJMepqf+3kUfJ6R01aiGJgaZH+3i
-	 U9X0wMoaqOihFqd7WnggzX6KMLnV4Hv5wq8f49uibRN6ts9IPYAn23BqYM72naC/rK
-	 KuyaZz/ROWJtg==
-Message-ID: <sashiko-outbox-249177@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] mtd: onenand: samsung: accept vmalloc'd bounce
- buffers
-To: "Ping Li" <leeonion.muyu@gmail.com>, miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com
-Cc: tudor.ambarus@linaro.org, kyungmin.park@samsung.com, linux-mtd@lists.infradead.org
-In-Reply-To: <20261204054630.3443342-5-leeonion.muyu@gmail.com>
-References: <20261204054630.3443342-1-leeonion.muyu@gmail.com>
- <20261204054630.3443342-5-leeonion.muyu@gmail.com>
-Date: Fri, 04 Dec 2026 06:04:18 +0000
+	Fri, 04 Dec 2026 07:50:34 +0000
+Received: from spam01.horizon.auto (exchange003.hobot.cc [10.69.1.10])
+	by spam01.horizon.auto with ESMTPS id 6B47nKV7016735
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NO);
+	Fri, 4 Dec 2026 15:49:20 +0800 (+08)
+	(envelope-from tao.lan@d-robotics.cc)
+Received: from localhost (10.9.0.252) by exchange003.hobot.cc (10.69.1.10)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_RSA_WITH_AES_128_CBC_SHA256) id 15.1.2308.27; Fri, 4 Dec 2026
+ 15:49:20 +0800
+X-Lms-Return-Path: <lba+26b12707e+dd8985+lists.infradead.org+tao.lan@d-robotics.cc>
+To: <miquel.raynal@bootlin.com>, <linux-mtd@lists.infradead.org>
+Date: Fri, 4 Dec 2026 15:48:39 +0800
+X-Mailer: git-send-email 2.43.0
+CC: <richard@nod.at>, <vigneshr@ti.com>, <broonie@kernel.org>,
+        <linux-spi@vger.kernel.org>, <vikrantyadav4802@gmail.com>,
+        <linux-kernel@vger.kernel.org>
+From: =?utf-8?q?=E5=85=B0=E6=B6=9B?= <tao.lan@d-robotics.cc>
+Subject: [PATCH] mtd: spinand: Avoid encoding the plane select bit twice
+Message-ID: <20261204074839.3822300-1-tao.lan@d-robotics.cc>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Original-From: tao.lan@d-robotics.cc
+Received: from server-P1GENOA-D12-ATX.. ([58.250.251.58]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 15:49:17 +0800
+X-ClientProxiedBy: exchange001.hobot.cc (10.9.15.110) To exchange003.hobot.cc
+ (10.69.1.10)
+X-DKIM-Results: exchange003.hobot.cc; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL: spam01.horizon.auto 6B47nKV7016735
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-robotics.cc;
+	s=d-robotics; t=1796370569;
+	bh=UKP22uiopxBNjIQYIcCzpMv0mzM7yA2MhUN1xPWGh3U=;
+	h=To:Date:CC:From:Subject;
+	b=eNoDQ+LB4fUnocHI8kSkgKjecSwb1WPTAZzebXSLsoO6Q98KLq2g9V0Y/lt4sBBYl
+	 aTnuZJAnbjil4pIjq1stmMJw7SB6RZ/DKLsOgS3CpHiHPhDn4iyZ/83m2Q+bPm3wcj
+	 jWJtnwEQNze7wsXY3ZYsHLAttxg4JnzGqM89d24/6G4dJhY0rBw5Nl1sWrzuV12CuH
+	 eCgnrTsSqmPQt+YBlVNhsg1bgnIzofDQ3NAx/ZP1+OolzR27FDm1xQ/jUkleDzfXqV
+	 1oWYeayEKnCrun/BTw4hOLv3DrJ7WbcE0ubnd5TR/C3a/cpjGA+JQPF5JFvEN1Y8BR
+	 MjLya7a/RTRww==
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_235027_976996_D549F502 
+X-CRM114-Status: GOOD (  10.01  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,61 +81,82 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MSGID_FROM_MTA_HEADER,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gbXRkOiBvbmVuYW5kOiBz
-YW1zdW5nOiB2bWFsbG9jIGJ1ZmZlcnMgZGVtb3RlIHVuYWxpZ25lZAogIFM1UEMxMTAgcmVhZHMg
-dG8gUElPCi0tCgpjb21taXQgNjZjZTg3MmJjZTYxYmU1NmExYWVhNGExYmMwZTdiYzBkMjQxZTMw
-MwpBdXRob3I6IFBpbmcgTGkgPGxlZW9uaW9uLm11eXVAZ21haWwuY29tPgoKbXRkOiBvbmVuYW5k
-OiBzYW1zdW5nOiBhY2NlcHQgdm1hbGxvYydkIGJvdW5jZSBidWZmZXJzCgpUaGlzIGNvbW1pdCBz
-ZXRzIG10ZC0+YWxsb3dzX3ZtYWxsb2NfYnVmcyB0byB0cnVlIGluIHMzY19vbmVuYW5kX3Byb2Jl
-KCkKc28gbXRkY2hhciB0cmFuc2ZlcnMgY2FuIGFsbG9jYXRlIHZtYWxsb2MgYm91bmNlIGJ1ZmZl
-cnMuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL210ZC9uYW5kL29uZW5hbmQvb25lbmFuZF9zYW1z
-dW5nLmMgYi9kcml2ZXJzL210ZC9uYW5kL29uZW5hbmQvb25lbmFuZF9zYW1zdW5nLmMKPiBpbmRl
-eCA4YzJkMzg2NmE2ZDZkLi5hNTAwMDkzNDViNWNiIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRk
-L25hbmQvb25lbmFuZC9vbmVuYW5kX3NhbXN1bmcuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQv
-b25lbmFuZC9vbmVuYW5kX3NhbXN1bmcuYwo+IEBAIC05MzEsNiArOTMxLDggQEAgc3RhdGljIGlu
-dCBzM2Nfb25lbmFuZF9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQo+ICAJaWYg
-KHMzY19yZWFkX3JlZyhNRU1fQ0ZHX09GRlNFVCkgJiBPTkVOQU5EX1NZU19DRkcxX1NZTkNfUkVB
-RCkKPiAgCQlkZXZfaW5mbygmb25lbmFuZC0+cGRldi0+ZGV2LCAiT25lTkFORCBTeW5jLiBCdXJz
-dCBSZWFkIGVuYWJsZWRcbiIpOwo+ICAKPiArCW10ZC0+YWxsb3dzX3ZtYWxsb2NfYnVmcyA9IHRy
-dWU7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KRG9lcyBlbmFibGluZyBhbGxvd3Nfdm1hbGxvY19idWZz
-IGRlbW90ZSB1bmFsaWduZWQgUzVQQzExMCByZWFkcyBmcm9tIERNQQp0byBDUFUgUElPPwoKQ29u
-dHJhcnkgdG8gdGhlIGNvbW1pdCBtZXNzYWdlLCBzNXBjMTEwX3JlYWRfYnVmZmVycmFtKCkgZG9l
-cyBub3QgbWFwIGEKY3Jvc3MtcGFnZSB2bWFsbG9jIGJ1ZmZlciBwYWdlIGJ5IHBhZ2U7IGl0IGJh
-aWxzIG91dCB0byBQSU8gbWVtY3B5X2Zyb21pbygpCndoZW5ldmVyIGEgc2luZ2xlLXBhZ2UgdHJh
-bnNmZXIgY3Jvc3NlcyBhIFBBR0VfU0laRSBib3VuZGFyeToKCmRyaXZlcnMvbXRkL25hbmQvb25l
-bmFuZC9vbmVuYW5kX3NhbXN1bmcuYzpzNXBjMTEwX3JlYWRfYnVmZmVycmFtKCkgewoJLi4uCglp
-ZiAoYnVmID49IGhpZ2hfbWVtb3J5KSB7CgkJc3RydWN0IHBhZ2UgKnBhZ2U7CgoJCWlmICgoKHNp
-emVfdCkgYnVmICYgUEFHRV9NQVNLKSAhPQoJCSAgICAoKHNpemVfdCkgKGJ1ZiArIGNvdW50IC0g
-MSkgJiBQQUdFX01BU0spKQoJCQlnb3RvIG5vcm1hbDsKCS4uLgp9CgpXaXRoIGFsbG93c192bWFs
-bG9jX2J1ZnMgc2V0LCBtdGRjaGFyX3JlYWQoKSBhbGxvY2F0ZXMgdmlhIGt2bWFsbG9jKCkKaW5z
-dGVhZCBvZiBoYWx2aW5nIGNvbnRpZ3VvdXMga21hbGxvYygpIGFsbG9jYXRpb25zLCBzbyBtdWx0
-aS1wYWdlIHJlYWRzCmZhbGwgYmFjayB0byB2bWFsbG9jKCkgcmVhZGlseSB1bmRlciBmcmFnbWVu
-dGF0aW9uIGJlY2F1c2UKa21hbGxvY19nZnBfYWRqdXN0KCkgc3RyaXBzIF9fR0ZQX0RJUkVDVF9S
-RUNMQUlNIGFib3ZlIFBBR0VfU0laRS4KCldoZW4gcmVhZGluZyBmcm9tIGEgNC1ieXRlLWFsaWdu
-ZWQsIG5vbi13cml0ZXNpemUtYWxpZ25lZCBvZmZzZXQsCm9uZW5hbmRfcmVhZF9vcHNfbm9sb2Nr
-KCkgYWR2YW5jZXMgYnVmIGJ5IHdyaXRlc2l6ZSAtIGNvbHVtbiBhZnRlciB0aGUKaW5pdGlhbCBw
-YXJ0aWFsIHBhZ2UsIHNvIDUwJSAoMiBLaUIpIHRvIDEwMCUgKDQgS2lCKSBvZiBsYXRlciBmdWxs
-LXBhZ2UKcmVhZHMgY3Jvc3MgUEFHRV9TSVpFIGFuZCBkZW1vdGUgdG8gUElPIGluc3RlYWQgb2Yg
-dXNpbmcgZG1hX21hcF9zaW5nbGUoKS4KCkV2ZW4gZm9yIGFsaWduZWQgcmVhZHMsIGZhbGxpbmcg
-ZGlyZWN0bHkgdG8gdm1hbGxvYygpIGFkZHMgdm1hbGxvYyBQVEUvVExCCm92ZXJoZWFkLCBwZXIt
-cGFnZSB2bWFsbG9jX3RvX3BhZ2UoKSB3YWxrcywgYW5kIGttYXBfYXRvbWljX3BmbigpIGNhY2hl
-Cm1haW50ZW5hbmNlIGluIGRtYV9jYWNoZV9tYWludF9wYWdlKCkgb24gMzItYml0IEFSTSB3aXRo
-IENPTkZJR19ISUdITUVNLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlr
-by5kZXYvIy9wYXRjaHNldC8yMDI2MTIwNDA1NDYzMC4zNDQzMzQyLTEtbGVlb25pb24ubXV5dUBn
-bWFpbC5jb20/cGFydD00CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9s
-aXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
+From: "tao.lan" <tao.lan@d-robotics.cc>
+
+spinand_create_dirmap() already encodes the plane in each descriptor's
+base offset. For devices with an explicit plane-select flag, the cache
+read or write path also encodes it in the column passed to spi-mem.
+The dirmap fallback adds the base and the column, so plane 1 on a device
+with 4 KiB pages starts at column 0x4000 instead of 0x2000.
+
+On an FPGA platform with an MX35UF4G24AD, programming odd eraseblocks
+completed without an error, but the blocks read back as erased. On the
+vendor kernel, removing the extra encoding stopped the whole-block
+write loss. The tested device sets SPINAND_HAS_PROG_PLANE_SELECT_BIT
+but not SPINAND_HAS_READ_PLANE_SELECT_BIT, so the read-side change was
+not tested on hardware.
+
+Keep the plane encoding in the dirmap descriptor only. Pass a column
+relative to that descriptor to both dirmap helpers, as required by the
+spi-mem API.
+
+Fixes: ca229bdbef29 ("mtd: spinand: Add support for setting plane select bits")
+Cc: stable@vger.kernel.org
+Signed-off-by: "tao.lan" <tao.lan@d-robotics.cc>
+---
+
+Notes:
+    OpenAI Codex helped adapt the existing fix for upstream, draft the
+    commit message, and run local build checks. No new hardware tests were run.
+
+    The Airoha-only proposal (Message-ID:
+    20261130162743.12168-1-vikrantyadav4802@gmail.com) addresses a controller
+    that interprets offs as a buffer offset. This patch keeps offs relative
+    at the common SPI NAND callsites without changing the spi-mem fallback.
+
+ drivers/mtd/nand/spi/core.c | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+index e88374529..176fd8bcf 100644
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -531,9 +531,6 @@ static int spinand_read_from_cache_op(struct spinand_device *spinand,
+ 	else
+ 		rdesc->info.op_tmpl->data.ecc = false;
+
+-	if (spinand->flags & SPINAND_HAS_READ_PLANE_SELECT_BIT)
+-		column |= req->pos.plane << fls(nanddev_page_size(nand));
+-
+ 	while (nbytes) {
+ 		ret = spi_mem_dirmap_read(rdesc, column, nbytes, buf);
+ 		if (ret < 0)
+@@ -625,9 +622,6 @@ static int spinand_write_to_cache_op(struct spinand_device *spinand,
+ 	else
+ 		wdesc->info.op_tmpl->data.ecc = false;
+
+-	if (spinand->flags & SPINAND_HAS_PROG_PLANE_SELECT_BIT)
+-		column |= req->pos.plane << fls(nanddev_page_size(nand));
+-
+ 	while (nbytes) {
+ 		ret = spi_mem_dirmap_write(wdesc, column, nbytes, buf);
+ 		if (ret < 0)
+
+base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
+--
+2.43.0
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
