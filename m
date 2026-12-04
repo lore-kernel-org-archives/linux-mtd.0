@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B5A606A32C
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 21:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07134606A322
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 21:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gN1sl6YB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yA7PrF/j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tSH2cHZP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X6BFzqSN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,58 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s0VQTOxnon0tbJ32LBhU0VQwFIcN4FkSebkJO5/Zg88=; b=gN1sl6YBH2TwQGCW253qyM3r23
-	crdqI7BFHLfB03Vy9SL3NPcwQ8ddIrsNSOoFYInTC8IZGed4c3inY51pL+Ly2l8LJ+S3ODriGm/Gk
-	pxogusqBKuVRUcMkBpFrpUufbvXM2FGpGnBXKcLc6c7QL81KoUzekI/KODImsBbup3x7p95542Y4A
-	DoziiTzWkh8LIYX+uljGPF7OYZzkk3O8wOD13pCrpOuaSMaX1GEIcXmEiTNeRfIbVUI1oFO8e0khD
-	tvdqZyvkD/8kW9kLlbgTq1sQ8ic158mD6iG4p8N/MvIRGQYqobA8t05iT/BOzR2kRaZX4Jy9iLaOP
-	dcYvGlIA==;
+	bh=ujRSp3tODebZtYg9Ygk/zYbuYAhPbveVc/F5RXK4UjU=; b=tSH2cHZPottxjxKBiKxPonmjXO
+	3acUhzu7unpX0Jao3NXGIz0ciq5WEuQ11b+uh11aDFLbEFJcZrDHROly8jlckjuhUIbh02TtYHxIz
+	m8bC34B9KUVqtc9hq48mqey5xbyegeHHP5Pey33ySO4Tu23OZ5QDGYNTeOVCx6A3FQmyTGlI20lUv
+	wQA89bwmfRBjh56WgnFqdryLdEvzks4Cqf5eQcz5L22kge+y7e/pmu1FFTZlU6XmocRsAAbJPyGk9
+	AaK6nbOzMITR7sZGA3JvPXIZiEz6OyXgcPf95f7yy/L8dFHTr01k4M31o8CEa3UPk89CRAXFSbbO4
+	/QnLp1iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbAV-00000001afy-4A1n;
-	Fri, 04 Dec 2026 21:50:15 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xZbB5-00000001arO-1eX2;
+	Fri, 04 Dec 2026 21:50:51 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbAT-00000001ae8-1boB
+	id 1xZbAf-00000001ajP-1usv
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 21:50:14 +0000
+	Fri, 04 Dec 2026 21:50:40 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B7D401A195E;
-	Fri,  4 Dec 2026 21:50:11 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9E1964E418A2;
+	Fri,  4 Dec 2026 21:50:23 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 83639603C4;
-	Fri,  4 Dec 2026 21:50:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 839A911EA17E9;
-	Fri, 04 Dec 2026 22:50:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 74761603C4;
+	Fri,  4 Dec 2026 21:50:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B210811EA17C9;
+	Fri, 04 Dec 2026 22:50:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796421006; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796421018; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=v7+6q2SteZkktWCwpPp4rHw2VuDPWKjk0AhrRoUtYEQ=;
-	b=yA7PrF/jFxTVjx5qg6UGMQnhPof/MahF+nUsGMAAZYZ+g2toKwFDBgiPzu3OADYfhLZjOE
-	yxoe0xpp2a/wlQcjHoI37kGGn5Hxw6GcvGTv2A1oVkRKxVdgQLw+h3isUDS21tpskZHBxD
-	1O+B15Zsy2NVdmRL9YOoX2oWjO9k48wpn5EqdgQBoI/KESAtH/jGPzmvHhzBedK11DdxT9
-	FjYnS49glIAc64i77bPBqYce6O1GddRhDOv513P2BfXjeT0ytA+JMM/LBMQdtPNBgcfmCr
-	GaaUU2S7QkKHTRVLU7TjB/Z8s5Eecozkg5f37XDnY5iwfXeDUQSSREGvCKTnpQ==
+	bh=xc0mgalFAEKQJ9OfF1VBfESP0+IROSgSsQqQPHpQ6jU=;
+	b=X6BFzqSNtC/K9UdTkLHr+YWv5T2NxI5z7j9mPeA8ZePLcV9A5hBAq2QlPpY53nS8Zvfy7X
+	O1/yxrjXp53tnx+ydA/Y2KMR972Mo3w4y+dwghDCe1My4mz3CA+GcYAiO6GWaoMoFzZWnh
+	C/A6uxdpnPTwvkByB4vo7htWH5XtEXrXyjUmpkDWlNK1rIQm8j/TmRV2eijaiBH1oMElx5
+	fMkLGejMsAZOHin0GJX/hNSphh4xfSfwFNvrS8pdq2uytp9achqxayfGdBXswYJN0B+r1T
+	7+EfLugsZEY1iE6qgkSpNxTBBzvLEXkyRv70C2zJ3mmU3a4xezZaB8U4mNJ0MA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org, Edward Adam Davis <eadavis@sina.com>
-Cc: joern@lazybastard.org, linux-mtd@lists.infradead.org, richard@nod.at, 
- sashiko-reviews@lists.linux.dev, 
- syzbot+ee09ee2112d03c35f1f7@syzkaller.appspotmail.com, 
- syzkaller-bugs@googlegroups.com, vigneshr@ti.com
-In-Reply-To: <20261123085758.152229-1-eadavis@sina.com>
-References: <20261120094434.107278-1-eadavis@sina.com>
- <20261123085758.152229-1-eadavis@sina.com>
-Subject: Re: [PATCH v3] mtd: phram: Use I/O memory accessors when in
- uncached mappings
-Message-Id: <179642100338.1389060.4702497734715451136.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:50:03 +0100
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Yuqiang Sun <izaiahsun@gmail.com>, 
+ James Hilliard <james.hilliard1@gmail.com>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261129212316.3517322-1-julius@bairaktaris.de>
+References: <20261129212316.3517322-1-julius@bairaktaris.de>
+Subject: Re: [PATCH] mtd: virt_concat: join the parts in part-concat-next
+ order
+Message-Id: <179642101759.1389060.908270256136214085.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_135013_565217_35F11FAC 
-X-CRM114-Status: UNSURE (   7.90  )
+X-CRM114-CacheID: sfid-20261204_135030_064924_A8FE448B 
+X-CRM114-Status: UNSURE (   9.30  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
@@ -87,26 +89,21 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCAyMyBOb3YgMjAyNiAxNjo1Nzo1OCArMDgwMCwgRWR3YXJkIEFkYW0gRGF2aXMgd3Jv
-dGU6Cj4gV2hlbiByZWdpc3RlcmluZyBhIHBocmFtIGRldmljZSB2aWEgbW9kdWxlIHBhcmFtZXRl
-ciBvciBzeXNmcyBpbnZva2VzCj4gcmVnaXN0ZXJfZGV2aWNlKCkgd2l0aCBwZGV2ID0gTlVMTCwg
-d2hpY2ggY2F1c2VzIG5ldy0+Y2FjaGVkIHRvIGJlIGZhbHNlLgo+IEFzIGEgcmVzdWx0LCBwaHJh
-bV9tYXAoKSBtYXBzIHRoZSBwaHlzaWNhbCBtZW1vcnkgcmVnaW9uIHVzaW5nIGlvcmVtYXAoKQo+
-IChtYXBwZWQgYXMgUFJPVF9ERVZJQ0VfbkduUkUgb24gYXJtNjQpIGFuZCBmb3JjZXMgdGhlIHBv
-aW50ZXIgaW50byBtdGQtPgo+IHByaXYsIHlldCBwaHJhbV9yZWFkKCksIHBocmFtX3dyaXRlKCks
-IGFuZCBwaHJhbV9lcmFzZSgpIGFjY2VzcyBpdCB1c2luZwo+IHN0YW5kYXJkIG1lbWNweSgpIGFu
-ZCBtZW1zZXQoKSBpbnN0ZWFkIG9mIEkvTyBtZW1vcnkgYWNjZXNzb3JzIChsaWtlCj4gbWVtY3B5
-X2Zyb21pbygpKS4gV2hlbiBzY2FubmluZyBwYXJ0aXRpb24gaGVhZGVycyAoZS5nLiwgZnRsX2Fk
-ZF9tdGQoKQo+IHJlYWRpbmcgYSA2OC1ieXRlIGhlYWRlciB2aWEgbXRkX3JlYWQoKSksIGFybTY0
-J3MgbWVtY3B5IGltcGxlbWVudGF0aW9uCj4gaXNzdWVzIHBhaXItbG9hZCAobGRwKSBpbnN0cnVj
-dGlvbnMgYXQgdW5hbGlnbmVkIG9mZnNldHMsIHdoaWNoIHRyaWdnZXJzCj4gYW4gYWxpZ25tZW50
-IGZhdWx0IChGU0MgPSAweDIxKSBvbiBEZXZpY2UgbWVtb3J5IGFuZCBjcmFzaGVzIHRoZSBrZXJu
-ZWwuCj4gCj4gWy4uLl0KCkFwcGxpZWQgdG8gbXRkL25leHQsIHRoYW5rcyEKClsxLzFdIG10ZDog
-cGhyYW06IFVzZSBJL08gbWVtb3J5IGFjY2Vzc29ycyB3aGVuIGluIHVuY2FjaGVkIG1hcHBpbmdz
-CiAgICAgIGNvbW1pdDogMzExNjc3MmNjMzAzNmU3YmM1MGZjNGQ0NzRkNmQzYmNlNWViY2JmYQoK
-UGF0Y2hlKHMpIHNob3VsZCBiZSBhdmFpbGFibGUgb24gbXRkL2xpbnV4LmdpdCBhbmQgd2lsbCBi
-ZQpwYXJ0IG9mIHRoZSBuZXh0IFBSIChwcm92aWRlZCB0aGF0IG5vIHJvYm90IGNvbXBsYWlucyBi
-eSB0aGVuKS4KCktpbmQgcmVnYXJkcywKTWlxdcOobAoKCl9fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWls
-aW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51
-eC1tdGQvCg==
+T24gU3VuLCAyOSBOb3YgMjAyNiAyMjoyMzoxNiArMDEwMCwgSnVsaXVzIEJhaXJha3RhcmlzIHdy
+b3RlOgo+IFRoZSBwYXJ0aXRpb24gdGhhdCBjYXJyaWVzIHBhcnQtY29uY2F0LW5leHQgaXMgdGhl
+IGZpcnN0IHBhcnQgb2YgdGhlCj4gY29uY2F0ZW5hdGVkIGRldmljZSwgYW5kIHRoZSBwYXJ0aXRp
+b25zIGl0IGxpc3RzIGZvbGxvdyBpbiBsaXN0IG9yZGVyLgo+IG10ZF92aXJ0X2NvbmNhdF9hZGQo
+KSBob3dldmVyIGFwcGVuZHMgZWFjaCBwYXJ0IHRvIGNvbmNhdC0+c3ViZGV2W10KPiB3aGVuIGl0
+cyBwYXJ0aXRpb24gaXMgYWRkZWQsIHNvIHRoZSBwYXJ0cyBlbmQgdXAgaW4gcGFydGl0aW9uIHRh
+YmxlCj4gb3JkZXIsIGFuZCBtdGRfdmlydF9jb25jYXRfY3JlYXRlX2pvaW4oKSBjb25jYXRlbmF0
+ZXMgdGhlbSBhcyB0aGV5Cj4gYXJlLiBXaGVuIHRoZSBwYXJ0aXRpb24gY2FycnlpbmcgdGhlIHBy
+b3BlcnR5IGlzIG5vdCB0aGUgZmlyc3Qgb2YgaXRzCj4gY2hhaW4gaW4gdGhlIHRhYmxlLCB0aGUg
+ZGV2aWNlIGlzIGFzc2VtYmxlZCBpbiB0aGUgd3Jvbmcgb3JkZXIuIFdpdGgKPiAKPiBbLi4uXQoK
+QXBwbGllZCB0byBtdGQvbmV4dCwgdGhhbmtzIQoKWzEvMV0gbXRkOiB2aXJ0X2NvbmNhdDogam9p
+biB0aGUgcGFydHMgaW4gcGFydC1jb25jYXQtbmV4dCBvcmRlcgogICAgICBjb21taXQ6IDQ1YTA4
+Mjc1ZGE1NjFmZjM3NDdhZDUyYzQ0ZDExZTZhMGVhYThjNjgKClBhdGNoZShzKSBzaG91bGQgYmUg
+YXZhaWxhYmxlIG9uIG10ZC9saW51eC5naXQgYW5kIHdpbGwgYmUKcGFydCBvZiB0aGUgbmV4dCBQ
+UiAocHJvdmlkZWQgdGhhdCBubyByb2JvdCBjb21wbGFpbnMgYnkgdGhlbikuCgpLaW5kIHJlZ2Fy
+ZHMsCk1pcXXDqGwKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0
+cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
