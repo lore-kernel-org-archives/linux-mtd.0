@@ -2,59 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB170606A322
-	for <linux-mtd@archiver.kernel.org>; Thu,  3 Dec 2026 23:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C8F606A322
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 01:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DoIR1wJD;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bBNFT8Zt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2Kv2LLZ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gz5qO3P6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JFIAbA45sr8vX8tk1+Q1cpLhDu/KqxVBezKV52F3ODY=; b=DoIR1wJDnBV7ddWdsoCoY1qoBj
-	ltTPINeZmnXpuYFIA0/DzEEDP06b0r2H6cQDC9J52KbuzJEpf9NaARr3Nj8I3+ZYtCaV6CjSMpz0c
-	NOP4UU+WhyTkUigkQw0w8JoIut1+eKuZLSRSTWj6gBxymGZFH5F5LinqBUl/JCFYhH7qmvprIw7JH
-	kVFrDllAdhf6lq9mf4STrBN+pF7L+MSvFiw9ZMLTFrZBJmBDGNaA8N4ECQzOG4XrzO3YRUTfq61qo
-	WzdXOpatkH8clAPnnOn8JPPaRVt0/MDWtKZmJZygtJucjMXXVY1B1evBZqdrbrxKaBtcrfVTOcmhL
-	+80zcROg==;
+	bh=KJMHaa4C1DDBxHAK4F+ukqohYaNDpk0r6XAt+2CITLc=; b=t2Kv2LLZ84hRvUIlu4buOe/w3o
+	dsjm2NaKIkkxQ1zFQMiVDCLDOBNv3tqhl0BekzVoHCto5tLPksIczYJ9N2YhsbdDrZ+65/J6kpAA9
+	ZW5wqczbsB4xRzVXEHBhopqIeHJb9y/eMdHz4n+c2oMsrMpBPYHVPJ9oZEV1AZdkHb8VC83b38mlF
+	NFhMdEVRzCYyitNsBlGzKKGo+hxOF4PJifoRDT077mMRrWEHKsyiTvv5Ff6pkqoeITQVYyUcP1yPw
+	vHDxAHwFqyA1RrZyr85CXfRCwt9QdArWvJ55gTNJi9ckbf8Aju4INUPVFDzpU5L3sb26XZZWt2DkE
+	36R6OYJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGc9-0000000GCX0-018C;
-	Thu, 03 Dec 2026 23:53:25 +0000
-Received: from out28-221.mail.aliyun.com ([115.124.28.221])
+	id 1xZIVO-0000000GNR4-1Fyj;
+	Fri, 04 Dec 2026 01:54:34 +0000
+Received: from m16.mail.163.com ([220.197.31.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGc6-0000000GCWd-16JA
+	id 1xZIVC-0000000GNPj-3zIY
 	for linux-mtd@lists.infradead.org;
-	Thu, 03 Dec 2026 23:53:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796341994; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=tJ17k3sz44qYZ5ETwKqrrCSQbZJhsYzLt46nV6S9LYU=;
-	b=bBNFT8ZtQvfEp219NiBT8Xk1J/C1V3QWZMqGJ4qV71aZVQSl2ZgCPwIcSxJsCPYjpJEPfKENu0j2+7BNLVNa4DugqnG0Suy0Gmcv33wscuQIVW4Jv2/VwVUPz/PgtERzrRGOUiBWYWg6icfhIYAglWop3pCzM4LqL9Aksy/4UCw=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04837364|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.10295-0.000322978-0.896727;FP=4603833818117047014|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kGCcgf5_1796341992;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kGCcgf5_1796341992 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 07:53:13 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mtd: mtdpart: fix overflow check for partition offset and size
-Date: Fri,  4 Dec 2026 07:53:09 +0800
-Message-ID: <20261203235309.56663-1-fangxy@xiaopeng.com>
+	Fri, 04 Dec 2026 01:54:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=6P
+	mY3SUzp9oMWsaeLV7nMzk+LcQfQE5F2o1bxrHL6vs=; b=Gz5qO3P6eC60TovZZo
+	7j5nc+y6bg9Gk/NBpx4oZFuco4k2Wt6m6+dwkFUq5jHEN0NzjD+tRDNS5VSBqaCW
+	U/RdJ1vfYn25j6dA/JqjurxYN7MkKhXjsoJmL2lkPDLTeCS1z/XCncJDXI+AGPSa
+	XJwOVJ5UWrHa6/wdX1deRZbNg=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDnrzE1HRJrkSnUJA--.56135S2;
+	Fri, 04 Dec 2026 09:53:58 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] mtd: parsers: bcm63xx: depend on MTD=y
+Date: Fri,  4 Dec 2026 09:53:55 +0800
+Message-ID: <179634923561.74470.5343395292020239968@163.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <87se0ek7jo.fsf@bootlin.com>
-References: <87se0ek7jo.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: PSgvCgDnrzE1HRJrkSnUJA--.56135S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF48XF4xAr48Zw18XrWkJFb_yoW8GFWxp3
+	93CrW0y3y7JF4Fka17CFWIgrW8Wws3ArWUXF1rJw10va4rZry0vrnxKrW2gF98Crs7Ja43
+	XrWrW3WqyFW7ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRppBxUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RazfGsSHTZVGwAA3o
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_155322_711055_4A81501A 
-X-CRM114-Status: GOOD (  12.20  )
+X-CRM114-CacheID: sfid-20261203_175426_704211_5FE067ED 
+X-CRM114-Status: UNSURE (   7.67  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,63 +74,51 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Miquel,
+The BCM63xx partition parser is a boolean suboption. Selecting it below
+a modular MTD puts the parser in obj-y in a directory entered for
+modules.
 
-Thanks for the review.
+Restrict the parser to a built-in MTD core. Keep the existing platform
+and compile-test dependencies.
 
-The more convincing problem in this check is functional and
-independent of the overflow, so I should have led with it.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Commit 9e3307a16953 ("mtd: Add support for emulated SLC mode on MLC
-NANDs") converted the offset check, the MTDPART_SIZ_FULL case, the
-MTDPART_OFS_RETAIN case and the truncation itself to parent_size, but
-left this condition comparing against parent->size.  For a parent with
-MTD_SLC_ON_MLC_EMULATION set, add_mtd_device() scales parent->size
-down while parent->part.size keeps the unscaled size (the distinction
-is documented in struct mtd_part).  The check then compares the
-child's unscaled size against the parent's scaled size, so it can
-fire for a sub-partition that fits; and since the truncation assigns
-parent_size - offset, a size smaller than the remaining space is
-increased to it.
+Fixes: b597cc75f7fe ("mtd: parsers: bcm63xx: Do not make it modular")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+On x86-64 with COMPILE_TEST, Kconfig previously accepted the parser with
+MTD=m. After the change it was disabled with MTD=m and remained
+selectable with MTD=y. This was a configuration test; no target binary
+was built.
 
-I reproduced this on v7.4-rc5 with a debug-only harness: a fake MLC
-master with a 256 KiB eraseblock and two pairing groups.  All sizes
-below are eraseblock-aligned.
+ drivers/mtd/parsers/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-  parent: part.size = 0x100000, scaled mtd->size = 0x80000
-  child:  offset = 0, size = 0xc0000 (fits the unscaled extent; after
-          scaling it is also within the parent's visible size)
+diff --git a/drivers/mtd/parsers/Kconfig b/drivers/mtd/parsers/Kconfig
+index da03ab6efe04c6ed16affabbdec2dd7fa7a3eb17..24302c37e32b76a0a5af22f03d5a6bac79b9493c 100644
+--- a/drivers/mtd/parsers/Kconfig
++++ b/drivers/mtd/parsers/Kconfig
+@@ -8,6 +8,7 @@ config MTD_BCM47XX_PARTS
+ 
+ config MTD_BCM63XX_PARTS
+ 	bool "BCM63XX CFE partitioning parser"
++	depends on MTD=y
+ 	depends on BCM63XX || BMIPS_GENERIC || COMPILE_TEST
+ 	select CRC32
+ 	select MTD_PARSER_IMAGETAG
 
-  baseline:  mtd: partition "emu-child" extends beyond the end of
-             device "emu-parent" -- size truncated to 0x100000
-             (part.size 0xc0000 -> 0x100000, increased, not truncated)
-  patched:   no truncation, 0xc0000 kept
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-So the miscomparison is a consequence of mixing the scaled and
-unscaled size domains, reachable with ordinary slc-mode partition
-tables, not with extreme values.
-
-The original overflow case is reproducible too, admittedly from a
-corrupted description rather than a typical one: on a 12 MiB parent,
-a child at offset 0x100 with size 0xffffffffffffff80 wraps the sum
-to 0x80, bypasses the clamp, and is registered with that size
-(/proc/mtd shows ffffffffffffff80); the patched check truncates it to
-the remaining 0xbfff00.
-
-Comparing against parent_size - offset keeps the check in the domain
-the rest of allocate_partition() adopted in 9e3307a16953, and bounds
-the overflow on top.  If you agree the SLC case is worth fixing, I
-can respin with the commit message focused on it and the Fixes tag
-pointing at 9e3307a16953.
-
-Thanks,
 
 ______________________________________________________
 Linux MTD discussion mailing list
