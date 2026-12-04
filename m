@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6841606A330
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 21:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B9B606A334
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 21:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c2y7pnv5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bn0Yyk3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HWbtNiwm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F+P1jyuS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,59 +14,61 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jD1GJrdTikTWazHSK9hqGv5o1Z/08vwU6qFODBEzqVI=; b=c2y7pnv53iJiNsK4jDUxFHTXOz
-	nuMHP9LokNXyQBgA6fmate/RVij8iioyITO2YPrNSNcN1lJKYuE54x0oYwh1u++r2Zu9MIWmGGWir
-	WosBk4LpAPrpdspdQoe9d/8cFiY6SEJ0XrjfRg1bZRy8aZyEIZvpB5ImOLal8sGUCuRmFdWWWFRWh
-	sYa4M6RjYbhin1oQWrEvT5Urq4H9kh0nDUj+E2PabNvyjW/z6ntR//aL9AiDA2+cNuqfFxSjDXoCF
-	zhlVwjNxVLVr4p3UKsiAwBdU4HmEdYSeza9t9o5JOoDTKNPKmy2dzeRrcPrR//6Wt8QBFfkbojyhA
-	8w7fNuWw==;
+	bh=sdHHjP+UYQc/zHFUw7G90AcszqwrwSN98Ml/KM+XeIk=; b=HWbtNiwmTu1fElyXLoeMrVZU11
+	XYklyYZV32DvVYfoOP3lm4EAaMtPfMA93GC7EEwqp62zxZxtf1ZClQ173Q0DxTrRJQ2Ygmy96MDsR
+	FBA0Lwi4cwQ7vV6vXqZKLf+Z2Q4sM/x0xDC7K6GBja29AFGSjrKVwWnWOhJm1t5RmSUfb8ULvS29X
+	GHDKrHHIE2PJNaOUQJTrQvJtqJKGgZA96JeTiVp+7q6NwTgZ39RJsBdKMdmCk2oY4fp6aGncRH+0L
+	YdIXg567cYy5o2IVDXXAH28442wquqCxGm03IiMVZYTJ/ZIGNrFk5nKzKTiBX7QTRO8jnJiFIND8y
+	LfFP7Adg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaup-00000001XUR-2J9A;
-	Fri, 04 Dec 2026 21:34:03 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xZav1-00000001XbV-15dd;
+	Fri, 04 Dec 2026 21:34:15 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZauT-00000001XJp-1iip
+	id 1xZaud-00000001XMv-2Gyj
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 21:33:57 +0000
+	Fri, 04 Dec 2026 21:33:58 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D01351A1941;
-	Fri,  4 Dec 2026 21:33:39 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1112AC026DF;
+	Fri,  4 Dec 2026 21:34:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A36DB603C4;
-	Fri,  4 Dec 2026 21:33:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E466011EA18DD;
-	Fri, 04 Dec 2026 22:33:33 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 12011603C4;
+	Fri,  4 Dec 2026 21:33:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E5E5411EA1870;
+	Fri, 04 Dec 2026 22:33:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420014; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420029; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=NN4dPTk9rymI5FCbbI64I5OD87G7QyKvrdCABSG4WUI=;
-	b=Bn0Yyk3MhgCO50gIaJA0ieZnmZl7O31Z7Y1uCoXIfOnD1Q+kdZgMY3DOVx7x5GcyfPFJWg
-	saa6M/6sDpm5xSmRIgaMxKleAAAHNVilGI0V3VklADDmn7KjMEiUR5vv6KqAYPXldkpZST
-	hzgCI3x5YMTbAy2R7gP0HkR++80cVp4NOa2MoqwLNlWBsemKGyLdcZM+0zcZRFV7Fmb9uY
-	d7raPy7QHgdculkWXvmX/hRGoanGZKgx9UeF7hSUPIk8Obd301bALomKvtko8os7VclEoY
-	2hUIc67sHXRJFBv/+upsva5uSiG3d3KJJnI9yp9h39k2sexJw16MUQn0jbMJHA==
+	bh=mD00K1mjYvcmHDWA8lDiaHybtOuS7qqEB3FzR3byiCE=;
+	b=F+P1jyuSx6BX8OiwXhlKmzTq2f7s0Wwxse8Lu4xsjRQbttv61D30ScS0zFSVR1mbOWU0zC
+	1SacYdUJk1hk6eFW89pNX9wKEIW653rjAYR+GdUIw/qCDmhNnuBukq+aKcTA2G0jT01K8/
+	m8QmEqnDQ/uj9sAby6tmLsoyFgVoUDcnBxeXxB0/+6EYmuXSmEgnUTyb67rk6y8iEfMbLd
+	Mdm7J27teGau0asHOYzM3hNdCCbaGCEkTtBO1/wOOaYrV0CotgFIgacwQKxCYMstOkmR4v
+	WOVe9wGmbCv2JeDM42ZZqA0x7SbMizG1fuV8DGksWU907Rn4MWqoDfJHsZj6LQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
  Vignesh Raghavendra <vigneshr@ti.com>, 
- Maxim Levitsky <maximlevitsky@gmail.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
  James Hilliard <james.hilliard1@gmail.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261108-submit-r852-dma-timeout-race-v1-v1-1-6b24c6368de6@gmail.com>
-References: <20261108-submit-r852-dma-timeout-race-v1-v1-1-6b24c6368de6@gmail.com>
-Subject: Re: [PATCH] mtd: rawnand: r852: serialize DMA timeout cleanup with
- interrupts
-Message-Id: <179642001351.1379194.13757811487038666513.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:33 +0100
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+In-Reply-To: <20261120-submit-atmel-nand-irq-teardown-v1-v2-1-7460e7c8c163@gmail.com>
+References: <20261120-submit-atmel-nand-irq-teardown-v1-v2-1-7460e7c8c163@gmail.com>
+Subject: Re: [PATCH v2] mtd: rawnand: atmel: keep the HSMC clock on until
+ the NFC IRQ is freed
+Message-Id: <179642002749.1379194.9675713372416004917.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:33:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_133343_331941_04BD560B 
-X-CRM114-Status: UNSURE (   8.49  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261204_133353_000065_0A219215 
+X-CRM114-Status: GOOD (  10.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,22 +89,22 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gU3VuLCAwOCBOb3YgMjAyNiAxNjoxMzo0MCAtMDcwMCwgSmFtZXMgSGlsbGlhcmQgd3JvdGU6
-Cj4gcjg1Ml9kb19kbWEoKSBjYWxscyByODUyX2RtYV9kb25lKCkgd2l0aG91dCBpcnFsb2NrIHdo
-ZW4gaXRzIGNvbXBsZXRpb24KPiB3YWl0IHRpbWVzIG91dC4gQSBjb21wbGV0aW9uIGludGVycnVw
-dCBjYW4gZmluaXNoIHRoZSBzYW1lIHRyYW5zZmVyIGFuZAo+IHVubWFwIGl0cyBidWZmZXIgYmVm
-b3JlLCBvciBjb25jdXJyZW50bHkgd2l0aCwgdGhlIHRpbWVvdXQgY2xlYW51cC4gVGhlCj4gc2Vj
-b25kIGNsZWFudXAgdGhlbiB1bm1hcHMgdGhlIGJ1ZmZlciBhZ2FpbiBhbmQgb3ZlcndyaXRlcyB0
-aGUgcmVzdWx0Lgo+IAo+IFRha2UgaXJxbG9jayBhZnRlciB0aGUgd2FpdCBhbmQgYWJvcnQgb25s
-eSBpZiB0aGUgRE1BIHN0YWdlIGlzIHN0aWxsCj4gYWN0aXZlLiBJZiB0aGUgaW50ZXJydXB0IGNv
-bXBsZXRlZCBmaXJzdCwgcmV0YWluIGl0cyByZXN1bHQgYW5kIGNvcHkKPiBzdWNjZXNzZnVsIGJv
-dW5jZWQgcmVhZHMgYmFjayB0byB0aGUgY2FsbGVyIGV2ZW4gd2hlbiB0aGUgd2FpdCBleHBpcmVk
-Lgo+IAo+IFsuLi5dCgpBcHBsaWVkIHRvIG5hbmQvbmV4dCwgdGhhbmtzIQoKWzEvMV0gbXRkOiBy
-YXduYW5kOiByODUyOiBzZXJpYWxpemUgRE1BIHRpbWVvdXQgY2xlYW51cCB3aXRoIGludGVycnVw
-dHMKICAgICAgY29tbWl0OiBhZDEzZGIzNjZlMTcwYWVjNDI4Yjk0NDFmMzBiM2Q1N2Q4ZDY4MWZl
-CgpQYXRjaGUocykgc2hvdWxkIGJlIGF2YWlsYWJsZSBvbiBtdGQvbGludXguZ2l0IGFuZCB3aWxs
-IGJlCnBhcnQgb2YgdGhlIG5leHQgUFIgKHByb3ZpZGVkIHRoYXQgbm8gcm9ib3QgY29tcGxhaW5z
-IGJ5IHRoZW4pLgoKS2luZCByZWdhcmRzLApNaXF1w6hsCgoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1h
-aWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xp
-bnV4LW10ZC8K
+T24gRnJpLCAyMCBOb3YgMjAyNiAwOTowMDo1MyAtMDcwMCwgSmFtZXMgSGlsbGlhcmQgd3JvdGU6
+Cj4gV2hlbiB0aGUgQXRtZWwgTkFORCBkcml2ZXIgaXMgdW5ib3VuZCBvbiBhIHN5c3RlbSB1c2lu
+ZyB0aGUgbGVnYWN5IERUCj4gYmluZGluZywgYW5vdGhlciBkZXZpY2Ugb24gdGhlIHNoYXJlZCBp
+bnRlcnJ1cHQgbGluZSBjYW4gc3RpbGwgY2F1c2UgdGhlCj4gTkZDIGhhbmRsZXIgdG8gcmVhZCBy
+ZWdpc3RlcnMgYWZ0ZXIgdGhlIEhTTUMgY2xvY2sgaGFzIGJlZW4gZGlzYWJsZWQuCj4gVGhlIHJl
+bW92ZSBjYWxsYmFjayB0dXJucyBvZmYgdGhlIGNsb2NrLCBidXQgZGV2cmVzIHJlbGVhc2VzIHRo
+ZSBJUlEKPiBvbmx5IGFmdGVyIHRoZSBjYWxsYmFjayByZXR1cm5zLgo+IAo+IFJlZ2lzdGVyIGEg
+Y2xvY2sgY2xlYW51cCBhY3Rpb24gYmVmb3JlIHJlcXVlc3RpbmcgdGhlIElSUS4gRGV2cmVzIHRo
+ZW4KPiBkcmFpbnMgdGhlIGhhbmRsZXIgYmVmb3JlIGRpc2FibGluZyBhbmQgcmVsZWFzaW5nIHRo
+ZSBjbG9jaywgYm90aCBvbgo+IHJlbW92YWwgYW5kIHdoZW4gcHJvYmUgZmFpbHMgYWZ0ZXIgcmVx
+dWVzdGluZyB0aGUgSVJRLgo+IAo+IFsuLi5dCgpBcHBsaWVkIHRvIG5hbmQvbmV4dCwgdGhhbmtz
+IQoKWzEvMV0gbXRkOiByYXduYW5kOiBhdG1lbDoga2VlcCB0aGUgSFNNQyBjbG9jayBvbiB1bnRp
+bCB0aGUgTkZDIElSUSBpcyBmcmVlZAogICAgICBjb21taXQ6IDlhYzJiMmVhODNlMDZlNTg2MzQx
+Yzk0YmI3ZjQxNzY1ZGI3ZDYyM2YKClBhdGNoZShzKSBzaG91bGQgYmUgYXZhaWxhYmxlIG9uIG10
+ZC9saW51eC5naXQgYW5kIHdpbGwgYmUKcGFydCBvZiB0aGUgbmV4dCBQUiAocHJvdmlkZWQgdGhh
+dCBubyByb2JvdCBjb21wbGFpbnMgYnkgdGhlbikuCgpLaW5kIHJlZ2FyZHMsCk1pcXXDqGwKCgpf
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGlu
+dXggTVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3Jn
+L21haWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
