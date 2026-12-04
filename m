@@ -2,78 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D870606A32C
-	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 12:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22C060A2602
+	for <linux-mtd@archiver.kernel.org>; Fri,  4 Dec 2026 14:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x0imQwsC;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VYtVtq2/;
-	dkim=fail reason="signature verification failed" header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=WeA4mnsn;
-	dkim=neutral header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=MtGSRD8M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4MDNA1fh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEBY5AsZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:References:
-	In-Reply-To:Message-ID:Subject:Cc:To:From:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=bbGiL8X/jqemnFfs/3X8uocYy5Z30B3S+fMarwN0PY8=; b=x0imQwsC5wEGyFZe/5rCtzNayN
-	1YYdXdAgDz36A65Zvn11g/xkTYgLSmUDNxsu7yNBSlI0NXEYfX72qTnC1qz/+VK2G18lwpAiG0OQZ
-	z+sVNtjGWa3NGxbHvaVzWgLCUKT5G6P4LLLW+eBQWIF7HoGtsGDnwT58r5G70OD5NXIMdLUxzFxB+
-	IJzhi+UeboOkqUHmjugMNg0rwTjaEZ4GeU8Rw5DYWA4kjMNT1zutp0dHExPTVxUTRbBIlSm1dP4Xq
-	/DBg1ciq1frod1+N/85Uretpg5I8IoFVTFDMvkQpqVkxvNrjnWYDnQkknQQbt4PTIBVImcBeO2tZM
-	wx2lyNIw==;
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NCHoja7DWry0krx4D0ojL3Muq49GtCCWP4W11T93UZ4=; b=4MDNA1fhBsNgqbuvwl3aZ8zH5v
+	XnepXBU/1f6FglSzzON7i83Wwh+FPOhDn/T0j5pY0pUx5aimCNROj3bI7S8Qlg/Uj5KspAm2xSRbD
+	IYQetrsmTzUSBQzWDWjKBwxs2s1nA9l4JQHpXUsBDXXolywVrWCBaOAyq4zqm16py1OgRiUm65ixB
+	oDx5S0IeKofNkO50i9KuSGgZaX8wVypOaBGp5uSVIxVPURet00MNO+G5yYEKjJJDrSLkgXqwsq/YJ
+	6QIM2i9VyAVkz5JVBuScijWRdVyvUjI2egHm6camfTlLGTGvt2Ggkhj/mDKr5sUcKWLO9BWGtAu0S
+	1+9RFCPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSRf-00000000HpZ-0BLk;
-	Fri, 04 Dec 2026 12:31:23 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZTtQ-00000000WN9-19YB;
+	Fri, 04 Dec 2026 14:04:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSRQ-00000000HpF-0tOQ
-	for linux-mtd@bombadil.infradead.org;
-	Fri, 04 Dec 2026 12:31:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:MIME-Version:Date:References:In-Reply-To:Message-ID:Subject:Cc:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=R/cTRAsKB6dbgc9vbecR/VazqrcZlGk1YCl5E3F+On4=; b=VYtVtq2/KOuDIvQWEk2or1uHpz
-	u2tFWbLpw1P+1l89DNqr7wFd2FcodlrM2qm580q28fgt1ev18iPfIzVTUR3RXC13a1GjuNwu4eraK
-	ehAMtJ+Qh768/cPwWgJpoq7mNmxPPooJRNjcaqRHXRHxC5Pcv3RaPwA0uBDAIhgLVRacOuoHvftAJ
-	NxbmxEd/Kf5qyJf57FgYa6LZLYiv+k8LGEjbvj+FqZCse2tjylOYTpZM2+/F4Y8aWIABrpkwllE3T
-	E5fWTxZP4QDRtGmRYKiUpZ1nNPW5diNKZdp4+BpgOYMUSjvSxsh5OKXOtOrPhTrWUB/8ZvDJflu+o
-	SQmDp8mQ==;
-Received: from calculus.sigma-star.at ([188.245.196.96])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSRN-0000000EO2L-1g7L
+	id 1xZTtO-00000000WMS-3Fa8
 	for linux-mtd@lists.infradead.org;
-	Fri, 04 Dec 2026 12:31:07 +0000
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796387455; bh=R/cTRAsKB6dbgc9vbecR/Va
-	zqrcZlGk1YCl5E3F+On4=; b=WeA4mnsnsV9h08isU3+KKo3RybIe5X/342m7o0OTZzbolTnWyf
-	NPQl/AapyqmmroyqFJxz8jG0ZcNR6q5cdxCA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796387455; bh=R/cTRAsKB6dbgc9vbecR/Va
-	zqrcZlGk1YCl5E3F+On4=; b=MtGSRD8MbvzK9kCklpV+64z7v4qn10YDhUtPa6a7DpP4yExaLc
-	S2IszTLXFgwon6PEM6Pj4J+Hs3qj7reGWbQRSgXksDGJXuIAZ/DyOz4nYjMQmIRb3xVrHRyTpr+
-	cUJzRLSopW+u/A7XCPevCtue+iY020EKCFy7ZlK8RjsiS8mql10yD79ywgvH52LsIPZPQCgZhRG
-	sSGcZfCzJnBk37SJ2dZ8KPrBthKhiD9nOzH3xYWMP8hfKmVN05UXnilekleRtYj+Vj8mhilMg9o
-	3iR4meQKv7aJ3ubfjA45eTbuYZ6y9ZiHmFqPizVRRwQQVkT4LXYj0E/O4Ct8rkSft9Q==;
-From: "Richard Weinberger" <richard@nod.at>
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: <chengzhihao1@huawei.com>, <lin.nan@h3c.com>,
- <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: AW: [PATCH v2] ubifs: account for short copies in ubifs_write_end
-Message-ID: <mx8ypjl0.c03c3c6d-5361-43ee-b2b3-4201ff618918@nod.at>
-In-Reply-To: <CAGEkeHeazM1+NdjcxVJHJAZ0=2CUyniEyW2=jn1nMgn+Q3J6qw@mail.gmail.com>
-References: <20261112135839.6451-1-dennylin0707@gmail.com>
- <CAGEkeHcvJnuSFhsUkKMFMQNsA=Q4-Zq3G6XmDwtca0VcK7zi0Q@mail.gmail.com>
- <CAGEkeHeazM1+NdjcxVJHJAZ0=2CUyniEyW2=jn1nMgn+Q3J6qw@mail.gmail.com>
-Date: Fri, 4 Dec 2026 12:30:55 +0000
+	Fri, 04 Dec 2026 14:04:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 70CD644FC7;
+	Fri,  4 Dec 2026 14:04:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796393045;
+	b=nGgapnZDiiRpdKrO+nEefBCQuAFbrUp/9B1HgKKiu+L3mNY9EIpwZMwzmnCunWdNOIbR
+	 TZmztF0tyfOFJeUn14HJJKJb3Rs0xzzgytNqiCu7TkuXw3E4YaGtE4TfYQe2RCdV6vk+Y
+	 wHxWz5l/sOANuo7Lq0XQ/p/cpaaZlN4hqQUZ24FsyGwr7F8h6ihkrF8g6WMC8Gpu8ACqW
+	 uzXWUB06xoFpyo75zQj2GUcNjFbBCF+YG9ZisE39fbPFmG/JBaQughbq6mmR7GsMapCK4
+	 icRXuL0sYVKjMZJ+gyXVqBLG8LtXy6Z6ebv0JRTrK9gm+VUMRpG+ddo7sqtJGH3qRQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796393045;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GEFfizdvljp7hGLFmu1BppmnLe9E3/YwCg/baaZqwuY=;
+	b=2wHplg47ErTuGUUP61u7+rdyw7lBTyD2UvQJyxKAmx7u7YMW4sAS5kpWZ0dgGFr26C3v
+	 EuDnJuHUbrM9W/Pfeffz6R47FACFN3KW0Mn90VFUYY8prj2WMBRoa3l3E+N1lpfYPKB1L
+	 4yf2cOZDp0VqasFEcAUJFWqS/tKWij934POO33ZfG3aRgKhershlwLoKni8Rns+urogQ2
+	 8YOjV9Tles77nTpz94nMvUx/6Z0rlT1trPHUHiKeB/RvrzOjbKothO3NiKApYze/Sv+Ec
+	 ICKsX/84J2JrEv5YyKXtZVRAENHnY6m6Ax/+702VO04qhRtT2usAJKuGt8ph4Rj2Ljg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D492C1F00939;
+	Fri,  4 Dec 2026 14:03:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393045;
+	bh=GEFfizdvljp7hGLFmu1BppmnLe9E3/YwCg/baaZqwuY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nEBY5AsZw62lwy0n0yAElvd+/Zq0JV5uZLOi1eNe+68e56fKloOXDPFkVoyTZ2wNh
+	 gIcAg+5+pVYiLj+UWKO9uecptBRiuhYd2YRWh0Zid5Qlkrf9qC3LDkI5kWIyn51Cq9
+	 KXloD2xnispEte3K3KFSWkRfr1DLBlGoFIL4jYzocTEU+rZ1on+5U+1ZaMC3lysEzf
+	 7opF1p1q8JfbqIP6K/gMR1LicirCL1iqN/y/sYNZW19oJir6gxHSgeegn+vrmQM6Pp
+	 bDBixv221gAxAY7Pxu8DRoDqbv9uDoFJPqZrLwQg8fPH1oFB0JM0yHX9oePm4Nv5oH
+	 Fu9axcuCcyCPQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 640014DB30;
+	Fri,  4 Dec 2026 14:03:54 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 17:03:56 +0300
+Subject: [PATCH v8 4/4] MAINTAINERS: Add Cortina CS7542 NAND controller
+ entry
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_123105_360917_0E5ACF4C 
-X-CRM114-Status: GOOD (  10.08  )
-X-Spam-Score: -0.2 (/)
+Message-Id: <20261204-b4-cs7542-nand-v8-4-bb068644f71f@gmail.com>
+References: <20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com>
+In-Reply-To: <20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393032; l=849;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=k0G1zLfM4Qxwcp8LEzFwCNkEfCjNW435EmJBWtSiLT8=;
+ b=K2mhHMgSOLH7nrJbpWKpeUx+Fzo/h5ZQR8/4PVZvIZQh81Jwkr8qRYHHZUqFwU9+QgHfEJjef
+ Ut6iCQHGE6vAk5Tr5lMng6wShzwTvNXPh8RtOCRWhbvWrZ/Xkb0FeCI
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,32 +108,50 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Fri, Dec 4, 2026, 12:12 schrieb Hungyu Lin <dennylin0707@gmail.com>:
-> On Thu, Nov 12, 2026 at 5:58 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> > ubifs_write_end() updates i_size and ui_size to pos + len even when
-> > fewer bytes were copied. A one-byte write at EOF from an unreadable
-> > buffer can fail with EFAULT while extending the file by one byte.
-> > Partial writes can also extend the file past the last byte copied.
-> 
-> Gentle ping. This has Zhihao's Reviewed-by and still applies to
-> next-20261203.
-> 
-> Could this be picked up?
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-It will. I'm just busy with other things.
+List the binding and driver under the author maintaining the Almond+
+platform support, together with the appropriate subsystem mailing list.
 
-Thanks,
-//richard
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb..2524c5d59 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6918,6 +6918,13 @@ S:	Maintained
+ F:	Documentation/hwmon/corsair-psu.rst
+ F:	drivers/hwmon/corsair-psu.c
+ 
++CORTINA SYSTEMS CS7542 NAND CONTROLLER
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-mtd@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
++F:	drivers/mtd/nand/raw/cs752x_nand.c
++
+ COUNTER SUBSYSTEM
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
+
+-- 
+2.53.0
+
+
 
 ______________________________________________________
 Linux MTD discussion mailing list
