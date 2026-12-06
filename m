@@ -2,103 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B1E606A682
-	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 07:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3CB606A322
+	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 08:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C+4c/U5s;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hgKMMA/6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v32YrJHM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X+87gHuc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ucXv6hUCRYNsGtNHbjh9yIUOUElKQpcaum+CPa8Ql6M=; b=C+4c/U5sUYyrQSr0z40yazurZg
-	f6zUlW1Y6sGf2GVRcUZ4HJPUjXmdm24LeayiBriU7f2WEIRc1OyWYmcUDaUcEIUBG6gzF7h+E5UkU
-	uSXOYUUE0TxeAekrCTr937LUhjoI4kkuGf4H0/tWFNIlgqfb9WZM8nACEpnNTAxFN7UPB9nYRZ0vg
-	lP04bqrfy1c2I6kjhutdhKrwRzdnkGwygCIWsbzK0X4+4JQIp3UNyh8MlOnkQe3JR7pGJazl8ujf1
-	x+gnZJsOe3jRooC3f16RLBKP2hOUAUw1SqcZZGH4gdm2XFEkI4oW/OSFc9LHqtDyYNVeS3ky7CvtF
-	A9c/TAzw==;
+	bh=m/07eHc7ruMV/7n/9H9zeqc7jLll4vT837ipDQYIAUU=; b=v32YrJHM2f+kJrpJk44H1e+W6t
+	RZga55sgM5ewV8LPxVzaSYnMhdVjGl6TJidMgLHbbzDzyb5fmuPuWRCsJeHdzFMw98WRYhpz6F5f+
+	AnyO57T5d3y5MQEYQHt0fO1VoblCuNxrBiG1ogBN/eDhJT5BbZ8Cm5z781aYU6tyIhE8bJJk+BXn6
+	NTp3/YqkHpPldctNa7WAptVhcLWfTiBO2qrIkYFoY3igvV7kOMIevenR+keRKSyupLCt9SdoYaK/I
+	GcT+qpgPoKFPjC3Ke9ecuy6tWuxaGSYxBr4iMdg/kJr4FLKhM9QIr5SarF+Nd/KJwI5/3ZH0jgofB
+	J0EO5qCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa6Oc-00000003M6x-3Q6b;
-	Sun, 06 Dec 2026 07:10:54 +0000
-Received: from mail-oo1-xc2d.google.com ([2607:f8b0:4864:20::c2d])
+	id 1xa7vi-00000003Q8f-3pD0;
+	Sun, 06 Dec 2026 08:49:10 +0000
+Received: from out162-62-58-216.mail.qq.com ([162.62.58.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa6OZ-00000003M3c-3AB2
+	id 1xa7vf-00000003Q8K-0ipu
 	for linux-mtd@lists.infradead.org;
-	Sun, 06 Dec 2026 07:10:52 +0000
-Received: by mail-oo1-xc2d.google.com with SMTP id 006d021491bc7-70059e4dab6so1232672eaf.3
-        for <linux-mtd@lists.infradead.org>; Sat, 05 Dec 2026 23:10:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541051; x=1797145851; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rWT71xjvGxewsWLAKfPuEN+E2TaI6tkjfVbWEtnGXwQ=;
-        b=hgKMMA/6ODZ2vIyeTJTfIH2bnGZNDdGI51bimf/cLK2Wk/AJMM9qT/yNnKxAgyb35Q
-         2sFloSkfhex6Kc//JU9cJ8WiDdeSmgR5qIQ9zInAOmRV/oVLPQmWU2oyLcb1vPVfhvpe
-         l96yKFgNzi7AKR6Xv1Cv/d2sPBdzbQ2G5Rd1eB7ZbLr0fP4fTh8c+WjsOZVNrXvkZmc0
-         XekgUx9yJ+90ucIIPeYwyVGLSOGOCZ/LVikKkxhMo/DgIAh8TPK0mQj5tCiSiJ5iC8pB
-         Xpcr0plVvFXQcYDPHauEjdO87BtRPNWGRkIHmY+J1RCzrb58TyYO4QnoeSkpdh+m6bl1
-         M4IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541051; x=1797145851;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rWT71xjvGxewsWLAKfPuEN+E2TaI6tkjfVbWEtnGXwQ=;
-        b=dDgyxnM0IBvprvrB3u1oJI3UeXbhyVEowkzvM5yGjh6Br+OUPIEqhouY5p3/LZNLOK
-         im2Fka24cACJUyDIe5RVVL4j11Ipu/0u1mjeLuowNsqnHcL1LgHhRp4H13YyJ83grO1p
-         B/6N/Sqxwk4nHGVhuQ8EGmXpjl6pT6y2hW0g0l6VpLyFBcOvdV3O6kd2ozahJcwKTx1Y
-         Qb736GLRjGY7C58Gf10T1CQACfG6KGqTe8R7zh18lpvnMbz9zH3MvG2oH4Pi+SEXo3+x
-         i2uF9/5a33aB7CTxRBnKXKo7um22184mkEb2TckB0aF/WrbL8n9Uci1+1yPy6ZP4OJsR
-         W/LQ==
-X-Gm-Message-State: APuU4Z+buuBk2/xxXJ8WHVtuRMbSslzXBagNkgLp6fpEOahpoehna//v
-	vLgV05deNNubfkzxtyYJegQpyBw4DBX5W81Sy/reEehBGgShxVT7p9jf
-X-Gm-Gg: AZFdTZeIychJPgjO0cymgmUlDnLdm8s5cw0IvwZ813zvfISvXWI2GRw6C6vXCAauQHN
-	842+ZHKxe6WHLJGpgvMJO6JiUykN1M+78UUZnMc6C9JzdrUb0FguKDsDglSAErcNfUx/8SzDQG4
-	TdR3Up9SFJT4v/jMX2wFsyH7xcSDsyLDM1TeT1pp9796Ql7kuM7zhvFxa0AnQ/I+gnYv7cODHlS
-	MDn04O44yy3HDE+N/V2R6EtfKbGgyUH/WddUXvkjwr1zN+7J4GXxMk8dgyQQdTPr/H8rp1R9bRe
-	U2HXw4BQdx7wbbM2NxRjLj548zRYkcO3T7lfZqQm4C/e8jiSnRNefIdOux0m3v+tud2tvh+TGud
-	Vm3SZcL9YolOT4AAfDNt8NaT7lEsIVBtYFOdf1plkyNu5ycxqn26vgEtmztj0nPUfM7+1C8LadX
-	q+lu4Yp5nkie3egdqUVIs8juAfEHPaisavx5owO7pBk2971D44rRX4QZXU5HSMllHny/FzDjuow
-	IiXgDfBaGeotCwERMTnXhvTdSHjX7+o7ajF655aY/XKAjaPE3Uj6hAltEhhxfhv2FyESu4B3M4c
-	zA+iaDJ+0gFPrRffZsqY53ijvCwr9uZJ1bRu7dEWMkdZTtY3zZBFJjYzwp61XCzL6qPEyfTfvc0
-	kpN48H/1roPOT4uoh8A1nnfuaQMFAZSoTo35LMaw2Qafd979W929ZrwD7lmQ0I565JdS2JJObs4
-	XhUzpJ0ma/ct+liu8VDMXX7UNfQpOPWzqExCnfEgwJFzNo1Ph5dIMlrW4=
-X-Received: by 2002:a05:6820:1518:b0:716:c04a:4771 with SMTP id 006d021491bc7-71bf203da86mr5905492eaf.24.1796541050740;
-        Sat, 05 Dec 2026 23:10:50 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm7217226a34.16.2026.12.05.23.10.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 23:10:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 00:10:38 -0700
-Subject: [PATCH v2 5/5] mtd: docg3: report the maximum bitflip count across
- read pages
+	Sun, 06 Dec 2026 08:49:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796546942; bh=JF465L5oPCI7bTS5m5Ro/xJTI6Zr3p90UTjTFY05q7o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X+87gHuc5RO9zMgSDYnvWW/yjZt1CgfDgOUiQcni6TdMzg2jnoY+EdDrpEyElRMLe
+	 qxdx7+foQ86QFBzWqnCZfe2l5Ts3HRTV9M86X4vxUHQ49s9FO9tkOvNII4AE8X8x58
+	 xbZqj2fi+YQxzojtsa9hj2dq8x0zuQatqterpyPg=
+Received: from [192.168.4.118] ([180.173.165.54])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id C4039EEA; Sun, 06 Dec 2026 16:49:00 +0800
+X-QQ-mid: xmsmtpt1796546940thwcybrhv
+Message-ID: <tencent_D1C7D789B41EC050D5E659830BB4D4EEE907@qq.com>
+X-QQ-XMAILINFO: M2dBUVw0X9hnucn/nl3eVVsERV+Xt/3peggk45srvR7/dAWLPRHwXaegNu6g7C
+	 kvVev8qlV0l0OMjIVwefBlHJHAi1tzDpjy4CWzzYxbwY2WvbIhTnRmX6NL+pJCGteICgZGSdkJbT
+	 y7U26iz+aSo/zfDuyikkFbtxkjQTParu8k2/Sd1+N1pkLcNMMHt4ob0RCgJaIRu+nEAB4OG6QrcK
+	 6zZ0UzKtvZZay+vs00uEEabyoIhH40hhvdTi8UUD6qR66ZfRRezP1OHkPs9sOmNJw8sJX0O/L/9g
+	 2hIlovDxG3gBkBCNT8h++09PiJCwjvHAd7zKMe/NiViNIIq3632VtGPhVG2r2SQsYF/j0m5UFlAS
+	 t3Ei3RHBRiG0NmT21jzVnX4p5Qz8qQW9cpm0nlLPmehKI5W9KT804Y3tVhHd4Q9KVuBjZBhBnvKc
+	 U7CJiOm/iOeyrhJScyrAALgu8z8KicguUznA3bFtR1wcXhoMx4F9Apo+8dwxTmPedTnnF3HFxIRU
+	 xLfHywd2AUeUogPbX8G769WFPp9BCOkyFXGNzX29ElcjfBWK8cRtgFVjNAvqVR9IQ63T8QSJVnq+
+	 +0aFesq7YkKAsCr9cs0s89Md9mj9KLz2Nxp4IBDLv+hK5QG89hg8CmjHCZZM81IRRTCjC3CO3y4s
+	 UW+W7a6VDBM6vW/udtulUXOIyO6AKb2dRd27mC8ELAsiWLK0+NNG0RtAcnrM8O1beU1VMchy4j5t
+	 H8PkeB8otzksL/H1SE1Ll6DfK+N31nDS2I6BU2eIlSYXU/yilRy1/h8S6WP3uzlkhhokPw27/DXa
+	 fWhCD22pZE1eCV8Py1PT6pzGYKiKqSrx+JnXXXa5t8wQj+Le/lLMLwDbZyihWYXm/d4F5NgJu8gO
+	 2APmUn86eNYzWsfCHnMA9GqTelB6+lhbs5Apol5uii4y4jdFWG8ugh4j6dBpvYhFyWk+bOo8WTqS
+	 TNiTQEgzseI2tABkCvwmuQK5VHms7IbTeBmbD21KUT/LxdzikHHY9zu1Nv5w4VbGaFv6vjWmZDPE
+	 0IcuO92ZG2N8wK52PMXsFGM9Rn4gmVAOyfztdyKurX65zj6UBsjhwkyLxlS1U=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-OQ-MSGID: <587742ec-c10d-464b-8670-56e0aef2294d@qq.com>
+Date: Sun, 6 Dec 2026 16:48:59 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-submit-docg3-oob-fixes-v1-v2-5-3b0c523d750c@gmail.com>
-References: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
-In-Reply-To: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
-To: Robert Jarzmik <robert.jarzmik@free.fr>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Ivan Djelic <ivan.djelic@parrot.com>, 
- David Woodhouse <David.Woodhouse@intel.com>, 
- Mike Dunn <mikedunn@newsguy.com>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mtd: spinand: foresee: Add support for FS35ND01G-S1Y2
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org,
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
+ linux-kernel@vger.kernel.org
+References: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
+ <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com>
+Content-Language: en-US
+From: Pengji Li <wjjsn@qq.com>
+In-Reply-To: <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_231051_811686_A029970A 
-X-CRM114-Status: GOOD (  14.90  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261206_004907_822381_C9402A6C 
+X-CRM114-Status: UNSURE (   8.98  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.2 (/)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,82 +85,37 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FORGED_MUA_MOZILLA,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A clean last page can hide earlier bitflips in a multi-page read.
-doc_read_oob() tracks the maximum number of bitflips in any page, but
-sets its return value to zero each time it starts checking another page.
-An MTD caller can therefore miss the indication that the read crossed
-the device's bitflip threshold.
 
-Return the maximum after the last successful page. Also record it in
-the request statistics so a later failing page does not erase it.
 
-Fixes: edbc4540e02c ("mtd: driver _read() returns max_bitflips; mtd_read() returns -EUCLEAN")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/mtd/devices/docg3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+On 12/6/2026 10:23 AM, Daniel Palmer wrote:
+ > Hi Pengji,
+ >
+ > I think since this is based on my earlier patch maybe it should have a
+ > co-authored tag.
+ > But I don't mind either way. I'm just glad to have one less patch in
+ > my personal trees that I have to rebase. :)
+ > Hi Daniel,
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index aa43f4b9862b..4b2d635616ec 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -861,13 +861,13 @@ static bool doc_oob_mode_valid(unsigned int mode)
- /**
-  * doc_read_oob - Read out of band bytes from flash
-  * @mtd: the device
-- * @from: the offset from first block and first page, in bytes, aligned on page
-- *        size
-+ * @from: byte offset in the device
-  * @ops: the mtd oob structure
-  *
-  * Reads flash memory OOB area of pages.
-  *
-- * Returns 0 if read successful, of -EIO, -EINVAL if an error occurred
-+ * Return: The maximum number of bitflips in any page read, or a negative
-+ * error code.
-  */
- static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			struct mtd_oob_ops *ops)
-@@ -960,7 +960,6 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			if (ret > 0) {
- 				mtd->ecc_stats.corrected += ret;
- 				max_bitflips = max(max_bitflips, ret);
--				ret = max_bitflips;
- 			}
- 		}
- 
-@@ -989,6 +988,8 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 		from += DOC_LAYOUT_PAGE_SIZE;
- 		skip = 0;
- 	}
-+	if (ret >= 0)
-+		ret = max_bitflips;
- 
- out:
- 	if (ops->stats) {
-@@ -996,6 +997,7 @@ static int doc_read_oob(struct mtd_info *mtd, loff_t from,
- 			mtd->ecc_stats.failed - old_stats.failed;
- 		ops->stats->corrected_bitflips +=
- 			mtd->ecc_stats.corrected - old_stats.corrected;
-+		ops->stats->max_bitflips = max_bitflips;
- 	}
- 	mutex_unlock(&docg3->cascade->lock);
- 	return ret;
+Sure! Thanks for your earlier work on this.
 
--- 
-2.53.0
+Would you be happy with the following tags in v2?
+
+Co-developed-by: Daniel Palmer <daniel@0x0f.com>
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+
+Regards,
+Pengji Li
 
 
 ______________________________________________________
