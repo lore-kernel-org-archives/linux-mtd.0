@@ -2,94 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B78B606A31F
-	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 04:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EB7606A31F
+	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 06:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nKZ0siLJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVyyNjpf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MO7fOnkQ;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MoedpcYn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LVRSkwS9g8IXEuw0K6qz8OO/B5i8CvOdafMRqnTcMU8=; b=nKZ0siLJXwKtoc2fkSDEd3MI3w
-	RACOnro3eVZu5YuerNca+cuHaB51KwutLQkMn7JV4UUXaf8QvBoQyx53sv22GEJywX1F0+mZDLAzn
-	IFD1Rwu8fQit1JB+k6ziXZWMb0geYud98UG0jrq8/uR9mzXJUkqdu6XLj4E5T8XF5DSgLLTaiPWD6
-	tlhCNqM/sukhJcc8GW17SEDWUtKzmJdKEQDwPJe5Udacl4N/1AkCfzkeOVkO4aG15vek/SWydwg+c
-	HsSAcDL3ICpFlo4RwHp4VijqQ0fSvzWARqjBcpY6bzCMxw98yZQFUC2WJO2Ip9+i5Df7Knuzgy85C
-	R9tuJ70Q==;
+	bh=5cQmmwEHbNDIPZSZblUds1ScTXVY9XaMT0xDt6HTg/4=; b=MO7fOnkQzLLj060Gw6A69fYsEi
+	SWjwLhksLKfpjKC/0uSAzq1Eg7P3TJww0whRfi0rzWdneBFRn+kD6JpCbC7vaHc3W6qFkgBFxw3ca
+	d78O2KXz8SfBYMm9FTAqiilXWOdUis4OhLDpWQh3/nlQxueIDqfwZjhcQN4hhHLYBbpJ0Fm46IZJb
+	y8VNEtRTr4FgBkJhYiP5ZJhPCwDKmovW9rvyQRW75+a9w5Yn6JvWmcN+8pyIkH1k0ootuvZzjQ9QN
+	guaxFC0UICaZhbL3jkk6JCv24pmyd8CdCj34UebwgMf4gyzVK8Ag8wLz84N9q2d1DGud4Yag2dM3V
+	5Mn2oFgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa443-00000003EK1-0WjL;
-	Sun, 06 Dec 2026 04:41:31 +0000
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+	id 1xa63b-00000003L9q-3pG3;
+	Sun, 06 Dec 2026 06:49:11 +0000
+Received: from out162-62-58-216.mail.qq.com ([162.62.58.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa440-00000003EJf-1ZCi
+	id 1xa63W-00000003L9S-2kZy
 	for linux-mtd@lists.infradead.org;
-	Sun, 06 Dec 2026 04:41:29 +0000
-Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-cdb684859cbso1398777a12.1
-        for <linux-mtd@lists.infradead.org>; Sat, 05 Dec 2026 20:41:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796532086; x=1797136886; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JugNEFPjpLfCw/k/+m1gM6UztUh+FGm3a9NYXi6N19U=;
-        b=UVyyNjpfmps3HZLxWvwpky0tV/2u5GqciqAcnx8t5E8zTWE4sBBTFiJ+HWQTlN0Fww
-         dDBD/8sroyx5HQUf1oZsHydzWfJG64Cqe4NCGyoZECk33TYHOr9fycneewGJvNGQoupT
-         kIgABmqZaxH8sGWJrJuRPkzrlkKm9KXPAiaP9KelApqAp8cP3LJjc55nLmwwKZ+phnwa
-         hjumamIDWpzvov5mPT79R6baX6m07n4OR4tZ3kscOFOaX5pNjA8D53KH9HIffJZSvLGI
-         qLlAftXr9ONr2EpYbmRxlkXpizuJ/5Lf6YVoR0oHOC/IeLPg71mOBtnj0TAHcfKaac5h
-         GSZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796532086; x=1797136886;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JugNEFPjpLfCw/k/+m1gM6UztUh+FGm3a9NYXi6N19U=;
-        b=ZJvQQLgBJFpbCAULyxtTbY0hSsxjXobZUFlj6szH3J6C8TKVVwBsxnbxjz3r1etCQC
-         pHhggMOblMxDsA0kjrNA50Be/2KbhcTpZRSMK8WQNZ+H/r4jezx5LBFSFja8EatCikH+
-         Nl5osRkH6Vvz1lXMy6aXErLURZX9ljUTh9XgvR9hL6lyCsO/1d2fAn7Mgtmzo+qJS5v4
-         cTSgMWXk0kGsit7FWBHQJHDvd/2+NT8eY8blQE74TtQPYbcnodr8l3pmRmQ1B9qSTvvT
-         BV7KhbujVHl/ImAKuZsyjNKzmbx2SmL7wz7B3C/sDh5E8iLSIXyjrHGfWdMPvewHesl5
-         8CvA==
-X-Gm-Message-State: APuU4Z/ehROJpsRLA+tZjwGUnivz6fjWx2MgP3nnmy7tOgydUhnOf3UN
-	vI0bYPIPnNmB+HdZASykAG1zxMK+yMWHWnYaQ4IoBD5FXfjJXSO/H/PknmxKLQ==
-X-Gm-Gg: AZFdTZctaPwFgFttNq3lHWyAFzDNaweNQ8Lq1PmzrbT0JWdKS57mysfHthBZQj6RiEw
-	7iAM/WtrxBoIJndFO9uiHPCUYvzU0yf275WVraP3/44LUIBRer3Qh0vQxxIfZcPL56k48j24l9+
-	gBvNpBK4EAtcym3uLXmH2Ti6AR9mXD824tpOrwui7ZfZyKtFvEDNl3C5C0uvSbTqpPnEeQsKoPR
-	/ZsgmWVM1hcs1UJVq9sS6PIxM1rh1NNEt1c4f5yKn+5gEyLEYCxaA5CVNHQMHP9hGtwl7t8VKLT
-	fjk6jDhj+khWuhvo8eYlGKpdDrz+y8YD9mkXiVz4vVAE4dvTDV/x14F6Jb2XJw1mMNPg3Ci72Uz
-	gd8E0+71ujbjWW1ymdiEtMAYHLzU0UjamZkyFLvfIy8RQa80qiJvP7IhbPsm0y7iw1aVbgs7smR
-	XeQ2d/0xPubmTZJDm0sepz+vweTBXYesEgw2KTqzjfd7vLBSS6UJBeatNqczPoaHF3UPLna/wBz
-	uvKSboWmXnSVv/1MDga1u+uL9MLHHedoiP8+MsRM9GOFHaQusXQzHygY0/TYck+HocDuf9uExTr
-	BLcu/Frbo3G8G1BU3VrGoKickQ3v/3hMOkoXdQhuyshPvCXnmksaOJyxxtOFTxfxU7gxESwp29Q
-	FuhbwjON7Ske82FTawo+rN1gjnFN81bLhGuXgUwQVDSj1SEd/XgZ6SH3vzCxEjn9XThqzyvKAYc
-	+A1cSEyfbjXz39k1IoOhNujx4=
-X-Received: by 2002:a05:6a20:da05:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-41562b1641bmr7032388637.36.1796532086311;
-        Sat, 05 Dec 2026 20:41:26 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce13adac369sm754060a12.9.2026.12.05.20.41.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:41:24 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: linux-mtd@lists.infradead.org
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] mtd: rawnand: ndfc: correct ECC errors in Smart Media byte order
-Date: Sat,  5 Dec 2026 20:41:22 -0800
-Message-ID: <20261206044122.306763-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Sun, 06 Dec 2026 06:49:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796539739; bh=L6Hw6EhnaWfc8ZE/eJ6QgeVpj6yZUBW50mRKYxC0Zx8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MoedpcYnP+YGl52HPOnqPxDNRcw50bYYIAU1HbLThXnFDkV7o0OFljLnZ0FSNPxw+
+	 byD163uW//Ee3C407ei/hvC3b/AXfi4Jq21Vv1ZBZdsvs8D2N3wufh0GXOjq/Lt5u7
+	 nWdF/rNzDnbngyBMsH1ie1/KZj2tK7CTLSRhUDIk=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id C38B80B4; Sun, 06 Dec 2026 14:48:56 +0800
+X-QQ-mid: xmsmtpt1796539736t8op9oplc
+Message-ID: <tencent_C20AF7454C64E2D43D479A87854B5EA52905@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9X89GI6RZ7jYhpZWCo9bPs31EN8Dfncug2JcmLZ4oCzMe8EAJcEo
+	 R0amcrPAG5sENvT6ZhJSZGGqbW8Wu3pbUVlUqo0jICP9qy4wCEAM9Nr7b2kQ3oiQBNtktayijzIz
+	 ZPK7sPAYMvS16F8x8Q/EVABsYCvV5uonrN27U28IVTblVyb6wPIHEmpoR6ZTUde08gQjCNS8ktdC
+	 JL8NtWLLkst+BmUO3OOLgf8O7hIXFLUVd12jRT16J6GwVjvyRRiXgSLWGWX/8cUAK/lpsNJwIKQu
+	 naROZEw6sar6MBfpq1Vb0WH4XqeGWizmpqx956XD/kVhmRla8RsRcm/0ZegRA4JtXKyqV9e2smYo
+	 U+7t2FoeuIRIjFBBj94fsANH8nJcodsbZzjPWcVCMWtmHqHjKPXufglFfiwGSZ0udJtBI5s7FkFm
+	 4jh3C1STY8/+K55EsHGFBPk0r2oxXGD5IPpVErjp7pY8DdI7QPh5p+4g/grdYarAhuYO1qMAXrXs
+	 sNcehG05CLjzphyNJIbZkYQXneXNOqnwZ8oocKak0Tqdf9Ul/faMRyDNiHJ/RdmGnHGCslqlm1TV
+	 CgD+WfW+7OEWkm5UYAqFKjwMDEty/3DHS3apqpHJV2ttU1b5+qWaDNQGnxrRlylXBg1P+0NDby9e
+	 BvYb8l+D19n9eUFoI68Le7IsQ3PliP0ilPMPzbXcUuDwLAtKG67/X8SsSp4XCi5nAHKpqC2359Hk
+	 8neW4/EPy43/35JyL2PQtBhbtMNGXAk5LeedeDnMySJ6piuN0AUdQlfztA3OFvEYviGLq0YUX2bi
+	 HwafiwwNn3tcwx/ZT1g8VLsSAunanNXgpyz6QDoQlKCH8xR/tJvSEm9OkxAHFfjaCjdeqybt6UCY
+	 WhQWs56G0s+25WcEuyim/729pOBz91OXuRgj7D1eexd8AoTr0dzsAyPAGRXaK4XCBSswh2wyscRX
+	 ke4xydr04RAiJF/JRNv18zV9OjBAowy3+QmIP1YQjYnKmxhT3nw1MBLaR0nZZqcp+oqSYYXioGsH
+	 g6jNm/pMFJRxx7GszO+bwzlZl8SMurF3exYPKT08Rli7FJlB2bZYJgYLdC5ww=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Shuai Liu <847807867@qq.com>
+To: syzbot+40179a6b1f86287d2848@syzkaller.appspotmail.com
+Cc: linux-mtd@lists.infradead.org,
+	miquel.raynal@bootlin.com,
+	richard@nod.at,
+	vigneshr@ti.com,
+	dwmw2@infradead.org
+Subject: Re: [syzbot] [jffs2?] kernel BUG in jffs2_do_read_inode
+Date: Sun,  6 Dec 2026 14:48:56 +0800
+X-OQ-MSGID: <20261206-jffs2-clearing-report@847807867.qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b142a61.7375a9b9.1d867b.10fd.GAE@google.com>
+References: <6b142a61.7375a9b9.1d867b.10fd.GAE@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_204128_449343_9B124C89 
-X-CRM114-Status: GOOD (  12.66  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261205_224907_240549_370CB715 
+X-CRM114-Status: UNSURE (   9.08  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,87 +88,51 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The NDFC calculates its ECC in Smart Media byte order, and since commit
-418b2e56b8a6 ("[MTD] NAND: use SmartMedia ECC byte order for ndfc") the
-driver selects MTD_NAND_ECC_SMC (now MTD_NAND_ECC_SW_HAMMING_SMC) so the
-software Hamming code corrects errors in that order.
+syzbot has now found a C reproducer for this issue (dashboard:
+https://syzkaller.appspot.com/bug?extid=40179a6b1f86287d2848).
 
-Commit 309600c14e36 ("mtd: rawnand: Allow selection of ECC byte ordering
-at runtime") replaced the compile time option with the
-NAND_ECC_SOFT_HAMMING_SM_ORDER flag, but sets that flag only for the
-software ECC engine. The NDFC uses the on-host engine, so
-rawnand_sw_hamming_correct() has corrected its errors in the regular
-byte order since then. That swaps the two nibbles of the faulty byte
-address within each 256-byte step: a single bit error at byte 0x01 of a
-step is "corrected" by flipping the same bit at byte 0x10. The read
-succeeds and reports corrected bitflips, but the data now has two bad
-bits instead of one. UBI then scrubs the block and writes the damaged
-data back with a valid ECC.
+The fix below was posted on 4 Dec in an independent thread [1]. Posting it
+on the report thread as well, since the #syz test command is currently
+disabled (syzkaller issue #8122), so this is the way for the bot to pick
+the patch up for testing.
 
-mtd_nandbiterrs on a Meraki MX60 (APM82181) shows it:
+The patch makes jffs2_do_read_inode() treat INO_STATE_CLEARING like the
+existing INO_STATE_CHECKING/INO_STATE_GC cases: wait on c->inocache_wq
+and retry the hash lookup.  The wait sleeps on the superblock-wide
+waitqueue without holding or dereferencing the inocache, and
+jffs2_del_ino_cache() unhashes and frees the inocache inside the same
+inocache_lock critical section, so a woken reader either finds the
+inocache in a usable state or misses it in the hash and fails with
+-ENOENT as for a nonexistent inode.
 
-  mtd_nandbiterrs: Inserted biterror @ 1025/7
-  mtd_nandbiterrs: Read reported 4 corrected bit errors
-  mtd_nandbiterrs: Error: page offset 1025, expected 80, got 00
-  mtd_nandbiterrs: Error: page offset 1040, expected 48, got c8
-  mtd_nandbiterrs: ECC failure, read data is incorrect despite read success
+[1] https://lore.kernel.org/linux-mtd/tencent_874E70B9634A17B0E8C86B351DE39288450A@qq.com/
 
-Correct the errors in Smart Media byte order, as fsmc_nand does for its
-hardware engine.
+Reported-by: syzbot+40179a6b1f86287d2848@syzkaller.appspotmail.com
+Signed-off-by: Shuai Liu <847807867@qq.com>
 
-Fixes: 309600c14e36 ("mtd: rawnand: Allow selection of ECC byte ordering at runtime")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/mtd/nand/raw/ndfc.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/nand/raw/ndfc.c b/drivers/mtd/nand/raw/ndfc.c
-index d7b119028a71..0ebe23726e0c 100644
---- a/drivers/mtd/nand/raw/ndfc.c
-+++ b/drivers/mtd/nand/raw/ndfc.c
-@@ -18,6 +18,7 @@
-  */
- #include <linux/module.h>
- #include <linux/mtd/rawnand.h>
-+#include <linux/mtd/nand-ecc-sw-hamming.h>
- #include <linux/mtd/partitions.h>
- #include <linux/mtd/ndfc.h>
- #include <linux/slab.h>
-@@ -101,6 +102,14 @@ static int ndfc_calculate_ecc(struct nand_chip *chip,
- 	return 0;
- }
+diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+index 1caabff9dc910..70df024789bdf 100644
+--- a/fs/jffs2/readinode.c
++++ b/fs/jffs2/readinode.c
+@@ -1344,7 +1344,8 @@ int jffs2_do_read_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
  
-+static int ndfc_correct_ecc(struct nand_chip *chip, u_char *buf,
-+			    u_char *read_ecc, u_char *calc_ecc)
-+{
-+	/* The ECC bytes come from ndfc_calculate_ecc() in SMC order */
-+	return ecc_sw_hamming_correct(buf, read_ecc, calc_ecc,
-+				      chip->ecc.size, true);
-+}
-+
- /*
-  * Speedups for buffer read/write/verify
-  *
-@@ -146,7 +155,7 @@ static int ndfc_chip_init(struct ndfc_controller *ndfc,
- 	chip->controller = &ndfc->ndfc_control;
- 	chip->legacy.read_buf = ndfc_read_buf;
- 	chip->legacy.write_buf = ndfc_write_buf;
--	chip->ecc.correct = rawnand_sw_hamming_correct;
-+	chip->ecc.correct = ndfc_correct_ecc;
- 	chip->ecc.hwctl = ndfc_enable_hwecc;
- 	chip->ecc.calculate = ndfc_calculate_ecc;
- 	chip->ecc.engine_type = NAND_ECC_ENGINE_TYPE_ON_HOST;
--- 
-2.56.1
+ 		case INO_STATE_CHECKING:
+ 		case INO_STATE_GC:
+-			/* If it's in either of these states, we need
++		case INO_STATE_CLEARING:
++			/* If it's in any of these states, we need
+ 			   to wait for whoever's got it to finish and
+ 			   put it back. */
+ 			dbg_readinode("waiting for ino #%u in state %d\n", ino, f->inocache->state);
 
 
 ______________________________________________________
