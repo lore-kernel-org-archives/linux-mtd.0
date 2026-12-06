@@ -2,80 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4AA606A31F
-	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 06:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEC6606A32F
+	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 07:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x9PmdymQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NJxSbOsS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=38BdsdS2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcVpSYcw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pGa7RqjCRTmLuCRG5ZFde5FLKKDtY7WuRi7+OWpj/Dg=; b=x9PmdymQU2ytgCecVmyywjnbwQ
-	NYJPgpVNohBq27PhXMagf9O51+OJPCNyVVMdtvPa6PEJttj24C9jes5YAzy7zi44K8bXu5w7REhvW
-	JcvE9fdOw4s0kBrjWVNWl35bjL158zEgI60JzDF6a6Tr96hJ8ONY9m2BjqjC/NIC0J4IuNupHzgRX
-	pUu2FLeIUF8VbQBFAxdWVWRri8xwrkNqsY+wE9LJy6OSinIXsVwJlo/nf20IL2EjyzLrl6azNOOpN
-	AayQp+WCQ9pPxDd/YJaNnRbym/F5CiHtOpuwihEOYLVsbFUSq/Ym0LZDjA4Hxkg9SaneMJ/zcdWck
-	IAr1LeMg==;
+	bh=3rWOJdYqTGZ54DWEPym3MCukgazWsEiS5VjpfvbQwhQ=; b=38BdsdS26DA4GVgV9jkL6lIPLS
+	GSxb/9xMhD5B58IErPnwpE6Vn733rLkH8DsnDGF8SUUuHbI1LVaTrOVfAek5TxNR6kfxupEKgMV7g
+	FDRGBq7/xMw8mZ2TZtRLYedZnx1qNp8HC71ohTbIew4xTfywGykTO4Q0znT97pH0wBUGVx1i8qKl8
+	p7EXqg1lbn7TvH9bCUnh5VFFrrJZJ34LvGS/EvAkBHHOtDJ5Ve7RSzo0HeJdWtBoY/mtwoYFp3HQ9
+	9EsGO75MxJQlzaZOMPlO8avKyvR9BrEVsApYni0Y2I+ICtlrxO3sytW3cZMS1IezueZX5VRKdB7yK
+	bx2QDFiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa67U-00000003LG0-1Lum;
-	Sun, 06 Dec 2026 06:53:12 +0000
-Received: from out162-62-57-49.mail.qq.com ([162.62.57.49])
+	id 1xa6OW-00000003M22-35QD;
+	Sun, 06 Dec 2026 07:10:48 +0000
+Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa67Q-00000003LFh-0r9f
+	id 1xa6OT-00000003M18-1M7L
 	for linux-mtd@lists.infradead.org;
-	Sun, 06 Dec 2026 06:53:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796539983; bh=CbUEZIx9IoxO4N/Awtj1cBOdrqSMijbPZY4fFYJX4SE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJxSbOsSVzpNfWJq4hw/KzQ6CQwCE8wwJwnrLVz/eDvIV2b3r5kEic6vvuL1kxrt2
-	 ftP94DJ1T5OjI0ninx1d8xmq4A54d9rJ4r3o6dk5L7tRL6WP7wdkVqtt/FVKsQFv88
-	 aNWKHWNSfyPqV3V/GsehYiYZ7x24QAGSSYHTT/08=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id D418B229; Sun, 06 Dec 2026 14:53:01 +0800
-X-QQ-mid: xmsmtpt1796539981tu4ksy2w8
-Message-ID: <tencent_505EDC72B1A6893A7718E917160F79C8A607@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+FxH1lFEKw2lmBdH60K997acNYo7ofllwx9nGa0XzWBljAD3dy8
-	 qiFEn4CsJEqqxtGLC9jgPA9AlPV1xZZbCLCV+IErLhWGjD0k87lXTeJayj1G+P5WnDpwAGc4QS1N
-	 u7OJ+Hz7ch3tTXHeVInQ2zqcDcztFk2EXgrXEi2HHfV4wh826sNuF3DR8EOn8xRjDyjV08534iBt
-	 aUfswj9vC5m3phJA80gQmu68gkGLkkl+pJ3bRKBPuv8dPBW8Jj99RSfeCRpgYoWNLFA16vszDB5l
-	 ymP6dtr8rTX0iigh7AGj4n3IPSbQL5ZS/2wU1DqZ3C7MlMSvHFQUlvcsgMUjbnAi8YrnOwvVCe2E
-	 KJFZ5RzQ2RziJIdyno9JgFH+PR6iJJ+5oRIgFJUToUd4gprNG2MtXItlhPdYfPlX5j78vJeftaiY
-	 Vw9odelGjl2KRXfI+B8nszMu7DeKxJ1/gLsofP0mwcquPzJUO3vHr21gMzvU2rXN/U1tE/kTVjJu
-	 Ht4OP8Xe145PaDdxszu6NM5qGVzRVYuR65aUWNCfuv2O/tCLz6RWQg1iZpffJNpUH06CRY8aMG3j
-	 wPah4aVHB4X+1Lw2vsq4f6Ytv5c80L2WX3sMaaIrs7TJGVVnr/tFD7fDXL/CJKHY2FBFY6SonFXS
-	 SEJ/YYxKqK26g8E529nar3GPFTRkc92B8CMKCA3BMdKYRpSZ033hlQ1T5jEypLnMHGNoTooFaK0s
-	 xP2kamGyCVarVUt07hHP2mIH8pWKQn6ou7lz9oITxXG8Ip5MM4YL0KhIU9matzImzipmyjPfmOos
-	 rpF5ZIEDbnFCX6fyBAOLmDXGffj4ZBohHSn2EOpDia+eH20uIpAsoY+EvqnTzSXvVfLsN4bE4sLN
-	 7N/uZHN30KcimUNkEgxrI7f6uqVX9J2S57WspYQ+qYRf0v9fL6cRS6SUgJt72ZzF042q5XwKat+g
-	 PB0eWzzMWGI6AI9RbfuhpOJ7PDQ76Qf62TlgfFp2TQC2H9en8SiQeb21U9rpby9HkJGPBzvFoXns
-	 se/9aTNS1VUwXix3H6pQnQwMfLHP/6Alf11Jynvw==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Shuai Liu <847807867@qq.com>
-To: sashiko-bot@kernel.org
-Cc: linux-mtd@lists.infradead.org,
-	miquel.raynal@bootlin.com,
-	richard@nod.at,
-	vigneshr@ti.com,
-	dwmw2@infradead.org
-Subject: Re: [PATCH] jffs2: wait for INO_STATE_CLEARING in jffs2_do_read_inode()
-Date: Sun,  6 Dec 2026 14:53:01 +0800
-X-OQ-MSGID: <20261206-jffs2-clearing-sashiko-reply@847807867.qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-249154@kernel.org>
-References: <tencent_874E70B9634A17B0E8C86B351DE39288450A@qq.com> <sashiko-outbox-249154@kernel.org>
+	Sun, 06 Dec 2026 07:10:47 +0000
+Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-862df509ccbso1493036a34.2
+        for <linux-mtd@lists.infradead.org>; Sat, 05 Dec 2026 23:10:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796541044; x=1797145844; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2OtG94WdeDk+QVG8R0PRUnBAbqdZyMD0luhzLmYfpOE=;
+        b=YcVpSYcwdPNAIeIPZdzLg9nkzj00bvqmHmuyIjwS8wpHla/chIhyuwlxk3OFYrJlVW
+         m4+f+apdqp7TFlzsHUM3VfEFFlwRw1x+bI6pfxp/eLIydcMHHw9C4tTJoVsy5V21B8bj
+         z+6oqvoELs3TtMM5jrCk0Gg7HPt9hLSsKjwGrTNWqkiiPP8WoMu4MmDV5g9Nifpn1xDe
+         vckKVQ8Tuyne+UTZg0l4r/axId3G2yyn9DwWRmaCFHd6SP+OHlcIFgcl8Nx275kd8gCY
+         mNfMSxIiFh8S2yGTzekxVV/W+wx6x/owY0wxNL+K19yb5tPKozuqIuRkVCSxyqDfALKa
+         e/wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796541044; x=1797145844;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2OtG94WdeDk+QVG8R0PRUnBAbqdZyMD0luhzLmYfpOE=;
+        b=aLCmpaXr4qa/zQ66MIArnZtXmr/VIrd2VaOsmfbjVdOGUd01qzXb2CuoNsysIj30ef
+         dZVvZ1yJoA3FSfsoFFDHLvMs+VN+CeMe0Bqo0cwwledAxC9gJzBF4X4RQnIsme3kP5T1
+         76Ul8s7UKyltbRm+UKUz5YE6MILJgXpYU+UhUZMbcHq01m/BrJlwD7rrHb/SGyXfuHKV
+         S1vs5TinJtaIDjvNVwFV8P7v3uqeNB/YOpFFx+SMzg/8sWFeL/gDkpgb2tDz/ia2WdDR
+         CELZ1mkProig9BsUetYb1rShtb5dPkf28uvLouoXD414KwBaU7lXNqlpJyYTVRBS3Gv9
+         dnqA==
+X-Gm-Message-State: APuU4Z83j8yHm27QYrPpJZbVbqbxaIAVa4M3dNdbR6woghiOFcIyLOzo
+	DZDUpm4tbGvGe9Gr0TgGadNAZd1IE6uJSthKFWaaG4CovLvbVZFYOU40
+X-Gm-Gg: AZFdTZfzXbPpt7kKyKT/7O1mCbOW0lzOKOYOX20SZqr6WebLJAHQdtkQpoCvtR9rV3r
+	Q7glV6o9VYHCpAL933/o13+aYj9HRpdiC6L0OSPvM8xsbdKjLV/Nv4DQbGXGLMFLiUDi3/Xu55Z
+	UScM7/EmYYzUsUjTolFbuMDSgOBA0A2IrCWfgwvfFfo+q0etyiZv7XPE1j7cPmjvlKhOlWv9H4+
+	NhAlie/6HucAACLOYEp+LpHADQUqtCCv3QSE95sQt0oTKx46rG2m8TAFzZLExN3aYOqvH7+jjA8
+	eIXsDdEaVt0D41KLmZJgIFDwd9Yte+W2bRIL+l0keSvxiEyfPsBSQrg1NZXQrCSEleMsEOF/alp
+	3YXAQUAvOglkgz9JlCGnGM/GVpvrns/CgahRXBIYk70jaUQKYuxdNtrdvqXVEoh4mUUEpHc2nKN
+	q1RgollmrS4E//aj2fb9hybESFaF3oWdby39CN9qG/0U+HSCSbaj5FcJEKz/SPLqdnAwv/ymVcz
+	mjZNCWdzK7g3jSWMZXeiVmAI1GMrTjLTctr8MQKzYJJNc/K1x7w38mRjQmhTY6cRswCfJXZDXRX
+	xE/C9hSRJKUYRRzOrtIZxRTmCIdi+yC1aFvcQka6NG8VUGqAF+KQQHqfkOO4z+PLpSHEVia6qUp
+	4AAcNh4sq+NzshfwtVsI5+Wqa9L9NVj4MD7cqRvHzD4WZiQkOrNOQlOUq2+rJD0nqukzfE47VYH
+	riweU4lVv7KmgtbwetCnVUrrYJ0R9XsoUHtuKblxx7QrjBtfGZe/192w==
+X-Received: by 2002:a05:6830:4428:b0:80c:6371:21fb with SMTP id 46e09a7af769-863f89ee5a7mr7821248a34.16.1796541043857;
+        Sat, 05 Dec 2026 23:10:43 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm7217226a34.16.2026.12.05.23.10.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 23:10:43 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v2 0/5] mtd: docg3: fix spare-area transfers and ECC
+ reporting
+Date: Sun, 06 Dec 2026 00:10:33 -0700
+Message-Id: <20261206-submit-docg3-oob-fixes-v1-v2-0-3b0c523d750c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OTQ6CMBCFr0K6dpQWwZ+V9zAs2jLAGNuathIM4
+ e62eAGTmcWbN9/LW1hATxjYtViYx4kCOZuE2BVMj9IOCNQlzUQpGi7KI4S3MhShc3qowDkFPc0
+ YYOJQSc2RX0R/PgmW+JfHzUv4vf3pBD9QxxyYP5QMCMpLq8d8MrE75LU4x2yPFKLzn63bxHPMP
+ zXSlICyVH2j66rW8jYYSc+9doa167p+AYkK4ObzAAAA
+X-Change-ID: 20261204-submit-docg3-oob-fixes-v1-3ac1e192f872
+To: Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Ivan Djelic <ivan.djelic@parrot.com>, 
+ David Woodhouse <David.Woodhouse@intel.com>, 
+ Mike Dunn <mikedunn@newsguy.com>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_225308_774784_249F1B45 
-X-CRM114-Status: UNSURE (   9.04  )
+X-CRM114-CacheID: sfid-20261205_231045_406913_7E2FE4C5 
+X-CRM114-Status: UNSURE (   8.51  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.8 (-)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,66 +114,53 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replying to the two findings.
+DiskOnChip G3 exposes eight free bytes in its 16-byte spare area. An
+AUTO read can return ECC bytes instead of those free bytes; an OOB-only
+write of all eight free bytes is rejected. A later page write can also
+pick up stale spare bytes instead of the bytes supplied by its caller.
 
-[High] "UAF and double-free of inocache on wakeup from INO_STATE_CLEARING"
+Use the selected OOB layout for reads and writes. Retire staged bytes
+after programming their page or when issuing an erase for their block
+pair. On full-page reads, correct BCH errors in the buffer containing
+the affected byte. Report the highest bitflip count across all pages read.
 
-I traced this carefully. The wait itself cannot produce a
-use-after-free: sleep_on_spinunlock() (fs/jffs2/os-linux.h:41) only adds
-`current` to the superblock-global c->inocache_wq and schedules -- the
-waiter holds no inocache pointer across the sleep. On wakeup it re-takes
-c->inocache_lock and re-looks-up the hash at retry_inocache, so a freed
-inocache is simply missed and the read fails with -ENOENT.
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-The interleaving your trace needs is different: the reader must acquire
-the inocache inside the window in jffs2_do_clear_inode() between
-jffs2_set_inocache_state(INO_STATE_CHECKEDABSENT) (which drops the lock)
-and jffs2_del_ino_cache() (which re-takes it), then fail the read with
--EIO (readinode.c:1199-1207, node-less inode with no dirents leaves
-f->inocache set) and drive the second jffs2_do_clear_inode() via
-iget_failed().
+---
+Changes in v2:
+- Keep the requested ECC mode and default spare bytes on data pages past
+  the end of a combined write's OOB, including across MEMWRITE chunks.
+- Invalidate staged OOB when the matching erase command is issued, even
+  if the subsequent status check fails.
+- Link to v1: https://patch.msgid.link/20261204-submit-docg3-oob-fixes-v1-v1-0-ea0bf6c535ca@gmail.com
 
-That window predates this patch and is reachable without any
-INO_STATE_CLEARING waiter: a fresh jffs2_iget() arriving in the window
-finds the inocache INO_STATE_CHECKEDABSENT at the switch, switches it to
-INO_STATE_READING and walks the identical trace on its own. The VFS
-inode was already unhashed by iget_failed() -> make_bad_inode() on the
-creation-failure path, so VFS-level serialization does not prevent this
-second iget. Before this patch, an INO_STATE_CLEARING waiter hit BUG()
-there -- the bug under fix -- while the fresh-reader window race already
-existed; CHECKING/GC waiters wake on the same global waitqueue and retry
-into the same window as well.
+---
+James Hilliard (5):
+      mtd: docg3: check whole-page OOB writes in the selected mode
+      mtd: docg3: invalidate staged OOB on page write and block erase
+      mtd: docg3: correct BCH errors in the buffer holding the affected byte
+      mtd: docg3: return the requested spare bytes in the selected OOB mode
+      mtd: docg3: report the maximum bitflip count across read pages
 
-That said, two concessions. First, the patch does make woken waiters
-retry immediately after the wake_up() that happens inside that window,
-which raises the probability of hitting the pre-existing race. Second,
-the `f->inocache->nodes == (void *)f->inocache` dereference in
-jffs2_do_clear_inode() runs without c->inocache_lock and is racy on its
-own. So I agree with the direction of the suggested hardening: perform
-the state change, the empty-inocache removal and the wake-up under one
-c->inocache_lock section in jffs2_do_clear_inode(), which closes the
-window for every entrant, waiter or fresh reader. I will post v2 with
-that change.
+ drivers/mtd/devices/docg3.c | 276 ++++++++++++++++++++++----------------------
+ 1 file changed, 135 insertions(+), 141 deletions(-)
+---
+base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261204-submit-docg3-oob-fixes-v1-3ac1e192f872
 
-[Low] "commit message misattributes race to normal final iput() eviction"
-
-Agreed. Normal eviction is serialized by the VFS via I_FREEING and
-__wait_on_freeing_inode(), as the review says. The reachable entry is an
-inode unhashed before eviction, via iget_failed() ->
-make_bad_inode() -> remove_inode_hash() -- consistent with the syzbot
-crash stack going through exportfs fh_to_dentry. I will reword the
-commit message in v2.
-
-Thanks for the review.
-
-Shuai
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
 
 ______________________________________________________
