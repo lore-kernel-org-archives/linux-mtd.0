@@ -2,105 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16DF606A321
-	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 02:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B78B606A31F
+	for <linux-mtd@archiver.kernel.org>; Sun,  6 Dec 2026 04:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vOTauVmg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=m5jNpm+1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nKZ0siLJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVyyNjpf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=O6OqMfbseXSWYqobVguFbks9wW+NVRJHof16QKntEsU=; b=vOTauVmgSwXCYYIJLEqYb7B/Dp
-	DCCl1HHmHCKi2/GtMLpA5yraIfkOTsDeAfhGivjIu8vHL4XeSt7NJbmuf6FxO39pFT83er5RaqbeF
-	paWMh8z3KKq3RJxfzUtuKOK4dmZaHAM/C1+17I+i3b/LQ5RkbcFdRjxscOyUIjCZYV3QsW6j41SkC
-	VkgszwpJCfc1/Ipwn9JW6xperGqfGq0D8JHvbdmbJSDyQ2AYow9WF/F3uB2uZJlCH2dIvOsWQfvJl
-	vz0DWk2J+zKI2SCe67eA+FZw/dWBmscg877VimpodVPhOqwr8Z9hRtwM7Km3eV+GKtj3QiCJ07zNj
-	oQArKUNA==;
+	bh=LVRSkwS9g8IXEuw0K6qz8OO/B5i8CvOdafMRqnTcMU8=; b=nKZ0siLJXwKtoc2fkSDEd3MI3w
+	RACOnro3eVZu5YuerNca+cuHaB51KwutLQkMn7JV4UUXaf8QvBoQyx53sv22GEJywX1F0+mZDLAzn
+	IFD1Rwu8fQit1JB+k6ziXZWMb0geYud98UG0jrq8/uR9mzXJUkqdu6XLj4E5T8XF5DSgLLTaiPWD6
+	tlhCNqM/sukhJcc8GW17SEDWUtKzmJdKEQDwPJe5Udacl4N/1AkCfzkeOVkO4aG15vek/SWydwg+c
+	HsSAcDL3ICpFlo4RwHp4VijqQ0fSvzWARqjBcpY6bzCMxw98yZQFUC2WJO2Ip9+i5Df7Knuzgy85C
+	R9tuJ70Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa1vA-0000000389p-37tC;
-	Sun, 06 Dec 2026 02:24:12 +0000
-Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
+	id 1xa443-00000003EK1-0WjL;
+	Sun, 06 Dec 2026 04:41:31 +0000
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa1v6-0000000389E-1zb0
+	id 1xa440-00000003EJf-1ZCi
 	for linux-mtd@lists.infradead.org;
-	Sun, 06 Dec 2026 02:24:11 +0000
-Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1434631c88.1
-        for <linux-mtd@lists.infradead.org>; Sat, 05 Dec 2026 18:24:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796523847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rxEFXgNyfuGyXqD9mKj4FynHpgJDvBAn87FvEi2mjb6cEMMb766LfrnEtZ7nQONy0U
-         dI6P55m2x30MRF72khDBS30J3jG46WAL2iS3X5VplC+opxcIPWc9umeipHcUyFmH2qsD
-         Kx4yKnaf8rCZwIU0wla7RreiQtr5gfmzE8Y7Oleu9xCLW3+DuvXmCIw/pNXzRDgB9VBo
-         dSa36TC4xvgV3eXpPKYIQEozbNEzWVC8wm3iQpa7w8tRymJo2r9H+xB6YBJQ+zo4T1Td
-         zdlXhY/oQ6CWMgQwskTenDwotHsZAF88rIBOTxhAXY6XgaFkw/4+U2yEktPOSpIi8UJI
-         T4AA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ym94FszyqycKgiH6IEhmFELGIBqTjIk92WQFkF6CkOg=;
-        fh=Q/fu9TAhi7MQGcU/DrhXgodATSmQ9qo7Lpec6elLN5I=;
-        b=I8gTmoqE+4nqccIpDWdynARzohb425qFrIwT68xwfqrqRYa2NPNOlPOyWgA/NAaGKZ
-         4sm/uXBrzOl45iTjRq50Gn0NPehUk8pUblGPOWeZQrcgCJDgqGAO63YED3OZ7X7egP7f
-         Ryc87n7AoAaxRBtsYipoGVil9uyxDA9K3KN80LPplC5f67E58MEfotvYXdOrCCu7UbAC
-         MU1qJbjjJz4VDb4FIK2VXahNczFAfuCVttsBoZv+ULuLJGwEKILXLK06RK4NyWEtTmuT
-         rVTUTs9YhGl9uV+sKzgSJ7WJofhcinpvMVCrVGru90s0scTFRrL8z+VL5NeSEOf/PWkB
-         /dfw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Sun, 06 Dec 2026 04:41:29 +0000
+Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-cdb684859cbso1398777a12.1
+        for <linux-mtd@lists.infradead.org>; Sat, 05 Dec 2026 20:41:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796523847; x=1797128647; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ym94FszyqycKgiH6IEhmFELGIBqTjIk92WQFkF6CkOg=;
-        b=m5jNpm+12L/j6q6mNDptYTuKpg/5fQwQ9eQvfrTP+aY4IfrI5YNwVMS9E7RNS+duKU
-         +A5HislcRjVUU5w8obaekXmJYSJj4gx4jyVnbjmATIGgXEfIcfsjRsuLdBnaPnJd2lee
-         yAMqN5AeAkDhjifv5232cjkkYn4HH8fQwP0d4=
+        d=gmail.com; s=20260707; t=1796532086; x=1797136886; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JugNEFPjpLfCw/k/+m1gM6UztUh+FGm3a9NYXi6N19U=;
+        b=UVyyNjpfmps3HZLxWvwpky0tV/2u5GqciqAcnx8t5E8zTWE4sBBTFiJ+HWQTlN0Fww
+         dDBD/8sroyx5HQUf1oZsHydzWfJG64Cqe4NCGyoZECk33TYHOr9fycneewGJvNGQoupT
+         kIgABmqZaxH8sGWJrJuRPkzrlkKm9KXPAiaP9KelApqAp8cP3LJjc55nLmwwKZ+phnwa
+         hjumamIDWpzvov5mPT79R6baX6m07n4OR4tZ3kscOFOaX5pNjA8D53KH9HIffJZSvLGI
+         qLlAftXr9ONr2EpYbmRxlkXpizuJ/5Lf6YVoR0oHOC/IeLPg71mOBtnj0TAHcfKaac5h
+         GSZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796523847; x=1797128647;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ym94FszyqycKgiH6IEhmFELGIBqTjIk92WQFkF6CkOg=;
-        b=TB61KUBaJ3AGSLgjZbyfheUsrqfjH9dkGgvuONj8s2GuxQ+oabHfsztuMyUizk1Ms7
-         BM+D3/MjJkY7iCpuKbocjQhpzGwFJLRctUpeCIeA/ZwRgQhl40FZZuUgJ/AaC4e4xaKH
-         AYZhB/Ei0w8rTSCZHBPrVEAD5zJ3A+M4xZj27/vXnqx45UluKIcfpZVm428XEO8rUjpo
-         BSSJP/lSfPDhUM2T3mrG4GXrGgdreXJZoASpetm7GFxyYMEDDn6lzwVYQOIyZBTMpjkF
-         W46PkD1SJYR1hDqqH3CrBMfoJmgr0noqEo7Vdja3RhIZ+uNxJImvN/3sCKsonuHtl1qL
-         LT9w==
-X-Forwarded-Encrypted: i=1; AL+hErEoGqyZXLG+za9pTcnpLeymeEa4jL4uSIcdqQcb3Ee8UyzOB9r7PTazqQb+sgkvBwNsOAKocWSwtvc=@lists.infradead.org
-X-Gm-Message-State: APuU4Z98dzdS6wB2KjXQjQoqPan3AAtFzNwzWD/AqBukoKIGYkDkX09M
-	CLzDNjBTys16PYXKlRHht0yv6tpzdepafKH4+9xiaq+TZLnN2IRJQe1xKEfbg4hqp1K/qB+T4Ze
-	jYREsGa4EjvVeYMYLo3YGi95BAoaHecg+snEg5vX08A==
-X-Gm-Gg: AZFdTZfhefznnLguhXNyGH677AksRXDqgsagQ0AIJ2WhuMTm9U33PI/HVxugpz8r/DI
-	IKf041HYcRNP98UBRZGd44kPK8AHND/WQHGcfghYQ0+21r5V/qd/HGRYFWUmnUUZQ2GKa4A5HcQ
-	PJPGzoUIuaY0d1nQxV0lfnZInsUsJqEE8k30JcUlxHIpdanqYlnWhoFrCDKJAqNvbbYWayuaKh5
-	TdNJPytoJ+0jzzk4RdA4pBxiBO/7QzuW2mIL/rXC3joc9E3XHycRCAp1wKsSXEcPmsK8E3VsovX
-	+vfjdiJxSlOs221jab/44h5oAln8J7+uEmtEUjoq6RWaSjgf/6GNSRFcGf8k4Jdh2/Xi1GASGU7
-	q2sl8plCSC6/TqLh44PHB5jQmby008lnnil2DQQ==
-X-Received: by 2002:a05:701b:2089:10b0:181:6b8:31f1 with SMTP id
- a92af1059eb24-1b5ced83aadmr8688417c88.10.1796523846957; Sat, 05 Dec 2026
- 18:24:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796532086; x=1797136886;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JugNEFPjpLfCw/k/+m1gM6UztUh+FGm3a9NYXi6N19U=;
+        b=ZJvQQLgBJFpbCAULyxtTbY0hSsxjXobZUFlj6szH3J6C8TKVVwBsxnbxjz3r1etCQC
+         pHhggMOblMxDsA0kjrNA50Be/2KbhcTpZRSMK8WQNZ+H/r4jezx5LBFSFja8EatCikH+
+         Nl5osRkH6Vvz1lXMy6aXErLURZX9ljUTh9XgvR9hL6lyCsO/1d2fAn7Mgtmzo+qJS5v4
+         cTSgMWXk0kGsit7FWBHQJHDvd/2+NT8eY8blQE74TtQPYbcnodr8l3pmRmQ1B9qSTvvT
+         BV7KhbujVHl/ImAKuZsyjNKzmbx2SmL7wz7B3C/sDh5E8iLSIXyjrHGfWdMPvewHesl5
+         8CvA==
+X-Gm-Message-State: APuU4Z/ehROJpsRLA+tZjwGUnivz6fjWx2MgP3nnmy7tOgydUhnOf3UN
+	vI0bYPIPnNmB+HdZASykAG1zxMK+yMWHWnYaQ4IoBD5FXfjJXSO/H/PknmxKLQ==
+X-Gm-Gg: AZFdTZctaPwFgFttNq3lHWyAFzDNaweNQ8Lq1PmzrbT0JWdKS57mysfHthBZQj6RiEw
+	7iAM/WtrxBoIJndFO9uiHPCUYvzU0yf275WVraP3/44LUIBRer3Qh0vQxxIfZcPL56k48j24l9+
+	gBvNpBK4EAtcym3uLXmH2Ti6AR9mXD824tpOrwui7ZfZyKtFvEDNl3C5C0uvSbTqpPnEeQsKoPR
+	/ZsgmWVM1hcs1UJVq9sS6PIxM1rh1NNEt1c4f5yKn+5gEyLEYCxaA5CVNHQMHP9hGtwl7t8VKLT
+	fjk6jDhj+khWuhvo8eYlGKpdDrz+y8YD9mkXiVz4vVAE4dvTDV/x14F6Jb2XJw1mMNPg3Ci72Uz
+	gd8E0+71ujbjWW1ymdiEtMAYHLzU0UjamZkyFLvfIy8RQa80qiJvP7IhbPsm0y7iw1aVbgs7smR
+	XeQ2d/0xPubmTZJDm0sepz+vweTBXYesEgw2KTqzjfd7vLBSS6UJBeatNqczPoaHF3UPLna/wBz
+	uvKSboWmXnSVv/1MDga1u+uL9MLHHedoiP8+MsRM9GOFHaQusXQzHygY0/TYck+HocDuf9uExTr
+	BLcu/Frbo3G8G1BU3VrGoKickQ3v/3hMOkoXdQhuyshPvCXnmksaOJyxxtOFTxfxU7gxESwp29Q
+	FuhbwjON7Ske82FTawo+rN1gjnFN81bLhGuXgUwQVDSj1SEd/XgZ6SH3vzCxEjn9XThqzyvKAYc
+	+A1cSEyfbjXz39k1IoOhNujx4=
+X-Received: by 2002:a05:6a20:da05:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-41562b1641bmr7032388637.36.1796532086311;
+        Sat, 05 Dec 2026 20:41:26 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce13adac369sm754060a12.9.2026.12.05.20.41.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 20:41:24 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-mtd@lists.infradead.org
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: ndfc: correct ECC errors in Smart Media byte order
+Date: Sat,  5 Dec 2026 20:41:22 -0800
+Message-ID: <20261206044122.306763-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
-In-Reply-To: <tencent_1C2EB0529BA7F35EC3D29801F15479667909@qq.com>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Sun, 6 Dec 2026 11:23:55 +0900
-X-Gm-Features: Aa3M54oll2wuaJ6-eAzjf1z7YI6YLvRtsxr3bRB5Er-STOK6c7kjFY9HMXH6T60
-Message-ID: <CAFr9PX=FkxtxrdO8NojnZ7Qa2QWY2rO0r0msQ3G-4yhgzXb1-A@mail.gmail.com>
-Subject: Re: [PATCH] mtd: spinand: foresee: Add support for FS35ND01G-S1Y2
-To: Pengji Li <wjjsn@qq.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org, 
-	Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, linux-kernel@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_182408_518333_86D3047E 
-X-CRM114-Status: GOOD (  12.37  )
+X-CRM114-CacheID: sfid-20261205_204128_449343_9B124C89 
+X-CRM114-Status: GOOD (  12.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,41 +102,88 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pengji,
+The NDFC calculates its ECC in Smart Media byte order, and since commit
+418b2e56b8a6 ("[MTD] NAND: use SmartMedia ECC byte order for ndfc") the
+driver selects MTD_NAND_ECC_SMC (now MTD_NAND_ECC_SW_HAMMING_SMC) so the
+software Hamming code corrects errors in that order.
 
-On Sun, 6 Dec 2026 at 10:56, Pengji Li <wjjsn@qq.com> wrote:
->
-> Add the CD EA 11 device using the geometry and cache read operations
-> from Daniel Palmer's earlier submission. Reuse the existing FORESEE
-> program-load and cache-update variants for single and quad writes.
->
-> The device requires four bits of ECC per 512 bytes. Reuse the default
-> SPI-NAND ECC status handling and OOB layout. Status 00 does not
-> distinguish a clean read from up to three corrected bits in an ECC
-> step; status 01 reports four corrected bits.
->
-> The device allows one PROGRAM EXECUTE per page and requires programming
-> pages in increasing order within an eraseblock. The driver uses the
-> existing SPI-NAND write path without tracking the history of each page.
->
-> Link: https://lore.kernel.org/linux-mtd/20210811084924.52293-1-daniel@0x0f.com/
-> Signed-off-by: Pengji Li <wjjsn@qq.com>
+Commit 309600c14e36 ("mtd: rawnand: Allow selection of ECC byte ordering
+at runtime") replaced the compile time option with the
+NAND_ECC_SOFT_HAMMING_SM_ORDER flag, but sets that flag only for the
+software ECC engine. The NDFC uses the on-host engine, so
+rawnand_sw_hamming_correct() has corrected its errors in the regular
+byte order since then. That swaps the two nibbles of the faulty byte
+address within each 256-byte step: a single bit error at byte 0x01 of a
+step is "corrected" by flipping the same bit at byte 0x10. The read
+succeeds and reports corrected bitflips, but the data now has two bad
+bits instead of one. UBI then scrubs the block and writes the damaged
+data back with a valid ECC.
 
-I think since this is based on my earlier patch maybe it should have a
-co-authored tag.
-But I don't mind either way. I'm just glad to have one less patch in
-my personal trees that I have to rebase. :)
+mtd_nandbiterrs on a Meraki MX60 (APM82181) shows it:
 
-Cheers,
+  mtd_nandbiterrs: Inserted biterror @ 1025/7
+  mtd_nandbiterrs: Read reported 4 corrected bit errors
+  mtd_nandbiterrs: Error: page offset 1025, expected 80, got 00
+  mtd_nandbiterrs: Error: page offset 1040, expected 48, got c8
+  mtd_nandbiterrs: ECC failure, read data is incorrect despite read success
 
-Daniel
+Correct the errors in Smart Media byte order, as fsmc_nand does for its
+hardware engine.
+
+Fixes: 309600c14e36 ("mtd: rawnand: Allow selection of ECC byte ordering at runtime")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/mtd/nand/raw/ndfc.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/nand/raw/ndfc.c b/drivers/mtd/nand/raw/ndfc.c
+index d7b119028a71..0ebe23726e0c 100644
+--- a/drivers/mtd/nand/raw/ndfc.c
++++ b/drivers/mtd/nand/raw/ndfc.c
+@@ -18,6 +18,7 @@
+  */
+ #include <linux/module.h>
+ #include <linux/mtd/rawnand.h>
++#include <linux/mtd/nand-ecc-sw-hamming.h>
+ #include <linux/mtd/partitions.h>
+ #include <linux/mtd/ndfc.h>
+ #include <linux/slab.h>
+@@ -101,6 +102,14 @@ static int ndfc_calculate_ecc(struct nand_chip *chip,
+ 	return 0;
+ }
+ 
++static int ndfc_correct_ecc(struct nand_chip *chip, u_char *buf,
++			    u_char *read_ecc, u_char *calc_ecc)
++{
++	/* The ECC bytes come from ndfc_calculate_ecc() in SMC order */
++	return ecc_sw_hamming_correct(buf, read_ecc, calc_ecc,
++				      chip->ecc.size, true);
++}
++
+ /*
+  * Speedups for buffer read/write/verify
+  *
+@@ -146,7 +155,7 @@ static int ndfc_chip_init(struct ndfc_controller *ndfc,
+ 	chip->controller = &ndfc->ndfc_control;
+ 	chip->legacy.read_buf = ndfc_read_buf;
+ 	chip->legacy.write_buf = ndfc_write_buf;
+-	chip->ecc.correct = rawnand_sw_hamming_correct;
++	chip->ecc.correct = ndfc_correct_ecc;
+ 	chip->ecc.hwctl = ndfc_enable_hwecc;
+ 	chip->ecc.calculate = ndfc_calculate_ecc;
+ 	chip->ecc.engine_type = NAND_ECC_ENGINE_TYPE_ON_HOST;
+-- 
+2.56.1
+
 
 ______________________________________________________
 Linux MTD discussion mailing list
