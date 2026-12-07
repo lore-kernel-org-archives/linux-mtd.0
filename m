@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B734606A339
-	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FA0606A6A1
+	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FH5L9Fru;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAqHfgY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DaJgo7VJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRslgBep
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MSCd+OLrnGzHKa/jxlGjiAC15zaAkHtZjqXB05Sa8sY=; b=FH5L9Fru/j8cao+ceXIqyLSTTO
-	6us28zP2aJr7YBBiTM8tNqDspOwsQ2m8BJPS11LjCAtfwUzdcOukbmKb/+UoYrFo8Om57iYsPUY2w
-	730Jv+0LNl9Ixc9+zXibHUjsAFP6l/deAqTSKaWCvuxVUSXOWvyEED3b7I3SdfaGLIfcAWVZgRtPv
-	GW4kiQiA0h/pwJ0BORhDeYV/yGCnTBOCy1MCYplC9x6vMuotvvAOvB20MWG9p2cShpcJPZ6zcko8t
-	XtlS8u06YdjCPnO1uLbvCPJFyC3sB+hbhr5IKEsZejaZ91FNJl/9G3dL/VBw482PaLHo1p0jzOhd/
-	a/b0xatw==;
+	bh=JfaCyKXgCLqXPFgU0uBrk9URc3d76Z9KRZN/G8LYs7g=; b=DaJgo7VJYT6orXSCBpqTOs6Unt
+	mMIyKu5dYVika9Zhvy8Yzs8CEx2SZS+h36uXvSBGVB2G/XjNEPrwIF3cCORY26VUn7TcwkTZy/JQD
+	1jZYGEJnyXFqlBoqRlyxidoJ+41MsImYTvyUO+YnK3s3MuNnwnC94nzOkeUHXU7h6TRxrrbYX2Bia
+	jsae6Zzzoozj3wNgZKXkdDfC+mKyeJqBG752Ffp/QBX7fR1RG6EbkFx0+2mYPFec7fP2z3zm2ole8
+	imbxZGgcMBS1J+q6SFQElcUCBr6vFLPxYcjJW77SbwwwoLVb9S12vALpP/Nm2yDKbSY/2ar30UV2v
+	1QXlHq9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYx8-00000005pim-18Y4;
-	Mon, 07 Dec 2026 13:40:26 +0000
+	id 1xaYx4-00000005pfm-0lqJ;
+	Mon, 07 Dec 2026 13:40:22 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYx4-00000005pfo-1D9C
+	id 1xaYwx-00000005pdk-37CF
 	for linux-mtd@lists.infradead.org;
-	Mon, 07 Dec 2026 13:40:22 +0000
+	Mon, 07 Dec 2026 13:40:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0E87343091;
-	Mon,  7 Dec 2026 13:40:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0492C1F00936;
-	Mon,  7 Dec 2026 13:40:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E64A4127A;
+	Mon,  7 Dec 2026 13:40:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2FA1F0093B;
+	Mon,  7 Dec 2026 13:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650821;
-	bh=8xQiAaIXWc5qbViBt2lnV4u4gXRwus5TRPtsz/UqnMs=;
+	s=k20260515; t=1796650815;
+	bh=Qwtvrv4CbJrQvD3PY3zL3/XuxbVvuB6P3z/43bXlbRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fBAqHfgYA+7MlbeQgRCr+aofFJwxVG4gVlB9TOa07WaNFMNfmZxKXtzvwFwRwRfvo
-	 fM5r455y1jUtBcENpEEOVBqzzuUxxFhzTTeo4P7zUuyQ9JZONJSpdtMsxcTBhnAKyD
-	 XnPnI13WHWlO5w5hvHmMIPfi4GSsvK4j2sAVvypECAY3XS4cX7bRfEHsQSXW6ZdkJW
-	 XYF5b5F+5eW8Bc7E3nb21tO2baX47k/o+xv1O6cfs6uQZiKSE9piIvCGXugLOVncz+
-	 axwH+9UZkvR+kACtBd7MuZQeDStOJNgHHcpFuZJeg2+cyr/rysexObHX8PYXnqbFVM
-	 sk856MbyT8IGA==
+	b=TRslgBepYyxUddEVVAfZbYUqKIAcjTbVAq7YpUhprxN/8scn91FkOM+AZsi8D7C+b
+	 bHSfN3CE1RqZ3LXuDjKCiY0D4luTjbKBMKzSE3C/rylHNa1F8NYFImeBuwyFyXieg8
+	 Eg1tSmN0EO7h2v3Kyl22Zm18ULNs0uBzKIhLZ5+7jEPC838jN5vxUu3/JKDfZp9gXT
+	 C8iVltqiem44H9Il4L8N4TxDK+vIXv5De2JPmcbn+/b/QneC0oU6nj7E2waFczQeZS
+	 aCLdX7aMK08WSfZkPUiv7bHiZp32NU7rh2U5uz/TioyYi0hjvHSwehuT0lPOn0cBQy
+	 VU3IXL+Kr5H6Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	Gabor Juhos <j4g8y7@gmail.com>,
-	Archit Taneja <architt@codeaurora.org>,
-	Md Sadre Alam <quic_mdalam@quicinc.com>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org
+	linux-mips@vger.kernel.org,
+	linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
-Date: Mon,  7 Dec 2026 13:38:57 +0000
-Message-ID: <20261207133948.3527519-5-lee@kernel.org>
+Subject: [PATCH 03/10] mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
+Date: Mon,  7 Dec 2026 13:38:56 +0000
+Message-ID: <20261207133948.3527519-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -80,54 +78,75 @@ Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On QPIC v2 controllers, qcom_nandc_read_cw_raw() overrides raw_cw to
-ecc->steps - 1 and passes raw_cw to update_rw_regs() and
-config_nand_cw_read() so the BAM DMA engine reads from
-NAND_READ_LOCATION_LAST_CW_0..3.  However, nandc_set_read_loc() is still
-called with cw, populating read_location0..3 instead of
-read_location_last0..3 for non-last codewords and leaving stale last-CW
-location registers programmed for BAM DMA.
+jz4740_ecc_correct() compares the 9-bit Reed-Solomon symbol index
+against params->size before jz_nand_correct_data() converts the symbol
+index into a byte offset via index += (index >> 3) and accesses both
+buf[index] and buf[index + 1].  For symbol indices 455..510, the scaled
+byte offset reaches or exceeds params->size and reads and writes past
+the end of buf.
 
-Pass raw_cw to all four nandc_set_read_loc() calls in
-qcom_nandc_read_cw_raw().
+Pass params->size into jz_nand_correct_data() and validate both index
+and index + 1 after computing the byte offset.
 
-Fixes: f60f5741002b ("mtd: rawnand: qcom: Update code word value for raw read")
-Closes: https://sashiko.dev/#/bug/linux-1421b1a7-4ab3-4baa-b487-1c580db141ae
+Fixes: a0ac778eb82c ("mtd: rawnand: ingenic: Add support for the JZ4740")
+Closes: https://sashiko.dev/#/bug/linux-69d03736-6f5e-4da8-ae81-27eab029e783
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/raw/qcom_nandc.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/mtd/nand/raw/ingenic/jz4740_ecc.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
-index abca02f54d74..e3e5fcec8166 100644
---- a/drivers/mtd/nand/raw/qcom_nandc.c
-+++ b/drivers/mtd/nand/raw/qcom_nandc.c
-@@ -373,16 +373,16 @@ qcom_nandc_read_cw_raw(struct mtd_info *mtd, struct nand_chip *chip,
- 	}
+diff --git a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
+index 54e377754a6c..9f91ac150945 100644
+--- a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
++++ b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
+@@ -96,22 +96,26 @@ static int jz4740_ecc_calculate(struct ingenic_ecc *ecc,
+ 	return 0;
+ }
  
- 	if (nandc->props->supports_bam) {
--		nandc_set_read_loc(chip, cw, 0, read_loc, data_size1, 0);
-+		nandc_set_read_loc(chip, raw_cw, 0, read_loc, data_size1, 0);
- 		read_loc += data_size1;
+-static void jz_nand_correct_data(uint8_t *buf, int index, int mask)
++static void jz_nand_correct_data(u8 *buf, int size, int index, int mask)
+ {
+ 	int offset = index & 0x7;
+ 	uint16_t data;
  
--		nandc_set_read_loc(chip, cw, 1, read_loc, oob_size1, 0);
-+		nandc_set_read_loc(chip, raw_cw, 1, read_loc, oob_size1, 0);
- 		read_loc += oob_size1;
+ 	index += (index >> 3);
++	if (index >= size)
++		return;
  
--		nandc_set_read_loc(chip, cw, 2, read_loc, data_size2, 0);
-+		nandc_set_read_loc(chip, raw_cw, 2, read_loc, data_size2, 0);
- 		read_loc += data_size2;
+ 	data = buf[index];
+-	data |= buf[index + 1] << 8;
++	if (index + 1 < size)
++		data |= buf[index + 1] << 8;
  
--		nandc_set_read_loc(chip, cw, 3, read_loc, oob_size2, 1);
-+		nandc_set_read_loc(chip, raw_cw, 3, read_loc, oob_size2, 1);
- 	}
+ 	mask ^= (data >> offset) & 0x1ff;
+ 	data &= ~(0x1ff << offset);
+ 	data |= (mask << offset);
  
- 	config_nand_cw_read(chip, false, raw_cw);
+ 	buf[index] = data & 0xff;
+-	buf[index + 1] = (data >> 8) & 0xff;
++	if (index + 1 < size)
++		buf[index + 1] = (data >> 8) & 0xff;
+ }
+ 
+ static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
+@@ -151,8 +155,9 @@ static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
+ 		for (i = 0; i < error_count; ++i) {
+ 			error = readl(ecc->base + JZ_REG_NAND_ERR(i));
+ 			index = ((error >> 16) & 0x1ff) - 1;
+-			if (index >= 0 && index < params->size)
+-				jz_nand_correct_data(buf, index, error & 0x1ff);
++			if (index >= 0)
++				jz_nand_correct_data(buf, params->size, index,
++						     error & 0x1ff);
+ 		}
+ 
+ 		return error_count;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
