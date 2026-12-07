@@ -2,61 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF6C606A68D
-	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 20:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3720D606A330
+	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 22:00:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VU+Urpx3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0lVqF+x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cb0auksH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvIFk8ka
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tiMDZDFdh9KHCRQtlkrCNdWRQkQqHh74VTznS9pKhXs=; b=VU+Urpx3+aj6X0X3R2vcZl0Uk6
-	6rcz76Z8A5M9ePqxJcl1911936UYghsXa12vrI3ghLmKetj5Kcdul9U3sMtYqsV5psZcPx+ShOnLI
-	eX90I1Mz0o3drZbB4kjeqYOOOzIBycydulkbxbiUANgK4S4DBWs04aUdI7MSSjMPnqAWDJ/bVcFfD
-	XXu4ywwEfO4OBD0kU6nyJPWMg34CFtO0Jukw6+/2AR53yimcAVuTQn4HDkMW1owUxSy1eQIhK9p1n
-	d+pbE6M6534jYtcONVICIspqPjCczidZc88g0VCB8fRYxEIyyA/7DdrugXhQw7heyVZ67dnEh/VMs
-	R6qYJPmg==;
+	bh=tp7vtvIFlboJvGDWFvVs8vO3sI4snbZcwSHC4oUf1pk=; b=Cb0auksHGCEF5RMn2XvajyBJUI
+	eu4j6qN1PRBhq9R/rBKRrT1ByOBHwSL6utoEHVw/TKe3FLnlROB+4ktZ5/JwK5A26GCP3Q2hq3hoE
+	f+0dlUc3gk1UQArpIrnh2KHEWenAxILBxbGSkVXjxSNnhcto89pMDDO/XjmOavXgY0+2LhBnqI0kS
+	7DI12qh+QAErYNuq/2r8L8/cYqE0kTg8UI+rQM1pJhXk80E2TodirJW9o2qSNFFJDE0saZVCyc23O
+	AvsyFE4vh5x2cTHyFuqrjz1cNpu/O+KmMpkX2swUF/Ocg9O1rdsszfb0mE5Zu5PIWZ+Mf6HcPTiQQ
+	hnVRSbLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafQc-00000007F7g-0EqL;
-	Mon, 07 Dec 2026 20:35:18 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaglD-00000007ZPf-1pnG;
+	Mon, 07 Dec 2026 22:00:39 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafQZ-00000007F7Q-3qtk
+	id 1xagl9-00000007ZOv-1ydY
 	for linux-mtd@lists.infradead.org;
-	Mon, 07 Dec 2026 20:35:15 +0000
+	Mon, 07 Dec 2026 22:00:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9AECA45325;
-	Mon,  7 Dec 2026 20:35:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095B71F00A20;
-	Mon,  7 Dec 2026 20:35:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9E29F6132B;
+	Mon,  7 Dec 2026 22:00:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A2DA1F0093B;
+	Mon,  7 Dec 2026 22:00:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675715;
-	bh=t5YMYmCMsT/neSNkTBpmSFmUM7VpyScGPXEBfc/P+nI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N0lVqF+xrahssr4uGuWAQbmrk6kWi7OXMwVHI5Pu45QPuk5k+WzLy+fyfM9mNlVzQ
-	 iP1MpwYMhSenbWaS3I2MgFdMAqdVP3vKPB3X/wGKR+Xu87jX1nJWDmmhrX8ZISIv28
-	 UqN2e7X/hJ609s8tcO+AajV/njFe4DV0jjKRtPsOcFvUp32D12LPM2gwNS/r7SjPh/
-	 1HOQZpVJSK4wPBAb7p90PK2eiHoK9U4DzumIc6+n1J+5UrfB/hdBGl4t0R7NOkHvH7
-	 iXl0h/wQ8YrkkFveNOc62lz/gtCtx5GaJYZy5evO/votw6u1Sj8QbeqqU0bLT+Pl9T
-	 514peHC+GYlKg==
-Message-ID: <sashiko-outbox-255033@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1796680834;
+	bh=3/WVC5DtXQ25nJZKCZTKT6UKLkRGdRKkNcKAFv/qd0A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gvIFk8kaqwsdVK7x2IKny3oewWhop4V31xUif5elrirPZo4YqoSH3sPC7D4c1qZDT
+	 KSlow+Jxg8CUR3EDnRIjtYGzJSc7UH7yY+x7UDnRUbEZeSD3ESn9PiKKFRJYPSsi0n
+	 GyXR53chFSVTlU48ctsWUQh75IE2iWBYjSunQ5m4H9v/4AX25m59NoJFB7vPeEnkre
+	 6Iw07GmTJf2APcj5pcXMzavpo1n4YQqVgsqL0b+Kie1fEGTqXi8YYWaiVLPQDDjacU
+	 S/QdFyjahosW3sT1ZmKTDnTBhwxILgazrtoj+J3Nmq6AnnP5UTGJ2QAPOXWIQDiSbc
+	 oXgkGA7M0LVdg==
+Date: Mon, 7 Dec 2026 16:00:32 -0600
+From: Rob Herring <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mtd@lists.infradead.org,
+	Markus Elfring <Markus.Elfring@web.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v11 2/4] dt-bindings: mtd: Describe the Cortina CS7542
  flash controller
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
-In-Reply-To: <20261207-b4-cs7542-nand-v11-2-758666f732ca@gmail.com>
+Message-ID: <20261207220032.GA3439770-robh@kernel.org>
 References: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
  <20261207-b4-cs7542-nand-v11-2-758666f732ca@gmail.com>
-Date: Mon, 07 Dec 2026 20:35:14 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261207-b4-cs7542-nand-v11-2-758666f732ca@gmail.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,46 +74,57 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gZHQtYmluZGluZ3M6IG10ZDog
-Tm9uLXN0YW5kYXJkIGZsYXNoLWNvbnRyb2xsZXIgbm9kZW5hbWUgcGF0dGVybgogIGNvbnN0cmFp
-bnQKLS0KCmNvbW1pdCA1ZTljZmI2ZGMwNTFmNTE2NjBmYjNlYjhlODJmNjM0OWQ1ZWY2NmMzCkF1
-dGhvcjogRmlsIER1bnNreSA8ZmlsaXBwLmR1bnNreUBnbWFpbC5jb20+CgpkdC1iaW5kaW5nczog
-bXRkOiBEZXNjcmliZSB0aGUgQ29ydGluYSBDUzc1NDIgZmxhc2ggY29udHJvbGxlcgoKVGhpcyBj
-b21taXQgYWRkcyBhIERldmljZXRyZWUgYmluZGluZyBzY2hlbWEgZm9yIHRoZSBDb3J0aW5hIFN5
-c3RlbXMKQ1M3NTQyIGZsYXNoIGNvbnRyb2xsZXIsIGNvdmVyaW5nIGl0cyByZWdpc3RlcnMsIGJh
-bmtlZCBkYXRhIGFwZXJ0dXJlLApjbG9jaywgaW50ZXJydXB0LCByZXNldCwgYW5kIE5BTkQgY29u
-dHJvbGxlciBjaGlsZCBub2RlLgoKPiBkaWZmIC0tZ2l0IGEvRG9jdW1lbnRhdGlvbi9kZXZpY2V0
-cmVlL2JpbmRpbmdzL210ZC9jb3J0aW5hLGNzNzU0Mi1mbGFzaC55YW1sIGIvRG9jdW1lbnRhdGlv
-bi9kZXZpY2V0cmVlL2JpbmRpbmdzL210ZC9jb3J0aW5hLGNzNzU0Mi1mbGFzaC55YW1sCj4gbmV3
-IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAwMDAwMDAwLi42MDE1YjVhMjZiMzUzCj4g
-LS0tIC9kZXYvbnVsbAo+ICsrKyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9t
-dGQvY29ydGluYSxjczc1NDItZmxhc2gueWFtbAo+IEBAIC0wLDAgKzEsMTE0IEBACgpbIC4uLiBd
-Cgo+ICtwcm9wZXJ0aWVzOgo+ICsgICRub2RlbmFtZToKPiArICAgIHBhdHRlcm46ICJeZmxhc2gt
-Y29udHJvbGxlckBbMC05YS1mXSskIgoKW1NldmVyaXR5OiBMb3ddClNob3VsZCAkbm9kZW5hbWUg
-dXNlIHRoZSBzdGFuZGFyZCBtZW1vcnktY29udHJvbGxlciBnZW5lcmljIG5vZGUgbmFtZQppbnN0
-ZWFkIG9mIGZsYXNoLWNvbnRyb2xsZXI/CgpObyBvdGhlciBiaW5kaW5nIGluIHRoZSB0cmVlIHVz
-ZXMgZmxhc2gtY29udHJvbGxlci4gIEV4aXN0aW5nCm11bHRpLWludGVyZmFjZSBmbGFzaCBjb250
-cm9sbGVycyBzdWNoIGFzIGZzbCxpZmMueWFtbCB1c2UKbWVtb3J5LWNvbnRyb2xsZXJAPGFkZHI+
-IHBlciB0aGUgRGV2aWNldHJlZSBTcGVjaWZpY2F0aW9uIGdlbmVyaWMgbm9kZQpuYW1lcy4gIENv
-bnN0cmFpbmluZyAkbm9kZW5hbWUgdG8gXmZsYXNoLWNvbnRyb2xsZXJAWzAtOWEtZl0rJCByZWpl
-Y3RzCkRUUyBub2RlcyB1c2luZyB0aGUgc3RhbmRhcmQgbmFtZSwgYW5kIHRoZSBleGFtcGxlIG5v
-ZGUgd291bGQgbmVlZCB0bwptYXRjaCBhcyB3ZWxsLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3
-IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIwNy1iNC1jczc1NDItbmFuZC12
-MTEtMC03NTg2NjZmNzMyY2FAZ21haWwuY29tP3BhcnQ9MgoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1h
-aWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xp
-bnV4LW10ZC8K
+On Mon, Dec 07, 2026 at 10:36:15PM +0300, Fil Dunsky wrote:
+> Describe the register bank, banked data aperture, clock, interrupt and
+> reset under a single flash controller node. Its NAND interface has two
+> chip selects and can use the receive and transmit sides of SSP DMA
+> queue 5.
+> 
+> Use the common NAND chip properties. The example uses the 256-byte
+> Hamming layout used on Almond+.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/mtd/cortina,cs7542-flash.yaml         | 114 +++++++++++++++++++++
+>  1 file changed, 114 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+> new file mode 100644
+> index 000000000..6015b5a26
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+> @@ -0,0 +1,114 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mtd/cortina,cs7542-flash.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Cortina Systems CS7542 flash controller
+> +
+> +maintainers:
+> +  - Fil Dunsky <filipp.dunsky@gmail.com>
+> +
+> +description:
+> +  The CS7542 flash controller on the AXI peripheral bus has register space,
+> +  a banked data aperture, an interrupt and a reset shared by the NAND,
+> +  parallel NOR and serial flash interfaces. The controller registers select
+
+parallel NOR and serial flash are missing from the binding. I think they 
+need to be included as that's going to complicate the binding.
+
+Rob
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
