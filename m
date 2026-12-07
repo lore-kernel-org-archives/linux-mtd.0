@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE440606A680
-	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E937606A682
+	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OpZUe4rv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImoPZBJX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ms3KpD49;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf+4Us4y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rgKBSk0I+GxXMbzlwZFcfAGGY3SpxFdWZCVzd6bpmj4=; b=OpZUe4rvJrPkt2lvBzwTuzIKXF
-	ZwZkfwkKGWSTYEdyA9XHiX8fUhwGMyxZ60Kk7S6UOpxdACOHO880F1mr3FlVDgYuMjCmZKa+ef6U7
-	95kMmNffjDpb7/GTjl2zmFFf40xITnrR0pJ/BktmnZNBjlFfkgr6OHH02UHtw4H1WYfpCDc6raIOO
-	fzQ2WNYX+z5MKYitToNZCXOYlY8MtpxibBViaVs6805iA2MymBDnVBMXhDjbtuOGDdO8LxvOPSYtZ
-	GsbobqJTW76+kUp7oY4iKdA8AGt6BC6bwx5fzZDYIfmOtXEQjaOfVVfBHiS6sJnLu+1wZq9yyn747
-	ib0RWFfg==;
+	bh=mg9gyAnz2S0iShaMs8GZrAKUc+tVy3Lh0v83LwdF2Cw=; b=ms3KpD49qQZIxnDNYAGi1jmgqI
+	+/ZKs7iAxx1CFibqgzBHLcoFfViE9HtKAUuRzg5p1fGyXVuS8MWw5rayAmsYQbMVmn4Q+A5MOFJ/J
+	bI23zWbwAfUVOURRZcr4lsrzyb40wWFxRZww356WTCe76j27MRrXW+Ag91CbwV7g5q20xhkbVjlsZ
+	p70NsCDue3D5U6AOZlAhrVJVk+o9KFf+jIfcivAyzlNg/ASZWxpEqMg3wFu/5Q3KiwL7sykDZBWxT
+	2zKujcdrtXsMi1IT93V3JpzMJsZ/WS52O5iADZw2LpueWIzPC9je5MzeTsfbxfPetjR9FAh0hr4Aj
+	ikdYJeAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxJ-00000005ppi-2pzp;
-	Mon, 07 Dec 2026 13:40:37 +0000
+	id 1xaYxQ-00000005pu8-3DZo;
+	Mon, 07 Dec 2026 13:40:44 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxI-00000005pob-3bQ5
+	id 1xaYxP-00000005ptT-3I4p
 	for linux-mtd@lists.infradead.org;
-	Mon, 07 Dec 2026 13:40:36 +0000
+	Mon, 07 Dec 2026 13:40:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5004162148;
-	Mon,  7 Dec 2026 13:40:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC171F00A12;
-	Mon,  7 Dec 2026 13:40:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3DDBC62148;
+	Mon,  7 Dec 2026 13:40:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1791F00A07;
+	Mon,  7 Dec 2026 13:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650836;
-	bh=xvFouyX/n14KBLI65MysT39+hCGkkkPPFFUk9XbcNjU=;
+	s=k20260515; t=1796650843;
+	bh=wGd7R8kjlAQmF+NsjiG/OW8VcIXkOlDl/iQxdTqTF6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ImoPZBJX0GQBWx2IvWJ91ty+o7dmwctUMINcZsxwsfAykQIsxnQDE7sdoSZKSQYsK
-	 CcraE+vr19RPvPqrcBNVc9+oTX7WOGE6aC3mJg4HJ70mC9GPwX1jNeLqPvOuH50JTT
-	 PzJkYis8/ZsE4x2fPX6oPdY5r+XuoF1sn/MMf4QdBiGOy045PLagR/OmuOhEmRxd9/
-	 6mCz7uhSdgXrH4j4zDON0RNXSpv4lAlKBJcqDsJmN6ddWj7t5eNb6yemAYE9zEqQan
-	 KO2cS3bRsFeMGuHTa0eOo5jergp1hp3lHv3FdgBAuVtyPvsbMG33CgJxGZfU5IFukz
-	 xT4QSIF3BcjKw==
+	b=jf+4Us4ygUrvnHUIClQjgH+TK1+sbL0SZsxZHjT4qqY//ri6T1yZUz5B6tDsgOWl/
+	 /bcZdXnO6e3aELca1nGUSUANAJ5dhgUFKA6iI4Y2EO0cBy/TdviITe5qZ8/bNObjE0
+	 VX0dEY5M5fFZCKzUGhpFhjwvvrg9sX+/fHAyuaaJGIp4EFpnbjOb5/yBM9QSCnN8gp
+	 R9TUz7GVRqjqx5jFBgCgfiv3glsxIUoy+vduGuHgSCFmiqrfYLf94/a+KUfQm13J+e
+	 dcAZi43pzXxfBDZKGg9yEdj01zgIzQU4/wh3c3z/0qy1Eoc6q9I6PgEkhPCZDSFCYV
+	 EOcbO17DDBL4w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	Gabor Juhos <j4g8y7@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Abhishek Sahu <absahu@codeaurora.org>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
 	linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 06/10] mtd: nand: qpic_common: Clear and validate last_cmd_desc before submission
-Date: Mon,  7 Dec 2026 13:38:59 +0000
-Message-ID: <20261207133948.3527519-7-lee@kernel.org>
+Subject: [PATCH 07/10] mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA submission
+Date: Mon,  7 Dec 2026 13:39:00 +0000
+Message-ID: <20261207133948.3527519-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
@@ -82,47 +82,37 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qcom_clear_bam_transaction() resets last_data_desc to NULL but leaves
-last_cmd_desc stale.  If no command descriptor is prepared for a BAM
-transaction (for example after an earlier command descriptor preparation
-error), qcom_submit_descs() dereferences a NULL or freed last_cmd_desc
-when installing the completion callback.
+flctl->dma_complete is initialised only once during DMA setup.  If a
+previous transfer times out and its completion callback fires before
+dmaengine_terminate_sync() finishes, dma_complete stays signalled and
+the next flctl_dma_fifo0_transfer() returns immediately from
+wait_for_completion_timeout() and unmaps the buffer while DMA is still
+running.
 
-Clear bam_txn->last_cmd_desc in qcom_clear_bam_transaction() and verify
-it is non-NULL before submitting descriptors in qcom_submit_descs().
+Call reinit_completion(&flctl->dma_complete) before starting each DMA
+transfer.
 
-Fixes: 6f20070d51a2 ("mtd: rawnand: qcom: wait for desc completion in all BAM channels")
-Closes: https://sashiko.dev/#/bug/linux-94a08e6e-a8e6-46e6-8946-06cefc85646a
+Fixes: 83738d87e3a0 ("mtd: sh_flctl: Add DMA capabilty")
+Closes: https://sashiko.dev/#/bug/linux-af05e78f-d662-464c-aa59-1fcd5d53564a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/mtd/nand/qpic_common.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/mtd/nand/raw/sh_flctl.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mtd/nand/qpic_common.c b/drivers/mtd/nand/qpic_common.c
-index 72796d612d51..19acc60c2d48 100644
---- a/drivers/mtd/nand/qpic_common.c
-+++ b/drivers/mtd/nand/qpic_common.c
-@@ -88,6 +88,7 @@ void qcom_clear_bam_transaction(struct qcom_nand_controller *nandc)
+diff --git a/drivers/mtd/nand/raw/sh_flctl.c b/drivers/mtd/nand/raw/sh_flctl.c
+index a6f1b2129b7f..9e209ae8c25c 100644
+--- a/drivers/mtd/nand/raw/sh_flctl.c
++++ b/drivers/mtd/nand/raw/sh_flctl.c
+@@ -403,6 +403,8 @@ static int flctl_dma_fifo0_transfer(struct sh_flctl *flctl, unsigned long *buf,
+ 			tr_dir, DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
  
- 	memset(&bam_txn->bam_positions, 0, sizeof(bam_txn->bam_positions));
- 	bam_txn->last_data_desc = NULL;
-+	bam_txn->last_cmd_desc = NULL;
- 
- 	sg_init_table(bam_txn->cmd_sgl, bam_txn->cmd_sgl_nitems);
- 	sg_init_table(bam_txn->data_sgl, bam_txn->data_sgl_nitems);
-@@ -578,6 +579,11 @@ int qcom_submit_descs(struct qcom_nand_controller *nandc)
- 			if (ret)
- 				goto err_unmap_free_desc;
- 		}
+ 	if (desc) {
++		reinit_completion(&flctl->dma_complete);
 +
-+		if (!bam_txn->last_cmd_desc) {
-+			ret = -EINVAL;
-+			goto err_unmap_free_desc;
-+		}
- 	}
- 
- 	list_for_each_entry(desc, &nandc->desc_list, node)
+ 		reg = readl(FLINTDMACR(flctl));
+ 		reg |= DREQ0EN;
+ 		writel(reg, FLINTDMACR(flctl));
 -- 
 2.56.1.915.g69d5ec7298-goog
 
