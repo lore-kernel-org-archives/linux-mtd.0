@@ -2,68 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C52606A68E
-	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 13:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F50D606A31F
+	for <linux-mtd@archiver.kernel.org>; Mon,  7 Dec 2026 14:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PaZ8A0Gf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX1EElxb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Um1cACLM;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvlVtoDt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
+	In-Reply-To:To:Subject:From:Message-ID:Cc:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IVA6+lMu32+GMApr8dD07d3sDw3AsZxOa7tPOVlT+HQ=; b=PaZ8A0Gf/KugPMG41G0ONR+RYU
-	16nNpvi/3dY+I2R+wEffwoTpaZT+wEgI4n63mE6XIBySmkiXWe8uYtjO5rzqNtcMD/ZTcV+4GkIzG
-	FMU1zdWwRjizuPyesgDDtnXPclZGxpTFcTgOv1BcLXdkdZAJWkEUGsgN4sRa9yqwF38wmM8pVehwU
-	5BXeANIKIb444D1Y/aCn44d65m2zV6MmuouPFWOBL/blydRymMcHv7PJzDnHIZQRkMOTxV1a77WMC
-	5nbYLApxZ2ak/F0+i/3+P++Zv86IXG8S2myFXKq46GWfmyTSB9EwWY/bNPQbc1JQRPNjzwoM/5sTw
-	VmuturOQ==;
+	bh=rqVSp5hOhJJO2LQS6cp5PTzHSzgmM6CHYPFCi9bHXGM=; b=Um1cACLMANqChfml7VOB9p3cn5
+	xfWZT/UvttY4lGgNLGgcunDIp8dceoFJwzW6UEKx+mlZHyKORGRt2marZ08A6C71CvBM12f2wNRx5
+	o7rQeXOHKI38IzKhHxDVxMMbeJ/m/pfQFRBh9qAMyu4FziQ3eEBLiSXHrFGTJFXdUKNNhya2h/eWS
+	Wwt5MmW9PhJ8qCkAZsecJ/KP/jMx16FV8yY7s50Z4FshH4HqempripiMH/xmVXhEkF5nOj074s9td
+	sTY7siXokezI/z12JSsPpUM8IvWXrQkVraG7iV9CWrhWzBZihyffA/tNB7nSAox46ocbsUBwR3zBt
+	wVr3cnvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxk-00000005q83-1AVk;
-	Mon, 07 Dec 2026 13:41:04 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaZJR-00000005tc3-2bPd;
+	Mon, 07 Dec 2026 14:03:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxj-00000005q6y-0sI1;
-	Mon, 07 Dec 2026 13:41:03 +0000
+	id 1xaZJQ-00000005tbo-3VLZ
+	for linux-mtd@lists.infradead.org;
+	Mon, 07 Dec 2026 14:03:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E042F444E4;
-	Mon,  7 Dec 2026 13:41:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78961F00936;
-	Mon,  7 Dec 2026 13:41:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1987D6010D;
+	Mon,  7 Dec 2026 14:03:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857DC1F00936;
+	Mon,  7 Dec 2026 14:03:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650862;
-	bh=eFZ1XT/ySDxbHYHCVY2sFSAiex1EyFsVb5WFHHM7R/0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hX1EElxb8VWXTO5fc+fz0xut8h0Ye+o3yZxzMGK4UitndleQE6QBqgqK8X1PpGkod
-	 vLwqff9JQt078UY/of9TeJZ7RVq8tku64Oyx3b2PLn4kz0Td3UI1TLcCcx2omB8iS5
-	 siJRkHY6LkkHmqYmGKbk4Kp57vmxYfsGLdEdVZUg1T3VRP4jIV82ouEE2oTWW92pcE
-	 pUygRKPIDtTm6ueBP8q5dq+aJbqS6UtSRr14AJgS+2seGTcJBV4IOGimAlbm2uubCv
-	 U3bNXcFauB1bCS7RoS/XRN+OmqNknqienvEQhSAKaZqonkgjhOjclOEDF+8uaPa3rN
-	 h/VYj+fRzqg6g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 10/10] mtd: rawnand: nuvoton: Store subpage buffer per NAND chip
-Date: Mon,  7 Dec 2026 13:39:03 +0000
-Message-ID: <20261207133948.3527519-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
+	s=k20260515; t=1796652207;
+	bh=im4olbSwvOAQUgrwoHXgg26lOM3zk6w3Zp5Nu7Sg0cY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=RvlVtoDtPA65pGbSClMtSsX/mf+ankOtvOlj927FXBcWmPJ1G9D8PRBZsM+dQ7VIS
+	 n9LywSjCB+EvzTqiQAA7VLkhZvM+TeYgY5QnulYVuq79aizWNJlWLq0ta5qcBPgdD8
+	 q4koSe/1ckHEyvcghju41LFZT4vt1YCBEN2U9VnzdmIM/zQhDOq22GU+98dhzRzlrw
+	 gNfth9pwaqJ1mRAYYHEGAFVCncdIBLuL4yNtW5VDBYailvNOLKPlOQuLR0JP4SWpSw
+	 ILIn0zXXbJiPONLeVo7PfoosBuZOpSXUvv4vh8G3mlbNoRjFUAWAR1SjW1OBvZMqi7
+	 XMXVK6HZV3K+Q==
+Message-ID: <sashiko-outbox-254194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
+ offset in jz4725b_correct()
+To: "Lee Jones" <lee@kernel.org>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Paul
+ Cercueil" <paul@crapouillou.net>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, linux-mtd@lists.infradead.org
+In-Reply-To: <20261207133948.3527519-2-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+ <20261207133948.3527519-2-lee@kernel.org>
+Date: Mon, 07 Dec 2026 14:03:27 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,105 +64,53 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ma35_nand_hwecc_init() allocates a page buffer sized for each chip's
-mtd->writesize and stores it in the single controller-wide nand->buffer
-pointer.  When multiple chips with different page sizes are attached,
-the later allocation overwrites nand->buffer, causing subpage writes on
-a larger-page chip to overflow the smaller buffer.
-
-Move the buffer pointer from struct ma35_nand_info to struct
-ma35_nand_chip so each attached chip owns its own writesize buffer.
-
-Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
-Closes: https://sashiko.dev/#/bug/linux-b893bc37-348b-47ad-9a7e-400a372c6968
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-index 1a36b227ddeb..a15c0c046474 100644
---- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-+++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-@@ -87,6 +87,7 @@ struct ma35_nand_chip {
- 	struct list_head node;
- 	struct nand_chip chip;
- 
-+	u8 *buffer;
- 	u32 eccstatus;
- 	u8 nsels;
- 	u8 sels[] __counted_by(nsels);
-@@ -101,7 +102,6 @@ struct ma35_nand_info {
- 	struct completion complete;
- 	struct list_head chips;
- 
--	u8 *buffer;
- 	unsigned long assigned_cs;
- };
- 
-@@ -238,8 +238,8 @@ static int ma35_nand_hwecc_init(struct nand_chip *chip, struct ma35_nand_info *n
- 	struct device *dev = mtd->dev.parent;
- 	u32 reg;
- 
--	nand->buffer = devm_kzalloc(dev, mtd->writesize, GFP_KERNEL);
--	if (!nand->buffer)
-+	nvtnand->buffer = devm_kzalloc(dev, mtd->writesize, GFP_KERNEL);
-+	if (!nvtnand->buffer)
- 		return -ENOMEM;
- 
- 	/* Redundant area size */
-@@ -527,6 +527,7 @@ static int ma35_nand_do_read(struct nand_chip *chip, u8 *addr, u32 len)
- static int ma35_nand_format_subpage(struct nand_chip *chip, u32 offset,
- 				    u32 len, const u8 *buf)
- {
-+	struct ma35_nand_chip *nvtnand = to_ma35_nand(chip);
- 	struct ma35_nand_info *nand = nand_get_controller_data(chip);
- 	struct mtd_info *mtd = nand_to_mtd(chip);
- 	u32 page_off = round_down(offset, chip->ecc.size);
-@@ -536,9 +537,9 @@ static int ma35_nand_format_subpage(struct nand_chip *chip, u32 offset,
- 	int i;
- 
- 	reg = readl(nand->regs + MA35_NFI_REG_NANDRACTL) | 0xffff0000;
--	memset(nand->buffer, 0xff, mtd->writesize);
-+	memset(nvtnand->buffer, 0xff, mtd->writesize);
- 	for (i = start; i < end; i++) {
--		memcpy(nand->buffer + i * chip->ecc.size,
-+		memcpy(nvtnand->buffer + i * chip->ecc.size,
- 		       buf + i * chip->ecc.size, chip->ecc.size);
- 		reg &= ~(1 << (i + 16));
- 	}
-@@ -551,6 +552,7 @@ static int ma35_nand_write_subpage_hwecc(struct nand_chip *chip, u32 offset,
- 					 u32 data_len, const u8 *buf,
- 					 int oob_required, int page)
- {
-+	struct ma35_nand_chip *nvtnand = to_ma35_nand(chip);
- 	struct ma35_nand_info *nand = nand_get_controller_data(chip);
- 	struct mtd_info *mtd = nand_to_mtd(chip);
- 	u32 reg, oobpoi, index;
-@@ -568,7 +570,7 @@ static int ma35_nand_write_subpage_hwecc(struct nand_chip *chip, u32 offset,
- 
- 	ma35_nand_format_subpage(chip, offset, data_len, buf);
- 	nand_prog_page_begin_op(chip, page, 0, NULL, 0);
--	ma35_nand_do_write(chip, nand->buffer, mtd->writesize);
-+	ma35_nand_do_write(chip, nvtnand->buffer, mtd->writesize);
- 	nand_prog_page_end_op(chip);
- 
- 	oobpoi = mtd->oobsize - chip->ecc.total;
--- 
-2.56.1.915.g69d5ec7298-goog
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+bm8gbmV3IGlzc3VlcwppbiB0aGlzIHBhdGNoLCBidXQgbm90aWNlZCAxIHJlbGF0ZWQgcHJlLWV4
+aXN0aW5nIGlzc3VlIGl0IGRvZXMgbm90CmludHJvZHVjZToKLSBbSGlnaF0gbXRkOiByYXduYW5k
+OiBpbmdlbmljOiBqejQ3MjViX2NvcnJlY3QoKSByZXR1cm5zIDAgaW5zdGVhZCBvZgogIGJpdGZs
+aXAgY291bnQgWzFdCi0tCgpjb21taXQgZjU2MjhjZWEyNjQ4MDExMTkzMjY5NzQ1OWEwYjY1YTk4
+NDU2ZWM5YQpBdXRob3I6IExlZSBKb25lcyA8bGVlQGtlcm5lbC5vcmc+CgptdGQ6IHJhd25hbmQ6
+IGluZ2VuaWM6IEZpeCBCQ0hfQkhFUlJuIHJlZ2lzdGVyIG9mZnNldCBpbiBqejQ3MjViX2NvcnJl
+Y3QoKQoKVGhpcyBjb21taXQgZml4ZXMgdGhlIEJDSF9CSEVSUm4gcmVnaXN0ZXIgb2Zmc2V0IGNh
+bGN1bGF0aW9uIGluCmp6NDcyNWJfY29ycmVjdCgpIHNvIHRoYXQgZXZlbiBpdGVyYXRpb25zIGFk
+dmFuY2UgYnkgNCBieXRlcyBwZXIgcmVnaXN0ZXIKcGFpciBpbnN0ZWFkIG9mIDguCgo+IGRpZmYg
+LS1naXQgYS9kcml2ZXJzL210ZC9uYW5kL3Jhdy9pbmdlbmljL2p6NDcyNWJfYmNoLmMgYi9kcml2
+ZXJzL210ZC9uYW5kL3Jhdy9pbmdlbmljL2p6NDcyNWJfYmNoLmMKPiBpbmRleCBmMmUwNDhlZmU5
+MWM4Li43ZTBlNGM5YzQzYjA0IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL25hbmQvcmF3L2lu
+Z2VuaWMvano0NzI1Yl9iY2guYwo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L2luZ2VuaWMv
+ano0NzI1Yl9iY2guYwo+IEBAIC0yNTUsNyArMjU1LDcgQEAgc3RhdGljIGludCBqejQ3MjViX2Nv
+cnJlY3Qoc3RydWN0IGluZ2VuaWNfZWNjICpiY2gsCj4gIAkJaWYgKGkgJiAxKSB7Cj4gIAkJCWJp
+dCA9IChyZWcgJiBCQ0hfQkhFUlJfSU5ERVgxX01BU0spID4+IEJDSF9CSEVSUl9JTkRFWDFfU0hJ
+RlQ7Cj4gIAkJfSBlbHNlIHsKPiAtCQkJcmVnID0gcmVhZGwoYmNoLT5iYXNlICsgQkNIX0JIRVJS
+MCArIChpICogNCkpOwo+ICsJCQlyZWcgPSByZWFkbChiY2gtPmJhc2UgKyBCQ0hfQkhFUlIwICsg
+KGkgLyAyKSAqIDQpOwo+ICAJCQliaXQgPSAocmVnICYgQkNIX0JIRVJSX0lOREVYMF9NQVNLKSA+
+PiBCQ0hfQkhFUlJfSU5ERVgwX1NISUZUOwo+ICAJCX0KCltTZXZlcml0eTogSGlnaF0KVGhpcyBw
+cm9ibGVtIHdhc24ndCBpbnRyb2R1Y2VkIGJ5IHRoaXMgcGF0Y2gsIGJ1dCBkb2VzIGp6NDcyNWJf
+Y29ycmVjdCgpClsxXSByZXR1cm4gMCBpbnN0ZWFkIG9mIHRoZSBudW1iZXIgb2YgY29ycmVjdGVk
+IGJpdGZsaXBzPwoKQWZ0ZXIgdGhlIGNvcnJlY3Rpb24gbG9vcCwgano0NzI1Yl9jb3JyZWN0KCkg
+cmV0dXJucyByZXQsIHdoaWNoIHN0YXlzIDAKZnJvbSBqejQ3MjViX2JjaF93YWl0X2NvbXBsZXRl
+KCkgaW5zdGVhZCBvZiBiZWluZyBzZXQgdG8gZXJyb3JzLgoKQmVjYXVzZSBuYW5kX3JlYWRfcGFn
+ZV9od2VjYygpICh2aWEgaW5nZW5pY19lY2NfY29ycmVjdCgpKSByZWxpZXMgb24gdGhpcwpyZXR1
+cm4gdmFsdWUsIG10ZC0+ZWNjX3N0YXRzLmNvcnJlY3RlZCBhbmQgbWF4X2JpdGZsaXBzIGFyZSBu
+ZXZlciB1cGRhdGVkLApwcmV2ZW50aW5nIE1URCBmcm9tIHJldHVybmluZyAtRVVDTEVBTiBhbmQg
+c3RvcHBpbmcgVUJJIGZyb20gc2NydWJiaW5nCmRlZ3JhZGluZyBlcmFzZWJsb2NrcyBiZWZvcmUg
+dW5jb3JyZWN0YWJsZSBjb3JydXB0aW9uIG9jY3Vycy4KClsxXSBodHRwczovL3Nhc2hpa28uZGV2
+LyMvYnVnL2xpbnV4LTVkYzI4MDhmLWZkZTgtNDljNi1iYjlkLWM0YTU2NjFlYzExZQoKLS0gClNh
+c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIw
+NzEzMzk0OC4zNTI3NTE5LTEtbGVlQGtlcm5lbC5vcmc/cGFydD0xCgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Np
+b24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
+Zm8vbGludXgtbXRkLwo=
