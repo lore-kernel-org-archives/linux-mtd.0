@@ -2,64 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AA5606A31D
-	for <linux-mtd@archiver.kernel.org>; Tue,  8 Dec 2026 11:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601D4606A336
+	for <linux-mtd@archiver.kernel.org>; Tue,  8 Dec 2026 12:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1kj/AdL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FcOeeVNy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9prZfyN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DYTG3bx1jMIeQjwpWTQ+EVh103krvyVAqRkk5JBgXvs=; b=U1kj/AdLd9eSD0V9+ZzAhbfCur
-	Nb8vgSAehmlHCM6HPuiZDtz1DMLd/Z0GNCho4EencpsrzJjNMM9GdjPyJW7MocMV/hreBLP0P1ytj
-	eCMAPyzBF+QtjeTgOXIfm0sgH0zqMQASuq3U5I42JdRAb6lUsfEGkoyusPk3tEG9pD2ZufR40n1FN
-	aDiwgcNZpDFIO1GL0LCh34kOJnFwQkQFPtlkcr5SgxMF/ZXwBqx9KyBRTfVbOQ7hNMr/QA3Fw7Zna
-	/eD00xsFGQXlH5b2/ISGitacdV6XXfURJhuySD+yiFgNToSnEPig0VbWIUad2B3m4fApGrhYw2U3+
-	ACOcX6bw==;
+	bh=p7n3jljbEnpFn4iCYQ3zxjVjKHMGWC+vEwl2uOItQtU=; b=FcOeeVNy1YTFPPw+MmqgjtQM6L
+	4fZvNiPiVJIMnZDh8qjKEu4AuxJHzV0cxMqmsnNRYZsowx1LYmy/7sIuc4dLKBBYZC/j/MMbAGpri
+	k77zpuF+0dU+AMkkfqDPTM4sA3+FoDsSrrgU6nOjJFU8K2iMYsK9C2r2JZlTwkeuCIaY36LNK5QHh
+	19vtnwXXcTLEbnSVhw2JipXxOAT1MjnDy+mmDOgFHUbvS3Rcp2YI1XKjmuMlOqM/paYxV0umqz2Vr
+	tjTy96etVV4qKhDy0/p/3uS4YqQw3wrdCFbQ2il7SuAheT+5QO8VxydoH/w7N5/cy2jEHEfvlD+Bx
+	uBp/BSdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatYf-00000008sIZ-2dh7;
-	Tue, 08 Dec 2026 11:40:33 +0000
-Received: from aposti.net ([185.119.170.32])
+	id 1xauOk-00000008y31-2nAs;
+	Tue, 08 Dec 2026 12:34:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatYY-00000008sHl-2lxZ
+	id 1xauOg-00000008y1h-2LkC
 	for linux-mtd@lists.infradead.org;
-	Tue, 08 Dec 2026 11:40:32 +0000
-Message-ID: <27551aa48fc3118921d91a1ca00cf552f1b521c6.camel@crapouillou.net>
-Subject: Re: [PATCH 02/10] mtd: rawnand: ingenic: Return corrected bitflip
- count in jz4725b_correct()
-From: Paul Cercueil <paul@crapouillou.net>
-To: Lee Jones <lee@kernel.org>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
- <richard@nod.at>, Vignesh Raghavendra	 <vigneshr@ti.com>,
- linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 12:40:20 +0100
-In-Reply-To: <20261207133948.3527519-3-lee@kernel.org>
-References: <20261207133948.3527519-1-lee@kernel.org>
-	 <20261207133948.3527519-3-lee@kernel.org>
-Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
- keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
- LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
- FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
- z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
- +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
- 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
- 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
- 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
- dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
- 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
- rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
- lBwgAhlGy6nqP7O3u7q23hRU=
+	Tue, 08 Dec 2026 12:34:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D4FB06258D;
+	Tue,  8 Dec 2026 12:34:17 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796733257;
+	b=1XxurVVky5h6DjVUQyfTP/CJ6+NSL7Zxbo4vtcklXkYluRQhGEX3J8iAAZ4ZNOd5wZE5
+	 7eR+KL3YrsEox7yIBVXQPq482HA/6E5aU/3wN+EEfKsHfEsnqW1xV6QmEguXcf1dz1qvx
+	 frgcEyH8lK4/5WvRS3771R/ClNNmIAwCkBxjq0Pxux6z1aas0p5sEPsO+NnfypOf/2E4+
+	 K7TVRHR2NBQfZiCA0fGed4SM3P3qSm31yKjSXGqa4ryvr1a3XSr9KC/YFhuEjkisQrcw1
+	 WmcthqvgyoyN8cQOrfystKYmxIbPlH+G1+6s/iP/chlg4vzAz6c4jrwvHrAybID5GKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796733257;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7hBHCJnT1XZSyEiWX01rHqpcQVerhNTYI9jR3vzD2fo=;
+	b=FWqklJRSQenS9/WoM4Nux2b7be+S+BZlX7JbfMgwIXT4hpQp3HcYoxkSX9iVmYlJIxj8
+	 75bv8m2MyYwBsySaozjSBi1PHLmsY2SXDNc3PKCY7yPeANcGP3N+0TPmRBZzwNZhFkbnC
+	 u9d4kuU7dnHlD+mKAzsMgdDoEvvFzy4H+PB4PFDIJA47al1rAKZtkmXJF8wznjD/rUYzP
+	 HflqYr10mOC8utgzf3bSEvObrU9g2d7X7t7E7VMphyFzebTV7ygnyik73JUW9sNbmZJoP
+	 DwgK36SY3JbeFvUjgzOGUDE2b2ATwZb1KAzEdjumKiEMORg2O/9v7Uey6hkSdhcoI/Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BC79F1F00A12;
+	Tue,  8 Dec 2026 12:34:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796733257;
+	bh=7hBHCJnT1XZSyEiWX01rHqpcQVerhNTYI9jR3vzD2fo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O9prZfyNqi050LqxA8GiAc0AwgomUwb25D8DQxohuQqrJ7WZwVtcIjZYTrnG+maMC
+	 JlHVJh/GXbUmw0oeLSP0iP5OMzKD8wbp3CKpKgkgFQXXlk63cna4BYTwoQN8wxq4vQ
+	 avYsXDhpBm0nj3izSHLAgk8Fr8UQ2vqaGm3exWV6fp+fGUUIAEg8Hc58FLdp+fZhZ/
+	 UOBlbP3lTE4yX9HpVluzoi4IN2Ry1PHHqwYpyTNk0os0gPJlitYq5ksqYf0dFKjfAY
+	 Uelm/1FnRgXWPtazzqR3uX0BxidUB2T1vbCmMv6Xos0gX5oHbhz06l16qa+luin7ng
+	 j9Ze+I1TDefhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 48F385133B;
+	Tue,  8 Dec 2026 12:34:16 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 15:34:16 +0300
+Subject: [PATCH v13 4/4] MAINTAINERS: Add Cortina CS7542 NAND controller
+ entry
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_034031_651887_EB61B34D 
-X-CRM114-Status: GOOD (  11.85  )
-X-Spam-Score: -1.9 (-)
+Message-Id: <20261208-b4-cs7542-nand-v13-4-d9af48960d05@gmail.com>
+References: <20261208-b4-cs7542-nand-v13-0-d9af48960d05@gmail.com>
+In-Reply-To: <20261208-b4-cs7542-nand-v13-0-d9af48960d05@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796733252; l=850;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=EyojFntfnoxwVR5BME5tIS8SPb72GlyivxOBp0XHe0E=;
+ b=gA2gho2aB4CFLRDdj74B5jeRveMIoNQXz6+ZxaNkC2UHsC78XcOURtn7jaBUtQV7IkXo8UQW+
+ fS9q9tBVpPqCBwg2dkfPSYJIeGusypDsWdE6R+nyQplystv1ZDj25+i
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,40 +108,51 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: filipp.dunsky@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgTGVlLAoKTGUgbHVuZGkgMDcgZMOpY2VtYnJlIDIwMjYgw6AgMTM6MzggKzAwMDAsIExlZSBK
-b25lcyBhIMOpY3JpdMKgOgo+IEFmdGVyIGNvcnJlY3RpbmcgYml0ZmxpcHMgaW4gano0NzI1Yl9j
-b3JyZWN0KCksIHJldCBzdGlsbCBob2xkcyB0aGUgMAo+IHJldHVybmVkIGJ5IGp6NDcyNWJfYmNo
-X3dhaXRfY29tcGxldGUoKSwgc28gdGhlIGZ1bmN0aW9uIGFsd2F5cwo+IHJldHVybnMKPiAwIGlu
-c3RlYWQgb2YgdGhlIG51bWJlciBvZiBjb3JyZWN0ZWQgYml0ZmxpcHMuwqAgVGhpcyBwcmV2ZW50
-cyB0aGUgTVRECj4gY29yZSBhbmQgVUJJIGZyb20gdHJhY2tpbmcgY29ycmVjdGVkIGJpdGZsaXBz
-IGFuZCBzY3J1YmJpbmcgZGVncmFkaW5nCj4gYmxvY2tzLgo+IAo+IEFzc2lnbiByZXQgPSBlcnJv
-cnMgYWZ0ZXIgY29tcGxldGluZyB0aGUgY29ycmVjdGlvbiBsb29wLCBtYXRjaGluZwo+IGp6NDc4
-MF9jb3JyZWN0KCkuCj4gCj4gRml4ZXM6IDNlNmFjMmFkOTBiMyAoIm10ZDogcmF3bmFuZDogaW5n
-ZW5pYzogQWRkIHN1cHBvcnQgZm9yIHRoZQo+IEpaNDcyNUIiKQo+IENsb3NlczoKPiBodHRwczov
-L3Nhc2hpa28uZGV2LyMvYnVnL2xpbnV4LTVkYzI4MDhmLWZkZTgtNDljNi1iYjlkLWM0YTU2NjFl
-YzExZQo+IENjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnCj4gU2lnbmVkLW9mZi1ieTogTGVlIEpv
-bmVzIDxsZWVAa2VybmVsLm9yZz4KClJldmlld2VkLWJ5OiBQYXVsIENlcmN1ZWlsIDxwYXVsQGNy
-YXBvdWlsbG91Lm5ldD4KCkNoZWVycywKLVBhdWwKCj4gLS0tCj4gwqBkcml2ZXJzL210ZC9uYW5k
-L3Jhdy9pbmdlbmljL2p6NDcyNWJfYmNoLmMgfCAyICsrCj4gwqAxIGZpbGUgY2hhbmdlZCwgMiBp
-bnNlcnRpb25zKCspCj4gCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvbXRkL25hbmQvcmF3L2luZ2Vu
-aWMvano0NzI1Yl9iY2guYwo+IGIvZHJpdmVycy9tdGQvbmFuZC9yYXcvaW5nZW5pYy9qejQ3MjVi
-X2JjaC5jCj4gaW5kZXggN2UwZTRjOWM0M2IwLi5kOGExMzA1NDI2ZTIgMTAwNjQ0Cj4gLS0tIGEv
-ZHJpdmVycy9tdGQvbmFuZC9yYXcvaW5nZW5pYy9qejQ3MjViX2JjaC5jCj4gKysrIGIvZHJpdmVy
-cy9tdGQvbmFuZC9yYXcvaW5nZW5pYy9qejQ3MjViX2JjaC5jCj4gQEAgLTI2Niw2ICsyNjYsOCBA
-QCBzdGF0aWMgaW50IGp6NDcyNWJfY29ycmVjdChzdHJ1Y3QgaW5nZW5pY19lY2MKPiAqYmNoLAo+
-IMKgCQlidWZbKGJpdCA+PiAzKV0gXj0gQklUKGJpdCAmIDB4Nyk7Cj4gwqAJfQo+IMKgCj4gKwly
-ZXQgPSBlcnJvcnM7Cj4gKwo+IMKgb3V0Ogo+IMKgCWp6NDcyNWJfYmNoX2Rpc2FibGUoYmNoKTsK
-PiDCoAltdXRleF91bmxvY2soJmJjaC0+bG9jayk7CgpfX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Npb24gbWFpbGlu
-ZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgt
-bXRkLwo=
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+
+List the binding and driver under the author maintaining the Almond+
+platform support, together with the appropriate subsystem mailing list.
+
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb..ae3e2137e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6918,6 +6918,13 @@ S:	Maintained
+ F:	Documentation/hwmon/corsair-psu.rst
+ F:	drivers/hwmon/corsair-psu.c
+ 
++CORTINA SYSTEMS CS7542 NAND CONTROLLER
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-mtd@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
++F:	drivers/mtd/nand/raw/cs752x_nand.c
++
+ COUNTER SUBSYSTEM
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
+
+-- 
+2.53.0
+
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
