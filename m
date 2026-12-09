@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BDB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7AC606A333
 	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 04:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bXNIWw+x;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaE0G54v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q8OsCKYn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFY2u4EQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,75 +14,75 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E7HiZqRfSwDihp02w9c/M0vgb74J4Ln1oys9wPvoW8o=; b=bXNIWw+xO0aJW8eU0S/rdacEWd
-	pF+wf8BarKTyc/BVEJniW6NeX6F/CEQP/82ETKx8ZTraj2JD1R79Frw2zi3yJsh7gjeqwjcv3hOgW
-	S2B7OzkOtWXRSu+9jXcXfe3WlgUjwXP9zGOGbqonWiqtCYKUmOb7Wcviy66eCUh7ZWM6XogN4ulvv
-	n2ifCPqIEEEXisTubPaoB1eR4j5VIjejc0PjdlkPourWVZuYTO2G5gZnT1bAjLhvdnY2jF7vryBKQ
-	5dzNQG+kUvIJ2CwECMRb8I6SIG/lVV0bQuu2RST7QAIoP0/N32t12QJgR1QIEya3QX6TRzRPgF7aD
-	0bprkFuQ==;
+	bh=QCJjrbspQeLztzOX72yiCUJfP8fxHSAoSdPPYY7wyh0=; b=Q8OsCKYnpPKc+tJrovU2yHvuAL
+	R9SGISjmtP7dANIQ3r0sYBgD27XVtFMfiiwJdnse5iDg/wCdJi/xKLSL5YH/YgUljLC+FgVVJYh9Q
+	zfBZY0WlLQqbJb57FKKb1/4hMS22fav766KvDv++kMpdtbxP/uMlzXuoKD81yTDe8awMJZExQtMS7
+	TU8qwl8P0MKAZMZ5RKjZpxHJGLG3m8QIsHFeBq6jYAlxFk0wJwqVkLpfjV2yK7ZstcffDMSIdFxZw
+	hQ2GhPL6Z9Yw84hqqTeULvu4EAdyCozbp6+gBAGSOIz9b4wz/4Vqh3dXNYZ6N0BIGOBQ67SeJbqXn
+	MDyXNVqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb9UW-0000000AqJs-0e2Z;
-	Wed, 09 Dec 2026 04:41:20 +0000
-Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
+	id 1xb9UX-0000000AqKT-1f4l;
+	Wed, 09 Dec 2026 04:41:21 +0000
+Received: from mail-oo1-xc2d.google.com ([2607:f8b0:4864:20::c2d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb9UN-0000000AqFW-1o4F
+	id 1xb9UP-0000000AqFg-0Bza
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 04:41:18 +0000
-Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-4adea5b7a2fso225793fac.2
-        for <linux-mtd@lists.infradead.org>; Tue, 08 Dec 2026 20:41:10 -0800 (PST)
+	Wed, 09 Dec 2026 04:41:19 +0000
+Received: by mail-oo1-xc2d.google.com with SMTP id 006d021491bc7-6d290b10a35so199677eaf.2
+        for <linux-mtd@lists.infradead.org>; Tue, 08 Dec 2026 20:41:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791269; x=1797396069; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796791272; x=1797396072; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qru+f3PH8XkuaM9Q4O4BlDe8MHdQ6SGzW3k99o65qWM=;
-        b=vaE0G54v75G/qd8LpcgM0ms+vjKA/JYHrMFCXyVYJJ1pkayfBOFYsuCYFI1qoKGHeu
-         0nn/lqRiMTB0+X1ES3yYxEskLzFgkmVbEDGkav7ScpgZw1DW4x5Os1A/cWl1W9kSBwLJ
-         2/3AXGE3owhpvVAeToWuk/atuB3gR04SL8BSduN7onuViXJlvg+bQbk58AEVQVzflxrC
-         jMuqTmIoqCFL2FnqFtMIlT7sicLwVM9vNhq8zv/VPiozyz3AbdDFAz1kV/XgUUA88hra
-         ohIi8qem8knMoGQ/WQPP5WAZrcPJPUtNrlQK58tNSqgIOIXhgY6uMPptzoIJ/4LSYiHQ
-         SEbQ==
+        bh=3DTNKVOj9qQz5hbN8+ILFRH3l40LHSiYrFAEmyr7C6A=;
+        b=JFY2u4EQAoaJ9MKgPdjxSJuH3+zrzX6A+BgXFFpJpiN3Cx8XBVo08Nn9t4Xp1zBwot
+         Q5MJQPRvg2D+RQDvNCn2buluAK6wS3BxImMKeNUZ3WkaIM9B19UE3OUdbVn4IxFCo4YD
+         xcbjMdV7oiI8NsnbjIwB90ZI1OdEsxxkdKzVHo2LenDCJh1YF8a87IZm+PBfJF/6QeJX
+         JwDiqZK98AS5sRygxBPj7SqIe6+i+WV9moftb0wj+1XwvMykq0MPq3RaqYPpdxwCrGZ2
+         YX03apShKoA+MD7Fx2N6iHRu2RcG2K06f8aBvCgMJ/NnF21gbSNtGZfXAbc4VF/rqmi0
+         b4GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791269; x=1797396069;
+        d=1e100.net; s=20260707; t=1796791272; x=1797396072;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qru+f3PH8XkuaM9Q4O4BlDe8MHdQ6SGzW3k99o65qWM=;
-        b=C3I/YTDEqFRTaW8/rzFYeZxcHKI8tvMfRamonoxXQh28NKzUOKK99Qu3vxsytFdiYn
-         G6puAK8coDYwmoKqZT5f+CA1D5+HMZXrfNmH+SG6W9P+2Yk2fw4cRTSDOWqkgSznHaJf
-         on+6v21XY++stxLCPbwBHmM4eGXoksj3ggQ8K1R82rni0hOn9fZCNcU+zFPioJhH6Qs/
-         TcJifcTmkU0S2g87Y1ZNCdeEvHQ3IUEFZHHFwWR0MBq7chgn9dYBCk+e5wcC2cjW0YLA
-         r2wwhYOnviOaYezMd9rKn+ZYelIDMAAW1oH6DWN3a/2FY0uMkpGdCnUpE/963V4/FXT/
-         1BoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFADpI7i865+LX0Q3glHYqsiHr5m+X9+bU20zdF9+ZJCbOUE0N0Z1zHzvrPXo2M1iMEImH48RanOco=@lists.infradead.org
-X-Gm-Message-State: AB4q+uG04YlcnAnknSQ1uhRO7IWwwe7b8/Tk56CyoK5bh7StdXhzuJSn
-	TFBt2uUq/sola7BgcniWNk7s4hEvdX7CClJ185xvQfdFzd0TWT2lNjtM
-X-Gm-Gg: AZFdTZfov0BCQDpMG0r9koosow7b5Sk8mznbBwyhIhZGWvJZgWbxZ4VyndRMyiVzkMe
-	hbfnhRVDJaoFCa84Au/ef6r3AKYgSJlVeXzo9/yq/KZS90RyWeMoJI7O/e8aRZszGhKh+nbRWSY
-	+n5vlWS1wGypdfa0djG5Wo0scqWzek+uuN/j7S8Pna5K02pKsppE18ZFVpo8phnAb1k+7ttR5RL
-	gPDKzyvfKERLfSe4M/omC6JHh0P1ey6zeOfJuPfOXdyEtLXeOlyC+L+gMk87lXmlqHvwU1difDH
-	YZP1VIi10xY9WAn7IgKxzOQ9dWFhkamM9GUHuRJLCv+aSP5CCj1m9vNeTqsBN7PbZTia34JLboa
-	Dqs7ispY6LV5g0WaTx7BYRKpgHJkc0FX2X1/p3fumxREW0fcoPs336/mf4cc/5YLyeS/K9MATjp
-	PwckUPQ+n2NSYuWOYNBCmC51sPrTZAybPxVCUEYttNE5IgxH9wOOu4WcAnyM68B8ul2NgiYOcLm
-	MIyYDcGUPgvuLK4Y6Wqjs9gQa91I2XhbD6AzJmBQLAUtEGpo78SeDD8yFLEArTRS2DrSkRznw2P
-	OxO01Oo89dAPjz73ArbR8KdW3buD8QBf7YrScihCwiXdAs7zEd+t6k8ii0JyY0Hfjic4vFAIyzx
-	XPhHz7y/qhc/6Qc6BVWjS8pBUHKK8IUam9+urZQeL4XtUY/SoMAANhSczxi+eQZcPAV14RKHbKF
-	hr7hhUKQkQ0qCikHlaYV3iiuhUDT9XCH+WJSHnZ73HA5uJ2u/dhSoMcJk=
-X-Received: by 2002:a05:6870:7192:b0:493:5dc4:e58e with SMTP id 586e51a60fabf-4f514871180mr876473fac.37.1796791268728;
-        Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+        bh=3DTNKVOj9qQz5hbN8+ILFRH3l40LHSiYrFAEmyr7C6A=;
+        b=uClDMef2i4KGbG8q0giLOfGHiIFzhykWob1aQ8aQZrkHXxhEHA3o+/JC5kjJnvO8gP
+         8x1haMsq5Tg9weDW3rQV9RdscWF7ZOgcbEPnu4eksONW4sqqBEdozbvGv7eEtJqPfTTn
+         3RT1vjIHmxtd6V+ocKJhksOBHQqEbwC6UCWMSXdVfkvuYF8t8RDIbQZqLJ7OxVuJgHYl
+         7BkXwSAsuWAPtpPxFBaUWJmxxHp9BG7q2qPLLUNo3BOeIVZ9sIF8bGwbuOOMrduu9eV/
+         xU4lay2WSTeKtdU7TfIv+Ow9Q7O245JghXYRQtwvlk0WccR9DXg+qYnFpQImaqWz6I+x
+         yT4A==
+X-Forwarded-Encrypted: i=1; AL+hErFPOmulEZV3K27ICMrqIloFsLJM8/9JTSrJ4h3LGxtE+rxu7dh5IYbuEvJPwFKFwSOCCjXQ6eIo6eY=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9IVSITc5Sr0+0IKAKV0kgz6TE02BU4icE41X84uM+7S1m7jQpS
+	42YwEUcEG+nbY36xkzig8VGEn9lvEyGkh2JZCB71qnEeWKePrcm9agaA
+X-Gm-Gg: AZFdTZfB4nHZ+j6hd0jfNhslePZDHpeAMH9Oj1ohhkAkXOZaaYkFICLajj1w9IPlA4w
+	RA/3z1pmkasoewkmDWfJ51SbaZ6yIaybP0LFoItbGwg+JWqVW6wx1ElStbkDwo3Nk4JPXb8aVkL
+	4NTnAyNkD+auH9ua+I4GADAfNLpD6fTcjBSpa5G9oBWZUIKBppwhN6TEtodmIcFvvXTtjJZCllq
+	0JymnII6tBiBkSmERZBaCtZHCGnDbvO1sggScTZQx3ZrA8J4J51NYFwNV91ETnATJ6lALD6W76c
+	uzjqNfMJdqPGNSaRteYKCW5Ya2pAyZfQU+eupCOb3nmUThBOXqhSp45heHHSsmDPeRh91wU+0MT
+	TxN0Vt6PPSq7FeuSb5Yazk+YSz/6uwYhaOJdCqo+n5Entl36cRRCUS9EiYvd6CIryfiEWAfbBw4
+	6wYojlQhnGzLXMcH5uNxa42l/g7+twg7f2PnLyjmtivtUHmQd4RxtdI0bKor0iZBLLTpLfrR5wO
+	/vjBAP37lJnqdlwJUlnDYulpcxwoNzodEc75RXaZ37bc/Pk16DaFDCrX8GG04EE5rV/0ewZubkC
+	82lMJFr50gFupHic1b+O7sBvKKQ8v16d2uvLbZqr04aBxs+lQem8g/+7Jm1EWxwPH+R33L5ts6/
+	w5uo5pzwYAZFyY+hdwKbDCnEq+2PYfLDxm63q7uMS+7AJpVxNniy8FSKwNnYSY0vuJMyhRk1iE5
+	wsY292Iqf8EsB8f20Fwe7Fcr6cIJa5FCqTVtE3mhl801TzbFfqPu2YRBY=
+X-Received: by 2002:a05:6820:2204:b0:71b:7b70:6716 with SMTP id 006d021491bc7-71c29b7d947mr1253327eaf.69.1796791271904;
+        Tue, 08 Dec 2026 20:41:11 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.07
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+        Tue, 08 Dec 2026 20:41:11 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 08 Dec 2026 21:40:59 -0700
-Subject: [PATCH v4 1/3] mtd: serialize dynamic partition registration with
- removal
+Date: Tue, 08 Dec 2026 21:41:01 -0700
+Subject: [PATCH v4 3/3] mtd: virt_concat: initialize the master state of
+ the concatenated device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
+Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-3-75c711c0a746@gmail.com>
 References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
 In-Reply-To: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -90,13 +90,12 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
  Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  Yuqiang Sun <izaiahsun@gmail.com>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
+ linux-kernel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_204114_284684_46031985 
-X-CRM114-Status: GOOD (  20.96  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261208_204114_316343_2748069C 
+X-CRM114-Status: GOOD (  14.58  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,107 +116,63 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a BLKPG partition update runs while the flash driver is being
-removed, a new partition can stay registered after the driver frees the
-master, or removal can free it while the ioctl is still adding its sysfs
-files.
+Every ioctl on a virtual concat device locks the device's chrdev_lock,
+which is never initialized. With lock debugging enabled, the first such
+ioctl reports the uninitialized mutex and turns off lock debugging,
+including lockdep, for the rest of the boot.
 
-mtd_add_partition() links the partition into the master's list before
-registering it and adding those files. Removal can unlink it before it
-is registered, leaving the ioctl to register it afterwards, or delete
-it before the files are added. An update that starts after removal has
-deleted the existing partitions is not refused either. With
-CONFIG_MTD_PARTITIONED_MASTER, a partition added while the master's
-partitions are still being parsed can be left behind in the same way
-if registration then fails.
+mtd_virt_concat_create_join() registers the concatenated device with
+add_mtd_device() directly. The device never goes through
+mtd_device_parse_register(), which is where a master's partition list
+and locks are initialized.
 
-Accept BLKPG updates only after mtd_device_parse_register() has
-succeeded and until mtd_device_unregister() starts. The native and
-compat ioctls hold the master's chrdev_lock across BLKPG and every other
-command, so removal takes that lock to wait for an ioctl in progress on
-the master or its partitions, then refuses new updates with -ENODEV.
+Initialize them with mtd_init_master() before registering the device.
 
-Fixes: 5daa7b21496a ("mtd: prepare partition add and del functions for ioctl requests")
-Cc: stable@vger.kernel.org
+Fixes: 43db6366fc2d ("mtd: Add driver for concatenating devices")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/mtdchar.c   | 5 +++++
- drivers/mtd/mtdcore.c   | 9 +++++++++
- include/linux/mtd/mtd.h | 4 ++++
- 3 files changed, 18 insertions(+)
+ drivers/mtd/mtd_virt_concat.c | 1 +
+ drivers/mtd/mtdcore.c         | 2 +-
+ drivers/mtd/mtdcore.h         | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index bf01e6ac7293..5bde1973559c 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -541,6 +541,7 @@ static int get_oobinfo(struct mtd_info *mtd, struct nand_oobinfo *to)
- static int mtdchar_blkpg_ioctl(struct mtd_info *mtd,
- 			       struct blkpg_ioctl_arg *arg)
- {
-+	struct mtd_info *master = mtd_get_master(mtd);
- 	struct blkpg_partition p;
+diff --git a/drivers/mtd/mtd_virt_concat.c b/drivers/mtd/mtd_virt_concat.c
+index 40b300021dda..7c2580563388 100644
+--- a/drivers/mtd/mtd_virt_concat.c
++++ b/drivers/mtd/mtd_virt_concat.c
+@@ -337,6 +337,7 @@ int mtd_virt_concat_create_join(void)
+ 			/* Arbitrary set the first device as parent */
+ 			concat->mtd.dev.parent = concat->subdev[0]->dev.parent;
+ 			concat->mtd.dev = concat->subdev[0]->dev;
++			mtd_init_master(&concat->mtd);
  
- 	if (!capable(CAP_SYS_ADMIN))
-@@ -549,6 +550,10 @@ static int mtdchar_blkpg_ioctl(struct mtd_info *mtd,
- 	if (copy_from_user(&p, arg->data, sizeof(p)))
- 		return -EFAULT;
- 
-+	lockdep_assert_held(&master->master.chrdev_lock);
-+	if (!master->master.partition_updates_allowed)
-+		return -ENODEV;
-+
- 	switch (arg->op) {
- 	case BLKPG_ADD_PARTITION:
- 
+ 			/* Add the mtd device */
+ 			ret = add_mtd_device(&concat->mtd);
 diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
-index b170c3144ca8..3033e19ae35a 100644
+index 2070dc80d943..1b08c8cf6684 100644
 --- a/drivers/mtd/mtdcore.c
 +++ b/drivers/mtd/mtdcore.c
-@@ -1180,6 +1180,10 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- 		register_reboot_notifier(&mtd->reboot_notifier);
- 	}
- 
-+	mutex_lock(&mtd->master.chrdev_lock);
-+	mtd->master.partition_updates_allowed = true;
-+	mutex_unlock(&mtd->master.chrdev_lock);
-+
- out:
- 	if (ret) {
- 		nvmem_unregister(mtd->otp_user_nvmem);
-@@ -1206,6 +1210,11 @@ int mtd_device_unregister(struct mtd_info *master)
+@@ -923,7 +923,7 @@ static void mtd_set_dev_defaults(struct mtd_info *mtd)
+  * Partitions use the locks of their master, so this must run before the
+  * master is registered.
+  */
+-static void mtd_init_master(struct mtd_info *mtd)
++void mtd_init_master(struct mtd_info *mtd)
  {
- 	int err;
- 
-+	/* BLKPG runs under chrdev_lock: let it finish and refuse new updates */
-+	mutex_lock(&master->master.chrdev_lock);
-+	master->master.partition_updates_allowed = false;
-+	mutex_unlock(&master->master.chrdev_lock);
-+
- 	if (master->_reboot) {
- 		unregister_reboot_notifier(&master->reboot_notifier);
- 		memset(&master->reboot_notifier, 0, sizeof(master->reboot_notifier));
-diff --git a/include/linux/mtd/mtd.h b/include/linux/mtd/mtd.h
-index 8d10d9d2e830..f08cc9d5497e 100644
---- a/include/linux/mtd/mtd.h
-+++ b/include/linux/mtd/mtd.h
-@@ -224,6 +224,9 @@ struct mtd_part {
-  *		     not only the master partition list, but also all
-  *		     sub-partitions.
-  * @suspended: set to 1 when the device is suspended, 0 otherwise
-+ * @partition_updates_allowed: set while BLKPG may add or delete partitions,
-+ *			       from successful registration until removal
-+ *			       starts. Protected by chrdev_lock.
-  *
-  * This struct is embedded in mtd_info and contains master-specific
-  * properties/fields. The master is the root MTD device from the MTD partition
-@@ -233,6 +236,7 @@ struct mtd_master {
- 	struct mutex partitions_lock;
- 	struct mutex chrdev_lock;
- 	unsigned int suspended : 1;
-+	bool partition_updates_allowed;
- };
- 
- struct mtd_info {
+ 	INIT_LIST_HEAD(&mtd->partitions);
+ 	mutex_init(&mtd->master.partitions_lock);
+diff --git a/drivers/mtd/mtdcore.h b/drivers/mtd/mtdcore.h
+index b014861a06a6..55467bfb5f46 100644
+--- a/drivers/mtd/mtdcore.h
++++ b/drivers/mtd/mtdcore.h
+@@ -10,6 +10,7 @@ extern struct backing_dev_info *mtd_bdi;
+ struct mtd_info *__mtd_next_device(int i);
+ int __must_check add_mtd_device(struct mtd_info *mtd);
+ int del_mtd_device(struct mtd_info *mtd);
++void mtd_init_master(struct mtd_info *mtd);
+ int add_mtd_partitions(struct mtd_info *, const struct mtd_partition *, int);
+ int del_mtd_partitions(struct mtd_info *);
+ void release_mtd_partition(struct mtd_info *mtd);
 
 -- 
 2.53.0
