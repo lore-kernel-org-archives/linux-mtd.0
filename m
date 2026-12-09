@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3073606A336
-	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 08:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF60606A697
+	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 08:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=luettAVg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQBB8joF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=404PZ+an;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubZ9b6Gi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iysf6t3rfoIwhzB7oEiXmmJWZTHJ0ZcjfMQ4gsLNSTw=; b=luettAVgFUboANYIH1vO/DMQuJ
-	HZU3KlCcyHoNd2SWX7cWaNESxoQK1p7gCaYegxsHYMNnq3vzdAJY8k5CYi4Gia202rtouw3mb5w+K
-	MVfXU2CiaO0JPtbAEdCbY90uL5mwm2LTAdyIUcXudunKtu7Eb7Ao6UAG19yWkSbF6hEhm97CDUQFm
-	CR34cVydLx7dw4NlLJvYmr46iJZdBwbgFAzJStqABCd6UBdEO2MmkI1cmkWPDlE5NHtsqBE7H9zfN
-	93yXAvDZfkpajwiOCVSWnXAfSLlQ1JG0PDhKe6sq7exZ4+JHKKZ43lVimcCFoO4+MgXWCaQf0WWwx
-	4kejgTAQ==;
+	bh=9BgUdrWstt1zBPbc1BE7K1OzMGQpIHbrj0EzHHQGauw=; b=404PZ+anXsVZNh+SyYWLPPD875
+	+P5Q0Doberd6Zkn0pBCV6UEov+S9p9uJdqfml0bnrvK6/2Z9Aapjl5Rxsnxd79/0gNSPAJjG2rGd3
+	vejYiGwRiB4DOC23TyO937rKwru2VXzcQ/OVj32s+eaBIt4JH/qSnAszRnliY7z3F4jNlG5zXpgqL
+	d+5MODLk0auX+Vs+rsT0quH9DSnyWB8GIeSNORgI9LglTvheVEHMafLcPCa7lQosQOfEPU2aSsIxO
+	7ZRNCc1Z8PIKUbLdVCKvdMbeNp9YPdD2PxqUJmX/482umnles7hmKNQeXtOAhfFtAODqc0uALfK/F
+	U3bNP95w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDDe-0000000BGi6-1nO4;
-	Wed, 09 Dec 2026 08:40:10 +0000
-Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
+	id 1xbDE8-0000000BGq5-3Xhx;
+	Wed, 09 Dec 2026 08:40:40 +0000
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDDE-0000000BGcu-0PFd
+	id 1xbDDU-0000000BGfH-42ja
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 08:39:47 +0000
-Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f02ee04378so6198735ad.1
-        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 00:39:43 -0800 (PST)
+	Wed, 09 Dec 2026 08:40:10 +0000
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f04fab527eso6751895ad.0
+        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 00:40:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796805583; x=1797410383; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796805600; x=1797410400; darn=lists.infradead.org;
         h=references:in-reply-to:content-disposition:content-type
          :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AcyUtE/WEx4W3wAii9Z5RTZV1cc//ghxv2Dc0/pbeJc=;
-        b=lQBB8joFGrJRlG5h5pPEPQJSOqjS82KhggY1g1DQvyjB3SS3LKQ7OR2oG9FgvJ4zyD
-         5JO3+2m/SiAJode1YzafAHTL4rGW4K9Tsg8O39p7VtCeXTvQKmk83jU0v+SXx57Pj/jz
-         hVa7L8ntND15fuh4wXnOrIkY80g5yWi3XEy7wjUZdmSNqnN0j3SWR6ytegqLNa7TlhY8
-         hhHigWfxhRiB5y20CvVoOH+R/6Jt410HFMjhQIX2iquLi4fCVVMiEvtBr5dpw8GWSqDo
-         viJyzUsvRomOnS38cwMsCufdbFqQ/PKaVyP/AwAC6Lk7YolNlkOVmskLmafz3NYSpiNX
-         /Yrg==
+        bh=ndAB50TErxS6yJ7iUOQh2eazq80+lvcQmuVbcFWMkZg=;
+        b=ubZ9b6GityQ1pYGnibQGE9yauWq1WF6KD4B4dbIDRs6srxlCSACQo/0JpZInuuLDHf
+         TXqH98zcU8knsjoFXmgKzwDvJtymsqjW522Ae1/58u49dO732TIrXSjOykWbroh+1jnx
+         DRqJ6XK14qD/GnM/zdrLJm5NjTIxMBfKHtzRna/x8osEHquc5mHBbasd/rCN+/mqzI/m
+         IzrkCmiCKbNvT4ENmmwZWWH2QYdXjnuU1+9bDReIKXByV5Mq6knfAJiV1JpzzjkxaS1l
+         l3e8xfmD+z29qQgqUOKvp+FjZE0vUFWeCvVIcWuA8c3IjzbCW6nufTFp7doSKDT620+5
+         KgGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805583; x=1797410383;
+        d=1e100.net; s=20260707; t=1796805600; x=1797410400;
         h=references:in-reply-to:content-disposition:content-type
          :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AcyUtE/WEx4W3wAii9Z5RTZV1cc//ghxv2Dc0/pbeJc=;
-        b=lcqwO5+lAJeqC5PGCDSQOc/HbS2zOJKTjzXpRBAMfweYUJqPFsTazkMfYGXkyu4l9H
-         f/mMnRZvQbebxF92mRmQPcTwol1XLMU5OwxUztozgXq1hgtSykFK0hAgTp15mz9aZ6lb
-         M5A4GMNG8RaxfPsbSO2zxXvMnYR4J9dXcGB5WWB3REBZyNyNUTV2ywPPacZnoqGS/sVy
-         pmSEf78idBsz7lycH7wKiiW5gMoq/CdsOGughHzF4HZxqeueGU8iYAVzS9KdSV0l/WpF
-         48G+CW1lNTMQdNJdXjrN5hQGYcETo5SIeaMBkDPRkfOyznPEV2cMxIgI1NJSdzQsBmr9
-         tU9A==
-X-Forwarded-Encrypted: i=1; AL+hErGtvfhrh/fAOdt+iI9lQZu4oVGIkvVpHtpYgBXWVpEkVnN4WCAn87Dhd+HQoBPLwwIppmHoWMKqkCE=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEWVg+oaTjv+a/dZ7sNjY2npMXB3WWNhXWfvjv16vzbIvWb1blE
-	vmYPK3pVmqdEPBEqZUVedz6gbs+EjjnNGU2aMz6Snmr006irwAZvm8lQ
-X-Gm-Gg: AZFdTZeIZQ76ew2/2WKWo6upfivwfZoopzefk+QosrFnH+L1wvXq2GTopJDmeFn+MKF
-	RIKyTdwdUs4zKYCv0nUPloZ21QWcQWMhODlszTRVSckTIk7jOrMLKcp4oHyighw7fveKXe8r8kO
-	F4rJpSuROeSYCDScw0qfprKhALyL54sNal0x/+Js0HhH92AJVBFPNBxXr4vT0BkcnFSnGUR3PBS
-	kbMJfMM8LSot9KdEQBxOiJoX7EjsAV5RD507jMslfqbVHKKPGDfpyxcIt056ULCDYwkBk+ZbmpQ
-	0kPSJDfz1cy6WPGZCDMGj9vc1pn8K7x34jnR2XUBHiFmeI41cRXC89yIZsOOlerkjLNAT1bI/Df
-	qO2qQ90i1zdQjyB0c8EMUgqhrx/NgZpuRxsSk2iKYClwC/iwa7Nco8wvKzw9W0syjXzsL/9abN2
-	gQR4nrmZSzLwWhUNAM4G1LJWrkR9/2NzU9xV5qTyeemFNAYrcRtNz/tw4IL4PLX0nI3rwJBlJZp
-	BAhVNTgxilg3N9+RiO+DbzmT8CMVxqc31OZCGQjRhzAJvRnzA2xX0IGxVqpIiQcSQyAh/ZsZuMY
-	WuPQ32qtbzf5auniq4xBOM31usnw4Ohx
-X-Received: by 2002:a17:902:f78d:b0:2f1:7ce0:9f41 with SMTP id d9443c01a7336-2f42c4345ecmr22071895ad.35.1796805583047;
-        Wed, 09 Dec 2026 00:39:43 -0800 (PST)
+        bh=ndAB50TErxS6yJ7iUOQh2eazq80+lvcQmuVbcFWMkZg=;
+        b=Wni1TQo79rzGXPl5ZZdBFaBIEuHM1D3K1rnC8DrGUWM2nI2vy2hXaGejtpQ4w0GEaj
+         yBYooZNH0kw7lQIuHsppzTBPEZOf9nm231l0IqcTqRPyq69BmQD2ZRB/0vyBPQx2h7f8
+         yl270PTldY/11FXafrkqrR/xfAOoLO3E5ThA9j65jUbmI5q5STQnkCO/rg40A/P2jwuo
+         QZt9gatMeQeJcCQDGLETFkcaoRTnbZohpWpATxtZacZF4w0xAsw8mGsNsYZa9hSC8Sv7
+         vTOxHM+rXnRW8dShcTAxZXdvVXweg37DJ5e0UiSKLnM+Ik9ceiwsjhvfROwRURYEdCaM
+         mKdA==
+X-Forwarded-Encrypted: i=1; AL+hErEElOM7DWIAiWBaoUba/rUcSzgIdeqZGfqEZmYdBnnx1Y3PQ0OAKeY41Rdse4WCZkzTlIGanz9f9Kw=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtynYZcQgzHRbRRk80+fgEcXEZHdsJbtXPe2LcimPhw5d67pVL
+	m4ZJhlqR7BT67qzDRyC7B0G+1ZKPRI1lLBACQJ3JSSn7Z8pd82IAgp1q
+X-Gm-Gg: AZFdTZevshzsw+OonCReQ2naaNEBPZ9rXG4HZK2X824pUkgV2bWPpp/1GaOAVnuDob2
+	RnW5/XZxPmS8BjSfYhQUr9Re199jZk0w/bQ8pbWITdJb9bODSDGb1WebRM1qmh6l1lZaAehHxY1
+	aZvfSGKuZDTrXqtkyzPeDXHqLYfnT7x6igUpcfak92PeEG4UIzTmOgGcn7taVWgDhqdTM4D7Ocj
+	ChpstuLWogJhxvGQQu7jmiEKK1v9/OO4WL+yOU+d2PaPabHUIkNisg82vT2pjhEfKaNt9sow/86
+	39XfMq2X4xRT8cTIWf+7cGXwgwJNXXZNFOqRq/dgJM4PoR+b5DIEOfA3479WufCoK5pfuBb064W
+	UihJWS4iqheqr+eJhlfszfpLCSXuTsshHXBinkHJhiWUzlauMKQwoRBtvodanVQLotGMTFx1KKV
+	hbpWCOZYFySOuapH84U2uGIP+J+gzbz12HAAnrWtCwTuH8WuPD7P+SELR2PaHv+6QcQJtjke2AE
+	AxI75UB39hTxBHwbCVjJIub9KPQRegxjybHsh6Jei6XvpThgu9j5Fa6LzMKSiWHYBQDo2se3lgC
+	VbJCMda4MChz59nIyId2aM6HD6/7EO2v
+X-Received: by 2002:a17:902:fc84:b0:2e2:da4f:b2bf with SMTP id d9443c01a7336-2f42c43a4c1mr21556005ad.44.1796805600100;
+        Wed, 09 Dec 2026 00:40:00 -0800 (PST)
 Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c4124bdsm11401545ad.73.2026.12.09.00.39.39
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f9584sm11231935ad.62.2026.12.09.00.39.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:39:42 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:39:37 +0800
+        Wed, 09 Dec 2026 00:39:59 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:39:54 +0800
 From: Teng Wu <gigadevice2025@gmail.com>
 To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
 	Miquel Raynal <miquel.raynal@bootlin.com>
@@ -82,16 +82,16 @@ Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
 	linux-mtd@lists.infradead.org, teng.wu@gigadevice.com
-Subject: [PATCH 3/9] mtd: spi-nor: gigadevice: Add support for gd55b01gf
-Message-ID: <axkTyUvlp0Y8x8fV@gigadevice>
+Subject: [PATCH 5/9] mtd: spi-nor: gigadevice: Add support for gd55f01gf
+Message-ID: <axkT2pmW4jjqEn6O@gigadevice>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
 In-Reply-To: <6377b02c698e42e9b1ffcb92d4d4b367@gmail.com>
 References: <6377b02c698e42e9b1ffcb92d4d4b367@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_003945_531659_1F03A5AA 
-X-CRM114-Status: GOOD (  15.42  )
+X-CRM114-CacheID: sfid-20261209_004008_961376_DE1C5E91 
+X-CRM114-Status: GOOD (  16.44  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,7 +114,7 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a flash_info entry for the GigaDevice GD55B01GF (128 MiB, 3.3V)
+Add a flash_info entry for the GigaDevice GD55F01GF (128 MiB, 3.3V)
 SPI NOR flash to enable software write protection while relying on SFDP
 for the remaining flash parameters.
 
@@ -128,32 +128,32 @@ Link: https://github.com/WT-886/DATASHEET
 Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
 ---
 
-This flash (GD55B01GF) is populated on the ASPEED AST2700 EVB board
+This flash (GD55F01GF) is populated on the ASPEED AST2700 EVB board
 and was tested at 50 MHz using the "aspeed,ast2700-fmc" SPI controller.
 
 Test log:
 
 root@ast2700-a1:~# cat /sys/bus/spi/devices/spi0.0/spi-nor/jedec_id
-c8401b
+c8431b
 root@ast2700-a1:~# cat /sys/bus/spi/devices/spi0.0/spi-nor/manufacturer
 gigadevice
 root@ast2700-a1:~# hexdump -Cv /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
-00000000  53 46 44 50 06 01 02 ff  00 06 01 10 30 00 00 ff  |SFDP........0...|
-00000010  c8 00 01 03 90 00 00 ff  84 00 01 02 c0 00 00 ff  |................|
+00000000  53 46 44 50 07 01 02 ff  00 07 01 14 30 00 00 ff  |SFDP........0...|
+00000010  c8 00 01 03 90 00 00 ff  84 01 01 02 c0 00 00 ff  |................|
 00000020  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
-00000030  e5 20 f3 ff ff ff ff 3f  44 eb 08 6b 08 3b 42 bb  |. .....?D..k.;B.|
+00000030  e5 20 fb ff ff ff ff 3f  44 eb 08 6b 08 3b 42 bb  |. .....?D..k.;B.|
 00000040  fe ff ff ff ff ff 00 ff  ff ff 44 eb 0c 20 0f 52  |..........D.. .R|
 00000050  10 d8 00 ff d6 39 a5 fe  82 d6 14 62 ec 62 16 33  |.....9.....b.b.3|
-00000060  7a 75 7a 75 04 bd d5 5c  29 06 74 00 08 50 00 01  |zuzu...\).t..P..|
-00000070  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000060  7a 75 7a 75 04 bd d5 5c  29 06 64 00 08 50 00 01  |zuzu...\).d..P..|
+00000070  00 00 00 00 00 00 90 0d  00 00 00 00 77 54 ff ff  |............wT..|
 00000080  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
-00000090  00 36 00 27 9d f9 77 64  8f cb ff ff ff ff ff ff  |.6.'..wd........|
+00000090  00 36 00 27 9d f9 77 64  8f db ff ff ff ff ff ff  |.6.'..wd........|
 000000a0  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
 000000b0  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
-000000c0  ff 0e ff ff 21 5c dc ff                           |....!\..|
+000000c0  ff ce 0f fe 21 5c dc ff                           |....!\..|
 000000c8
 root@ast2700-a1:~# sha256sum /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
-154e574f72e35c9c959f12b2af9db45fdfc6a6c4fa8a18e708f338fab5fd2e43  /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
+7d7781b92963877021b9c7b952f77777cf36df08c276384924408671191c815e  /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
 root@ast2700-a1:~# cat /sys/kernel/debug/spi-nor/spi0.0/capabilities
 Supported read modes by the flash
  1S-1S-1S
@@ -190,13 +190,9 @@ Supported page program modes by the flash
   opcode	0x12
  1S-1S-4S
   opcode	0x34
- 1S-1S-8S
-  opcode	0x84
- 1S-8S-8S
-  opcode	0x8e
 root@ast2700-a1:~# cat /sys/kernel/debug/spi-nor/spi0.0/params
 name		(null)
-id		c8 40 1b c8 40 1b
+id		c8 43 1b c8 43 1b
 size		128 MiB
 write size	1
 page size	256
@@ -211,8 +207,9 @@ opcodes
  SR1 read	0x05
  SR2 read	0x35
  SR1 write	0x01
- SR1+SR2 write	0x01
- 8D extension	none
+ SR2 write	0x31
+ QE		SR2 bit 1
+ 8D extension	repeat
 
 protocols
  read		1S-1S-4S
@@ -237,7 +234,7 @@ locked sectors
 root@ast2700-a1:~# dd if=/dev/urandom of=./spi_test bs=1M count=2
 2+0 records in
 2+0 records out
-2097152 bytes (2.0MB) copied, 0.035235 seconds, 56.8MB/s
+2097152 bytes (2.0MB) copied, 0.034814 seconds, 57.4MB/s
 root@ast2700-a1:~# mtd_debug erase /dev/mtd0 0x05800000 2097152
 Erased 2097152 bytes from address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read
@@ -253,15 +250,15 @@ Copied 2097152 bytes from spi_test to address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read
 Copied 2097152 bytes from address 0x05800000 in flash to spi_read
 root@ast2700-a1:~# sha256sum spi*
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_read
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_test
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_read
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_test
 root@ast2700-a1:~# mtd_debug erase /dev/mtd0 0x05800000 2097152
 Erased 2097152 bytes from address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read
 Copied 2097152 bytes from address 0x05800000 in flash to spi_read
 root@ast2700-a1:~# sha256sum spi*
 4bda3a28f4ffe603c0ec1258c0034d65a1a0d35ab7bd523a834608adabf03cc5  spi_read
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_test
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_test
 root@ast2700-a1:~# mtd_debug info /dev/mtd0
 mtd.type = MTD_NORFLASH
 mtd.flags = MTD_CAP_NORFLASH
@@ -271,6 +268,7 @@ mtd.writesize = 1
 mtd.oobsize = 0 
 regions = 0
 root@ast2700-a1:~# alias show_sectors='grep -A4 "locked sectors" /sys/kernel/debug/spi-nor/spi0.0/params'
+ alias show_sectors='grep -A4 "locked sectors" /sys/kernel/debug/spi-nor/spi0.0/paramss'
 root@ast2700-a1:~# flash_lock -u /dev/mtd0
 root@ast2700-a1:~# flash_lock -i /dev/mtd0
 Device: /dev/mtd0
@@ -285,8 +283,8 @@ Copied 2097152 bytes from spi_test to address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read
 Copied 2097152 bytes from address 0x05800000 in flash to spi_read
 root@ast2700-a1:~# sha256sum spi*
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_read
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_test
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_read
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_test
 root@ast2700-a1:~# show_sectors
 locked sectors
  region (in hex)   | status   | #sectors
@@ -304,21 +302,21 @@ Erased 2097152 bytes from address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read
 Copied 2097152 bytes from address 0x05800000 in flash to spi_read
 root@ast2700-a1:~# sha256sum spi*
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_read
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_test
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_read
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_test
 root@ast2700-a1:~# dd if=/dev/urandom of=./spi_test2 bs=1M count=2
 2+0 records in
 2+0 records out
-2097152 bytes (2.0MB) copied, 0.035143 seconds, 56.9MB/s
+2097152 bytes (2.0MB) copied, 0.035918 seconds, 55.7MB/s
 root@ast2700-a1:~# mtd_debug write /dev/mtd0 0x05800000 2097152 spi_test2
 Copied 2097152 bytes from spi_test2 to address 0x05800000 in flash
 root@ast2700-a1:~# mtd_debug read /dev/mtd0 0x05800000 2097152 spi_read2
 Copied 2097152 bytes from address 0x05800000 in flash to spi_read2
 root@ast2700-a1:~# sha256sum spi*
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_read
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_read2
-57440acb791409598407b723ed8ca8ec0204f8eb1b769917cedde19bfb624e6d  spi_test
-710a2e8a9161f08376382b2bd42086fa90894318a4fd5af19b7487388d29a123  spi_test2
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_read
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_read2
+c3c1ee7c951c66d38c44f3494032f6ad964de4e2e7851fd922463a3d4a136732  spi_test
+e5a68d72dc867fe7254ae434bd195cdb8afa1f67b1f88bbe726629d26e5648d6  spi_test2
 root@ast2700-a1:~# show_sectors
 locked sectors
  region (in hex)   | status   | #sectors
@@ -365,15 +363,15 @@ root@ast2700-a1:~# rm -f spi_test spi_test2 spi_read spi_read2
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/mtd/spi-nor/gigadevice.c b/drivers/mtd/spi-nor/gigadevice.c
-index f7cadcf43bab..beb55060eb35 100644
+index 7433177f6536..8563b7a2c2e3 100644
 --- a/drivers/mtd/spi-nor/gigadevice.c
 +++ b/drivers/mtd/spi-nor/gigadevice.c
-@@ -74,6 +74,9 @@ static const struct flash_info gigadevice_nor_parts[] = {
- 		 */
- 		.id = SNOR_ID(0xc8, 0x40, 0x1a), /* gd25b512mf */
+@@ -80,6 +80,9 @@ static const struct flash_info gigadevice_nor_parts[] = {
+ 	}, {
+ 		.id = SNOR_ID(0xc8, 0x40, 0x1c), /* gd55b02gf */
  		.flags = SPI_NOR_HAS_LOCK | SPI_NOR_4BIT_BP,
 +	}, {
-+		.id = SNOR_ID(0xc8, 0x40, 0x1b), /* gd55b01gf */
++		.id = SNOR_ID(0xc8, 0x43, 0x1b), /* gd55f01gf */
 +		.flags = SPI_NOR_HAS_LOCK | SPI_NOR_4BIT_BP,
  	}, {
  		.id = SNOR_ID(0xc8, 0x60, 0x16),
