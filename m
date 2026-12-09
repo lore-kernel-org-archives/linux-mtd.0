@@ -2,60 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9190E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F717606A32D
 	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 14:34:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TvAjKwWW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b6/WD3Lm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mx5fbTyk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eqAQCPBV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=46zqNQR/mcyhhMZVi+vhGpQrE9G7qOWtxVrvECrJ5HE=; b=TvAjKwWW+G5uad3LSzEV1V5UO5
-	Lz6AlOHcV1qZ3LSQx7QwsnW7Z5ugho9jSNtI5DFFOQGGFXwn6WZA+vW0lm81W7Vl7WTbjfmPqSV6B
-	0Jv8Wy36jcat6VomnXgTmItYQi/anlOFpsAr2+RDrh42Qexip9t2l98dxP4AQDB96AlN/7steaL4N
-	wEb43ortFWfzrxV8vgRSyTGS6Ek4MgqHvc7JEKWXyjmbxoXZ6+ppK0F8E3Ec32OWiYVcAtZmO1EJF
-	7cHH3/orsQQgf4mcvsSx+YS3QcQzJvURCd/TkmtP+gz/eN4qmIq4kOo0V6MmR5LHEA86w0vFZTlbP
-	XxIt8cdg==;
+	bh=rcwvbgYP4ReLDR+EmiC968P1vMxO6rZJPkJbLBhlXsU=; b=Mx5fbTykszUoPVvY9tMw7s0+2g
+	i7fgg1a557qBbiQ/A5d7dBdCUxvV1UnbTPOkmF4pgucMHmC7CExHTXJuzYfkqwjCQIO7vIOXpA5/s
+	GC8d7WtqbERn5rDPW10d5YiV5Kb7kCLhGiB7lnP7cmgzpnGqHaTRWMrk4PqyOL/W43xO2P4c2JPuM
+	sOpwCQxDgsAtNIMSE4u5yMW8e+8++tVNuvZZzlXUR1eRKP2/WPju7rJH72G5eORhGpUnBfdKMXOpV
+	DaLJtT+iSeFPsNsvM6ZlDNMxBhnH2/IVgW8P1al3EELek48Q3nAGftnBBb3mVY/dvaN2VN4h/CqLH
+	vkywnYDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIkt-0000000CIAM-47yw;
+	id 1xbIkt-0000000CIAG-3fZH;
 	Wed, 09 Dec 2026 14:34:51 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIkl-0000000CI7T-1Yvh
+	id 1xbIkm-0000000CI7e-2jE7
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 14:34:50 +0000
+	Wed, 09 Dec 2026 14:34:49 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E35024E4192C;
-	Wed,  9 Dec 2026 14:34:39 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id CDDBFC08CA2;
+	Wed,  9 Dec 2026 14:34:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B182E601DE;
-	Wed,  9 Dec 2026 14:34:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CCCB311ED19DF;
-	Wed, 09 Dec 2026 15:34:34 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B5ECC601DE;
+	Wed,  9 Dec 2026 14:34:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4B2BB11ED19EE;
+	Wed, 09 Dec 2026 15:34:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796826878; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=qJ9ZceT521M86O8W0EWVDx24wYmVO7RAF72FWhqwYaQ=;
-	b=b6/WD3LmeVzrt6WXEDMXyUY2e9Nn0GrejQQxEREPZyH+iA9Ottb6kDKkBgms2ulCAJa1xx
-	4TQv1l5gAFn/pmvKbHhCKZ66QY/ROe5NiNPr1aSANpEjjqh3I+rq0qotVJYWSiBRzgnWHx
-	vmlb9klKNv1TW0vbkQHoYJVWeTJdQtpZDaP3Lgaxjesgq8VSXjpymmUzTO6nbBVXUUP+uC
-	nvd8L42qqUMPOwAIlCEp66l3ocuD+cdxtVqwA2XcSrBNFHLYbRduTA10HbbFbkXY8CCTOW
-	rjbXWp60Y73O62KSz8XLjWLmNlHhDcuPBbvb7s6NcXz9oK8DX4vrHZXaTBgATA==
+	t=1796826880; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=oa3ULANzDjG169+BeHh2caaFXpprWS74Lw/lWQ9hmjU=;
+	b=eqAQCPBVV7wG7TLT5Tljb5sfibHNLV44e/IBgJdLyTn6xbFAp9ZexFzPchg5wubWo0+Z3B
+	0woELsg06OoTk242cF52PQg2Y5sfQIjDnCci1iXClZSAQ79Sw2WqcW4XZQCO89DskFmRJa
+	2KbEeK0fmM67BN4eQzjqEHR4aUJgsCCpKC8CvgbNXPXodhTsVJ0IlUGI/z2WWzScVLuTQf
+	eZDQxRy1iCqiR4URwLEQ2FUmh6+Rg7cTiONy+rrOvbvNkq+MakUb5q7CxOqgDI7VHrTGNw
+	S37zhRJoX4EF6LGm5f8ap1HBNT41/jGib5Gw6Ze+LvK+c1arCE1Ghs8M4GEjkw==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH v3 0/2] mtd: rawnand: cadence: Misc fixes
-Date: Wed, 09 Dec 2026 15:34:31 +0100
-Message-Id: <20261209-perso-upstreaming-rawnand-fixes-v3-0-84d26960c071@bootlin.com>
+Date: Wed, 09 Dec 2026 15:34:32 +0100
+Subject: [PATCH v3 1/2] mtd: rawnand: cadence: Fix DMA device dereference
+ when DMA is disabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQ7CIBCG4as0rMUALTS48h7GBT/TlsRCAxU1T
- e8u7UpXuny/SZ5ZUILoIKFTtaAI2SUXfIn6UCEzKN8DdrY0YoQJSqnEE8QU8H1KcwQ1Ot/jqB5
- eeYs794SEO93W2nIpLDWoKFOE/VCQy7X04NIc4mt/mOm2/m9nigkmRnLRUM05MWcdwnxz/mjCi
- DY9sw+RNb9FVkQhraatsqTV9ltc1/UNF5bN1SIBAAA=
-X-Change-ID: 20261119-perso-upstreaming-rawnand-fixes-fb73bd596d1c
+Message-Id: <20261209-perso-upstreaming-rawnand-fixes-v3-1-84d26960c071@bootlin.com>
+References: <20261209-perso-upstreaming-rawnand-fixes-v3-0-84d26960c071@bootlin.com>
+In-Reply-To: <20261209-perso-upstreaming-rawnand-fixes-v3-0-84d26960c071@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
  Vignesh Raghavendra <vigneshr@ti.com>, 
  Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>, 
@@ -68,9 +67,8 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_063443_628792_BD925AE9 
-X-CRM114-Status: UNSURE (   8.79  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_063444_840819_05C2BB40 
+X-CRM114-Status: GOOD (  11.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,38 +89,66 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Small series fixing a report dating from September on the Cadence
-controller.
+Move the DMA resource mapping into the has_dma branch and only unmap the
+resource when a DMA channel was actually acquired.
 
+Fixes: 5c56bf214af8 ("mtd: rawnand: cadence: fix DMA device NULL pointer dereference")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/all/202603252339.fQzI6oc8-lkp@intel.com/
+Reported-by: Dan Carpenter <error27@gmail.com>
+Closes: https://lore.kernel.org/all/202609010758.3N8tYZdG-lkp@intel.com/
+Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
-Changes in v3:
-- Drop a patch that has been applied (from Frank Li).
-- Rebase on top of nand/next, fixed, conflicts.
-- Link to v2: https://lore.kernel.org/r/20261124-perso-upstreaming-rawnand-fixes-v2-0-69db17ad07bd@bootlin.com
+ drivers/mtd/nand/raw/cadence-nand-controller.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Changes in v2:
-- Add a patch resizing the bounce buffer before the BBT scan, which
-  fixes a potential heap buffer overflow reported by Sashiko.
-- Convert the buffer mapping in cadence_nand_slave_dma_transfer()
-  to dmaengine_get_dma_device() so both ends of the transfer are mapped
-  against the same device, again as suggested by Sashiko.
-- Link to v1: https://lore.kernel.org/r/20261119-perso-upstreaming-rawnand-fixes-v1-0-0c95641b550c@bootlin.com
+diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mtd/nand/raw/cadence-nand-controller.c
+index a22520ee81e4..6828fced8291 100644
+--- a/drivers/mtd/nand/raw/cadence-nand-controller.c
++++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
+@@ -3168,17 +3168,17 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
+ 					    "%d: Failed to get a DMA channel\n", ret);
+ 			goto disable_irq;
+ 		}
+-	}
+ 
+-	dma_dev = dmaengine_get_dma_device(cdns_ctrl->dmac);
+-	cdns_ctrl->io.iova_dma = dma_map_resource(dma_dev, cdns_ctrl->io.dma,
+-						  cdns_ctrl->io.size,
+-						  DMA_BIDIRECTIONAL, 0);
++		dma_dev = dmaengine_get_dma_device(cdns_ctrl->dmac);
++		cdns_ctrl->io.iova_dma = dma_map_resource(dma_dev, cdns_ctrl->io.dma,
++							  cdns_ctrl->io.size,
++							  DMA_BIDIRECTIONAL, 0);
+ 
+-	ret = dma_mapping_error(dma_dev, cdns_ctrl->io.iova_dma);
+-	if (ret) {
+-		dev_err(cdns_ctrl->dev, "Failed to map I/O resource to DMA\n");
+-		goto dma_release_chnl;
++		ret = dma_mapping_error(dma_dev, cdns_ctrl->io.iova_dma);
++		if (ret) {
++			dev_err(cdns_ctrl->dev, "Failed to map I/O resource to DMA\n");
++			goto dma_release_chnl;
++		}
+ 	}
+ 
+ 	nand_controller_init(&cdns_ctrl->controller);
+@@ -3204,8 +3204,9 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
+ 	return 0;
+ 
+ unmap_dma_resource:
+-	dma_unmap_resource(dma_dev, cdns_ctrl->io.iova_dma,
+-			   cdns_ctrl->io.size, DMA_BIDIRECTIONAL, 0);
++	if (cdns_ctrl->dmac)
++		dma_unmap_resource(dma_dev, cdns_ctrl->io.iova_dma,
++				   cdns_ctrl->io.size, DMA_BIDIRECTIONAL, 0);
+ 
+ dma_release_chnl:
+ 	if (cdns_ctrl->dmac)
 
----
-Miquel Raynal (2):
-      mtd: rawnand: cadence: Fix DMA device dereference when DMA is disabled
-      mtd: rawnand: cadence: Resize the bounce buffer before the BBT scan
-
- drivers/mtd/nand/raw/cadence-nand-controller.c | 48 +++++++++++++++-----------
- 1 file changed, 27 insertions(+), 21 deletions(-)
----
-base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
-change-id: 20261119-perso-upstreaming-rawnand-fixes-fb73bd596d1c
-
-Best regards,
 -- 
-Miquel Raynal <miquel.raynal@bootlin.com>
+2.56.0
 
 
 ______________________________________________________
