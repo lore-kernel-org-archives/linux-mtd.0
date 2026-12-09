@@ -2,62 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754AC606A330
-	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 14:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3780606A32D
+	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 19:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dQuM7j+F;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOG869Z3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a9anSMMa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMOiya6y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UAx287/KhQIhhk5yFRytjWjUZifmf5NHRr/ZvBnzrFc=; b=dQuM7j+F0xLLaQ8EjefFQkAlMV
-	MSbsZ/Nbv/2GtyAy/zYrmGIEAosGu22Q9V7UeSfO6CXIsPJh9xTnuaThIvV/j1XdMq4xyENv+PB4X
-	6Ivl457wPgv05DxUvyJ6cyD2+sNXMyK6miXotmRK+AaFzWs6eb2MCVIBZZI6DYd+w7y9+Ci+XE3dR
-	ost3SQ0dpQSgQxXuNOQWXOLx8XIN86Ts+ZGQ2RRhGCwNe8ZaSk0rdI3tSEv/kQ5PD+BRx3iSpTBc3
-	5SyC84QoFrJmq8A1scOQKpCA/yNdLdnJa9nEAetw1/WVqsKeKtYR0JoAbNZs8vF8CSPTStdox3eIK
-	epg1YDng==;
+	bh=aeHyTHpDfc5r/mm4wozrIbTyFd2tGj7mkMFucxh/gJs=; b=a9anSMMaVqP/Cc8yuKpRAWZQJ5
+	lREBOjT10D681Eq4fARNjOlGT19aWsLMqDiGfA/G6Qc9V3YlulhQb04uAjoPnZ9KKfVDohiCACEq/
+	t1PLXaFv4yauW2BOoWHS+LePCNp6VxHLfWcLzPTiEJneeKyhQa0PjTXgaFk5FZtzKUfZNiXktDVgo
+	48pX+7k0bB7YaglxJ2kgyiPOaTXsPu6uiov+vnbz1UxOrei8Z8jrry/JlzbNmbEoXv2Pph0jWSw6/
+	k6mkYwhOZa0mI9xENrb9gzYpwhM/pMyUU9pfkPJs98RoFZEv1aJhI2pTCe1Kcv5+uNs4+b1iFkEYR
+	j20tkC2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJ0Y-0000000CLST-1qYP;
-	Wed, 09 Dec 2026 14:51:02 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbNSD-0000000DASv-2hLi;
+	Wed, 09 Dec 2026 19:35:53 +0000
+Received: from mail-ot1-x335.google.com ([2607:f8b0:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJ0W-0000000CLRr-45vt
+	id 1xbNSB-0000000DAR2-3iHE
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 14:51:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 619EC41624;
-	Wed,  9 Dec 2026 14:51:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019851F0092B;
-	Wed,  9 Dec 2026 14:50:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827860;
-	bh=I9dq2Mk1RdPBhC3MY5I558ehWJePibWCkUMHcbBX7hM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hOG869Z3LHGxzPKfBt1XtCDJNp2uP0xXZJP/d3dQKzxmczJUOwtFOWab7ghxjh6wZ
-	 tkLKX2uAwNJ0yNQtSgA8RC4xthBdx+qCuOmTtaMJgM4YJGNLFvc3pURq2aajkLoK6r
-	 z5hFipWZ+QGDcP8uYKBgbNPgLbifZYTVXZyWPnQIvPBugP18Z318ac66fAeBpaoFUD
-	 DOy+eVEU6mTQenpxzmvWxhr22fBPPM9Q3IOTvNy+YGAfVC33TWHYiix5DJ464CM5Hd
-	 fx516/ltoo+Lc68II1VGPItX2xzgGKymUaZgkkot3ceJmrCcr8h7SUEyb/rYUsKQfg
-	 QK6hv/rhDBZEA==
-Message-ID: <sashiko-outbox-258970@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] mtd: rawnand: cadence: Resize the bounce buffer
- before the BBT scan
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>, "Niravkumar L Rabara" <niravkumarlaxmidas.rabara@altera.com>, "Piotr
- Sroka" <piotrs@cadence.com>
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, linux-mtd@lists.infradead.org
-In-Reply-To: <20261209-perso-upstreaming-rawnand-fixes-v3-2-84d26960c071@bootlin.com>
-References: <20261209-perso-upstreaming-rawnand-fixes-v3-0-84d26960c071@bootlin.com>
- <20261209-perso-upstreaming-rawnand-fixes-v3-2-84d26960c071@bootlin.com>
+	Wed, 09 Dec 2026 19:35:53 +0000
+Received: by mail-ot1-x335.google.com with SMTP id 46e09a7af769-8633b750a12so698132a34.2
+        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 11:35:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796844950; x=1797449750; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y4rFJhjIdw2ujg5PiTyMbAJvxBH9NmMVihh1qrKyEhw=;
+        b=eMOiya6y6rXuTtctzm0FIwdqt1xmOTnyacgU5R/AY/uozm3qy/Ux/zHhoIQqTKp/SG
+         LsteWfG2qOVueNAz/2NugPubEnJg6Yk8Bo8BATYdFBLDmsflmR0VLggu5bWlJOkddh+b
+         pk347ybO3CaUZ0dkcgq/9X6RV+hO9EwNboEmBX8yRum6oXRzvk6TZcMEQjh45c/D9c6K
+         SgB5QdehNIqAuh7WjZjFhaj5kW/xlSd5OvZLxYmoAsx3jCL+JVj22T4F3fhSKCJDss+X
+         KejOuCkS4+cqev7iqTeYG/esxj6l3yV0YVGLuU0zgcEzcbNLNgWdEZRzCwDIeRLOQzzt
+         JLLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844950; x=1797449750;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y4rFJhjIdw2ujg5PiTyMbAJvxBH9NmMVihh1qrKyEhw=;
+        b=bTxMBuH9ugAnBpoRZu/+T0pGC1X4FTr1Sn2t8B+RjhNifZdEHcdKiKxnTBdHeUFbjr
+         Qj4kNgXJCwDwaOhhhUhDZeokA4znLU0T5P390w95EHIJTdxzKucA7M4QO3JvGgyai6PJ
+         OhudEvCVUjdn1EWwvpZIAIMS2ei8wXxKroHc5BdfqHMTQCSJ13lZ5Lufe5CB7S9Su02r
+         +SNiczwD9Ru/XXmWf/hvUezMq6QDpEkYz5YBILnFSFBMhd4zeiUgc+Qt6p3RtdwANfos
+         Bg6eD/Z8bgIYdUoldhrcTMXHAnV4M6ItBE1M2BKInlYo/4x63netfeifrQYJ6D7AqkUC
+         U99Q==
+X-Gm-Message-State: APuU4Z/Evw37+MJFJUDDQ3MTbeyF33vBHzNr/EiENHBb8HioIjfHZJo5
+	dizFvFRBjxYAu9tTxkP/1jXL1rIPdJ+tHueB7PKYuVRfgxt3of5kEX1O
+X-Gm-Gg: AZFdTZeGnlfct0A0krDGp2qIsFd1RIJMr+HlxUhd5OGphNX3EwG+TtbyodnqqJu7Xvx
+	/U917fQUeiL4RgDDMbRAvLkONu2CJVU5tGRBbK2gvvGLzgZTI0rjJ+5dC9hIgb0Wx0VwtomyKFv
+	dLsiJozDAE6KdPsU0XxxVpblo072aurcumnapLEN6XvynuS7njxwWBsttIwoWoAMtvr5KUCMaaR
+	PKDoGAW4bVh7+3mlXH+u4JoyY7P1L4zLqnTez9PzWvbORZ30j27dMJrzpJzVKYTaQzJseyz5vqX
+	Pqvc1GBOtFtLBQ4aRg/UPdei6L5MTuF3YVwGrzGSO5oNVTjVIOMBJqiyvSgLHP7VGNtVux0Ibv0
+	XBjjD/vCAGEqgeB9fAi4KinyJZ1qds4E/zTSKAJs4ION6pomoUbH6c/oB2kDSSMTe060/w71qJd
+	uaWdBgrHq9tJ1j2t9N5KYwqKwkcCAu5HfW0brAfDm8kh51KStClub75mdROH07cZ55jQjLNT1NB
+	8DPVzrQAnPVeSt/KPZwk1M3tA7+JfxZqP44EJNkJvNI/cdwTXlumKvhactWWyG1y081q3Enj7pA
+	x4rUmpDNUAgVovTK+GGTzNxj9d3bAoGkTYs1fJSCY7IIyWMRngY/Lk96cvnSE83FHfcYFVrnvFr
+	8d12CFxUQr/f9mc8qgdGv5QKASsznR+Rq/6mEy0rnChhL/X02UuO6A742+Z2PVDn1lD/PbYdMlS
+	rLNP1xQ2aNZY5AgvsQUN2w+ASCwR4aG+hvld/hAdR9tQfNXef8D34r++IIp67J9bU8ssChtxl9w
+	eQ=
+X-Received: by 2002:a05:6830:924:b0:862:c172:769c with SMTP id 46e09a7af769-8643c53496cmr3504301a34.29.1796844950627;
+        Wed, 09 Dec 2026 11:35:50 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d936f4csm3178192a34.6.2026.12.09.11.35.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:35:50 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 09 Dec 2026 12:35:41 -0700
+Subject: [PATCH v6 5/5] mtdchar: advance OOB-only requests past the pages
+ they transfer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:50:59 +0000
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v6-5-1889f63bba04@gmail.com>
+References: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
+In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
+ David Woodhouse <dwmw2@infradead.org>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_113551_946201_A8E5ABB8 
+X-CRM114-Status: GOOD (  17.18  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,104 +105,150 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIG10ZDogcmF3bmFuZDog
-Y2FkZW5jZTogdW5pbml0aWFsaXplZCBidWZfc2l6ZSBzaHJpbmtzIGJ1ZmZlcgogIGluIGF0dGFj
-aF9jaGlwKCkKLSBbTWVkaXVtXSBtdGQ6IHJhd25hbmQ6IGNhZGVuY2U6IHVubG9ja2VkIGtyZWFs
-bG9jKCkgb2YgYnVmIHJhY2VzIHdpdGgKICByZWdpc3RlcmVkIGNoaXBzCi0gW01lZGl1bV0gbXRk
-OiByYXduYW5kOiBjYWRlbmNlOiB1bnplcm9lZCBib3VuY2UgYnVmZmVyIGxlYWtzIGtlcm5lbAog
-IGhlYXAgbWVtb3J5Ci0tCgpjb21taXQgNmM4OTEwNjZkMjIyMjA0YzQ1NTRhMjkyYmZjNzAwOGU5
-ZGYzYmFlNApBdXRob3I6IE1pcXVlbCBSYXluYWwgPG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+
-CgptdGQ6IHJhd25hbmQ6IGNhZGVuY2U6IFJlc2l6ZSB0aGUgYm91bmNlIGJ1ZmZlciBiZWZvcmUg
-dGhlIEJCVCBzY2FuCgpUaGlzIGNvbW1pdCBtb3ZlcyB0aGUgYm91bmNlIGJ1ZmZlciByZWFsbG9j
-YXRpb24gZnJvbSBjYWRlbmNlX25hbmRfaW5pdCgpCmludG8gY2FkZW5jZV9uYW5kX2F0dGFjaF9j
-aGlwKCkgdXNpbmcga3JlYWxsb2MoKSwgc28gdGhlIGJ1ZmZlciBpcyByZXNpemVkCmJlZm9yZSB0
-aGUgYmFkIGJsb2NrIHRhYmxlIHNjYW4gaW4gbmFuZF9zY2FuKCkuCgo+IGRpZmYgLS1naXQgYS9k
-cml2ZXJzL210ZC9uYW5kL3Jhdy9jYWRlbmNlLW5hbmQtY29udHJvbGxlci5jIGIvZHJpdmVycy9t
-dGQvbmFuZC9yYXcvY2FkZW5jZS1uYW5kLWNvbnRyb2xsZXIuYwo+IGluZGV4IDY4MjhmY2VkODI5
-MTUuLjM1MTFlYjJiOTVmNDEgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9tdGQvbmFuZC9yYXcvY2Fk
-ZW5jZS1uYW5kLWNvbnRyb2xsZXIuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L2NhZGVu
-Y2UtbmFuZC1jb250cm9sbGVyLmMKPiBAQCAtMjk3MCw4ICsyOTcwLDE3IEBAIHN0YXRpYyBpbnQg
-Y2FkZW5jZV9uYW5kX2F0dGFjaF9jaGlwKHN0cnVjdCBuYW5kX2NoaXAgKmNoaXApCj4gIAljaGlw
-LT5lY2MucmVhZF9vb2JfcmF3ID0gY2FkZW5jZV9uYW5kX3JlYWRfb29iX3JhdzsKPiAgCWNoaXAt
-PmVjYy53cml0ZV9vb2JfcmF3ID0gY2FkZW5jZV9uYW5kX3dyaXRlX29vYl9yYXc7Cj4gIAo+IC0J
-aWYgKChtdGQtPndyaXRlc2l6ZSArIG10ZC0+b29ic2l6ZSkgPiBjZG5zX2N0cmwtPmJ1Zl9zaXpl
-KQo+ICsJaWYgKChtdGQtPndyaXRlc2l6ZSArIG10ZC0+b29ic2l6ZSkgPiBjZG5zX2N0cmwtPmJ1
-Zl9zaXplKSB7Cj4gKwkJdTggKmJ1ZjsKPiArCj4gKwkJYnVmID0ga3JlYWxsb2MoY2Ruc19jdHJs
-LT5idWYsIG10ZC0+d3JpdGVzaXplICsgbXRkLT5vb2JzaXplLAo+ICsJCQkgICAgICAgR0ZQX0tF
-Uk5FTCk7Cj4gKwkJaWYgKCFidWYpCj4gKwkJCXJldHVybiAtRU5PTUVNOwo+ICsKPiArCQljZG5z
-X2N0cmwtPmJ1ZiA9IGJ1ZjsKPiAgCQljZG5zX2N0cmwtPmJ1Zl9zaXplID0gbXRkLT53cml0ZXNp
-emUgKyBtdGQtPm9vYnNpemU7Cj4gKwl9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHRoaXMga3Jl
-YWxsb2MoKSByYWNlIHdpdGggbGl2ZSBJL08gb24gYW4gYWxyZWFkeS1yZWdpc3RlcmVkIGNoaXA/
-CgpPbiBhIG11bHRpLWNoaXAgY29udHJvbGxlciwgY2FkZW5jZV9uYW5kX2NoaXBzX2luaXQoKSBy
-ZWdpc3RlcnMgZWFjaCBjaGlwCndpdGggbXRkX2RldmljZV9yZWdpc3RlcigpIGJlZm9yZSBzY2Fu
-bmluZyB0aGUgbmV4dCBvbmUuICBCZWNhdXNlCmNhZGVuY2VfbmFuZF9hdHRhY2hfY2hpcCgpIHJ1
-bnMgd2l0aG91dCBjZG5zX2N0cmwtPmNvbnRyb2xsZXIubG9jaywgYQpsYXRlciBjaGlwIGNhbiBy
-ZXBsYWNlIGNkbnNfY3RybC0+YnVmIHdoaWxlIGFuIGVhcmxpZXIgY2hpcCBpcyB1c2luZyBpdDoK
-CkNQVTAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEKY2FkZW5jZV9uYW5kX2No
-aXBzX2luaXQoKQogIGNhZGVuY2VfbmFuZF9jaGlwX2luaXQoY2hpcDApCiAgICBtdGRfZGV2aWNl
-X3JlZ2lzdGVyKG10ZDApCiAgY2FkZW5jZV9uYW5kX2NoaXBfaW5pdChjaGlwMSkgICAgIGNhZGVu
-Y2VfbmFuZF9yZWFkX3BhZ2UoY2hpcDApCiAgICBuYW5kX3NjYW4oKSAgICAgICAgICAgICAgICAg
-ICAgICAgbG9jaygmY2Ruc19jdHJsLT5jb250cm9sbGVyLmxvY2spCiAgICAgIC4uLiAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgY2FkZW5jZV9uYW5kX2NkbWFfdHJhbnNmZXIoLi4uLAogICAg
-ICBjYWRlbmNlX25hbmRfYXR0YWNoX2NoaXAoKSAgICAgICAgICBjZG5zX2N0cmwtPmJ1ZiwgLi4u
-KQogICAgICAgIGtyZWFsbG9jKGNkbnNfY3RybC0+YnVmLCAuLi4pICAgPC0tIGZyZWVzIG9sZCBi
-dWYgZHVyaW5nIERNQQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1lbWNw
-eShidWYsIGNkbnNfY3RybC0+YnVmLCAuLi4pCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICA8LS0gdXNlLWFmdGVyLWZyZWUKCkRlZmVycmluZyBtdGRfZGV2aWNlX3JlZ2lz
-dGVyKCkgdW50aWwgYWZ0ZXIgYWxsIGNoaXBzIGNvbXBsZXRlIG5hbmRfc2NhbigpLApvciBzZXJp
-YWxpemluZyB0aGUgcmVzaXplIHdpdGggY2Ruc19jdHJsLT5jb250cm9sbGVyLmxvY2ssIHdvdWxk
-IGF2b2lkCnRoaXMgcmFjZS4KClsgLi4uIF0KCj4gQEAgLTMxMzYsOCArMzE0NSwxMSBAQCBzdGF0
-aWMgaW50IGNhZGVuY2VfbmFuZF9pbml0KHN0cnVjdCBjZG5zX25hbmRfY3RybCAqY2Ruc19jdHJs
-KQo+ICAJaWYgKCFjZG5zX2N0cmwtPmNkbWFfZGVzYykKPiAgCQlyZXR1cm4gLUVOT01FTTsKPiAg
-Cj4gLQljZG5zX2N0cmwtPmJ1Zl9zaXplID0gU1pfMTZLOwo+IC0JY2Ruc19jdHJsLT5idWYgPSBr
-bWFsbG9jKGNkbnNfY3RybC0+YnVmX3NpemUsIEdGUF9LRVJORUwpOwo+ICsJLyoKPiArCSAqIEFs
-bG9jYXRlIGEgc2NyYXRjaCBidWZmZXIgZm9yIHRoZSBpZGVudGlmaWNhdGlvbiBwaGFzZS4gSXQg
-Z2V0cwo+ICsJICogcmVzaXplZCB0byB0aGUgYWN0dWFsIGNoaXAgZ2VvbWV0cnkgaW4gLT5hdHRh
-Y2hfY2hpcCgpLgo+ICsJICovCj4gKwljZG5zX2N0cmwtPmJ1ZiA9IGttYWxsb2MoU1pfMTZLLCBH
-RlBfS0VSTkVMKTsKCltTZXZlcml0eTogTWVkaXVtXQpEb2VzIHJlbW92aW5nIHRoZSBjZG5zX2N0
-cmwtPmJ1Zl9zaXplIGluaXRpYWxpemF0aW9uIGNhdXNlCmNhZGVuY2VfbmFuZF9hdHRhY2hfY2hp
-cCgpIHRvIHNocmluayB0aGUgMTYgS2lCIHNjcmF0Y2ggYnVmZmVyPwoKV2l0aCBjZG5zX2N0cmwt
-PmJ1Zl9zaXplIGxlZnQgYXQgMCwgdGhlIGZpcnN0IGNoaXAgYWx3YXlzIHRyaWdnZXJzCmtyZWFs
-bG9jKCkgZXZlbiB3aGVuIG10ZC0+d3JpdGVzaXplICsgbXRkLT5vb2JzaXplIGlzIHNtYWxsZXIg
-dGhhbiBTWl8xNksuCl9fZG9fa3JlYWxsb2MoKSBrZWVwcyB0aGUgMTYgS2lCIHNsYWIgb2JqZWN0
-IHdpdGhvdXQgc2F2aW5nIG1lbW9yeSwgYnV0CnBvaXNvbnMgdGhlIHRhaWwgdW5kZXIgS0FTQU4g
-YW5kIFNMQUJfUkVEX1pPTkUuCgpJZiBhIHN1YnNlcXVlbnQgY2hpcCdzIG5hbmRfc2Nhbl9pZGVu
-dCgpIHRoZW4gdHJhbnNmZXJzIG1vcmUgdGhhbiBjaGlwIDAncwp3cml0ZXNpemUgKyBvb2JzaXpl
-IHZpYSBjYWRlbmNlX25hbmRfcmVhZF9idWYoKSAoc3VjaCBhcyBhbiBPTkZJIGV4dGVuZGVkCnBh
-cmFtZXRlciBwYWdlKSwgaXQgaGl0cyB0aGUgcG9pc29uZWQgdGFpbCBhbmQgdHJpZ2dlcnMgYSBL
-QVNBTiBvciBTTFVCCnJlZHpvbmUgZXJyb3IuICBLZWVwaW5nIGNkbnNfY3RybC0+YnVmX3NpemUg
-PSBTWl8xNksgYXZvaWRzIHNocmlua2luZyBpdC4KClsgLi4uIF0KCj4gQEAgLTMxOTQsMTMgKzMy
-MDYsNiBAQCBzdGF0aWMgaW50IGNhZGVuY2VfbmFuZF9pbml0KHN0cnVjdCBjZG5zX25hbmRfY3Ry
-bCAqY2Ruc19jdHJsKQo+ICAJCWdvdG8gdW5tYXBfZG1hX3Jlc291cmNlOwo+ICAJfQo+ICAKPiAt
-CWtmcmVlKGNkbnNfY3RybC0+YnVmKTsKPiAtCWNkbnNfY3RybC0+YnVmID0ga3phbGxvYyhjZG5z
-X2N0cmwtPmJ1Zl9zaXplLCBHRlBfS0VSTkVMKTsKPiAtCWlmICghY2Ruc19jdHJsLT5idWYpIHsK
-PiAtCQlyZXQgPSAtRU5PTUVNOwo+IC0JCWdvdG8gdW5tYXBfZG1hX3Jlc291cmNlOwo+IC0JfQoK
-W1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgZHJvcHBpbmcgdGhpcyBremFsbG9jKCkgbGVhdmUgY2Ru
-c19jdHJsLT5idWYgdW5pbml0aWFsaXplZCBhbmQgbGVhawprZXJuZWwgaGVhcCBtZW1vcnk/Cgpj
-ZG5zX2N0cmwtPmJ1ZiBpcyBub3cgYWxsb2NhdGVkIHdpdGgga21hbGxvYygpIGFuZCByZXNpemVk
-IGJ5IGtyZWFsbG9jKCkKd2l0aG91dCBfX0dGUF9aRVJPLiAgSW4gY2FkZW5jZV9uYW5kX3JlYWRf
-cGFnZSgpLApjYWRlbmNlX25hbmRfY2RtYV90cmFuc2ZlcigpIG9ubHkgZmlsbHMgbXRkLT53cml0
-ZXNpemUgKwpjZG5zX2NoaXAtPmF2YWlsX29vYl9zaXplIGJ5dGVzLCB5ZXQgbWVtY3B5KCkgY29w
-aWVzIGFsbCBtdGQtPm9vYnNpemUuCgpXaGVuIEVDQyBpcyBhY3RpdmUgKGF2YWlsX29vYl9zaXpl
-IDwgb29ic2l6ZSksIHRoZSB1bndyaXR0ZW4gdGFpbCBob2xkcwp1bmluaXRpYWxpemVkIGhlYXAg
-Ynl0ZXMgdGhhdCBuYW5kX3RyYW5zZmVyX29vYigpIGFuZCBtdGRjaGFyX3JlYWRvb2IoKQpjb3B5
-IHRvIHVzZXJzcGFjZSB1bmRlciBNVERfT1BTX1BMQUNFX09PQi4gIFVzaW5nIGt6YWxsb2MoKSBh
-bmQKR0ZQX0tFUk5FTCB8IF9fR0ZQX1pFUk8gaW4ga3JlYWxsb2MoKSB3b3VsZCBwcmVzZXJ2ZSB6
-ZXJvLWluaXRpYWxpemF0aW9uLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2Fz
-aGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIwOS1wZXJzby11cHN0cmVhbWluZy1yYXduYW5kLWZp
-eGVzLXYzLTAtODRkMjY5NjBjMDcxQGJvb3RsaW4uY29tP3BhcnQ9MgoKX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNz
-aW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2xpbnV4LW10ZC8K
+An OOB-only MEMREAD of more than erasesize bytes returns the spare areas
+of its first pages again in place of later ones. Where OOB-only writes
+can span pages, as on SPI-NAND, an OOB-only MEMWRITE of that size
+programs its first pages again and never writes the spare areas of
+later pages. Both ioctls report success.
+
+The ioctls split a request into chunks of at most erasesize bytes per
+buffer and advance the flash offset by the data bytes each chunk
+transfers. An OOB-only request transfers no data, so every chunk starts
+at the same page. With 2048-byte pages and 64 spare bytes, both 128 KiB
+chunks of a 256 KiB MTD_OPS_RAW request at offset 0 cover pages 0-2047,
+and pages 2048-4095 are never accessed.
+
+Advance OOB-only requests by the pages whose spare areas each chunk
+transferred, and end every chunk except the last on a page boundary, so
+that the next chunk starts at the following page. MEMREAD advances a
+private offset, so the start it returns to userspace still counts only
+the data bytes. The check before the loop rejects spare bytes in a mode
+that has none, so every OOB-only chunk covers at least one spare area.
+
+Fixes: 6420ac0af95d ("mtdchar: prevent unbounded allocation in MEMWRITE ioctl")
+Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+ drivers/mtd/mtdchar.c | 37 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
+index c4d4d19adaac..35fff3aa5f84 100644
+--- a/drivers/mtd/mtdchar.c
++++ b/drivers/mtd/mtdchar.c
+@@ -665,6 +665,7 @@ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
+ 			.datbuf = datbuf,
+ 			.oobbuf = oobbuf,
+ 		};
++		u32 oob_per_page = mtd_oobavail(mtd, &ops);
+ 
+ 		/*
+ 		 * Shorten non-page-aligned, eraseblock-sized writes so that
+@@ -684,6 +685,14 @@ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
+ 		 */
+ 		adjust_oob_length(mtd, req.start, &ops);
+ 
++		/*
++		 * An OOB-only write advances by the pages whose OOB it wrote,
++		 * so end one that does not complete the request on a page
++		 * boundary.
++		 */
++		if (!usr_data && ops.ooblen < req.ooblen)
++			ops.ooblen = rounddown(ops.ooblen, oob_per_page);
++
+ 		if (copy_from_user(datbuf, usr_data, ops.len) ||
+ 		    copy_from_user(oobbuf, usr_oob, ops.ooblen)) {
+ 			ret = -EFAULT;
+@@ -694,7 +703,10 @@ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
+ 		if (ret)
+ 			break;
+ 
+-		req.start += ops.retlen;
++		if (usr_data)
++			req.start += ops.retlen;
++		else
++			req.start += (u64)(ops.oobretlen / oob_per_page) * mtd->writesize;
+ 		req.len -= ops.retlen;
+ 		usr_data += ops.retlen;
+ 
+@@ -718,7 +730,7 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 	size_t datbuf_len, oobbuf_len;
+ 	size_t orig_len, orig_ooblen;
+ 	int ret = 0;
+-	u64 end;
++	u64 end, from;
+ 
+ 	if (copy_from_user(&req, argp, sizeof(req)))
+ 		return -EFAULT;
+@@ -769,6 +781,7 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 		}
+ 	}
+ 
++	from = req.start;
+ 	while (req.len > 0 || (!usr_data && req.ooblen > 0)) {
+ 		struct mtd_req_stats stats = {};
+ 		struct mtd_oob_ops ops = {
+@@ -779,6 +792,7 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 			.oobbuf = oobbuf,
+ 			.stats = &stats,
+ 		};
++		u32 oob_per_page = mtd_oobavail(mtd, &ops);
+ 
+ 		/*
+ 		 * Shorten non-page-aligned, eraseblock-sized reads so that the
+@@ -788,12 +802,20 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 		 * multiple mtd_read_oob() calls to be completed.
+ 		 */
+ 		if (ops.len == mtd->erasesize)
+-			ops.len -= mtd_mod_by_ws(req.start + ops.len, mtd);
++			ops.len -= mtd_mod_by_ws(from + ops.len, mtd);
+ 
+ 		if (ops.len < req.len)
+-			adjust_oob_length(mtd, req.start, &ops);
++			adjust_oob_length(mtd, from, &ops);
++
++		/*
++		 * An OOB-only read advances by the pages whose OOB it read,
++		 * so end one that does not complete the request on a page
++		 * boundary.
++		 */
++		if (!usr_data && ops.ooblen < req.ooblen)
++			ops.ooblen = rounddown(ops.ooblen, oob_per_page);
+ 
+-		ret = mtd_read_oob(mtd, (loff_t)req.start, &ops);
++		ret = mtd_read_oob(mtd, (loff_t)from, &ops);
+ 
+ 		req.ecc_stats.uncorrectable_errors +=
+ 			stats.uncorrectable_errors;
+@@ -810,6 +832,11 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 			break;
+ 		}
+ 
++		if (usr_data)
++			from += ops.retlen;
++		else
++			from += (u64)(ops.oobretlen / oob_per_page) * mtd->writesize;
++
+ 		req.start += ops.retlen;
+ 		req.len -= ops.retlen;
+ 		usr_data += ops.retlen;
+
+-- 
+2.53.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
