@@ -2,104 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716F2606A31D
-	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 04:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E26606A31D
+	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 05:05:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=smllxL8Y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/hBwHIv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jdxOLU06;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0DfeeAg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eAds0QfwUs3m6IIsmJMr90gSB4XVoxZ9y1nKVQr+1fE=; b=smllxL8YRcUp0j4D9/bpgWsge7
-	A30IqJZQofEDAgozLlUfmOape+F0zn5rDkGHy40Fqv8GUxiN1eV9NlIHbRTmuTDXJb/aTwwuDcEdS
-	MDeTbCYly8POMpWwu5hPkhn1Shas0wQBbBDbFC1/LYft+xojBBmmBqArVtstXt1bxRIzgDdxZB8f6
-	rTMLI1K7J4+rhvwYsy2TLkHYASkDsuOITBi4eOs4/PnHaFugsYlHOY77VtiRouYg061lmRyKL5P2g
-	RhwOz9946cLqsHLRHV4eWUS4V3FX5EKqVRwp+Bmc3kqDGSgBllT3ZV0IAs+fo6bvFL0ePu8YaLb2h
-	r2Re0wzw==;
+	bh=KQx00Dz3kobyJpnDjidIphjM15iPHAi8wUnax5i8GYg=; b=jdxOLU06W/0jTaczk0uTbrwypx
+	ot+F6wFDmS0ADjYN04oVUWCW9GUx8lT/IqrtpPHprVIgSm7/siSYSjWQ5EUcCT8IHJKbx93ccatJE
+	xfLwG/e/DR8JGktpIWEE2euDfJuAbvrWlZ5gnDqvrJSBw7YIuQy+meWdkrVH7H40LxCdCvEY6d+h3
+	KK+0zLoI7bkkYIKf+5VofeIHekL7UqMVbDmFqETWH0M5KF/Xa2Wk/uqYPweyk2bv60VIgIS47SToa
+	eC4qxz/XHvfBkZ1dEKm2x/JtC+vMcdveI0MXxK6+nUdQ7CEpBIAqwtvnJKdzNuLA2KRtSoOHsvbBE
+	y+S9SzCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb9Un-0000000AqLW-0aOf;
-	Wed, 09 Dec 2026 04:41:37 +0000
-Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
+	id 1xb9ru-0000000ArLM-1wl2;
+	Wed, 09 Dec 2026 05:05:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb9UK-0000000AqFT-29Yu
+	id 1xb9rq-0000000ArKw-0mXK
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 04:41:21 +0000
-Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-6df5e315bd1so468366eaf.2
-        for <linux-mtd@lists.infradead.org>; Tue, 08 Dec 2026 20:41:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791267; x=1797396067; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
-        b=Z/hBwHIv+s+mul/4i/YBUKB2nftJD6+bWy0hJpGXsZL6eXEcdH3JHAfOa0+yx0SVF5
-         zbxWy0YHNYar27LMelkDjmb4auq8f/VcOrjmSFzIsn/3rructFStZNZNY5pytBAirdkX
-         6xLgUMPUP4cCZDoC9LpWKOPHOGdf6YsTn6piApxxr8wWrhXyC+GqWpPJzxw0jiCHRht7
-         nfq52ox4HriBQgebev4sjBo79axYi/7zXy0iqZDMoLv2Bikib2GhsAv7r/0e6xSI8frp
-         j/FCws1CrMwavMuk4ACCBqvo8kgl/lX4XlHlJnelwVYYSqUvUji71o4cZxZtA3ktsdS2
-         5TGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791267; x=1797396067;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
-        b=GtYp4ulKUkEIIjQU5d9/KTSmgEJOzXutaQmrIwbRIorGQP2Vxi1I1vrHnCqi1MbrK9
-         /j3NVsSpFe+xGlNftba+rlckSdFH/0rWRBJeGetM81pGPACf/CBqzGInP+GOq6yKoVjL
-         sJxUgN+GESbO6S2biujUH3X4jVtLE6xqB0J8zCcVEf2NPmFH7XOiv4X44MD0WN0RMEvq
-         qCoFCFvPtmmTRxNrCTkcj26vv4aIMcvElyIa8yJXgG5pSoq/Ht/AmC3YbXOSAKxB3k0W
-         H/IWLQHFDOaaLLUB95M4wRgVPrCHX5tiop8sJEeVjarLrme9T0RwJ3/GRbc8VqfBGwVq
-         Y3hw==
-X-Forwarded-Encrypted: i=1; AL+hErETTRZvT8obUbZqiQsosv8WBQbe7+MAcxZuNqxDJH6aftf10J0wk/OvrelBJPE8ivO8+hxbQBsWW1o=@lists.infradead.org
-X-Gm-Message-State: APuU4Z8meWSBfiFX+2ydRt7OMqQyEHm1xlpSyyPjnbF3Q6Im4/7vaMgb
-	vg7OayToBK10C2wTrLVyhGJtR/yuIh8GGRYaSJmUdRLA2A+kkx/G1/ke3ncImNvI
-X-Gm-Gg: AZFdTZd6Cgfuyk4obvHyKkOfm9Nrl+rXDSKtlyJ/gzTK9mCGYYP0jJ+oxRJRalWzDZ7
-	TjvCavDquWaAtM+NBGsJiG4UEaqZ4kk7flyZXIuJqdN8Z9ZPQ6kOOUp7KoA9OxOO5afXVMuEXEF
-	ATQOMq60ZBgLLpc3376VC6x8aNIjG6eoXb9eCKkT1UK1MnIScJ+ApkoPb8zf1pjlXqXFBWik7Ia
-	b9TUOu/RBjFEpaYlpAKgRXNrYtDKFhx8PVBOWJ+d39W+cydMIBcS3sybHuS4zeeOnqPlvKPUb+u
-	QHPXwSHm/DxaLl1f9fBfoQ//SMujC8HkoLLsz/JCH/pVNI7D0w80YIwwyCL2j5+9BdIbV1knsj9
-	qsKoh4vNvFe1q7Sz18JZfLBakAfZ6/8bW3mG4aB+NkWEIRkMoid5fEelABAZ/SK7N6ZMUkTWCrn
-	jLTyPskw4lBHdtEAXJBJspWtVAsv8Whw3mgYL9GwFnUYVa873NVvoKz0TCNRzPzUCBXwNc+SOmu
-	tGE3rmxXnRITLYEV1XCK3Zgor0Dae8UYsmkMqwReutrO+fpsHVeMFURYHYaCHZ/8+Avl1pEjHJi
-	xZfEAU2BRz2U+Tpm8oVh3JKcLUXFpM893fjL0HWUA/bKPyeI0d/6VIpKuICXqlLOncPlYZvbNao
-	SR2Y+cxs90QQZlGS8Q2W7FF4d0oFmVYkZSRJiE++cAZ0ScLnIMBAGVSKz9zD3iHz/lFi1NHlK3m
-	2S2nJIWa+etDX5c9GMsiWktUPn7Kl1hdyNG+54jHKz8cRrT2jEjuhVbmI=
-X-Received: by 2002:a05:6820:a65e:20b0:71b:3f10:c4ce with SMTP id 006d021491bc7-71c29a1cdb1mr819978eaf.41.1796791267294;
-        Tue, 08 Dec 2026 20:41:07 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:41:06 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v4 0/3] mtd: serialize dynamic partition registration with
- removal
-Date: Tue, 08 Dec 2026 21:40:58 -0700
-Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+	Wed, 09 Dec 2026 05:05:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 767264387F;
+	Wed,  9 Dec 2026 05:05:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E62D1F0092B;
+	Wed,  9 Dec 2026 05:05:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796792725;
+	bh=MaKVIRgZ/ZbrslcIGCtJo1wBuc1WfpksxVt+X9YjlHo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=C0DfeeAgClXhQVXan8ex2CNP+07BqBdD3y7sSDE3t13197NR5hm+J1BwfXxtiuRPc
+	 SY9r8kjVgrkwZeX07hIphcxGTH+QQTc5wGqp7uupnfPbpfEKZeBYwupYsevYrBtnqK
+	 9HjOMmPhZuTrmUb5SYNSSGs42g8UfN5k3o0moxcj25VQ/VmRCkpWB/ULKAPuXFQot6
+	 zW0uKzOSiENzoXzWpie1IkCKeKmCUpUFC7K4jMD3dr+UaiOFFHJIlP4rcRfWldyJF5
+	 6p1oDBoB6CZhTXU6InfXBpswJmGV/IzU4HyIRWRGg+eAAtrx2veaOsY6eHpnzTUbUn
+	 vRD3lyG9rDFzA==
+Message-ID: <sashiko-outbox-258057@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/3] mtd: serialize dynamic partition registration
+ with removal
+To: "James Hilliard" <james.hilliard1@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>
+Cc: "Amit Kumar Mahapatra" <amit.kumar-mahapatra@amd.com>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Yuqiang
+ Sun" <izaiahsun@gmail.com>, linux-mtd@lists.infradead.org
+In-Reply-To: <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
+References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+ <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOyW7EIAwG4FcZcS4tJktDT32PqgcWZ+JqsgiYq
- NUo716TuUQ9TSWQ+A3+8E0kjIRJvJ1uIuJKieaJQ/10En6w0xklBc5CK90CqE6mqxspyzEHudi
- YKXODXK7uQt7u5xVk3Wrj0NThFVvB0hKxp+/9l4/Pe2bmC30udHnhbELpop38UEqsv5R97+L7g
- VKe488+5grF+d9EvEB61/daOagawPfzaOny7OdRlIlWfTC1eszUbHbKdD6gAtPCX7M6muYxs2L
- ThqBCaJre+e5obtv2C5xyFTGwAQAA
-X-Change-ID: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Yuqiang Sun <izaiahsun@gmail.com>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_204114_222085_687C11E3 
-X-CRM114-Status: GOOD (  12.79  )
-X-Spam-Score: -1.8 (-)
+Date: Wed, 09 Dec 2026 05:05:24 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,85 +67,62 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A BLKPG partition update that runs while the flash driver is being
-removed can leave a new partition registered after the driver frees the
-master, or removal can free the partition while the ioctl is still
-adding its sysfs files. Patch 1 accepts BLKPG updates only after
-mtd_device_parse_register() has succeeded and until
-mtd_device_unregister() starts. It does not depend on the other two
-patches.
-
-Virtual concat devices are registered without going through
-mtd_device_parse_register(), so their partition list and locks are never
-initialized, and every ioctl on them locks an uninitialized chrdev_lock.
-Patch 2 moves that initialization into mtd_init_master() without
-functional change, and patch 3 calls it for virtual concat devices.
-
-Patch 3 conflicts with Yuqiang Sun's pending rework of
-mtd_virt_concat_create_join() [1]. On top of that rework, the
-mtd_init_master() call goes right before add_mtd_device(mtd).
-
-[1] https://lore.kernel.org/r/20261103143953.69642-1-izaiahsun@gmail.com
-
----
-Changes in v4:
-- Split into three patches, with the BLKPG fix first
-- Check the gate in the BLKPG ioctl, which already holds chrdev_lock,
-  rather than in locked variants of mtd_add_partition() and
-  mtd_del_partition()
-- Keep add_mtd_device() and del_mtd_device() as they are. Initialize
-  virtual concat devices with the new mtd_init_master() instead, and
-  keep BLKPG disabled on them
-- Leave plat-ram registration unchanged
-- Shorten the commit message of the BLKPG fix
-- Link to v3: https://patch.msgid.link/20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com
-
-Changes in v3:
-- Use chrdev_lock to serialize BLKPG and direct partition updates with
-  unregister. Keep the existing partition-list lock scopes.
-- Open dynamic updates only after registration succeeds, including on
-  masters exposed before parsing. Preserve the locks on a second call.
-- Handle the virtual concat master's direct registration and teardown
-  through the shared MTD publication paths.
-- Link to v2: https://patch.msgid.link/20261120-submit-mtd-partition-publication-v1-v2-1-8098cde01961@gmail.com
-
-Changes in v2:
-- Use mutex guards to keep publication and teardown lock scopes explicit.
-- Link to v1: https://patch.msgid.link/20261108-submit-mtd-partition-publication-v1-v1-1-cbff20b1351e@gmail.com
-
----
-James Hilliard (3):
-      mtd: serialize dynamic partition registration with removal
-      mtd: core: initialize master partition state in a helper
-      mtd: virt_concat: initialize the master state of the concatenated device
-
- drivers/mtd/mtd_virt_concat.c |  1 +
- drivers/mtd/mtdchar.c         |  5 +++++
- drivers/mtd/mtdcore.c         | 20 ++++++++++++++++++++
- drivers/mtd/mtdcore.h         |  1 +
- include/linux/mtd/mtd.h       |  4 ++++
- 5 files changed, 31 insertions(+)
----
-base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/fixes
-change-id: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gbXRkOiBCTEtQRyByZXR1
+cm5zIC1FTk9ERVYgYWZ0ZXIgYWRkX210ZF9kZXZpY2UoKSBwdWJsaXNoZXMKICAvZGV2L210ZFgK
+LS0KCmNvbW1pdCAxODc4ZmRiNTY5MzdlZWZkMDU3MGIxZWM4ZDgyZGY1OGIwMTIzNjZiCkF1dGhv
+cjogSmFtZXMgSGlsbGlhcmQgPGphbWVzLmhpbGxpYXJkMUBnbWFpbC5jb20+CgptdGQ6IHNlcmlh
+bGl6ZSBkeW5hbWljIHBhcnRpdGlvbiByZWdpc3RyYXRpb24gd2l0aCByZW1vdmFsCgpUaGlzIGNv
+bW1pdCBhZGRzIGEgcGFydGl0aW9uX3VwZGF0ZXNfYWxsb3dlZCBmbGFnIHRvIHN0cnVjdCBtdGRf
+bWFzdGVyLApwcm90ZWN0ZWQgYnkgY2hyZGV2X2xvY2ssIHNvIEJMS1BHIGlvY3RscyBhcmUgb25s
+eSBhY2NlcHRlZCBiZXR3ZWVuIHRoZSBlbmQKb2YgbXRkX2RldmljZV9wYXJzZV9yZWdpc3Rlcigp
+IGFuZCB0aGUgc3RhcnQgb2YgbXRkX2RldmljZV91bnJlZ2lzdGVyKCkuCgo+IGRpZmYgLS1naXQg
+YS9kcml2ZXJzL210ZC9tdGRjb3JlLmMgYi9kcml2ZXJzL210ZC9tdGRjb3JlLmMKPiBpbmRleCBi
+MTcwYzMxNDRjYThmLi4zMDMzZTE5YWUzNWE4IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL210
+ZGNvcmUuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL210ZGNvcmUuYwo+IEBAIC0xMTgwLDYgKzExODAs
+MTAgQEAgaW50IG10ZF9kZXZpY2VfcGFyc2VfcmVnaXN0ZXIoc3RydWN0IG10ZF9pbmZvICptdGQs
+IGNvbnN0IGNoYXIgKiBjb25zdCAqdHlwZXMsCj4gIAkJcmVnaXN0ZXJfcmVib290X25vdGlmaWVy
+KCZtdGQtPnJlYm9vdF9ub3RpZmllcik7Cj4gIAl9Cj4gIAo+ICsJbXV0ZXhfbG9jaygmbXRkLT5t
+YXN0ZXIuY2hyZGV2X2xvY2spOwo+ICsJbXRkLT5tYXN0ZXIucGFydGl0aW9uX3VwZGF0ZXNfYWxs
+b3dlZCA9IHRydWU7Cj4gKwltdXRleF91bmxvY2soJm10ZC0+bWFzdGVyLmNocmRldl9sb2NrKTsK
+PiArCj4gIG91dDoKPiAgCWlmIChyZXQpIHsKPiAgCQludm1lbV91bnJlZ2lzdGVyKG10ZC0+b3Rw
+X3VzZXJfbnZtZW0pOwoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiBzZXR0aW5nIHBhcnRpdGlvbl91
+cGRhdGVzX2FsbG93ZWQgYXQgdGhlIGVuZCBvZgptdGRfZGV2aWNlX3BhcnNlX3JlZ2lzdGVyKCkg
+Y2F1c2UgZWFybHkgQkxLUEcgaW9jdGxzIHRvIGZhaWwgd2l0aCAtRU5PREVWCmFmdGVyIC9kZXYv
+bXRkWCBpcyBhbHJlYWR5IHB1Ymxpc2hlZD8KCmFkZF9tdGRfZGV2aWNlKCkgY2FsbHMgZGV2aWNl
+X3JlZ2lzdGVyKCZtdGQtPmRldiksIGNyZWF0aW5nIC9kZXYvbXRkWCBhbmQKZW1pdHRpbmcgS09C
+Sl9BREQgYmVmb3JlIG10ZF9kZXZpY2VfcGFyc2VfcmVnaXN0ZXIoKSBmaW5pc2hlcy4gIFdpdGgK
+Q09ORklHX01URF9QQVJUSVRJT05FRF9NQVNURVIsIHRoaXMgd2luZG93IHNwYW5zIHBhcnNlX210
+ZF9wYXJ0aXRpb25zKCkKKGZsYXNoIEkvTyBhbmQgbW9kdWxlIGxvYWRpbmcpLCBhbmQgZXZlbiB3
+aXRob3V0IGl0IHRoZSBtYXN0ZXIgaXMgcHVibGlzaGVkCmJlZm9yZSBtdGRfdmlydF9jb25jYXRf
+Y3JlYXRlX2pvaW4oKSBhbmQgcmVnaXN0ZXJfcmVib290X25vdGlmaWVyKCkuCgpDUFUwICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICBDUFUxICh1ZGV2IC8gbXRkcGFydCkKbXRkX2Rldmlj
+ZV9wYXJzZV9yZWdpc3RlcigpCiAgYWRkX210ZF9kZXZpY2UobXRkKQogICAgZGV2aWNlX3JlZ2lz
+dGVyKCZtdGQtPmRldikKICBwYXJzZV9tdGRfcGFydGl0aW9ucyguLi4pCiAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIG9wZW4oIi9kZXYvbXRkWCIpCiAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIGlvY3RsKGZkLCBCTEtQRywgLi4uKQogICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIG10ZGNoYXJfYmxrcGdfaW9jdGwoKQogICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIC1FTk9ERVYgIDwtLSBzcHVyaW91cyBm
+YWlsdXJlCiAgcGFydGl0aW9uX3VwZGF0ZXNfYWxsb3dlZCA9IHRydWUKClRvb2xzIHN1Y2ggYXMg
+bXRkcGFydCBpbnZva2VkIGZyb20gdWRldiBydWxlcyBkbyBub3QgcmV0cnkgLUVOT0RFViwgc28K
+ZHluYW1pYyBwYXJ0aXRpb24gc2V0dXAgb24gYm9vdCBvciBob3RwbHVnIGNhbiBmYWlsIGV2ZW4g
+dGhvdWdoIGRldmljZQpyZWdpc3RyYXRpb24gc3VjY2VlZHMuICBIb2xkaW5nIGNocmRldl9sb2Nr
+IGFjcm9zcyByZWdpc3RyYXRpb24gdW50aWwKcGFydGl0aW9uX3VwZGF0ZXNfYWxsb3dlZCBpcyBz
+ZXQgd291bGQgbGV0IGVhcmx5IEJMS1BHIGNhbGxlcnMgd2FpdCBmb3IKcmVnaXN0cmF0aW9uIHRv
+IGNvbXBsZXRlIGluc3RlYWQgb2YgZmFpbGluZy4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBo
+dHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDgtc3VibWl0LW10ZC1wYXJ0aXRp
+b24tcHVibGljYXRpb24tdjEtdjQtMC03NWM3MTFjMGE3NDZAZ21haWwuY29tP3BhcnQ9MQoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4
+IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
