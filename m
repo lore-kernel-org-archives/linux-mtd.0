@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B522606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0565F606A680
 	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 19:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lFf9M9b8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I1yyJ7iu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cyxwiuYj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P/ED9e8q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,75 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=++MFrHvzyEoxahi9xsQwjl4rr9+J5fhmIOLGiuxAumE=; b=lFf9M9b8W5pkwRMucgKYwbr+i1
-	tX+4Kr5SVPmf6jcXJv6RFD1xn18488hQerpD+njdmQ39Lw276gunUK3dgG/hNyad2uF2He5tgPgiq
-	OgWxOJLWIoltIlUUPGnPKruqmxu7cnCBedJTKaCHFB6tLCWf1cYqNhOCPLxktQYyN07bPJQTQJ+IE
-	VYj7xAPi/d+WTsczVJK/qAKtWqiHsJradtVeRds3nqaHz1N0J5MTNRMjle5EX+frfM2PTgJ/cgBB9
-	FfE5URRBNFfL/nezqfKD6+3rsnr2dnaF2dR0dePjL3YgEfcuK5ZK+il3Be1nuglr7PET6Vf4qTeHN
-	TGXzHbdA==;
+	bh=Zm61NdM85/vUgMgjc75JujIf9I2RJ4uoYF+nN73GZ2Q=; b=cyxwiuYjlfaLQ7s/IOW9zMJ38S
+	W3b5UqUjqTLDxf9uBPlq9mB0+Ob0gFeSJwyJsK9NXpHequw0FhxeOMYysII4r4n+k3cdiuG2TWeC0
+	I2PO4y9xzyPWGAj/ZIYBreyJQcFxLsX8wysQwKqjEzO9+B5q/IW2C2owFYctBhlMiEEc6zBh6CfZe
+	Mm+69swDUgJ2HjQSbsAGvvQB/ukRbyPhs2tXD26gx4XSf4nQkb4D3hW6Zl6iSkSs5IV7S89/q5pj8
+	uITM0jMrgP+BWIfuZ/pHw5OJPJDqtCc0h0EoScoqvPS9v7VAVEPX39TvFPkhpji9OgPznP98gVtnI
+	z1fLHxFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNSC-0000000DAS1-181u;
-	Wed, 09 Dec 2026 19:35:52 +0000
-Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
+	id 1xbNSD-0000000DASd-1iLL;
+	Wed, 09 Dec 2026 19:35:53 +0000
+Received: from mail-oo1-xc30.google.com ([2607:f8b0:4864:20::c30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNS9-0000000DAPW-2ffS
+	id 1xbNSA-0000000DAQ4-1q9D
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 19:35:50 +0000
-Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-8643d995067so581022a34.2
+	Wed, 09 Dec 2026 19:35:51 +0000
+Received: by mail-oo1-xc30.google.com with SMTP id 006d021491bc7-70bf1671c21so767838eaf.1
         for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 11:35:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796844948; x=1797449748; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796844949; x=1797449749; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d+jCu/hnq3nsTS+wlMbekmj7pg5FBACCbTmvyRefNIo=;
-        b=I1yyJ7iueHNVJru+bxO8QeLzuVBVx/Ot3EAlToEheRaW4R9bzFpFIjbJ+NcMpa55AX
-         ysoMmUU/YrkK3U8GNGfImho7nxKU/fALXiF3wxe8stVunqJ+dzw5b1ylX3nJTsz/yOjf
-         4JvFSj1RhRoyZhwg+MC+5bz2EAT4ihgzjh5bbhf6thxSiAobHtFBlQBYKJSkj4i0FZ82
-         rkjvOR0Eap2VbjAcjBOmFeoGhAvX3q5Ezypf4zhxki+GrGmz85QAem9hxCnAs39APDo6
-         xNDcWdk0BD298yn3OACXOEwfll2u/h6THwUCmf5GFjjl3pFFH/vLpt4pQBoS7qXBMAgh
-         cM4g==
+        bh=UBfGFAV1Wjx37+Hz8VDrXwyMQlnmt71FWc5MPy1dOzo=;
+        b=P/ED9e8qmPUg/8FUFm7En/2xlAIjo+r881uRE6oSx4OPXnIn7PrTm6yugRs5JgJSDK
+         RXV28KbwqO+4agJi10+zFeVnTV7VIDXR32LIyoUqa3iSjRRpqiydnYNn1IMMVGNrK58p
+         Y5va/RCjj3O8Qps7YiT733wfeF1qKqr2OEI3IyWgG6ZZI45ZJqQIQmCDB4nqOXhJ/qMb
+         P79oj8eGRoM1bB31gT2pC5k4cuyuPL1L9H3ky8likoxnpFELhJ9VMKsvZaaJkO1Z1JZ8
+         2PYSI27n3AAmW+eAKz1DV1wl69GtSOmtjspgnMa26YTAaxTJUiHbf8OPrnj33CJEVTjm
+         UWuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844948; x=1797449748;
+        d=1e100.net; s=20260707; t=1796844949; x=1797449749;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d+jCu/hnq3nsTS+wlMbekmj7pg5FBACCbTmvyRefNIo=;
-        b=aV0IrNv3RyWOics8W8nkSJ+mZWtcrWIxhDIyrWC/He5Uwk6Jxx8jM+Vdj+ZkzpOWXw
-         cLlO5QcSiA83OfV6su0bS06CKPOLRikeM60lk2TezQgjXwNen3k1n4MJrE1Ke35OV5TX
-         bsa7ZFUfuFEsf98Z+tXogVaJNRg3/guNdDHtVyHM1RbqNrEOeYUIFDeT3tdg25jc84iy
-         XuF5k6wdkjCqsyUD9avxfNM4JC/VUt/r2cHVGUqIsCFjJMnFgQEisgi7PKisfp4xPivD
-         kOf0+MmCVUG5B0TYpZrJBtmf/6qAyNuZpCjNzs6IZu32h+284fG2m9wgYZlO11+qrEcH
-         MP5Q==
-X-Gm-Message-State: APuU4Z/zMdFubzMdnfr0+WrEqUhXw0jTvcmVIokrFYJLG7rkux9bQbAR
-	1r7tUhAptgO5vZ9mprjeiTJr5NvpMbOcl7ymPW2KpbVrPjLo3LEmHOjs0v20H9dG
-X-Gm-Gg: AZFdTZd9EijQ/VpmuFuFq5/v/F8T8lwdUVR4A5RAu8fjUDSbGFh08IQuHLAemG2EZ9q
-	XI/ehKHOP8OkX1GPNRv7YL21sfV7GQ5bXt3Bhak2G6wUNPXxYGMeplVnhRM/L1UNbCHapsA2ppm
-	h73oChHeThp4QjJowhr/Y916hlYMXnoMVJwO9H3yT4xxGnlt3oB67kG//Q62LqoiHCvKoIV/fp3
-	YphxTyAO0jw8MBH1svUyvWLRpSxUg4dpsBkxFQESaWDi4IGxq6y0MKh0PuWjGceMh9i3lWYH1FE
-	oWwn2TJSlCZV/UvGpSOGgDseVJ57a0Ho4+QQTl/ltvRvNfCSk1309WFsT3x+plmIbxNcdkwlYZp
-	VPWtxtA6rK7aqya2S6o/TK2jfytV8UBvEeLxnNQ59uLcQlWTmFt3pUIFXM8r1BJczU9oSc7fvMF
-	2oL0FISsS/ZWd/H4y63CIyCmzll4CaKnIboDbPyojwiPh1l8MOUdU1+RT/c6i/NVXx2dLRNgdwg
-	Zm49Flvl6i5S/k5bddqzty8lpd0FSpvz0rbXMQxOOPbcYTGGQgslCMv+CIdiVPfjYL9mDiNmUgw
-	+L3+mWpqHpJrK580Zg4bfz0kmcY1yXNUiIgkbhXNhfk6ddWY+wyn++aZFKGrOfEPUT8QK5AdqUQ
-	gTlVSzkV9Fh640DGZxLL18Ll6Nb70FNf5SMS4hPp95smJ1YEmP3ozfh69QwmX1Oji8l0yK302kc
-	XFSt7yPsLMxeG7Hbw2twUQMuP6mtYDmA0D2EAmoPi65PqTtLcPQw8xbLI44SiUblwIAuHVujC/k
-	5g=
-X-Received: by 2002:a05:6830:2e01:b0:862:88c6:1843 with SMTP id 46e09a7af769-8643c4feb42mr3165996a34.19.1796844948418;
-        Wed, 09 Dec 2026 11:35:48 -0800 (PST)
+        bh=UBfGFAV1Wjx37+Hz8VDrXwyMQlnmt71FWc5MPy1dOzo=;
+        b=fyWDkLit1sRbhMjpev8lZ1rLChTgwxVSMmz448ala7hPNRmUdzduRL/ylO30iOWPSi
+         jniSgthhsVUqoN3TJmOZt57KSyg1yuYkLifKhUhu4A1eXXjDZzeBzY43H6OoHLZdJ9Ay
+         5wXhOOsdNvj4tmHYgtAFRACVNLl81Nal57g6eBXt5cvmm/fRfRkBOOI6VIWiIA6fI5J/
+         r2yqZ7n77GfU2b1d3YDOxKKfq2pJzafRFSGMwKEdanLiU4V2z5+dpOYwzyuneK30rIXk
+         WElI+7dTJEYScpPJ5+U8BWYVS+BQUAjuEwL5+l82uDvO2oLKo4deaOH5uaKulyrqRS/j
+         7SDA==
+X-Gm-Message-State: APuU4Z/p9B2nFfMkBorivrT8anUlhAyE239JS00Ph0uR/4ZUPy0lF4Xv
+	7vOLmEP4YZzfGXr1IerEzoKbNk2pxqVoWAChCRUMjGSXnYN6R47V3SgA
+X-Gm-Gg: AZFdTZff9r/u3YzyjWTHcO6e6LUl3nyYQyPk/8SKuzmEDZTd8TH06ZY4MFh3CHZO5oE
+	kGFpc/cQxszsG8ZWJUf9q4C4BFUWTGWMidyh4to3lXD5tYsd7gzQEmMWpt4bK7J0yY6LXCFFOGx
+	wtTbXRu06d9BQZh7+jgD0n9tHOVrlw+zlodktFaK+A5GgoDHt65RMMSlQuDLA962dnl2fVhgSFk
+	36DbBkm+rk2PsrbekaktlOzQEqJOKAGgGPJP9dFtRhRfLcNnhH+lO2JKGUF7Cu516cpN6uNWB5J
+	67eJEJYmQ4gf5RarhUOJW2nJH2d7FGmPLkqgdc4Uk2qAocf7bgTkRDEWgv3KIyAAz6g13Kn+qWi
+	UwR2mRQhI5lHsYp1M3uQkkyvYDbM5lmSAWHv1HR+NT36HlpKvmfP+p3856h0xeQfdHR1B2SQHk2
+	ucMJY67WwiPAeR77G5aVp/DlipYzxzImF376Mi0Od2TeBCUO4P1pmCQM/lfmjDiDKe9b8ud42FA
+	3HeDDW50ASF8S9/gcwFIMfB+1ClYGif2lHiLjncWkVLDUxNv5D42EKRwvW2W49Cu0+buXdISfsm
+	SsMdtDp8KUTk2nHsqFs8IkhCkH14bw84aUI3w3xOUEYAPzjTKzIxcLS8wo8R+zg/gYtQRYdUDTl
+	5Mbl5ybOIq4gqcDmx/joIVza6iRAPz9d+FdRAyOUY0vkfRKu9M2iCimf7SnytPJGekOsCIuzf0T
+	oj77HVDi5o/bqFFGVqp240QK4ynWj5ayFgd7H7YCj9Q72j4F9UFEqHRg==
+X-Received: by 2002:a05:6820:a788:b0:6f5:4c5c:7a72 with SMTP id 006d021491bc7-71c29b68472mr2033997eaf.35.1796844949165;
+        Wed, 09 Dec 2026 11:35:49 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d936f4csm3178192a34.6.2026.12.09.11.35.47
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d936f4csm3178192a34.6.2026.12.09.11.35.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 11:35:48 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 12:35:38 -0700
-Subject: [PATCH v6 2/5] mtd: concat: keep the ECC statistics of every
- member read
+Date: Wed, 09 Dec 2026 12:35:39 -0700
+Subject: [PATCH v6 3/5] mtdchar: reject OOB requests that run past the end
+ of the device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v6-2-1889f63bba04@gmail.com>
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v6-3-1889f63bba04@gmail.com>
 References: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
 In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -93,8 +92,8 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_113549_691836_47743AA3 
-X-CRM114-Status: GOOD (  17.70  )
+X-CRM114-CacheID: sfid-20261209_113550_486610_6CA4B2CC 
+X-CRM114-Status: GOOD (  16.49  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,59 +115,72 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A MEMREAD on a concatenated NAND device can return success after an
-uncorrectable ECC error, and can under-report corrected bitflips.
-concat_read_oob() passes the caller's statistics to every member it
-reads, and each member's mtd_read_oob() clears them first. When one
-mtd_read_oob() call on the concatenated device spans two members, only
-the last member's counts survive. MEMREAD derives its final status from
-those counts, so an uncorrectable error in the first member is lost
-once a later chunk of the request reads cleanly.
+A MEMREAD whose spare bytes run past the end of the device can read
+part of the request before failing with -EINVAL. An OOB-only MEMREAD or
+MEMWRITE of that kind can instead succeed. MEMREAD and MEMWRITE check
+the data length of the whole request, but the spare bytes only one
+chunk at a time, when each mtd_read_oob() or mtd_write_oob() call
+checks its own range from the offset where the chunk starts.
 
-Give each member call its own statistics and add them to the caller's.
+Check the spare bytes of the whole request against the spare areas from
+its start to the end of the device before transferring anything, as
+mtd_check_oob_ops() does for a single call. A combined MEMWRITE whose
+spare bytes run past the end, including any spare bytes in a mode that
+has none available, now fails as a single mtd_write_oob() call does,
+instead of dropping them.
 
-Fixes: 65394169bdae ("mtd: track maximum number of bitflips for each read request")
-Fixes: 7bea60569277 ("mtd: add ECC error accounting for each read request")
+Fixes: 6420ac0af95d ("mtdchar: prevent unbounded allocation in MEMWRITE ioctl")
+Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/mtdconcat.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/mtd/mtdchar.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/mtdconcat.c b/drivers/mtd/mtdconcat.c
-index 5f53bebe3629..6251468a8014 100644
---- a/drivers/mtd/mtdconcat.c
-+++ b/drivers/mtd/mtdconcat.c
-@@ -269,6 +269,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
+diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
+index 283c649af76c..7e1ea2f7584e 100644
+--- a/drivers/mtd/mtdchar.c
++++ b/drivers/mtd/mtdchar.c
+@@ -595,6 +595,19 @@ static void adjust_oob_length(struct mtd_info *mtd, uint64_t start,
+ 			    (end_page - start_page + 1) * oob_per_page);
+ }
  
- 	for (i = 0; i < concat->num_subdev; i++) {
- 		struct mtd_info *subdev = concat->subdev[i];
-+		struct mtd_req_stats stats = {};
- 
- 		if (from >= subdev->size) {
- 			from -= subdev->size;
-@@ -282,10 +283,21 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- 		if (devops.ooblen)
- 			concat_limit_oob(subdev, from, &devops);
- 
-+		/* Each member's mtd_read_oob() clears the statistics it is given */
-+		if (ops->stats)
-+			devops.stats = &stats;
++/*
++ * Check the spare bytes of a whole request against the spare areas from its
++ * start to the end of the device, as mtd_check_oob_ops() does for one call.
++ */
++static bool mtdchar_oob_fits(struct mtd_info *mtd, u64 start, u64 ooblen,
++			     u8 mode)
++{
++	struct mtd_oob_ops ops = { .mode = mode };
++	u64 pages = mtd_div_by_ws(mtd->size, mtd) - mtd_div_by_ws(start, mtd);
 +
- 		err = mtd_read_oob(subdev, from, &devops);
- 		ops->retlen += devops.retlen;
- 		ops->oobretlen += devops.oobretlen;
- 
-+		if (ops->stats) {
-+			ops->stats->uncorrectable_errors += stats.uncorrectable_errors;
-+			ops->stats->corrected_bitflips += stats.corrected_bitflips;
-+			ops->stats->max_bitflips = max(ops->stats->max_bitflips,
-+						       stats.max_bitflips);
-+		}
++	return ooblen <= pages * mtd_oobavail(mtd, &ops);
++}
 +
- 		/* Save information about bitflips! */
- 		if (unlikely(err)) {
- 			if (mtd_is_eccerr(err)) {
+ static noinline_for_stack int
+ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
+ {
+@@ -624,7 +637,8 @@ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
+ 	req.len &= 0xffffffff;
+ 	req.ooblen &= 0xffffffff;
+ 
+-	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size)
++	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size ||
++	    !mtdchar_oob_fits(mtd, req.start, req.ooblen, req.mode))
+ 		return -EINVAL;
+ 
+ 	datbuf_len = min_t(size_t, req.len, mtd->erasesize);
+@@ -731,7 +745,8 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 	req.len &= 0xffffffff;
+ 	req.ooblen &= 0xffffffff;
+ 
+-	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size) {
++	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size ||
++	    !mtdchar_oob_fits(mtd, req.start, req.ooblen, req.mode)) {
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
 
 -- 
 2.53.0
