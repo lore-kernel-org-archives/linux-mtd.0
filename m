@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF32606A31A
-	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 02:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA195606A325
+	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 02:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eTayUFkq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AwrA/Q/C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H6IUrBLx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKL2Vniz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,97 +14,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UkLgSp4LpDKUNngTb+90Re6RSV2uvNBZctQD4CEXOl4=; b=eTayUFkqdZQjRU3uzd1L3cXRVc
-	57fE9BNf59z+5QEPy8ZUUg99wFdGxOhOY0ci1EpD/SFgDNZT/Fqu990eY4ufrIu6fNCWmUvlte5BB
-	C2KuZh9HEPV3QmuToFZGJw4i83Kwp2bjZdhzE/6ZeBpwflfeYSVLwQXOu/lJ6kBtlUzdiTxe9Uczt
-	ikl26+ewY1S5tevYx4addhIVlfk/l7CXlWnSL+sxfuf6UH/QwXSDlqkPUXWR6OaFmnhEw7a5PKF9A
-	hWYrbJo/k5JvKIzYKH9KoVS8KOKsRj5JSq54Ab76YXqGBUXicx4tmCD2jv811z9ydM2qkGrD0hzly
-	mfKzH5Hw==;
+	bh=7RrgH1EeEHO2aStArfJMm/kC55R+AN2Cr3AHKB8989w=; b=H6IUrBLxdPm7Hs6PKkUl6JlUfS
+	OCfz1D+WlJVKsmxLMEBbR/cV6IZDjo5M7g7jtemCpLaWiRcQYRYlsZuang0ifn2neyPn6eKzB1Efm
+	E6cHzIwcBiEudoG3VBORKD2JIF4cR112OUm+LYAc9fo3DQQVUWO4xdmDIfxBEnbTGvXHptT0rZu+H
+	k9gF6vjcFe3wAoBW9mDueLu4mcacEp1Kgo0qSAt5sP10bDrRUHpNeg6y7mI3KN2MFW5H45JNCw284
+	bpi2xITaZGPpNolA8NjDLmBZIDtqE+/AyEVn5iFtd12N/H5ewJEEzSeMT9OvmcXYA/Un2/E2Qw+tM
+	bHm0KiRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTmt-0000000Dgvn-1JJf;
-	Thu, 10 Dec 2026 02:21:39 +0000
-Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
+	id 1xbTmz-0000000Dgyq-2rgB;
+	Thu, 10 Dec 2026 02:21:45 +0000
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTml-0000000Dgth-2xJP
+	id 1xbTmx-0000000Dgwu-0EKU
 	for linux-mtd@lists.infradead.org;
-	Thu, 10 Dec 2026 02:21:38 +0000
-Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f01f296937so14734855ad.3
-        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 18:21:31 -0800 (PST)
+	Thu, 10 Dec 2026 02:21:44 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so52545b3a.2
+        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 18:21:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869290; x=1797474090; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796869302; x=1797474102; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=h/zgUvWaki9lIsVPpraj3/VbTs27c1MbeNAV0W2CLyk=;
-        b=AwrA/Q/CyW+NbgqU5DwNWDbw20yMf/fFhcRL+jxpAt3UPiH7lJ+eunUseGjxKVQoRc
-         frehLu0DEzF3QUkq9idZJsuP944E5tZmnuihoNIUqCFIIrv5Q6rMWfBdOKg77HFyVC/W
-         UTu4AFy5Wa2MHsy3Ff18pjKO6viANkkDfR5VWgm3vmLNLemI1ai5RB1UmPdzA7SoHJsk
-         jCkoCNv0mJfbz0fgsA5QPL5UoaA4eRmHxNw/ttponf3Vf3p2HlZw/8rDrjuHtgFfjs1J
-         LQt0FcBjd7/c/8M8h73YeNyDFQcXXW4Sb1UedZ8eY+2Nryfh6N/8tNfRgVIkvCXeMNDn
-         I5IQ==
+        bh=O+4xBMI2oLlV+MSnZSLWmb2Tiz6iJR/6xL8rKePjqmc=;
+        b=XKL2VnizZVosMKKoADV4Do4B6/KgFy4t/aU1WYG4FFycMEDbIJ0i2TbZ/Dh0bbQTAw
+         rcEaj4/XwC6zp0O3FntdUhFf19perqlilEevkYlutl3V+t4/3+JvAk9tNos7f0AxSc5j
+         Fdkh6qWIexyvREvp2+z7kwSY0NqmVDGoIJ3C6GP15nESDyYKWCDGhkdrSQmxbGr5Izog
+         qdcllMRkmMDwPKWtawCN1wuazL2qLa8SfiBTXIcPIeTdr35jkVMhkZdkTHbixG3QOZC9
+         s3QiYsZNMOgW/jsxqyJlQ/ToREyqdplirE7Jf13hSPdxXnJU6FBhEgn901gGJxy74zOD
+         m+yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869290; x=1797474090;
+        d=1e100.net; s=20260707; t=1796869302; x=1797474102;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h/zgUvWaki9lIsVPpraj3/VbTs27c1MbeNAV0W2CLyk=;
-        b=UdA7+5HUTcf3GrCehYWLdjQaEEFzC6lwD/iVrlLZ1+c/+gY8ia/Lq7+QtbSiixWf0B
-         xw7yd0Cwyyjqn/nKFUe3k3+5py0zetc1I0mrrCuT5uNGR6onMNBScW+dcffSojlVpHlF
-         ik0JrLAERD8T9xwtP+dDXSORhuusAO5HGryqpsRrMkN+vFcDBaHEbuJzId8EOP3+Nfmh
-         yC3KhmC2F1/oAYeATQvsonYdcN4mflohPlRrQxaoxvdZtNvKFJ/2/+XxOJjGMvm7tVo2
-         JcuXxJy70WbJUtmsDGJ0CDk/ez99n1F3So7MlTqX9gOyNEUoSKbZTtNnEuRY5AxwD5JH
-         eOZg==
-X-Forwarded-Encrypted: i=1; AL+hErFb9495TJu8RNpvjHPhNhvOt0xyM64q/WCFAjvYPRujRws/AxZTMh7yzUe7uUGFwNDddMDDax6K2uI=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGN6wdCXpbQnFh+cK74eVUAG96UgcNmWhpnfFST8STcwOrAP8zd
-	1XWba0djfaF5QxcGDcjazgIA5jFeb+ceGHbSR2b1Fj3ssYkUe1eNDnJu
-X-Gm-Gg: AZFdTZcTayRyJWjIJpVk+U9SbDWARrBNxRMZtxZnRGTrx1dpikXIYRJNhptGqj4z7O6
-	30JCiEQEziI+Np7wLK+2mikrWeM8KbObSOF9NA7/4cjPzPbZu6FTezx22qJaBrNueeaKupV65rG
-	6QANUReNOyKTjHbBS1LUr0yuC+N2HXWLJ7sCVjbfN0XWeRELNieM2I4JHIk+sKO+ZkVFTn2CJjQ
-	vNV4DMqUx/vTcUX7ixSwVhWOxZ8EZy3MsEh6G859AcQYT8811Vk9EWvYYUongf+XnxoNcuZGYog
-	eprNiayOlcqT9Ci1YW+0tXiCzpk+Zgx1cuOP6XBhBXATGd5vA/7hlZfA7Dup2MU4X2OAx1Zdq1+
-	sh+aMLoulzNTIyYGgitzsjdCiwiFSZrswmwplWRWPQAYtTjIB/YJGEATXcP2PIOegZ4qYhXMaJF
-	KYZcNifSdT2+HSw0wmK8KXL85yTqDMV2URy/GEBgP29i7OsGngF0nE+U28MFstW8CVFoKkidQfe
-	3WXaIVKXagIzz/nG3Rb1Gt8d5jk4BCr0k5/sNHmgLS64cYecCvt7nEKdGHinM9sR+VmpTLWlYT+
-	BHBsLF+5cFY84sjMHSem2MLvFd3jxEo8CbUyqV2Bn05meId32JBq1253gKlJb3E1D1KKfFQ=
-X-Received: by 2002:a17:903:350c:b0:2f0:b56f:d865 with SMTP id d9443c01a7336-2f42c54e7dbmr52490935ad.31.1796869290100;
-        Wed, 09 Dec 2026 18:21:30 -0800 (PST)
+        bh=O+4xBMI2oLlV+MSnZSLWmb2Tiz6iJR/6xL8rKePjqmc=;
+        b=FACIpgVn0S4X/USvJVb6hg1T4EX5sfToiYc6SHIOWeBEnbJNlu4pFlyeDpwOlE2hkm
+         +QnS6qbXU3TAeEvjjZq7RqG4wEZvuZf52TeLJkdMOXbZAJZUZ1CISkKEyN74nuduInsE
+         G3vV4oqkhJSyOvSgPvGDmB6hXUCzGTpqI2Gkv/zcng7bVregUmMy1xyQBQ6E/jc9wLtD
+         25OEQdbs41wtK78nqRtGYGFs63nj/+JMkAJq9nNzqGhQ6X6454iLxC7niQjtmJ+bVCnL
+         IyLe6O59ZIb2KvIt4JL8yIrX3KfByilq3sDhoBmdLD4UjwgUCkCxeBCRGX/7RuOQFpcQ
+         gqfw==
+X-Forwarded-Encrypted: i=1; AL+hErFVoHju6zfYCyHvfEIzNw7WjwQid/WYEqQW1TOvS2Ux4WIdT7qOwddWAPRA2GW4TjgNM0barapMFYE=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHhbJKdcurGXKR7eoffRuxM8gAME/2L2K88UiEtIa98whx3XIOR
+	k4NaZQIP8Y/G++jGeV6ABs3qgzI/+MANGzEEiw+vVIqFx4BmtJv3rBLY
+X-Gm-Gg: AZFdTZeG/1YkxbaO2zw3Abkc4X/9R06XzUgbkwsQlka8I7hxN5eQFKnARDpKrUX7orw
+	GO0UDi2Ux5zBm7WGuj56JASafH5RBSY9ZUvsPVfHQh6gaw20AoWx986+gxnNt035PgZEM/nXjNa
+	ll1nT6or48s1L8It577jrZDgYv4iiHIt8SjlK/JCnuoAn9lkXbAiVFod4JJLFR/B4noSksGZNk/
+	f1WPCNLVyFSRg/aV45uXRxbe+USUH5heKXfCIKAfnAPGvAfWDmorxyHNyDm3+HBLcH0oai+CEGy
+	g+S0QsTLwkXoAW8lnqarCpGvY8e5Co8M8MA+X33MRiETLI35AKyV+TImcRAsSeVKfSn93hwMLYU
+	pJg1ynRdT8qkP6Lfc6NI8DrdrdUzkwBWCaCrKDyrEYr/j3r1a748ffOkfekWFMtmET2y7Y0HMoo
+	dDlDgioa2R/gkSlIn7qUlvWXrdaB9qXpL5IlPZMq2yRbdzJTQ0CSbqkZmr+rm5Vpv+cfn4qF99K
+	yZP99dnQAAXaRiN5uXnYSAXrlQkrF65oW7RYlMy6GhIOlx220FGlEVLZ0v5ie8DPGZhSx0fRtk2
+	dtpTMyT5FutxWaaEu51j6WClAXmOYyOMyCA5QZW7AAcEXOqzzA==
+X-Received: by 2002:a05:6a00:1898:b0:8e2:bb3d:bb95 with SMTP id d2e1a72fcca58-8e4fffae139mr5271093b3a.49.1796869301660;
+        Wed, 09 Dec 2026 18:21:41 -0800 (PST)
 Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3dcc3fsm28243715ad.43.2026.12.09.18.21.29
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e6b52ea479sm249549b3a.13.2026.12.09.18.21.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:21:29 -0800 (PST)
+        Wed, 09 Dec 2026 18:21:41 -0800 (PST)
 From: Cheng Ming Lin <linchengming884@gmail.com>
 X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
 Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
-	by twhmp6px (Postfix) with ESMTPS id 266BD4163B7C;
-	Thu, 10 Dec 2026 10:21:27 +0800 (CST)
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
+	by twhmp6px (Postfix) with ESMTPS id F2C714163B7C;
+	Thu, 10 Dec 2026 10:21:38 +0800 (CST)
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Michael Walle <mwalle@kernel.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
 	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
 	Alvin Zhou <alvinzhou@mxic.com.tw>,
 	linux-mtd@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] mtd: spi-nor: Ignore octal PP bits on < JESD216F
-Date: Thu, 10 Dec 2026 10:21:19 +0800
-Message-Id: <20261210022119.337822-1-chengminglin@mxic.com.tw>
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v2 1/2] mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT
+Date: Thu, 10 Dec 2026 10:21:31 +0800
+Message-Id: <20261210022131.337933-1-chengminglin@mxic.com.tw>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203154644.144198-1-paul.cercueil@bootlin.com>
-References: <20261203154644.144198-1-paul.cercueil@bootlin.com>
+In-Reply-To: <871p7q6bb9.fsf@bootlin.com>
+References: <20260914-mtd-spi-nor-new-issi-chip-v2-0-3cd4d7e434b2@analog.com> <20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com> <20261209014028.233661-1-chengminglin@mxic.com.tw> <DNG2FF2ZHP5I.52HUJ443ZV14@kernel.org> <20261209090009.267177-1-chengminglin@mxic.com.tw> <871p7q6bb9.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_182131_752138_60DBBAD7 
-X-CRM114-Status: UNSURE (   9.96  )
+X-CRM114-CacheID: sfid-20261209_182143_097734_6BD3AFCA 
+X-CRM114-Status: UNSURE (   7.25  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
@@ -116,8 +113,8 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
@@ -127,25 +124,14 @@ X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Paul,
-
-On Thu, Dec 03, 2026 at 04:46:44PM +0100, Paul Cercueil wrote:
-> Octal page program support was added in JESD216F. Before that, the bits
-> were marked as reserved.
-
-As far as I can see, the 1-1-8 (84h) and 1-8-8 (8Eh) page program bits
-of the 4BAIT 1st DWORD (bits 23 and 24) are already defined in
-JESD216C, not only from JESD216F. Our JESD216D parts describe them in
-their datasheets too.
-
-With < JESD216F, parts that do support octal page program would lose
-it. Could the check be < JESD216C (minor 7) instead? That would still
-cover the case I reported, the MX25U51245G is at SFDP 1.6 (JESD216B)
-with these bits reserved and set to 1.
-
-Thanks,
-Cheng Ming Lin
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+SGkgTWlxdcOobCwKCk9uIFdlZCBEZWMgOSwgMjAyNiwgTWlxdWVsIFJheW5hbCB3cm90ZToKPiBJ
+c24ndCB0aGlzIGFscmVhZHkgY292ZXJlZCBieSB0aGUgcGF0Y2ggZnJvbSBteSBjb2xsZWFndWUg
+UGF1bD8KClllcywgaXQgaXMsIHNvcnJ5IEkgbWlzc2VkIGl0LiBUaGUgTVgyNVU1MTI0NUcgaXMg
+YXQgU0ZEUCAxLjYsIHNvIHdpdGgKUGF1bCdzIHYyIHRoZSBvY3RhbCBwYWdlIHByb2dyYW0gYml0
+cyBhcmUgc2tpcHBlZCBhbmQgdGhlIHdyaXRlCnByb3RvY29sIGdvZXMgYmFjayB0byAxUy00Uy00
+Uy4gSSB3b24ndCBzZW5kIG15IHBhdGNoLgoKSSBsZWZ0IGEgY29tbWVudCBvbiBQYXVsJ3MgdjIg
+YWJvdXQgdGhlIHJldmlzaW9uIGNoZWNrOiB0aGVzZSBiaXRzIGFyZQphbHJlYWR5IGRlZmluZWQg
+aW4gSkVTRDIxNkMsIHNvIDwgSkVTRDIxNkMgc2hvdWxkIGJlIGVub3VnaC4KClRoYW5rcywKQ2hl
+bmcgTWluZyBMaW4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3Rz
+LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
