@@ -2,88 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7652D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A554606A680
 	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 00:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cqwS6+XZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emvrO30c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j1CMlyFQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzgEwOb3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zQuQbZIYVMJ1NrTbSHD7GV8SrRKKU0b02vEOSjQIkPk=; b=cqwS6+XZVAcddGAcfp7kFpmFq+
-	0VVK8rVcdIsRst30QzWSEVQvxywoF/KAUHX5saktV/sw2IziiyBUH0DKAXHiYTGiMZyNjJowfQoaX
-	PIgv8Jr3Ucl7IfEVYD5BGv8BRvdsKlJKVoX0B0nVEyZemQx6eLhuQw5n1tI1diQCF76OfrJ3rZ0d4
-	tw0SyHXfAdzSANhM1wEnH+gmP4N6xr4GDMfBpqxRUFlSpzNNK6V/Tremb8zc2pesDvx/0uvFttvK4
-	0hTp9MK4/AYaJJFCyj0mDKulPuurn0HzuPUrOEW6HiJAiu1TBjqs9c0W/4w9dKN7YcaUDXSVu/G/k
-	+c400dOw==;
+	bh=Q88QqrKjqFHql1kg1L/tgEeM3Z6zohFDwvDMEyvKpS0=; b=j1CMlyFQ+zRZuAITjdhC8akS0e
+	qsumc6cYo3yvTeH2bkyBzJ5C9aRUE/3rRar2g7eG2+wzeftDMwauJQb/CWGMksGWYdtigBNEqUG4B
+	rlmJAcoMVGoOXy+lafd3iYVx39p3o7rlb6VBTBrZYCprNF1Jg4tAZAq62V8+z9ejenfAhHSokRVy+
+	leF6LbznvDjkYHKbYF1a8xhN+Iry3U7wcIHL4HCS/7b6FGaIJq0mESEImOqP7F+PzqdJPnTCafJOO
+	PqHbsIb71+Q6/U3G71UOvVgJF4IHYWIYCHI0O7zE5Qg5HrPWaOB39GCcGlUrvPBdH4IFmllH/jWua
+	enQUpt/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbS2D-0000000DXMK-2xNz;
-	Thu, 10 Dec 2026 00:29:21 +0000
-Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
+	id 1xbS29-0000000DXJR-0PRe;
+	Thu, 10 Dec 2026 00:29:17 +0000
+Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbS2A-0000000DXJu-0YaK
+	id 1xbS24-0000000DXIT-2j3c
 	for linux-mtd@lists.infradead.org;
-	Thu, 10 Dec 2026 00:29:19 +0000
-Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-48eee44b908so899327fac.1
-        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 16:29:17 -0800 (PST)
+	Thu, 10 Dec 2026 00:29:14 +0000
+Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-8633b750a12so814925a34.2
+        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 16:29:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862556; x=1797467356; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
-        b=emvrO30cheyoT6QNk3hhBZrOdhldUdjmQKwDyYEf4eI0Ay1kYFkVSAu6YyYtVBZWH/
-         KUZFuL7+fJ0lPoajRtQynFTu0Kiq2+vaCjDiTH2eHjtFwY2KBGSjMi3jimGRqSOR+1I/
-         6JDLOz5FVIWBun6YAfHBn15FEQZyMnOqf4TCzqxaJuRQ1tZNB6d1ifU0bc096i6TXnWy
-         wAt5CKdjrGu7bGpSpfTPf8ACLBMMh/5LosbHLmxoOxUATyjwS12uO10JloOaVbyie1fv
-         ZTSp3kMHFaBrs2vfQ+cJqYoNXVWORdfHqwWCsPkzmk+Ol1+rfhedDb57HRhiGTzSj982
-         cFYg==
+        d=gmail.com; s=20260707; t=1796862551; x=1797467351; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KKt8qhfW18zpKp9oNw6UeO6LrvNFpdoW6eUMSSvabg0=;
+        b=lzgEwOb3FXs71lucUI1hURyoG6WrCi0o/z/aUyPwDnOOOVfNz0NEuo3YgVo1bbQFG2
+         tZ2nwXuUYSVpmur7l4f35HY2cz5vF5yokxt6H8m6+PjkKsW/XVakabgxbcn2AjeaTFsc
+         Kc5X//w4bJu52JoZXO6S9g/2iyzEdBHtoul+NuUVSM20zpuqSadeoUdDD/3BFI8Ju1xm
+         bwk095fRS7o7sdaTEv4OPbkyZknSUuETGQFFfozkYT4PJ8Gg1UXbuqQQgdK6WAb/4Vgx
+         uNB8HysqXPdgOaCsZZDvjUGcFh0hdzd6vOeIoTbG2ey5dwAWiRWne4EX3eQyCJ6QjUGa
+         zBPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862556; x=1797467356;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
-        b=x7VgC1uZHLjKv4YwFg2vDf6Fjr42nEL/nuz9I+ikqCW25/VR3ELjPyFcQjgccWd2fF
-         giXB+Zz9l+pZDVyQHWpM3blNs1CSApMPfX1fDGt90OIncNQf58lUgBJ55VvPn3pWho33
-         2vBijco3L/9A9YmTzktSipHJ4Kskv/q7zLcQtttONUd0o8OMHYq2/J8ntYabWMPooL8Z
-         KFTTDH5jZn1L2oiVJ44rpbuPXohvyaAApkXhTvYpFMCDoiA8fVOku5ChMXfRx/k6FP1O
-         WIM/wSEIIP+uFy26n533fgsmAtVs8Xhk6K0VpgS5pKyla9l2LfpB6s7E4WIuBE2rlfAB
-         HhiA==
-X-Gm-Message-State: APuU4Z+0hShddx9SyT2wmpixQVshTTAZqhniJosmtztzcnXr1qhDsKh2
-	rDtsRch4CY1H85Q6UUYn5+7TMOxcf/Q85FG70vWmSYxUbaBjCnKoNLeS
-X-Gm-Gg: AZFdTZflOQpsVHnlTxxHX+wE7L0eGu3sT72qfQcy/iMvDeyjz98uYniwqHEUG+nh1jM
-	lwbf2UU5sMN0uy8f623X/glPQmn737JaDTjmXfl1DN4bKfHAMxKsmcjMMvtMF2bJysRNyMCsTcN
-	kMDii5TLvHY8FZn3LmyuhS39W7P62ozb3WtyFKeUE76ot8nakwTghSqEHo0J8NZbyS/ptjEb+mm
-	mbTRErOarJAiPStzq34Oj838YQUI42dNrodou0eK3pQmedYkJsb88E18gXPA/VqM1ToBg8AiRAv
-	7laWrgh1q45axA4aZgsgcpBkVzSCgV2R0tanCfi8zx8aFKqUksL/e6sTvlKyTEC5R7dxUMY0Fcs
-	dGZqQlWSdjvGJw4IDPRUtM7tQpzp2DZa/BskK5vHvWk+oYJmLpsR8TIlvWMx9TOm9MnQqIZk8V3
-	5PA1n8ePuzATlqSwatfh1LUKL/+tiLbKZz2wH2s1EoLsdo4Uwz4j6vdrpBo5n7SrK56pE75vRUZ
-	PUBJZzDOoQ4Nde9q4dchJhj6oMcKN3CejfONcO4jWccQcuU881K8NSGKna71g0UlXZLDfqMjAAW
-	RUtlNbcvyq6O31Zs4jzd97e75/4vS/mr/OyiHzajnKrI7MQDzOQysRYQbW+fZV7LwmNp3/iyZq6
-	DeV6F4DAjaiuDjyRILYnM6J6wE1Vh8MDe38ohgH1tBd5htOeLU8fctjbkH1bhfAEaOikbnkmmMl
-	G/L2oSrvthKxQ0XeYbchcHsyX2Q1bL7v3u5PP0w+/wDRYCP8ERxIfhjjQ=
-X-Received: by 2002:a05:6870:2110:b0:494:b8f4:9a22 with SMTP id 586e51a60fabf-4f5118408b3mr3392436fac.28.1796862555697;
-        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796862551; x=1797467351;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KKt8qhfW18zpKp9oNw6UeO6LrvNFpdoW6eUMSSvabg0=;
+        b=wJNdaic4uipYUILPGU59/X1nqlWHIhM6lnjJ04MlmzIntsQi4KvFfJNov1l9nZZRa8
+         xTwxPmhNomQOvjh49QvpxobeIKi7t5uRJcY0/2Ls+HjokE0j5AptalkEBGb9F7isasrr
+         NhRVV13ga0cTIyrOcmtLfMp9fmdqpfLuLlmrilrBbdq2ZZ+5nifIlDXSTHwyAmC5o1AD
+         KGTPBx0LT+cNBtRN5x8O9yMOuYvL3nVNzEt+k2mch4mVX7hGxh9ti435qp4sXg8dyOYq
+         LQw7kUJE19qUQxw5Hpk15ukyBq1gpoOp3gn9V4ywc5VJ1VS0CvBBxEXQLqdcfRsrMb+u
+         WXpg==
+X-Gm-Message-State: AB4q+uFMV+3gQ5hMY/+Z8RTFF/vKMTgg8IkMsq4lIB2IYxz5dKibIoAo
+	MYdxv2SmJkInjEzPwzACxuy3iC8vb1xM1mR9MwxKeeVGasazkD+pd1Odtcvxe/oL
+X-Gm-Gg: AZFdTZfMWtwVMJFOAzRHSJkbwXGdCO6MV2GocCEu7iDDoU3t3rc3TF+IRnPNIOoRh/g
+	EtfV01it6JblaT+DieWlb1DnOZpjgXQXKuJR4e8KjPOlk31hykb5cbQk557yEEjcvXkI8cuQ3ac
+	X6i5ndUGfQelPVt6MV2QshZGP/pOIZO4inTGAKsj8YTfsP853/gSI4ACzBARK6sFOdEB4Ar9hp8
+	CpfUJqBJcCPZn0ZRGSan+xScgV8sr5c72GQ+qF+cJTB6xOQymalOaItfwqEUYjEJqcvgWJ1iIhu
+	ZQJGrs7R5qzD7nkigSt0uLDx5DPJLxyxok7d/eeeVuucJ6UdsetJBKGvKTigbJvefvU299EYNR1
+	T9cVg4lCV6vX6WV/1jeDrppbLDk8zBb21OTbBd913Aft2OQrwcSrnI97W5T+FWc18ThEpkidbOH
+	Tp16KVtTCpWrvpRBC1OO68ZRTLk8n0M5bTClnfRdiVJYEdUlBx58VPIFTFjlqUlTrQ12yuq1jPq
+	65FtxOfbbKg7kXzhdcXTbG8iGegDL38/u1jg+Jykx6t+bAo0iBAAMxeSn9LuYoa7YG2l5YtbOgv
+	T2yguiFDZ4CO2WorZXuXtMnyEDPsiTIAdAzSPPjERCsBQWCcRa5QJbrIEMn29BMZ8P9ArIrZjrL
+	cjsPNElM5vBDV5t1e5yX3jzfGPe84Kdqpu+/ZBg09e9WEkwWiff3clygprh3smFCfHlMKdgp2GG
+	n1XsUhtca4Xenzh0fngRNPWhYbMOVjftMtUvv+Dka9uX+ZTQf3iumi4Sg=
+X-Received: by 2002:a05:6808:4fe9:b0:57e:581f:f2df with SMTP id 5614622812f47-57f93b48fb7mr4479894b6e.3.1796862551199;
+        Wed, 09 Dec 2026 16:29:11 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.14
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
+        Wed, 09 Dec 2026 16:29:10 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 17:29:07 -0700
-Subject: [PATCH v7 4/5] mtdchar: bound OOB reads to the data in
- intermediate chunks
+Subject: [PATCH v7 0/5] mtd: keep data and OOB aligned across ioctl chunks
+Date: Wed, 09 Dec 2026 17:29:03 -0700
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-4-8ea7696705cc@gmail.com>
-References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
-In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPwW7DIAwG4FepOI8NMCHOTnuPaQcgJGFrSAVp1
+ KnKuw+6w6Jc2klwMLY+/1xJctG7RF4PVxLd4pOfQi7qpwOxgw69o77NNRFMKM6ZoulsRj/TcW5
+ zP9KTziN2OIcvH3q6cKoUKlCGGWdbkpVTdJ2/3Da8f/zWmfh0di5smTA6OWqiDnYoT1l+KTe4y
+ 1zag0/zFL9vCRdemMfD5MOoaGrQDCrgxr71o/bHZzuNpIRZxNbD+57IHgLaDhuQRqu9B3+eYPK
+ +ByVfB6qpUCuH7d6TW++B/8rsVUaArSXWLeDeq7Zec9+rsmcs6yqJQrCa7z31T09ljyM2nQJjN
+ JNbb13XH8GLXdqPAgAA
+X-Change-ID: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
@@ -92,8 +95,8 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_162918_205780_E942407D 
-X-CRM114-Status: GOOD (  11.59  )
+X-CRM114-CacheID: sfid-20261209_162912_959820_4A5F1FE4 
+X-CRM114-Status: GOOD (  17.67  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,63 +110,114 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A MEMREAD on SPI-NAND can return the spare areas of some pages twice and
-never return those of later pages, while reporting both lengths in full.
+MEMREAD and MEMWRITE transfer the data and spare bytes of a request in
+chunks. This series fixes the places where the spare bytes can end up
+on the wrong pages, be returned twice or be rejected, in mtdchar and in
+concatenated devices.
 
-MEMREAD limits the data and the spare bytes of each chunk separately,
-each to erasesize bytes. spinand_mtd_regular_page_read() walks the pages
-with nanddev_io_for_each_page(), which stops only when both the data and
-the spare bytes are done, so a chunk whose spare bytes cover more pages
-than its data also reads spare areas past its last data page. The next
-chunk starts after the data bytes alone and reads those spare areas
-again. mtd_io_emulated_slc() iterates the same way for SLC-mode
-partitions of MLC NAND.
+Patches 1-2 make a concatenated device pass each member only the spare
+bytes of its own pages when a request continues on the next member, and
+keep the ECC statistics of every member it reads.
 
-For example, on a W25N01GV (2048-byte pages, 64 spare bytes, 64 pages
-per block), an 8 MiB MEMREAD in MTD_OPS_PLACE_OOB mode with all 256 KiB
-of its spare bytes reads the spare areas of pages 0-2047 in its first
-call and those of pages 64-2111 in its second. Userspace gets the spare
-areas of pages 64-2047 twice and never gets those of pages 2112-4095.
-Other raw NAND reads are not affected, because nand_do_read_ops() stops
-at the last data page.
+Patch 3 rejects a request whose spare bytes run past the end of the
+device before transferring anything. Patch 4 stops the spare bytes of
+each intermediate MEMREAD chunk at its last data page, and patch 5
+advances OOB-only requests by the pages whose spare areas they
+transferred.
 
-Limit the spare bytes of each intermediate chunk to its data pages, as
-adjust_oob_length() already does for MEMWRITE. Leave the final chunk
-unchanged so that SPI-NAND still returns spare areas past the data when
-no data chunk follows.
-
-Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
-Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
 ---
- drivers/mtd/mtdchar.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v7:
+- Limit a concat member's spare bytes only when the request continues
+  on the next member. The member where the data ends, and one with no
+  spare area left, again receive all remaining spare bytes and reject
+  those they cannot hold, as before. Compute the member's spare
+  capacity in 64 bits, and limit the data and spare bytes passed to a
+  member in one helper. Following Sashiko's review of v6 patch 1.
+- Link to v6: https://patch.msgid.link/20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com
 
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index 7e1ea2f7584e..c4d4d19adaac 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -790,6 +790,9 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
- 		if (ops.len == mtd->erasesize)
- 			ops.len -= mtd_mod_by_ws(req.start + ops.len, mtd);
- 
-+		if (ops.len < req.len)
-+			adjust_oob_length(mtd, req.start, &ops);
-+
- 		ret = mtd_read_oob(mtd, (loff_t)req.start, &ops);
- 
- 		req.ecc_stats.uncorrectable_errors +=
+Changes in v6:
+- Add two concat fixes: pass each member only the spare bytes of its
+  own pages, and keep the ECC statistics of every member read.
+- Add patch 3 to check the spare bytes of the whole request before
+  transferring anything, following Sashiko's review of v5.
+- Drop the zero-spare-byte guard from patch 5; patch 3 rejects such
+  requests before the loop.
+- Change the cover subject prefix from "mtdchar:" to "mtd:".
+- Link to v5: https://patch.msgid.link/20261209-submit-mtdchar-page-chunking-v1-v5-0-bc0f54822071@gmail.com
 
--- 
-2.53.0
+Changes in v5:
+- Limit the series to the two failures reachable with in-tree drivers.
+  Patch 1 is the v1 change that stops the spare bytes of intermediate
+  MEMREAD chunks at their last data page. Patch 2 advances OOB-only
+  requests by the pages they transferred.
+- Drop all other patches and the DiskOnChip G3 and OneNAND
+  prerequisites.
+- Link to v4: https://patch.msgid.link/20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com
+
+Changes in v4:
+- Check the whole data and OOB range, including each concat member,
+  before splitting a request. Use the backing page column for unaligned
+  partitions.
+- Use the DiskOnChip G3 write validator before programming any prefix;
+  keep the native DiskOnChip and OneNAND OOB fixes in separate series.
+- Keep the OOB buffer on later data chunks of a combined MEMWRITE so
+  DiskOnChip G3 cannot use a spare area staged by an earlier request.
+- Check each member's writability, NAND subpage alignment and known raw
+  write restrictions on OneNAND, raw NAND and SPI-NAND. Limit OOB-only
+  writes to one page on devices that require it.
+- Use each backing member's geometry even on data-only continuations.
+- Keep MEMREAD's returned start tied to main data. After a short read,
+  resume the remaining stream at its own offset. If both streams remain,
+  require a common restart address.
+- Return a concat member's short write to the caller before advancing.
+  Stop a mixed write if a retry would program the same page again.
+- Preserve ECC errors across clean MEMREAD chunks.
+- Link to v3: https://patch.msgid.link/20261204-submit-mtdchar-page-chunking-v1-v3-0-2f36958a6e8d@gmail.com
+
+Changes in v3:
+- Rebase on mtd/next and preserve the per-chunk MEMREAD statistics
+  initialization in patch 4.
+- Link to v2: https://patch.msgid.link/20261108-submit-mtdchar-page-chunking-v1-v2-0-838cf8934ba6@gmail.com
+
+Changes in v2:
+- Add a fourth patch to finish requests whose OOB extends past the data,
+  following Sashiko's review of patch 3.
+- Switch to OOB-only operations once the data runs out, including when
+  the original non-NULL data buffer has zero remaining length.
+- Advance beyond the final data page when OOB was consumed there, and
+  keep raw-NAND OOB-only writes to one page per backend operation.
+- Link to v1: https://patch.msgid.link/20261106-submit-mtdchar-page-chunking-v1-v1-0-2973a03531bc@gmail.com
+
+---
+James Hilliard (5):
+      mtd: concat: pass each member only the spare bytes of its own pages
+      mtd: concat: keep the ECC statistics of every member read
+      mtdchar: reject OOB requests that run past the end of the device
+      mtdchar: bound OOB reads to the data in intermediate chunks
+      mtdchar: advance OOB-only requests past the pages they transfer
+
+ drivers/mtd/mtdchar.c   | 57 +++++++++++++++++++++++++++++++++++++++++++------
+ drivers/mtd/mtdconcat.c | 47 ++++++++++++++++++++++++++++++++++------
+ 2 files changed, 91 insertions(+), 13 deletions(-)
+---
+base-commit: 921ae7b784ed3ffc2960c6d84c6f06e88f068780
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
+change-id: 20261106-submit-mtdchar-page-chunking-v1-668636b0becd
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
 
 ______________________________________________________
