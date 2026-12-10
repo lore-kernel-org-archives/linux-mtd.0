@@ -2,75 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D434606A31A
-	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 10:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71242606A31A
+	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 10:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ibMSk04w;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YsJHXxXv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X7xBfOiD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pRVoTIr3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KTFfFXHADDK2iPdj7Rb+5JGFCvO4qB8flH7+1+J+EKA=; b=ibMSk04wKdX8TxdFWiwUWygUGL
-	PGk7LQQSOCTrdc3BRwz6PdFRyVWWkF/UfiwPXdsmGEDC2yOqURKb/jIBrI4+G/cbDNVdUMmN+IzNW
-	PnEZ9DRC2xz2fw4pKoCGy+KwJbXMN52lb6Wuw+sHLpkh50NhWxQBDNX4AXpkFAk0jspjYuxArsa1y
-	1+0RLHQoNyExoqsuMn5x3AV12NbLY96x0c+/bSArR4Xs2I6s7h4U0Hlpz3Fx7LbTT2QPK+xwG/J4F
-	fSjUBy0OA+IW2N96BpncQLGW066zPzkMTS4puh10xIbk3A7lICchAYFH4b5txRc2qFYktirzSp+OT
-	lqDLXSyQ==;
+	bh=jp1P4vBU3ws//x2ea4d2SJu5CBghxyhmO2RuMdCN93w=; b=X7xBfOiD1QikWpAyU1/c3LY3PF
+	Pz4h89I104fxmwAebKbVYLnySpI4GqTPko3vn5BoTsnpGEU92TMnckyEpIF/PnSusW5zSQk8Tr2zx
+	Y4NzCEmEcueSSZDyqHKJhuRqN0sRYfk/7ZtSAHdmOuxjN8xW3gg5Rdcmc4o5ieEEsZd97Krs03Y0I
+	tHQIKKOy7hydtkZANOMhss6ehR4qKeSPGz3QQf9uJ9Is8tN4J4zamGJg5VD1hobFAVqdDrDf4xQu5
+	9W52KjStKxay8YssgFlIpV43EzyNm0iJhiew8Y2LmTgkxEoSaJobGE0FXKCj8NEwLkO2/jjuwG8qt
+	xJkhuu1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbIu-0000000EXvA-0LYh;
-	Thu, 10 Dec 2026 10:23:12 +0000
+	id 1xbbLz-0000000EYOi-0Q69;
+	Thu, 10 Dec 2026 10:26:23 +0000
 Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbIr-0000000EXuI-2xMt
+	id 1xbbLv-0000000EYO5-37p0
 	for linux-mtd@lists.infradead.org;
-	Thu, 10 Dec 2026 10:23:11 +0000
+	Thu, 10 Dec 2026 10:26:20 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 72AA3C08CB7;
-	Thu, 10 Dec 2026 10:23:19 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5BF98C08CB7;
+	Thu, 10 Dec 2026 10:26:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EFFAF604ED;
-	Thu, 10 Dec 2026 10:23:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2259A11ED156D;
-	Thu, 10 Dec 2026 11:22:58 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF2F6604ED;
+	Thu, 10 Dec 2026 10:26:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23DE911ED21C7;
+	Thu, 10 Dec 2026 11:26:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796898184; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=WcXpPWtpqV3CuqxQ4zugLjQN+Yl8XoeKAPNvR2gMTsg=;
-	b=YsJHXxXvsNR1FuQl1TEcLIY03Er3jFww3eEwZy2dS0JhaiKlBQ1gQoRh5XAYsUL9EIK+Kg
-	sFve5jiNQVlpqzkswhuuMxrkPrAJho7kJVo6EQ+DZ2k/Nqivz/r6+7BsprVb4igCRrr2g3
-	n2cVSxqPlFW5IsFvSFXz4sW/Cs2eNQytQEp+LQJlU+kUFGAacTa5T3T5BzBbBHmX3ySuRP
-	9YrUqZ61X4haPLOpfjxYklCovQAfv7xFCVnNjppSguNgYaaEfe7Zi4NZjHkiJs6FAN9ikr
-	4dLIyX2zyKYQ8gv6uK4eKYCjBiB87ReIeIX3nMm4l2z3ZUCtYdJgYvFRVO/3Lw==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	linux-mtd@lists.infradead.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	Cheng Ming Lin <linchengming884@gmail.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
-Date: Thu, 10 Dec 2026 11:22:50 +0100
-Message-ID: <20261210102250.53510-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	t=1796898377; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=DDzjpOZ0sLsJdRZtCoOTTLBx8DljOztg3UEVDCdpHTs=;
+	b=pRVoTIr30+fwfwID5/mYotn0o55Nlj1vVV4OWXatLpmDSuRCdPq0n33/jz0OMUEwLO1q1k
+	72/sm5QFodMljDhe74/cceeKzUc5m7AOFjcy9PKX5X351BuoF6oedmxlIX6DMhLw9rmDNx
+	nCWpx64gIdmOKxP/8F6G5tl/eZXY1R0qIxeQQzOCyGJr3OuDxC7+ezlAkzyFq1ZJtRKrO0
+	u6n1gogDQz63u8Yr8wvsk30S7VjyhV/2wGKQjWllSFhGOKULmd7rH/qtzpPUHOYY0u+umy
+	HQ5jN2UDwpC74J44vAvBPxYif5syuXJR6W0PcJvW4xK0cpxBSCHw1op9KSW4cA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Kyungmin Park <kyungmin.park@samsung.com>,  Richard Weinberger
+ <richard@nod.at>,  Vignesh Raghavendra <vigneshr@ti.com>,  Thomas Gleixner
+ <tglx@kernel.org>,  Thomas Gleixner <tglx@cruncher.tec.linutronix.de>,
+  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
+  stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
+In-Reply-To: <CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
+	(James Hilliard's message of "Thu, 10 Dec 2026 02:44:47 -0700")
+References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
+	<875wx24tc9.fsf@bootlin.com>
+	<CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 10 Dec 2026 11:26:13 +0100
+Message-ID: <878q1x1lfe.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_022309_889163_B9C44475 
-X-CRM114-Status: GOOD (  11.44  )
+X-CRM114-CacheID: sfid-20261210_022619_930416_18F27FB9 
+X-CRM114-Status: GOOD (  21.13  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,83 +78,55 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Octal page program support was added in JESD216C. Before that, the bits
-were marked as reserved. Some chips like the Winbond W25Q256JW have some
-of these bits set, which caused octal PP support to be incorrectly
-detected.
-
-Fixes: 68d7115d77a8 ("mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
-
-Changelog:
-
-v3:
-- The octal PP bits appeared in JESD216C and not JESD216F.
-
-v2:
-- Skip these bits when parsing the 4BAIT.
-- Check the top-level SFDP header version rather than the BFPT header
-- Added Fixes: tag
----
- drivers/mtd/spi-nor/sfdp.c | 8 ++++++++
- drivers/mtd/spi-nor/sfdp.h | 1 +
- 2 files changed, 9 insertions(+)
-
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index 4d77354ee1b2..39b0c530ad4c 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -1103,6 +1103,7 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
- 	struct spi_nor_pp_command *params_pp = params->page_programs;
- 	struct spi_nor_erase_map *map = &params->erase_map;
- 	struct spi_nor_erase_type *erase_type = map->erase_type;
-+	struct sfdp_header *sfdp_header = spi_nor_sfdp_get_header(nor);
- 	u32 *dwords;
- 	size_t len;
- 	u32 addr, discard_hwcaps, read_hwcaps, pp_hwcaps, erase_mask;
-@@ -1156,7 +1157,14 @@ static int spi_nor_parse_4bait(struct spi_nor *nor,
- 		 * SFDP table that indicates support for Page Program Commands.
- 		 * Bypass the params->hwcaps.mask and consider 4BAIT the biggest
- 		 * authority for specifying Page Program support.
-+		 *
-+		 * The octal page program bits are reserved before JESD216C,
-+		 * so skip them entirely.
- 		 */
-+		if ((program->hwcaps & (SNOR_HWCAPS_PP_1_1_8 | SNOR_HWCAPS_PP_1_8_8)) &&
-+		    sfdp_header->minor < SFDP_JESD216C_MINOR)
-+			continue;
-+
- 		discard_hwcaps |= program->hwcaps;
- 		if (dwords[SFDP_DWORD(1)] & program->supported_bit)
- 			pp_hwcaps |= program->hwcaps;
-diff --git a/drivers/mtd/spi-nor/sfdp.h b/drivers/mtd/spi-nor/sfdp.h
-index 1e49ed548a7e..a6f35d80a4a2 100644
---- a/drivers/mtd/spi-nor/sfdp.h
-+++ b/drivers/mtd/spi-nor/sfdp.h
-@@ -12,6 +12,7 @@
- #define SFDP_JESD216_MINOR	0
- #define SFDP_JESD216A_MINOR	5
- #define SFDP_JESD216B_MINOR	6
-+#define SFDP_JESD216C_MINOR	7
- #define SFDP_JESD216F_MINOR	10
- 
- /* SFDP DWORDS are indexed from 1 but C arrays are indexed from 0. */
--- 
-2.47.3
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+T24gMTAvMTIvMjAyNiBhdCAwMjo0NDo0NyAtMDcsIEphbWVzIEhpbGxpYXJkIDxqYW1lcy5oaWxs
+aWFyZDFAZ21haWwuY29tPiB3cm90ZToKCj4gT24gV2VkLCBEZWMgOSwgMjAyNiBhdCAzOjU04oCv
+QU0gTWlxdWVsIFJheW5hbCA8bWlxdWVsLnJheW5hbEBib290bGluLmNvbT4gd3JvdGU6Cj4+Cj4+
+IE9uIDA0LzEyLzIwMjYgYXQgMjM6NTM6MzIgLTA3LCBKYW1lcyBIaWxsaWFyZCA8amFtZXMuaGls
+bGlhcmQxQGdtYWlsLmNvbT4gd3JvdGU6Cj4+Cj4+ID4gQSBzcGFyZS1vbmx5IHJlYWQgdGhhdCBl
+bmRzIHBhcnR3YXkgdGhyb3VnaCBpdHMgbGFzdCBwYWdlIGNhbiBjb3B5IG1vcmUKPj4gPiBieXRl
+cyB0aGFuIHJlcXVlc3RlZC4gU2VwYXJhdGVseSwgT25lTkFORCB1c2VzIGxvdyBiaXRzIG9mIHRo
+ZSBtYWluCj4+ID4gZGF0YSBhZGRyZXNzIHRvIHNlbGVjdCBzcGFyZSBieXRlcywgc28gYSByZWFk
+IG9yIHdyaXRlIGNhbiBzdGFydCBhdCB0aGUKPj4gPiB3cm9uZyBwb3NpdGlvbiB3aXRoaW4gdGhl
+IHNwYXJlIGFyZWEuCj4+ID4KPj4gPiBMaW1pdCB0aGUgbGFzdCByZWFkIHRvIHRoZSBieXRlcyBz
+dGlsbCByZXF1ZXN0ZWQuIFRha2UgdGhlIHNwYXJlCj4+ID4gb2Zmc2V0IGZyb20gdGhlIE9PQiBy
+ZXF1ZXN0IGFuZCBoYXZlIHRoZSBiYWQtYmxvY2sgbWFya2VyIHdyaXRlciBwYXNzCj4+ID4gaXRz
+IG9mZnNldCB0aGVyZSBhcyB3ZWxsLgo+PiA+Cj4+ID4gU2lnbmVkLW9mZi1ieTogSmFtZXMgSGls
+bGlhcmQgPGphbWVzLmhpbGxpYXJkMUBnbWFpbC5jb20+Cj4+ID4KPj4gPiAtLS0KPj4gPiBKYW1l
+cyBIaWxsaWFyZCAoMik6Cj4+ID4gICAgICAgbXRkOiBvbmVuYW5kOiBsaW1pdCB0aGUgbGFzdCBz
+cGFyZS1hcmVhIHJlYWQgdG8gdGhlIHJlbWFpbmluZyBieXRlcwo+PiA+ICAgICAgIG10ZDogb25l
+bmFuZDogdGFrZSB0aGUgc3BhcmUtYXJlYSBjb2x1bW4gZnJvbSB0aGUgT09CIHJlcXVlc3QKPj4g
+Pgo+PiA+ICBkcml2ZXJzL210ZC9uYW5kL29uZW5hbmQvb25lbmFuZF9iYXNlLmMgfCAxMzAgKysr
+KysrKysrKy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPj4gPiAgMSBmaWxlIGNoYW5nZWQsIDQwIGlu
+c2VydGlvbnMoKyksIDkwIGRlbGV0aW9ucygtKQo+PiA+IC0tLQo+PiA+IGJhc2UtY29tbWl0OiA0
+ZTU0NTdmY2JjMTRkMjFlN2MwMDRjMzE1OWU3OGZjNjM4MzgwMjllCj4+ID4gYmFzZS10cmVlOiBn
+aXQ6Ly9naXQua2VybmVsLm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvbXRkL2xpbnV4Lmdp
+dCBtdGQvbmV4dAo+PiA+IGNoYW5nZS1pZDogMjAyNjEyMDQtc3VibWl0LW9uZW5hbmQtb29iLWZp
+eGVzLXYxLTEwZGIzNDdjZjRiYwo+Pgo+PiBQcmVyZXF1aXNpdGVzIGFyZSBub3QgcmVsZXZhbnQu
+IFRoZSBvbmVuYW5kIHBhdGNoIHNldCBzaG91bGQgYmUKPj4gaW5kZXBlbmRlbnQuIFBsZWFzZSBi
+YXNlIGFsbCB5b3VyIHNlcmllcyBvbiBuYW5kL25leHQgb3IgbXRkL25leHQsIG5vdAo+PiBvbiB5
+b3VyIG90aGVyIHNlcmllcy4gT3RoZXJ3aXNlIHdoZW4gSSBhcHBseSB0aGVtIGl0IGNyZWF0ZXMg
+YW4gYWJzb2x1dGUKPj4gbWVzcyBhbmQgYSBsb3Qgb2YgY29uZmxpY3RzLiBPcmRlciBhbmQgcGFj
+ZSB0aGUgc3VibWlzc2lvbnMgaWYgbmVlZGVkLgo+Cj4gSSBiYXNlZCB0aGVzZSB0d28gT25lTkFO
+RCBwYXRjaGVzIGRpcmVjdGx5IG9uIDRlNTQ1N2ZjYmMxNCwgd2hpY2ggd2FzCj4gdGhlIHRpcCBv
+ZiBtdGQvbmV4dCB3aGVuIEkgcG9zdGVkIHRoZW0uIE5laXRoZXIgcGF0Y2ggZGVwZW5kcyBvbiB0
+aGUKPiBtdGRjaGFyIHNlcmllcyBvciBhbnkgb3RoZXIgc2VyaWVzLgo+Cj4gSSByZWNoZWNrZWQg
+Ym90aCBwYXRjaGVzIGZyb20gbG9yZS4gVGhleSBhcHBseSBjbGVhbmx5LCBpbiBvcmRlciwgdG8K
+PiBuYW5kL25leHQgYXQgOTFkNjdlOWNiOTA3IGFuZCB0byBtdGQvbmV4dCBhdCA5MjFhZTdiNzg0
+ZWQsIHdpdGggbm8KPiBvdGhlciBwYXRjaGVzIG5lZWRlZCBmaXJzdC4KCkkgZG9uJ3Qga25vdywg
+dGhleSBwdWxsZWQgbWFueSBvZiB5b3Ugb3RoZXIgcGF0Y2hlcy4gVGhlIGRlcGVuZGVuY2llcwpu
+ZWVkIGZpeGluZy4gWW91IGNhbiBtYXliZSByZXRyeSBzaW5jZSBJIHVwZGF0ZWQgdGhlIHRpcC4g
+WW91IHByb2JhYmx5CmRvbid0IG5lZWQgZGVwcyBhdCBhbGwgaW4gdGhpcyBjYXNlIGFjdHVhbGx5
+LgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+XwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVh
+ZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
