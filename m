@@ -2,96 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C138B606A689
-	for <linux-mtd@archiver.kernel.org>; Wed,  9 Dec 2026 20:39:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7652D606A31A
+	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 00:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e8n+D5Fr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqNNfngc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cqwS6+XZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emvrO30c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=twpeX0l3Fos+7wgyPUuCivSRxn2vp81FYH5Hvfcgxxg=; b=e8n+D5FrctJIEGJM46u+zc8yU1
-	2zmvGaV2V8AChBzAv3657Zlhed3u4SajaQ0iJTzmxj8zQqt6IYcuHSCr83up9jonpjIeFclVXCtN4
-	8lx9yzRnRVb6swQzjFKTjoTqTDprqmLK8K8znPYIpTEM8mzPppPJ5ey8xgmpWdI/zEB21WIwERTzK
-	z9ZaOfsKkiZCKrKxzc9fdxp/JxWST+gjaIEREwDmoZ1l4tBHD8H9v61omfTaXpflTjlOzC8ddj88F
-	Yk+1EiFp38+qhY5Bz5zdusLwnrYF54ozq80kd9DKmynlnz/J4IYQwqwCRmh+uU3cTkM2VPvjF9I88
-	J/0tUaSQ==;
+	bh=zQuQbZIYVMJ1NrTbSHD7GV8SrRKKU0b02vEOSjQIkPk=; b=cqwS6+XZVAcddGAcfp7kFpmFq+
+	0VVK8rVcdIsRst30QzWSEVQvxywoF/KAUHX5saktV/sw2IziiyBUH0DKAXHiYTGiMZyNjJowfQoaX
+	PIgv8Jr3Ucl7IfEVYD5BGv8BRvdsKlJKVoX0B0nVEyZemQx6eLhuQw5n1tI1diQCF76OfrJ3rZ0d4
+	tw0SyHXfAdzSANhM1wEnH+gmP4N6xr4GDMfBpqxRUFlSpzNNK6V/Tremb8zc2pesDvx/0uvFttvK4
+	0hTp9MK4/AYaJJFCyj0mDKulPuurn0HzuPUrOEW6HiJAiu1TBjqs9c0W/4w9dKN7YcaUDXSVu/G/k
+	+c400dOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbORf-0000000DGL4-02XH;
-	Wed, 09 Dec 2026 20:39:23 +0000
-Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
+	id 1xbS2D-0000000DXMK-2xNz;
+	Thu, 10 Dec 2026 00:29:21 +0000
+Received: from mail-oa1-x29.google.com ([2001:4860:4864:20::29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbORc-0000000DGKN-1gof
+	id 1xbS2A-0000000DXJu-0YaK
 	for linux-mtd@lists.infradead.org;
-	Wed, 09 Dec 2026 20:39:21 +0000
-Received: by mail-ot1-x32c.google.com with SMTP id 46e09a7af769-8633b750a12so727448a34.2
-        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+	Thu, 10 Dec 2026 00:29:19 +0000
+Received: by mail-oa1-x29.google.com with SMTP id 586e51a60fabf-48eee44b908so899327fac.1
+        for <linux-mtd@lists.infradead.org>; Wed, 09 Dec 2026 16:29:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796848759; x=1797453559; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
-        b=DqNNfngc7nIukHTRytmDcRvBqJSzh4ehK7pdsQ4uzfYB+OO6heCzs2WqPu1dFoCvsw
-         cMG9VLUtHgFfVXZsMOmrLhJkd1+mwB4PA1G1hAGs6gH2qkOo78xBnTrztcxkI5N2f+pp
-         gqmcEivhToXqPRvwDfbKhU2AroyYs6yfgzZptxFLXjuFFzj3crI3K9GOc75LqtbiacI9
-         aU06sZHPlvjrI58xzDoP69bAyDqWwfuOhRDfyXsiM03w5SwAQGoRqbJzJyJmbHqKDYhX
-         XrQlMou075k/Co/CedNx/EWFsUTJ7AKqYjLgDM0I9ykhJmiA9CtBTvewz3ODrThZbOcl
-         NFRA==
+        d=gmail.com; s=20260707; t=1796862556; x=1797467356; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
+        b=emvrO30cheyoT6QNk3hhBZrOdhldUdjmQKwDyYEf4eI0Ay1kYFkVSAu6YyYtVBZWH/
+         KUZFuL7+fJ0lPoajRtQynFTu0Kiq2+vaCjDiTH2eHjtFwY2KBGSjMi3jimGRqSOR+1I/
+         6JDLOz5FVIWBun6YAfHBn15FEQZyMnOqf4TCzqxaJuRQ1tZNB6d1ifU0bc096i6TXnWy
+         wAt5CKdjrGu7bGpSpfTPf8ACLBMMh/5LosbHLmxoOxUATyjwS12uO10JloOaVbyie1fv
+         ZTSp3kMHFaBrs2vfQ+cJqYoNXVWORdfHqwWCsPkzmk+Ol1+rfhedDb57HRhiGTzSj982
+         cFYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848759; x=1797453559;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
-        b=pnt07G47ZYqm4VpApfpw251qqEZBqRqivBCNAZBIFsPiMoHACjfZvNDGzXnp9Squxh
-         VHaOBfHIFCfe/eUyzsxDDW4uf5/A7AE//0UhpI14+Kblp1vNhwMQdj6J/dvYRbpxxInj
-         XAchePbjBCy/UbWdVaeWrMy8yKscVk5I1qQhdvWCwuBhQXZwQT1KHYf67cnM329BNfDB
-         iz7bWbGXfW/JV6+34QSysjbbaA+VgcPDPFcrK0yYIiIVwbto5Jx1xArK0ofAoIZ8VuNT
-         i9UE4vDD+88H0cRtEDLyrTMzQri7Ugy3dX5bUIL/UPQq4l6UldxHiYJNK9vTVlvgVHJ0
-         Knxw==
-X-Gm-Message-State: APuU4Z/W7o6kvunUecw0SAND78N72lRSMyQ33tH00MGRGRRnA3nBPbxk
-	yCfXmYwqLE34QUVCkQmrlWPLHAZ0XBF6rKIKe/usAKj1SLvTx6bkhg4vDgL6iwHj
-X-Gm-Gg: AZFdTZdDjKKAGh3D6KfGiA8bxb8L5zhsylBqU5KqopwjLStnDHTgJBTRkg3cRdbWLPA
-	ffMazh7inp9Rl0G0Tq6tvl3J7XsRk3wmRAIqyJQJvTU6Qop5KxoQgsBDWbdBI1pZfTvAHrw3Kwz
-	1F1hUVDMIfzTOuO3by9AiX0xqoutm17TWOv5UVjE7uE5nkd5cb+5AmG/Ud5fkPbcLS1bt/GyNyH
-	8o3RTADnwxsYpmJR4xQRmNBGNKuONtf/DfFRFeOOtU5TbAcQomVUY+q1bgIk/FRPZvNVtKAuLB+
-	Ys8LnP0SWwqqiXbfR8jcrwLLoYxI4i1SW5Z9ZtVLH5URfCmRzSUzgqX6qAsQiBDvu5QiTWsTRiM
-	tgvdbyotLU+XTrcgwA23ebZIwUorYfPL5EN+F/paX91H1Vt8ga7miQppT4dZXjo04qsmd5v9T/U
-	Ru5JUu+NRIK5/iM9hCyb6sAWla2a0zz6px2oBgNCIi1i0Re5fCcmmoLLbAmJDYg+2KdFSvzGj6K
-	Wv9R8eFDlUI5mZ4ugRNo1krCDG51v9r/0OBb9N/NsG4GrX6JHNAHQj2iy7hplEcgPVohPmRE5WS
-	GEjBoNlAldQHHL2eRgNWv8bwchmgnFjfMB9YynavTxhBRFFRFMFnAdl+FYyTZBrvAmMdXeHtAzQ
-	liEHXvCmJBbzcH3qprsG3qA6JHggTZs1TdINCCuX8XCVfGGdbKWYgEE7yAVA4Ovd8IQl1Coth22
-	aBxiydfmxPupRPKuNgyqJ3/7xTbpd5aTbT8ysJymHMPiqeUSX2tFOYEA==
-X-Received: by 2002:a05:6830:264b:b0:82a:bf47:a080 with SMTP id 46e09a7af769-8643c526437mr2987037a34.27.1796848759050;
-        Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796862556; x=1797467356;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
+        b=x7VgC1uZHLjKv4YwFg2vDf6Fjr42nEL/nuz9I+ikqCW25/VR3ELjPyFcQjgccWd2fF
+         giXB+Zz9l+pZDVyQHWpM3blNs1CSApMPfX1fDGt90OIncNQf58lUgBJ55VvPn3pWho33
+         2vBijco3L/9A9YmTzktSipHJ4Kskv/q7zLcQtttONUd0o8OMHYq2/J8ntYabWMPooL8Z
+         KFTTDH5jZn1L2oiVJ44rpbuPXohvyaAApkXhTvYpFMCDoiA8fVOku5ChMXfRx/k6FP1O
+         WIM/wSEIIP+uFy26n533fgsmAtVs8Xhk6K0VpgS5pKyla9l2LfpB6s7E4WIuBE2rlfAB
+         HhiA==
+X-Gm-Message-State: APuU4Z+0hShddx9SyT2wmpixQVshTTAZqhniJosmtztzcnXr1qhDsKh2
+	rDtsRch4CY1H85Q6UUYn5+7TMOxcf/Q85FG70vWmSYxUbaBjCnKoNLeS
+X-Gm-Gg: AZFdTZflOQpsVHnlTxxHX+wE7L0eGu3sT72qfQcy/iMvDeyjz98uYniwqHEUG+nh1jM
+	lwbf2UU5sMN0uy8f623X/glPQmn737JaDTjmXfl1DN4bKfHAMxKsmcjMMvtMF2bJysRNyMCsTcN
+	kMDii5TLvHY8FZn3LmyuhS39W7P62ozb3WtyFKeUE76ot8nakwTghSqEHo0J8NZbyS/ptjEb+mm
+	mbTRErOarJAiPStzq34Oj838YQUI42dNrodou0eK3pQmedYkJsb88E18gXPA/VqM1ToBg8AiRAv
+	7laWrgh1q45axA4aZgsgcpBkVzSCgV2R0tanCfi8zx8aFKqUksL/e6sTvlKyTEC5R7dxUMY0Fcs
+	dGZqQlWSdjvGJw4IDPRUtM7tQpzp2DZa/BskK5vHvWk+oYJmLpsR8TIlvWMx9TOm9MnQqIZk8V3
+	5PA1n8ePuzATlqSwatfh1LUKL/+tiLbKZz2wH2s1EoLsdo4Uwz4j6vdrpBo5n7SrK56pE75vRUZ
+	PUBJZzDOoQ4Nde9q4dchJhj6oMcKN3CejfONcO4jWccQcuU881K8NSGKna71g0UlXZLDfqMjAAW
+	RUtlNbcvyq6O31Zs4jzd97e75/4vS/mr/OyiHzajnKrI7MQDzOQysRYQbW+fZV7LwmNp3/iyZq6
+	DeV6F4DAjaiuDjyRILYnM6J6wE1Vh8MDe38ohgH1tBd5htOeLU8fctjbkH1bhfAEaOikbnkmmMl
+	G/L2oSrvthKxQ0XeYbchcHsyX2Q1bL7v3u5PP0w+/wDRYCP8ERxIfhjjQ=
+X-Received: by 2002:a05:6870:2110:b0:494:b8f4:9a22 with SMTP id 586e51a60fabf-4f5118408b3mr3392436fac.28.1796862555697;
+        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98851csm3543259a34.23.2026.12.09.12.39.18
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:39:18 -0800 (PST)
+        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 13:39:05 -0700
-Subject: [PATCH] mtd: rawnand: match the full ID of the Toshiba TC58NVG1S3H
+Date: Wed, 09 Dec 2026 17:29:07 -0700
+Subject: [PATCH v7 4/5] mtdchar: bound OOB reads to the data in
+ intermediate chunks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQrCMBCF4auUWTvQxFRSryIu0nRsRjCVTAxC6
- d0ddfnB438bCBUmgXO3QaHGwmtWmEMHMYW8EPKsBtvbk7H9iPKaHlyxrpJ4Cljj4HNbjByTLrE
- ZNHN0zoXRD96CZp6Fbvz+XVyuf2vjTrF+u7DvH80pUImEAAAA
-X-Change-ID: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-4-8ea7696705cc@gmail.com>
+References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
+In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
+ David Woodhouse <dwmw2@infradead.org>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_123920_454032_8EFF79D6 
-X-CRM114-Status: GOOD (  11.80  )
+X-CRM114-CacheID: sfid-20261209_162918_205780_E942407D 
+X-CRM114-Status: GOOD (  11.59  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,60 +107,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Older Toshiba 2 Gbit SLC NAND chips return the same first five ID bytes
-as the TC58NVG1S3H, and are therefore identified as one. The 43 nm chip
-on the Seagate GoFlex Home, which returns 98 da 90 15 76 14 03 00, is
-then set up with a 128-byte OOB and an 8-bit ECC requirement instead of
-the 64-byte OOB and 1-bit requirement the Toshiba extended-ID decoder
-derives for it. Data written with the previous layout can then fail to
-read back.
+A MEMREAD on SPI-NAND can return the spare areas of some pages twice and
+never return those of later pages, while reporting both lengths in full.
 
-These five bytes describe the density and organization of the chip,
-which are the same across generations; the process node is only
-encoded in the sixth byte. Match all eight bytes the TC58NVG1S3H
-returns, as most other Toshiba entries do, so that other chips are
-decoded as before.
+MEMREAD limits the data and the spare bytes of each chunk separately,
+each to erasesize bytes. spinand_mtd_regular_page_read() walks the pages
+with nanddev_io_for_each_page(), which stops only when both the data and
+the spare bytes are done, so a chunk whose spare bytes cover more pages
+than its data also reads spare areas past its last data page. The next
+chunk starts after the data bytes alone and reads those spare areas
+again. mtd_io_emulated_slc() iterates the same way for SLC-mode
+partitions of MLC NAND.
 
-Fixes: 0ee27d8e4c99 ("mtd: rawnand: add Toshiba TC58NVG1S3H")
+For example, on a W25N01GV (2048-byte pages, 64 spare bytes, 64 pages
+per block), an 8 MiB MEMREAD in MTD_OPS_PLACE_OOB mode with all 256 KiB
+of its spare bytes reads the spare areas of pages 0-2047 in its first
+call and those of pages 64-2111 in its second. Userspace gets the spare
+areas of pages 64-2047 twice and never gets those of pages 2112-4095.
+Other raw NAND reads are not affected, because nand_do_read_ops() stops
+at the last data page.
+
+Limit the spare bytes of each intermediate chunk to its data pages, as
+adjust_oob_length() already does for MEMWRITE. Leave the final chunk
+unchanged so that SPI-NAND still returns spare areas past the data when
+no data chunk follows.
+
+Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/nand/raw/nand_ids.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mtd/mtdchar.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/mtd/nand/raw/nand_ids.c b/drivers/mtd/nand/raw/nand_ids.c
-index 9b2dd246398f..ca1162ea761b 100644
---- a/drivers/mtd/nand/raw/nand_ids.c
-+++ b/drivers/mtd/nand/raw/nand_ids.c
-@@ -30,8 +30,8 @@ struct nand_flash_dev nand_flash_ids[] = {
- 		{ .id = {0x98, 0xd1, 0x90, 0x15, 0x76, 0x14, 0x01, 0x00} },
- 		  SZ_2K, SZ_128, SZ_128K, 0, 8, 64, NAND_ECC_INFO(1, SZ_512), },
- 	{"TC58NVG1S3H 2G 3.3V 8-bit",
--		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76} },
--		  SZ_2K, SZ_256, SZ_128K, 0, 5, 128, NAND_ECC_INFO(8, SZ_512) },
-+		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76, 0x16, 0x08, 0x00} },
-+		  SZ_2K, SZ_256, SZ_128K, 0, 8, 128, NAND_ECC_INFO(8, SZ_512) },
- 	{"TC58NVG2S0F 4G 3.3V 8-bit",
- 		{ .id = {0x98, 0xdc, 0x90, 0x26, 0x76, 0x15, 0x01, 0x08} },
- 		  SZ_4K, SZ_512, SZ_256K, 0, 8, 224, NAND_ECC_INFO(4, SZ_512) },
+diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
+index 7e1ea2f7584e..c4d4d19adaac 100644
+--- a/drivers/mtd/mtdchar.c
++++ b/drivers/mtd/mtdchar.c
+@@ -790,6 +790,9 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 		if (ops.len == mtd->erasesize)
+ 			ops.len -= mtd_mod_by_ws(req.start + ops.len, mtd);
+ 
++		if (ops.len < req.len)
++			adjust_oob_length(mtd, req.start, &ops);
++
+ 		ret = mtd_read_oob(mtd, (loff_t)req.start, &ops);
+ 
+ 		req.ecc_stats.uncorrectable_errors +=
 
----
-base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
-change-id: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
 
 ______________________________________________________
