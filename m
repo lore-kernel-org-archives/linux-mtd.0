@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC67606A32F
-	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 12:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B36606A331
+	for <linux-mtd@archiver.kernel.org>; Thu, 10 Dec 2026 12:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zXWFjba/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfSdvxLg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J49qlLaj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTQtwZ5b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kXl+K1BoftUDshCNg4ZRLAEmdZ5/5JwIKRXRt4k/3og=; b=zXWFjba/5JaZ33NlHLbZoEsL0s
-	ySn2ls4ippe1jGoZf/cPK4GpZc+3Ua0gzYsk/Y88NCp+VCB4fC/pV2i7BymjbojlMFEEiTvEnYzhj
-	lcGWEvVi/BfhAlIRnZi8dPQ4OplnvsIHuSbtbPmHpoAHN9lTW/aFxyuB10nDLnRyFY0soG94kYrc/
-	rSKE6dTyN+KFrpo2hYNqVFAzJmG6DUUTQ+9fBtOIft3ldBNNCSfc1bHkcD73g91ucd4ntqTNI1HK4
-	Yxlcu4Z+LtGt2/emmpuZT0rfYrsCobzXBX/eTsTVNQ4PEccEv0ruQTS82gbSdXuTazfix4XXtG69T
-	QXQdZTPg==;
+	bh=kDJaPCPevr41KY+/6UxJ8CgL+FbYlVb/Y8bbLIo/ods=; b=J49qlLajHEftdynwwYEUQYUcLm
+	VWBA9iFtwcC6yqIZtQUZbbVkuLfgFb8ZXxidEUgIR7G+1LASIr52ty58Z0AOdtv/NiCRs9kv/WuJg
+	5sHDnsOgRwoWE1yMnn4GksKbWEnILvMgnu51qUMtf1mgx2qjDkajtW04djIc2IYCTCQDAasAWn7vM
+	GUdq+Z5mSN+W6ZJjHjBwnYeDfaBaD6M+wBipgPyhljiWxA+GDyIMVAbFFEp6LeQeCVJIGlDZYNs6A
+	d+skrsZlG4Uqzx1zgHFS+Ud8qkGdfTawoZW1+/BEnA40uGFTqt7l3fv3ax/gadlpkrf5LTG584cyI
+	FxKn2RpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcsz-0000000EulS-0f8H;
-	Thu, 10 Dec 2026 12:04:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbct5-0000000Euot-3gOU;
+	Thu, 10 Dec 2026 12:04:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcsx-0000000Eukj-2Zva
+	id 1xbct3-0000000EuoI-3McE
 	for linux-mtd@lists.infradead.org;
-	Thu, 10 Dec 2026 12:04:31 +0000
+	Thu, 10 Dec 2026 12:04:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3D66B41653;
-	Thu, 10 Dec 2026 12:04:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773AE1F0092B;
-	Thu, 10 Dec 2026 12:04:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C5AD4173B;
+	Thu, 10 Dec 2026 12:04:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C56631F00A04;
+	Thu, 10 Dec 2026 12:04:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904271;
-	bh=Z8BBAIsiJhk1J1zqdaas7cpgJoxI072PNInZ6XqFw50=;
+	s=k20260515; t=1796904277;
+	bh=x6U9y6tO7Rz4r8P4QXevvQtYWfkG3cZWeLAXDfdh420=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZfSdvxLgaG5SZ794oqYhF2IBcjt7F7E93s3dH7TEEO+2kXtpIihPJdqv7C0/XlBw2
-	 uburKlHkEqnKJxlDyX+l50iUvwv0pf5F3LxTpZ5/phGhK/e4ZDHX48WGF8feG0WmjW
-	 CeD/CaxAyOvcPaAaGcMadUSXxx/4TmCwidy8eNEADSZqF52IQS8cH/rdhf5sgUL8gu
-	 vnlQEWjAixptaqHpGIu+vF3+C3CVfUhOlUBUE7ZoSgE2fYhvPkQh8441NP2+15Jq79
-	 sPMz0VucQUFJfQO+f5CpD1jvj096LsSO6Gu1ig3+DH7EvDX+p4Gv4Rs0Ih1hSG1RjX
-	 neQb0JdCLo5iQ==
+	b=JTQtwZ5b+LZUWdB2kgVM8AZlD/xVq+mue2sI9oOdQYZVICX2QXjoSNj7XvZoBxVQr
+	 5l41Df0+KbHsc2lNeCKGrjl1n3APqoZ3sDUVW7kkaynXr/OauGLOBZDs+dRD4hejXD
+	 Ha1kDF7UTmbXeXdsKxZSJm7AvJJ/t6go/nfkVg6mo+Bl+PPnn3NX+cZuhpBEC0muvC
+	 C7I2obfTJBP3UbGmNfcibC0S4tO4vAP5Vo7yvibHHv/f00LQr1TWNv8TmsjASbmc+9
+	 1VNmndUlRPaZL4VI8dBSTUYgb5kisMbI5mz8ovq2f8Ng92rfJ2OtxMiqy35i8ojOBI
+	 0Cyj4/RMNlEjQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Paul Cercueil <paul@crapouillou.net>,
@@ -55,9 +55,9 @@ To: lee@kernel.org,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in jz4725b_correct()
-Date: Thu, 10 Dec 2026 12:03:25 +0000
-Message-ID: <20261210120417.2190495-2-lee@kernel.org>
+Subject: [PATCH v2 02/10] mtd: rawnand: ingenic: Return corrected bitflip count in jz4725b_correct()
+Date: Thu, 10 Dec 2026 12:03:26 +0000
+Message-ID: <20261210120417.2190495-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
 References: <20261210120417.2190495-1-lee@kernel.org>
@@ -82,16 +82,17 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
-the even-iteration branch in jz4725b_correct() reads one register per
-two errors.  Using BCH_BHERR0 + (i * 4) advances by 8 bytes per register
-instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
-registers for i >= 2 and corrupting NAND data.
+After correcting bitflips in jz4725b_correct(), ret still holds the 0
+returned by jz4725b_bch_wait_complete(), so the function always returns
+0 instead of the number of corrected bitflips.  This prevents the MTD
+core and UBI from tracking corrected bitflips and scrubbing degrading
+blocks.
 
-Index the error register at BCH_BHERR0 + (i / 2) * 4.
+Assign ret = errors after completing the correction loop, matching
+jz4780_correct().
 
 Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the JZ4725B")
-Closes: https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+Closes: https://sashiko.dev/#/bug/linux-5dc2808f-fde8-49c6-bb9d-c4a5661ec11e
 Cc: stable@vger.kernel.org
 Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 Signed-off-by: Lee Jones <lee@kernel.org>
@@ -99,22 +100,22 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 
 v1 => v2:
  - Collect Reviewed-by tag from Paul Cercueil
- drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-index f2e048efe91c..7e0e4c9c43b0 100644
+index 7e0e4c9c43b0..d8a1305426e2 100644
 --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
 +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-@@ -255,7 +255,7 @@ static int jz4725b_correct(struct ingenic_ecc *bch,
- 		if (i & 1) {
- 			bit = (reg & BCH_BHERR_INDEX1_MASK) >> BCH_BHERR_INDEX1_SHIFT;
- 		} else {
--			reg = readl(bch->base + BCH_BHERR0 + (i * 4));
-+			reg = readl(bch->base + BCH_BHERR0 + (i / 2) * 4);
- 			bit = (reg & BCH_BHERR_INDEX0_MASK) >> BCH_BHERR_INDEX0_SHIFT;
- 		}
+@@ -266,6 +266,8 @@ static int jz4725b_correct(struct ingenic_ecc *bch,
+ 		buf[(bit >> 3)] ^= BIT(bit & 0x7);
+ 	}
  
++	ret = errors;
++
+ out:
+ 	jz4725b_bch_disable(bch);
+ 	mutex_unlock(&bch->lock);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
