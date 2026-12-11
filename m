@@ -2,61 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C41606A31A
-	for <linux-mtd@archiver.kernel.org>; Fri, 11 Dec 2026 12:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F36D606A68B
+	for <linux-mtd@archiver.kernel.org>; Fri, 11 Dec 2026 12:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xbEyTj6O;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eI4ZWsHz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OLOsCTZc;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YRQ48uQy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JOd8bQ5svnWEVFyaXSCQgrLS2IVND2Fo+14OvozJALQ=; b=xbEyTj6OyoYr309vFMob9Ql51T
-	XiDHmT7ltSZBRmNLm8PtnhQpZm4pg0STIXrsQDUP/ZOOMaCHw+8IN56TOx0b4LNxcbKrvXQvQHGYJ
-	kCd74RnL6ivRYmmN2/C+7Ul8OsXf6FafZxuToMB7AfGw0ZDLqqc41Pu576qPFhRiHXz96CYkZ7278
-	9Rkj6d2FBtwnMCU3Q4e3lqY5zaiU/PehrM6tv0mUz4OAFwViVUufjfIUY8OIqnI9elPggF6lqDh5L
-	Kp26fraSr+SBY9hNH4O8zO/bQhWdlqP1mRKLgbObuQiT3AkanctKxg+wlEU9HAYa49N1I7bs08rMb
-	8XJH1oQw==;
+	bh=UQsCZyDAiijNyhBha9Bgbff+TBliMnMYUFQzb7C96mo=; b=OLOsCTZcjo+/NiNOgdkZa/++ao
+	iFUJxYoAAp9onpP/Y6AMdWn8Kr+UqdUTC3kVaX3TqLoBALhRTDMtNo4q9WJ21mN9N6CocCVTEHgJ3
+	QQW17L+OLFTDvS2bv77zDUGNpgNaXYE2S7qcKoUbuLKmqrcCNKtdBPY5ynx02wMS71NNJWfgx4tS5
+	jwQg29Nox6TenaEvjFiSYwIdBv9y07ok2uC+rzPfJ582NJYS0t56IYMBj/DlUbTBharc84+h/IdxM
+	HyZnGFhBtbgvtEaoEoberiiI/Gc7a2LJ4Iut7N+idfDkJfbCmfzPAdurWbcSrw9Ysroz+ddFyBh4P
+	uyT5WXAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzYU-00000000eyO-3PXz;
-	Fri, 11 Dec 2026 12:16:54 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbzf1-00000000fZj-2mNc;
+	Fri, 11 Dec 2026 12:23:39 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzYT-00000000ey4-1Vtb
+	id 1xbzex-00000000fXO-2sQI
 	for linux-mtd@lists.infradead.org;
-	Fri, 11 Dec 2026 12:16:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C0F0B45352;
-	Fri, 11 Dec 2026 12:16:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B11B1F0092B;
-	Fri, 11 Dec 2026 12:16:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991412;
-	bh=ogQjjIb5XYwBWvi40E4kTvGt/QOH4KjGbKI/7vscRhA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eI4ZWsHzW5YJZavqS7qs9TK8oXcT8Y0GAmCa3iXIyLJzY3GRKJNnHPQ2Frngp7t6Y
-	 M5nS1LnnFshGTPzOMRSzKFs187rRrfBmtgX63KU2CQiotUmk7hPtEmoQu4yK7hErbI
-	 kkd7CCUp1yHdcEvAdUXYXM1PNADSfe9cHd4TthXMBMllaUBIRLWunlMMeii8SBCOU4
-	 U8XL2UmDjkDBFyv3//AnPS/dD3sWyOmIXJGt+qBC3XNbfr2/c1WZ0oBL5xaP8M4tZh
-	 h1kcxnbdmj0AS2UJbK2pX0bCIQqEsRjakltWSmTWIHQumwOay9jqz6enBnSWCD2ZyA
-	 n0nQuDyzTB0Eg==
-Message-ID: <sashiko-outbox-263357@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/13] mtd: spi-nor: winbond: Add support for W25H64RV-Q
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Michael
- Walle" <mwalle@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Steam Lin" <STLin2@winbond.com>, linux-mtd@lists.infradead.org
-In-Reply-To: <20261211-winbond-upstreaming-spi-nor-w25h-v1-2-73aedf953359@bootlin.com>
-References: <20261211-winbond-upstreaming-spi-nor-w25h-v1-0-73aedf953359@bootlin.com>
- <20261211-winbond-upstreaming-spi-nor-w25h-v1-2-73aedf953359@bootlin.com>
+	Fri, 11 Dec 2026 12:23:38 +0000
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bb85f9;
+	Fri, 11 Dec 2026 20:23:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	linux-mtd@lists.infradead.org
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] mtd: rawnand: omap_elm: arm the IRQ after the controller is initialized
+Date: Fri, 11 Dec 2026 20:23:27 +0800
+Message-ID: <20261211122329.1163887-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-262919@kernel.org>
+References: <sashiko-outbox-262919@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:16:51 +0000
+X-HM-Tid: 0aa2650efcc403a1kunm5a843a79dbb91
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0JKVh4ZTRoeHh9CH01OQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=YRQ48uQyXLoWdzxsvIQtF1AbYYaryame75GgQZ/yGIlIaUKPU4AGiEdG1xqCWlZdXKOMytDqJSSwVYBPLi58sFW4COR7h0i8OQ+mdYgsT37MRtKAXvK/i2YCUeZqBwH9sW1eRqFGLcIRPA/tGiT5Ft50mtPQcMhoilHUiqggqn8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=+WX2sxWOEQ/seP/wLOBjQG21EHl4H0D4kOfB1PoSyfk=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_042336_607358_374515CD 
+X-CRM114-Status: GOOD (  14.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,54 +70,108 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIG10ZDogc3BpLW5vcjogd2lu
-Ym9uZDogU3BhbnNpb24gczI1ZmwwNjRrIHNoYWRvd3MgVzI1SDY0UlYtUQogIEpFREVDIElECi0t
-Cgpjb21taXQgYjIzZDNhNzVhN2RkYzEzYWI0Yjg4YTA4ZWU5OWFkNGQ3ZjdlYmJmZQpBdXRob3I6
-IE1pcXVlbCBSYXluYWwgPG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+CgptdGQ6IHNwaS1ub3I6
-IHdpbmJvbmQ6IEFkZCBzdXBwb3J0IGZvciBXMjVINjRSVi1RCgpUaGlzIGNvbW1pdCBkb2N1bWVu
-dHMgVzI1SDY0UlYtUSBuZXh0IHRvIHRoZSBleGlzdGluZyBXMjVRNjRKVi1RL04gYW5kClcyNVE2
-NFJWLVEvTiBlbnRyeSBpbiB3aW5ib25kX25vcl9wYXJ0c1tdIHVuZGVyIEpFREVDIElEIDB4ZWYg
-MHg0MCAweDE3LgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9tdGQvc3BpLW5vci93aW5ib25kLmMg
-Yi9kcml2ZXJzL210ZC9zcGktbm9yL3dpbmJvbmQuYwo+IGluZGV4IGRmMWQ0YzdhOTVmNmMuLjE5
-MTBjOGZhZjQzYTUgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9tdGQvc3BpLW5vci93aW5ib25kLmMK
-PiArKysgYi9kcml2ZXJzL210ZC9zcGktbm9yL3dpbmJvbmQuYwo+IEBAIC0zMzMsNyArMzMzLDcg
-QEAgc3RhdGljIGNvbnN0IHN0cnVjdCBmbGFzaF9pbmZvIHdpbmJvbmRfbm9yX3BhcnRzW10gPSB7
-Cj4gIAkJLm5vX3NmZHBfZmxhZ3MgPSBTRUNUXzRLLAo+ICAJCS5mbGFncyA9IFNQSV9OT1JfUVVB
-RF9QUCB8IFNQSV9OT1JfSEFTX0xPQ0sgfCBTUElfTk9SX0hBU19UQiB8IFNQSV9OT1JfSEFTX0NN
-UCwKPiAgCX0sIHsKPiAtCQkvKiBXMjVRNjRKVi1RL04sIFcyNVE2NFJWLVEvTiAqLwo+ICsJCS8q
-IFcyNVE2NEpWLVEvTiwgVzI1UTY0UlYtUS9OLCBXMjVINjRSVi1RICovCj4gIAkJLmlkID0gU05P
-Ul9JRCgweGVmLCAweDQwLCAweDE3KSwKPiAgCQkubmFtZSA9ICJ3MjVxNjQiLAo+ICAJCS5zaXpl
-ID0gU1pfOE0sCgpbU2V2ZXJpdHk6IEhpZ2hdCkNhbiB0aGlzIFcyNUg2NFJWLVEgZW50cnkgZXZl
-ciBiZSByZWFjaGVkIGR1cmluZyBwcm9iaW5nPwoKSW4gZHJpdmVycy9tdGQvc3BpLW5vci9jb3Jl
-LmMsIHNwaV9ub3JfbWF0Y2hfaWQoKSBzY2FucyBtYW51ZmFjdHVyZXJzW10gaW4Kb3JkZXIsIHdo
-ZXJlIHNwaV9ub3Jfc3BhbnNpb24gcHJlY2VkZXMgc3BpX25vcl93aW5ib25kLiAgQmVjYXVzZQpz
-cGFuc2lvbl9ub3JfcGFydHNbXSBkZWZpbmVzIHMyNWZsMDY0ayB3aXRoIEpFREVDIElEIDB4ZWYg
-MHg0MCAweDE3LCBldmVyeQpwcm9iZSBiaW5kcyBXMjVINjRSVi1RIHRvIHMyNWZsMDY0ayBhbmQg
-c2V0cyBub3ItPm1hbnVmYWN0dXJlciB0byBTcGFuc2lvbi4KCkV2ZW4gaWYgYSBib2FyZCByZXF1
-ZXN0cyB3MjVxNjQgYnkgbmFtZSwgc3BpX25vcl9nZXRfZmxhc2hfaW5mbygpIHN0aWxsCnJ1bnMg
-c3BpX25vcl9kZXRlY3QoKSBhbmQgb3ZlcndyaXRlcyBpbmZvIHdpdGggdGhlIFNwYW5zaW9uIG1h
-dGNoLgoKQmVjYXVzZSBub3ItPm1hbnVmYWN0dXJlciBpcyBzcGlfbm9yX3NwYW5zaW9uLCB3aW5i
-b25kX2ZpeHVwc1tdIG5ldmVyIHJ1bnMKYW5kIHdpbmJvbmRfbm9yX2VjY19jb25maWd1cmF0aW9u
-X2ZpeHVwcyBpcyBza2lwcGVkLiAgVGhhdCBsZWF2ZXMgd3JpdGVzaXplCmF0IDEsIFNOT1JfRl9F
-Q0MgdW5zZXQsIGFuZCBNVERfQklUX1dSSVRFQUJMRSBlbmFibGVkIGluCnNwaV9ub3Jfc2V0X210
-ZF9pbmZvKCksIGFsbG93aW5nIHVuYWxpZ25lZCB3cml0ZXMgdG8gZGlzYWJsZSBvbi1jaGlwIEVD
-Qy4KClNvZnR3YXJlIGxvY2tpbmcgYW5kIHF1YWQgcGFnZSBwcm9ncmFtIGFyZSBhbHNvIGxvc3Qg
-YmVjYXVzZSBzMjVmbDA2NGsgaGFzCm5vIGZsYWdzIHNldCwgYW5kIHdpbmJvbmRfbm9yX2xhdGVf
-aW5pdCgpIGFuZCB3aW5ib25kX25vcl9wYXJ0bmFtZV9maXh1cHMKYXJlIGJ5cGFzc2VkLgoKLS0g
-ClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2
-MTIxMS13aW5ib25kLXVwc3RyZWFtaW5nLXNwaS1ub3ItdzI1aC12MS0wLTczYWVkZjk1MzM1OUBi
-b290bGluLmNvbT9wYXJ0PTIKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDov
-L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
+A bootloader can leave the page-valid interrupt latched in
+ELM_IRQSTATUS with the page interrupt enabled.  As soon as
+devm_request_irq() has run, elm_isr() completes elm_completion and the
+done count stays set, so the first elm_decode_bch_error_page() returns
+from wait_for_completion() before the ELM has located the errors, and
+every later decode is off by one.
+
+Enable runtime PM, mask the page interrupt and clear any latched
+status before requesting the IRQ, and reinitialize the completion at
+the start of each decode.
+
+Fixes: bf22433575ef30a4807f0620498017df0f27df67 ("mtd: devices: elm: Add support for ELM error correction")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/mtd/nand/raw/omap_elm.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+V1 -> V2: Enable runtime PM, mask the page interrupt and clear any
+    latched status before devm_request_irq(), and reinitialize the
+    completion at the start of each decode, so a probe-time interrupt
+    can no longer leave elm_completion completed.  Suggested by the
+    sashiko review of v1.
+
+Link: https://lore.kernel.org/r/20261211084043.434604-1-yuanfuxie@stu.pku.edu.cn
+
+The v2 module was rebuilt against the v7.3 forensic source
+(c03c1a14507d).  The shared kernel keeps CONFIG_MTD_NAND_OMAP_BCH
+disabled, so omap_elm.c was built out of tree with the option enabled
+on the compiler command line; default and W=1 builds are warning-free.
+The same stub device that produced the v1 crash (IRQSTATUS reads back
+the page-valid bit; one interrupt injected while
+request_threaded_irq() is held for 4 s) was re-run with this module:
+the handler ran inside the widened window, no KASAN report or Oops was
+produced, the probe resumed and the platform device registered, and
+the guest powered off cleanly.  Writes to the stub register page have
+no write-1-to-clear semantics, so the state of the stale completion is
+covered by the code change only.  Reproducer available on request.
+
+diff --git a/drivers/mtd/nand/raw/omap_elm.c b/drivers/mtd/nand/raw/omap_elm.c
+index 6736dac26b2d..181f8bdd9102 100644
+--- a/drivers/mtd/nand/raw/omap_elm.c
++++ b/drivers/mtd/nand/raw/omap_elm.c
+@@ -340,6 +340,8 @@ void elm_decode_bch_error_page(struct device *dev, u8 *ecc_calc,
+ 	struct elm_info *info = dev_get_drvdata(dev);
+ 	u32 reg_val;
+ 
++	reinit_completion(&info->elm_completion);
++
+ 	/* Enable page mode interrupt */
+ 	reg_val = elm_read_reg(info, ELM_IRQSTATUS);
+ 	elm_write_reg(info, ELM_IRQSTATUS, reg_val & INTR_STATUS_PAGE_VALID);
+@@ -399,13 +401,6 @@ static int elm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->elm_base))
+ 		return PTR_ERR(info->elm_base);
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
+-			       pdev->name, info);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failure requesting %d\n", irq);
+-		return ret;
+-	}
+-
+ 	pm_runtime_enable(&pdev->dev);
+ 	if (pm_runtime_get_sync(&pdev->dev) < 0) {
+ 		ret = -EINVAL;
+@@ -415,8 +410,21 @@ static int elm_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
++	elm_write_reg(info, ELM_IRQENABLE, 0);
++	elm_write_reg(info, ELM_IRQSTATUS, INTR_STATUS_PAGE_VALID);
++
+ 	init_completion(&info->elm_completion);
+ 	INIT_LIST_HEAD(&info->list);
++
++	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
++			       pdev->name, info);
++	if (ret) {
++		dev_err(&pdev->dev, "failure requesting %d\n", irq);
++		pm_runtime_put_sync(&pdev->dev);
++		pm_runtime_disable(&pdev->dev);
++		return ret;
++	}
++
+ 	list_add(&info->list, &elm_devices);
+ 	platform_set_drvdata(pdev, info);
+ 	return ret;
+-- 
+2.43.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
