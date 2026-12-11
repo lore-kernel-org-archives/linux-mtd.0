@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAE4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8435606A334
 	for <linux-mtd@archiver.kernel.org>; Fri, 11 Dec 2026 00:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D4j7yJNc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7NHHeby
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u2Jal3zH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhoL68ax
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F93PgEGblY6dLsQYAfPQsLFi+a3GzgLtZruNbIjFl4U=; b=D4j7yJNcRuG4EnrjiCEUS8x/4C
-	2Aq8ahKCnoKDvQ8nhAtGDALZwrLeMwsMQ24xAggYV8VKXH+Hs8Yi6Vx5wr9ll2Yj1V88u5z0ml7AP
-	NCzcEjg9YltAkORrh/CnBTxDFuGdVXS5JJD51yL20AwbrQXd4hbiv3RlELjedUwIdAan0RL9wErfu
-	V8rcEpYsjNzUIl96/xF2L0wBJbRwyoyrVnv/AfXr03AYkfB88nYK+YN/OQUGX6A76mX0bT+u1QrkC
-	SDV6R/1jTP7SrjtwMR982bCv7GwgHgz6JA1BO2pbLMftwRITsaRCumyUwsFhRulrU4CRXpGpiYuy0
-	Q0w+nUEA==;
+	bh=kR8RnVKo6SJ8z0zn9LQ8wYg4g/bIfinS5A4zKdFOBdI=; b=u2Jal3zHh8y45DRFXjAAdoFu9O
+	DObFQd6MPfuU/lyEFGADznoIlZaZowYoIAFk8fr1ru5sbNSqLM3KKRsXpGSOnvXjTcyKrfePL3gZe
+	kcIQrUqCsbLU5WA1nWw0EXMd4dsk5fmHHVOUorKzX/MI+xEPvW40Em5hCmnAuRhJbm9Eq3odTwdir
+	eFobdmOJbWn8kYEnys6M7FXHyvlyPI9wYuLAcdDJAXmsv6bGPsBUZSi0NBFTUoWw+cSM68v3vRvsQ
+	/TLQz7+1Mji4gO4Ne0ggo2Uz7OCZuBy+fUnB9bEluq7P2EBphsz1L7BRFbQbti2j3/Eglwnrsn0Rk
+	cdElAKyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbodb-0000000GwMw-3sOJ;
-	Fri, 11 Dec 2026 00:37:27 +0000
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
+	id 1xbodc-0000000GwN7-06qW;
+	Fri, 11 Dec 2026 00:37:28 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbodF-0000000GwIp-26MB
+	id 1xbodI-0000000GwJX-0hth
 	for linux-mtd@lists.infradead.org;
-	Fri, 11 Dec 2026 00:37:06 +0000
-Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so157743b3a.1
-        for <linux-mtd@lists.infradead.org>; Thu, 10 Dec 2026 16:37:05 -0800 (PST)
+	Fri, 11 Dec 2026 00:37:09 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f046b0adc0so589105ad.1
+        for <linux-mtd@lists.infradead.org>; Thu, 10 Dec 2026 16:37:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796949425; x=1797554225; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796949427; x=1797554227; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HkGcgbfyD41WFa1dIPT+CXurncnLhst/3f9XCG5aK4w=;
-        b=C7NHHebyS9kQyf6foM9aPj0F9SuGURHaJP/2yO07nrv2p1e9CnG97wqeJ3s23GcBSQ
-         J00zIwg0+WIhqoiiVOupCGHhvjSO6rM5i/ra10mghlFUbjMx9/yn8zjYrc0uTohrOb2w
-         Ip9uYmRSYhVHZFXWVcG/cMbPtcy1CR1XpS/wiTaFMgDKP0ClGKCn4j5/VR8ahCQFORwg
-         Fhrdke2Gp41xDGbpay1990hGNO3SmlFraxhO7h2tC73QWlGwnrEFFsZmHSgmP4m896Kz
-         KF0UsxkIeZwa25ETm2T6KY6qACH7fvB0eo8gI41aQL1+K2RAXtLZHoOLUMXe3sLN0CLA
-         KTcQ==
+        bh=dK6ZZLw9oKCoDbF6aPCy3o7bYVbcknaJWPraVl5xagM=;
+        b=qhoL68axyOT4gldQDeBr9iJHb/buF/czz6+3ewDI1K+i3ifWmFGHU1KXVN7cDFoexm
+         0tGWHYLiVQEnPNyA2nca0VcK5zhCOKl9f6IV1DQl8moKZPtbzeeyZOBi3ZF8YU0AP+co
+         aE9zOcKw+NG4GlvsOuoevAORGK/zaz9OylN0gTOiEhdDHPIBVz0Q3HcuX6+T9Nvf7znF
+         SdKyEuZ5CqE9hzyjunwRUcwWijvur/BGYqF26tAZYC0TcFLIZAE4wpNPDCbKEg1qrN/D
+         u2iWIQG4gz+RGdh6KSiEfkPVK17kzUTIADNa8FvA4Sc4pcyjaRHAGzNXSoj1GqA4oML1
+         znOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949425; x=1797554225;
+        d=1e100.net; s=20260707; t=1796949427; x=1797554227;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HkGcgbfyD41WFa1dIPT+CXurncnLhst/3f9XCG5aK4w=;
-        b=nLaROvWTCBGUd/dir4GfkSn/uPEsCom0u/x4gZ0WNMXZJvh7bS+TsvHCAMHGqTueVc
-         QfdO7qHqRGc/ISuxH6epEBLQshH1g1pFy+2+BBjWf1Kv0LQrUGBv96I4Cer1J5SyEHtI
-         T67XljpW7BQpQL7xWygSHwH/B9+1LE3mQ3QfCo64EO2V+/L5mn0VnV7biVYRH0IoT3sL
-         KMdCiCYnO0/9yMq9bQNyS8x4yVOdC9i+tz5lHWqnkgmMQOEiIzRvuDwkbhia2KlTvChy
-         YVT5T9DtyCD3yIC47WU/pqlm3f9QHmT8T0FlaYLZz1UKT4goXbCR+7qxdfkhvzhfiDIY
-         cOyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGh6IH3111sJAXno8VA//H/u+2kfCPp0kZ8DXTzbCqLdUTOptVj1lSUcmV4CFetM0iI+XQ6sY9t8Gc=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFL6nBO2w5PKJasbn1spwciSntOomB1kPI+INRT8qJ01/rvwLni
-	lnKF1QykCeSLBQtKhqYGFHG04pVum+Ni6Bb/FV56DrJeUsk04sH3VKbe
-X-Gm-Gg: AZFdTZf07wVSKsRRGjp6XXcjLLFHWPv5TktIS2EIdzSDy6/AmNR6yExwtoUeXPJ2ilL
-	LK4xyoJ3otZ3TIC12HI2YynXftSzlF+MMLYfnkuQIr2mOGJI/IaPoMR/RU65XWzMPT8cui0ofyz
-	EQjbTsBPvZYwo+/n7pgR6AJhf4n7ZQvABAXxVC82EtD2Q8mAZbDs5YYF65TU9rfiCTBUft3w76/
-	d4K6rB9q0HjtWNpf4r3439cRTyxGkQwTRGyCf5GxaXaNhGDz+LVWIO6lcDEn9W1wIcHh1XqLGTU
-	FpyFJo+IRIibIwgV3sJvtQ/TAQ9ObnreReVdMNytZ4lT59ous/E4xxBkmW1uEwI3Rm8ZbtY3v/s
-	dXY3zg8As+g/5aaAi0YYDsXKv9JTF+RoLTZPBTPy0k5cY4y5CeluR2LhC45ycPwXROXVWwYoGPj
-	AmoApCqd+sxIgfBFkkqrgVqr/BYe6gyC4DxesEd9YLwSeD5vj/Xy+kRzsdmU8MDdiizjpvx9vki
-	Pb1QCRKvDVQRDKa4i7zuSqEASP1Ppxq008FpezwjCw+97DuriwqjepGl/0Ctuh1tHwsooPXUypJ
-	hKjx+fkCQBka528CNGfyLg9ZLXIm1lR72PKK55Q6SGQJJ1nK6Fzctzl2KPz8Y0qzSLlOmWLoR6l
-	usunrRHAiWB/GR18=
-X-Received: by 2002:a17:90b:1805:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b8ba1c66b0mr663158a91.1.1796949424537;
-        Thu, 10 Dec 2026 16:37:04 -0800 (PST)
+        bh=dK6ZZLw9oKCoDbF6aPCy3o7bYVbcknaJWPraVl5xagM=;
+        b=NeZxNKbKjhbyjx3FmWmdtEeJ1cZWvPqGaAoWUeq52uvu99lRNFzNTXIZmZNJOun6YN
+         N8t5keoCe8NDx57C1+KD/e8X/UJfCKOzqGki0Fo1XkuMxtQQ/svQKJ0hrzbrKzx0aw50
+         AEIUC4DEN0h1OStdjqYxwN112CYDDFMcEi37hrPEgeEmCfq5XgssmobfuQyx8CHTldLr
+         5rJLveINVAHjOYAGja9yXtOspxaDfAs12PereR+C7GlCPgeyN+thPwxL3xbgsdg8i/Gg
+         MScPA0d5VNV7KaXYy8ekYxoowW38GNkSp1xrKNB/7kiuiofRfuE3L99cA/YAZCCxORiH
+         sk1A==
+X-Forwarded-Encrypted: i=1; AL+hErHSBpkmmHBXZoJLf64VquADSBgyqAKyOzN2ykKftOXxZ4nZh0miIe7+kpw/tp1zf+gN6zy6/4FaMfc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEJ2ViY4sPAw/PSrMAuhi5XgfJksD5fP5t02BZeu87fBzYL3Gb2
+	uYzQnfcUNyRqOO6MKk5zNXbbplPu4irgRxifVBgV3YV3Jy8xMENJeTou
+X-Gm-Gg: AZFdTZfBUYiCtuT56GIBpc+mYYL6lUF4uCDkxoCQ6sK+kA5ubJk+cyEPFZezuRgZKJ9
+	oDC/P0luTKyZ5NnNr2A3GXIO0UYPgZX8TJpGvW+fq4QSl8PhArtGJmtO5FuzEeLx0mfT5im5Jca
+	8euEqCFw2rGoIb+s7P25kfTVqKo/NiPvVsleG27g7a6LwwB1DolXhRC4desXPC6/PXH416NgGtw
+	wJNmBpShHj9nMLAC9ARz3by3oJ+ljAqlWop05nzHoR39+SETmKYQxy7DzrqyDQlkA+xwVncw6va
+	3nxBJM3c/HHZhaHJ0OUy12z1lZmI3jnnA4rMw6XkhWsb+DmSEZWeJR8WmBIB9v6RIQs4RX8I3Ue
+	C7z5fRzecVy6AZAjnoogIL0vxhYGBsKM7RH+CP+XNdjcDgJnx5gZ6O5WZ2Yy8DGU0Z6Y9uZY6h9
+	2178I3wPNeGmdVnbEsLAWiymCnDl3Pelih8+tOZqHuWo6fp1bPZQgpAlyV6m0DtlOuTQHkBP8vq
+	DBVztfJURnCY7mdDUCxVx71NeNFLLh8WdC95FWPSwiNswhfVCMN3DaB8UQ79/00SyiO+je2C05M
+	P+72ze0ZHJvSXWEfMZQX+ZlpSeIs/TEB5680QOq27xJQGbb55614bvc6/GhqsYCqB9lwNg==
+X-Received: by 2002:a17:90b:2e46:b0:3a5:c08:4c41 with SMTP id 98e67ed59e1d1-3b8ba85dc07mr615370a91.50.1796949427242;
+        Thu, 10 Dec 2026 16:37:07 -0800 (PST)
 Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm423131a91.9.2026.12.10.16.37.02
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm423131a91.9.2026.12.10.16.37.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:37:04 -0800 (PST)
+        Thu, 10 Dec 2026 16:37:06 -0800 (PST)
 From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 To: Pratyush Yadav <pratyush@kernel.org>,
 	Michael Walle <mwalle@kernel.org>
@@ -85,17 +84,17 @@ Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: [PATCH 2/3] mtd: spi-nor: sfdp: ignore the SCCR multi-chip map without an SCCR map
-Date: Fri, 11 Dec 2026 08:36:18 +0800
-Message-ID: <20261211003619.178630-3-ericyunlinchiang@gmail.com>
+Subject: [PATCH 3/3] mtd: spi-nor: erase by die only when the dice split the flash evenly
+Date: Fri, 11 Dec 2026 08:36:19 +0800
+Message-ID: <20261211003619.178630-4-ericyunlinchiang@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211003619.178630-1-ericyunlinchiang@gmail.com>
 References: <20261211003619.178630-1-ericyunlinchiang@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_163705_559236_2761166A 
-X-CRM114-Status: GOOD (  13.64  )
+X-CRM114-CacheID: sfid-20261210_163708_282415_7D207210 
+X-CRM114-Status: GOOD (  18.79  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,54 +116,97 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-spi_nor_parse_sccr_mc() resizes params->vreg_offset to one entry per die
-and fills entries 1 to n_dice - 1. Entry 0, the die 0 offset, comes from
-spi_nor_parse_sccr(). When SFDP lists the multi-chip map but no usable
-SCCR map (none, or one shorter than 22 DWORDs, which is rejected and
-rolled back), vreg_offset is still NULL, devm_krealloc() allocates it
-without zeroing, and entry 0 is never written. The Spansion fixups then
-use it as the die 0 register address; their check
-(!n_dice || !vreg_offset) does not catch it.
+spi_nor_erase() uses die erase when the request covers the whole flash,
+or when addr and len are multiples of die_size, tested with the mask
+die_size - 1. die_size is mtd->size / n_dice. The size comes from the
+BFPT density and the die count from the SCCR multi-chip map or a vendor
+fixup, and nothing checks that they give equal, power-of-two dice. When
+they do not:
 
-Reject the multi-chip map in that case, so it is dropped like any other
-bad optional table. Tables that list the multi-chip map before the SCCR
-map already lost the multi-chip offsets before this patch, because the
-SCCR parse resets n_dice; that is unchanged.
+- the mask test accepts requests that are not die aligned. With three
+  dice on a 128 MiB flash (die_size 0x2aaaaaa), a 64 KiB erase at 0
+  passes and becomes an erase of the whole first die;
+- spi_nor_erase_dice() subtracts die_size until len is zero, which does
+  not happen when len is not a multiple of it, so it keeps issuing die
+  erases past the end of the flash (in the test it stopped only because
+  the fake controller refused further commands). spi_nor_erase_dice()
+  takes len as size_t; on 32-bit builds the subtraction wraps and can
+  reach zero: with one die and a 96 MiB density, a 32 MiB erase at 0
+  issued 43 whole-chip erases and returned success on ARM32, while on
+  x86_64 it ran until the controller refused.
 
-This relies on the previous patch: with a table that lists the
-multi-chip map before the SCCR map, the multi-chip map is now dropped
-and vreg_offset ends up with one entry, which the 2 Gb override would
-otherwise read past.
+Take the die path only when n_dice divides the size and, for a partial
+request, die_size is a power of two. Otherwise fall back to sector
+erase. A whole-chip request when n_dice does not divide the size then
+uses sector erase too, which is slow, but it only happens with these
+tables. All in-tree flash_info sizes are powers of two and the in-tree
+vendor die counts divide them, so no supported part changes behaviour.
 
 The problem was found with an AI coding assistant reviewing the SPI NOR
 code.
 
-Fixes: 7ab8b810757a ("mtd: spi-nor: sfdp: Add support for SCCR map for multi-chip device")
+Fixes: 9641423174d0 ("mtd: spi-nor: add erase die (chip) capability")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 ---
- drivers/mtd/spi-nor/sfdp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/mtd/spi-nor/core.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index 4d77354ee..6755496eb 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -1422,6 +1422,14 @@ static int spi_nor_parse_sccr_mc(struct spi_nor *nor,
- 	size_t len;
+diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
+index bc9c413df..3396eb014 100644
+--- a/drivers/mtd/spi-nor/core.c
++++ b/drivers/mtd/spi-nor/core.c
+@@ -12,6 +12,7 @@
+ #include <linux/device.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
++#include <linux/log2.h>
+ #include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/mtd/mtd.h>
+@@ -1713,7 +1714,7 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
+ 	struct spi_nor *nor = mtd_to_spi_nor(mtd);
+ 	u8 n_dice = nor->params->n_dice;
+ 	bool multi_die_erase = false;
+-	u32 addr, len, rem;
++	u32 addr, len, rem, dice_rem;
+ 	size_t die_size;
  	int ret;
  
+@@ -1729,20 +1730,25 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
+ 	addr = instr->addr;
+ 	len = instr->len;
+ 
+-	if (n_dice) {
+-		die_size = div_u64(mtd->size, n_dice);
+-		if (!(len & (die_size - 1)) && !(addr & (die_size - 1)))
+-			multi_die_erase = true;
+-	} else {
+-		die_size = mtd->size;
+-	}
 +	/*
-+	 * The table only describes the additional dice. Die 0 comes from the
-+	 * SCCR map, so without a parsed SCCR map vreg_offset[0] would be left
-+	 * uninitialised.
++	 * Erasing by die needs the flash to split into n_dice equal parts, and
++	 * the alignment test needs a power-of-two die size. Neither is
++	 * guaranteed: the density and the die count may come from SFDP.
 +	 */
-+	if (!params->n_dice || !params->vreg_offset)
-+		return -EINVAL;
-+
- 	len = sccr_mc_header->length * sizeof(*dwords);
- 	dwords = kmalloc(len, GFP_KERNEL);
- 	if (!dwords)
++	die_size = mtd->size;
++	dice_rem = 0;
++	if (n_dice)
++		die_size = div_u64_rem(mtd->size, n_dice, &dice_rem);
++	if (!dice_rem && is_power_of_2(die_size) &&
++	    !(len & (die_size - 1)) && !(addr & (die_size - 1)))
++		multi_die_erase = true;
+ 
+ 	ret = spi_nor_prep_and_lock_pe(nor, instr->addr, instr->len);
+ 	if (ret)
+ 		return ret;
+ 
+ 	/* chip (die) erase? */
+-	if (len == mtd->size || multi_die_erase) {
++	if ((len == mtd->size && !dice_rem) || multi_die_erase) {
+ 		ret = spi_nor_erase_dice(nor, addr, len, die_size);
+ 		if (ret)
+ 			goto erase_err;
 -- 
 2.53.0
 
