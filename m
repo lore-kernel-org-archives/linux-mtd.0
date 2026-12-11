@@ -2,78 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0C4606A33F
-	for <linux-mtd@archiver.kernel.org>; Fri, 11 Dec 2026 10:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD282606A325
+	for <linux-mtd@archiver.kernel.org>; Fri, 11 Dec 2026 11:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Az1gh58;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hufT4Pvb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zkoXR7wx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=y1GmizqXaynrldn587Xj8YTH5sHuBsNYyKh8atlkfyU=; b=0Az1gh58I0no9Eglb0YhhCZfz+
-	f4te76iHFJ6cTr73iTYPq7643/r2ihCjufaCW4buRYjGJ1qoYM5ZuB643BHObQkYwVUbGU1UcJg1j
-	/BiMwldjPaIHzCicDrX67v5qVh+qWzKjbB5oF0qQVculj+bZAL9m/ANAvck8ug7xCMcKlLHcUdlBv
-	QuOhWyxqLnN8usSzkBogmtHNuTNRh4eGwwiZHcqEIZR+6H7gKXjo1lBc/LCfN8XnUTOQGkbQtuK0J
-	iOfFXQfbYm4uVhNfcHbjkPsuk9mnPohe2zO/WLV+loYorQP3WPY1qmR1eCWxme5HI5QRrFw0FhnCV
-	wFeAa7kA==;
+	bh=igqYMbzVLONQQjF2QHRQZqE39xYoQBr1R+vs6crg1OI=; b=zkoXR7wxd7gJm6rotTrTrD++BN
+	uLsCU4wcsqs7BY3HizIJPkf5yVVoqPsIRuUCryr5HzPNHi3Cpo3mHydG4MxyO0JscF7uIQdFXY8o4
+	56nHKLvDcnUVrQ08HAoNX9LZk0FVBVx+7olEDhCKEn5Z0mfGHhU+QFLRoUF0THpBKrIZl8wEeUh7P
+	P1LKHOZrqgpCyHX/FXLqKIe+WjjbfTzU+Tp6UI3uIburesxwqYlFdbqukhz3gqswy7yleHveTV9hb
+	V11+iQ8EdvPKmXBC0/wSzyOZMGx/0UnMi9saBQ6h3VQq5qbX+GXiRP0WG/AKBWBqnclihCyoyBME3
+	bBrxlcTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xby2g-00000000SSr-2FBg;
-	Fri, 11 Dec 2026 10:39:58 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xbyei-00000000XWo-0ENh;
+	Fri, 11 Dec 2026 11:19:16 +0000
+Received: from elvis.franken.de ([193.175.24.41])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xby2c-00000000SS6-33Bg
+	id 1xbyee-00000000XV6-0FmI
 	for linux-mtd@lists.infradead.org;
-	Fri, 11 Dec 2026 10:39:56 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 6173BC000A4;
-	Fri, 11 Dec 2026 10:40:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5C71860223;
-	Fri, 11 Dec 2026 10:39:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59E1E11ED0058;
-	Fri, 11 Dec 2026 11:39:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796985588; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=stQRmzg5GOqAPNvafLmUsUj9gUZPifyNXmvn3omosS8=;
-	b=hufT4PvbnoM6tkcBPSO/4zxNV2IpYJDSnbzdahrMVU2dawUbCH1kt0IKB/di8w/Gsq/HWt
-	UgHHLBb/xIK2E2CzrR3D0CCBRvUAZul0TzUhQOgNWsNOXDGiJqJCFfSSdHVKLHLwu7SRuE
-	N+qrT+kowevHfEMGG1Nd6hh92qtiW+GYuvE4i+cnHOw03jm7DT9dq0dAlERKAIClUKfNhr
-	c4kb6bjJSCuNDVcdbYy26IkZoHy4S5S3VBfW051mt2kuzhOvski26uUaOAXQcaLbfWT23y
-	dXaRb/RPhNtuWC7RoKu+oMIEfi3+zSAnSz9SbEt/Br+ONOqnFjfj0PVVdEPXew==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: sashiko-reviews@lists.linux.dev,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Nuno =?utf-8?Q?S=C3=A1?=
- <nuno.sa@analog.com>,
-  linux-mtd@lists.infradead.org,  Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>,  gregory.clement@bootlin.com,
-  maxime.chevallier@bootlin.com,  thomas.richard@bootlin.com,  Cheng Ming
- Lin <linchengming884@gmail.com>
-Subject: Re: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
-In-Reply-To: <3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
-	(Paul Cercueil's message of "Thu, 10 Dec 2026 17:18:40 +0100")
-References: <20261210102250.53510-1-paul.cercueil@bootlin.com>
-	<sashiko-outbox-260820@kernel.org>
-	<3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 11 Dec 2026 11:39:41 +0100
-Message-ID: <87ld5wnlsi.fsf@bootlin.com>
+	Fri, 11 Dec 2026 11:19:15 +0000
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id E0AF310045A; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id F032BC0F31; Fri, 11 Dec 2026 12:17:07 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:17:07 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Orgad Shaneh <orgads@gmail.com>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	miquel.raynal@bootlin.com, linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v6 1/2] MIPS: Octeon: flash: allocate the map per device
+Message-ID: <axvbs4gEkbieu69r@alpha.franken.de>
+References: <20261207192112.1839696-1-orgads@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Disposition: inline
+In-Reply-To: <20261207192112.1839696-1-orgads@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_023954_932987_BF584023 
-X-CRM114-Status: UNSURE (   9.26  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_031912_257729_FD3D26CF 
+X-CRM114-Status: GOOD (  17.01  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,29 +57,55 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgUGF1bCwKCj4gVGhpcyBpcyBCUy4KPgo+IFRoZSBtaW5vciByZXZpc2lvbiBpbiB0aGUgU0ZE
-UCB0YWJsZSBtYXBzIDE6MSB0byBhIEpFU0QyMTYgc3RhbmRhcmQuIEEgbWlub3IKPiB2YWx1ZSBv
-ZiAweDYgbWVhbnMgSkVTRDIxNkIuCj4KPiBTbyBpZiBhIGNoaXAgcmVwb3J0cyBhIG1pbm9yIG9m
-IDB4NiwgaXQgaXMgbm90IHNwZWMtY29tcGxpYW50IHdpdGggSkVTRDIxNkMsCj4gYmVjYXVzZSB0
-aGUgSkVTRDIxNkMgc3RhbmRhcmQgbWFuZGF0ZXMgYSBtaW5vciB2YWx1ZSBvZiAweDcuCj4KPiBU
-aGVyZWZvcmUgYSAic3BlYy1jb21wbGlhbnQgSkVTRDIxNkMvRCB3aXRoIHNmZHBfaGVhZGVyLT5t
-aW5vciA9PSAweDA2IiBpcyBub3QgYQo+IHRoaW5nLgo+Cj4gSSBiZWxpZXZlIHlvdXIgY2lyY3Vp
-dHMgYXJlIG92ZXJoZWF0aW5nLCBiZWNhdXNlIHRoZSBJU1NJIElTMjVXWDAxRyBpcyBhCj4gSkVT
-RDIxNkUgY2hpcCB3aXRoIGEgbWlub3IgdmFsdWUgb2YgMHgwOS4KPgo+IEJlc2lkZXMsIGFza2lu
-ZyBtZSB0byBoYW5kbGUgaXQgdGhyb3VnaCB0aGUgQkZQVCB0YWJsZSBpcyBqdXN0IGRpc3Npbmcg
-eW91ciBvd24KPiByZXZpZXcgb24gdGhlIHYxLgoKSSdtIGhhcHB5IHRvIHNlZSB0aGF0IGV2ZW4g
-U2FzaGlrbyBtaXhlcyBTRkRQIGFuZCBCRlBUIG1pbm9ycyA6LSkKCkkgYWdyZWUgdGhpcyByZXBv
-cnQgaXMgd3JvbmcuCgpUaGFua3MsCk1pcXXDqGwKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5n
-IGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1t
-dGQvCg==
+On Mon, Dec 07, 2026 at 07:21:11PM +0000, Orgad Shaneh wrote:
+> octeon_flash_probe() fills in one static map_info for every "cfi-flash"
+> node it binds to, so a second chip select overwrites the phys, virt,
+> size and bank width of the first while that MTD device still uses the
+> map. A probe whose do_map_probe() finds no chip also keeps its
+> ioremap() mapping and still returns success.
+> 
+> Allocate the map with devm_kzalloc(), map it with devm_ioremap() and
+> fail the probe when no chip is found or the partitions cannot be
+> registered, so the mapping goes away with the device. mymtd was never
+> read; drop it.
+> 
+> The driver has no remove(), and the mapping is now device-managed: a
+> sysfs unbind would unmap the flash while its MTD device stays
+> registered. Set suppress_bind_attrs to rule that out.
+> 
+> Fixes: 7f481716bc90 ("MIPS: OCTEON: Use device tree to probe for flash chips.")
+> Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+> ---
+> v6: no change. Sent on its own for mips-next: Miquel took v5 1/4
+>     and 2/4 into mtd/next (916a23c3ce2d, 4e5457fcbc14).
+>     v5: https://lore.kernel.org/all/20261126085906.814373-1-orgads@gmail.com/
+> v5: add the Fixes tag (sashiko); join the split pr_notice() string.
+> v4: new. sashiko flagged the shared static flash_map against v2 and
+>     v3 of the next patch; v3 left it as it is in mainline, this fixes
+>     it first.
+> 
+> 
+>  arch/mips/cavium-octeon/flash_setup.c | 51 ++++++++++++++++-----------
+>  1 file changed, 31 insertions(+), 20 deletions(-)
+
+applied to mips-next
+
+Thomas.
+
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
