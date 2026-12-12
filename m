@@ -2,80 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1652606A31A
-	for <linux-mtd@archiver.kernel.org>; Sat, 12 Dec 2026 09:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529A5606A31D
+	for <linux-mtd@archiver.kernel.org>; Sat, 12 Dec 2026 13:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NrBCaqX7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RNYFkkeV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KcLdOyDJ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HVfCk6Dx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Message-ID:MIME-Version:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/MiPk1HQ98dcBkxrne9qK5H+5+RjE2DTyjjjPNK6stY=; b=NrBCaqX7NFP+pamTq1OIKNLy9k
-	3y9Mi0rprqsuQX2SVJ57CxwqckADOnjo2HE7ce62dLpEbo2QVe+aYwiWvXON3DWiO+w1qWlvvfg1P
-	VzLH01Wmeu0gTPlJKkXQyg3ifX2jehpdkm31qmoi5XpNU3sM7RToVvbTHbuApH00/wCTELSBenZWb
-	CXWcO5ONSHzJ/+Kj+Wx5rwNUXg73TucyfTMGVj0xk+C2sJJD8lsRVykH0XGqKZrNP+fB77noh+jrU
-	QzQVVmXS/2xdjRW4noGbLj+e7zfa945k534ZYJI9La2xHKUUG9hvPFfkDmtOn8IQr6wzbJfOq9SsF
-	dVAdZnrQ==;
+	bh=TkpaDPT1+JsNW+4GcAkutI6QrC/s+adJw3tgPmkd12w=; b=KcLdOyDJRKzPu2WUgvDgiJNqEW
+	2vOqXG+KC6HEItQL/hwZT8AKINf/fcc5gbIfqfDe9S5ZnY884sGfxpotDjk/PPy8/cfkCPojJ6kTK
+	uvQh/iZwhiuUqCKYNDQUL76ZP8xSMJH1IRpKbjVHIytLXItzk08r5ieqLpIbZp5aOqG9//dHmubFm
+	MKsBy1Mc7kUOCUEeg7BL011KA72fAQLqc4Ro6oKcvSoKfyzauPHB7Ep7UpnfyMOWKpikD5Me7ClPS
+	2fwrd9CRNQYnUlRpewZz5AIjDgxVrxdbXHSYjjS6ulK/iH7x891GkLgVU2tVgmNfp5tuB2cK2pJgW
+	CwMmePrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJ4w-00000002jNS-2wEp;
-	Sat, 12 Dec 2026 09:07:42 +0000
-Received: from xmbghk7.mail.qq.com ([43.163.128.43])
+	id 1xcN7N-000000036p2-07vj;
+	Sat, 12 Dec 2026 13:26:29 +0000
+Received: from mx17.pku.edu.cn ([162.105.129.180] helo=pku.edu.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJ4s-00000002jN3-0bTN
+	id 1xcN7J-000000036ni-07RF
 	for linux-mtd@lists.infradead.org;
-	Sat, 12 Dec 2026 09:07:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797066452; bh=d5cC/YNJgF37kCbMewJny8uC+f5BGo0rxwCODKoj7VM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RNYFkkeVL8WjOngaiZu/WI7fvgRkefnkX2dbQC9W/BSSOS3BuY8AbyiDmxzKBYbOv
-	 eXtlF0OrGKzhiN4STyPuehq/vCdKoIlsOr1azYQQ4ReI3+tcC4Ns0zCgsoraqf/jF9
-	 8fyVx+de+XqyEGFPg3NUTyiGbuCdv70/I7utpr6Y=
-Received: from [198.18.0.1] ([61.173.158.147])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 1DD83898; Sat, 12 Dec 2026 17:07:29 +0800
-X-QQ-mid: xmsmtpt1797066449towdaiglq
-Message-ID: <tencent_0169F0D7E53475C009D5A059888B8454B807@qq.com>
-X-QQ-XMAILINFO: M0Kf5GqryI/OQGddMOaoHE+atePGlY+pOUPySRMH/f75dK/N20klNkXeWlGEZR
-	 H60mBnqKP/DnTlcfGFxaP/6SKR5aySsWYCfmXDvCGMAkCqiGrqOGe0ZrhqlLEqmkKRhtmc0jeY4Q
-	 OEewYp2qiKpnVIp9gu9jvEnAC5icbyN/38s/HSnCrxakTjb/gr5MZFZK/WVqAgHAjkbDdQEZsRZ9
-	 vwM0S4Q6N19NkmpHM73GITx1GxUeuu9a0/SJtoj/zwup//rjGWSlTcll8LjmxHpKe67hQmTJFVs7
-	 RpBYdygxqcBtwXTfDn44BdTt6qFZS5QKCee++OEwXQoy0ZE61L+OhouZ4yPcOSgLMWFZWYkQI4Dl
-	 OYaz3BtKWjJKCcsJe1EUYwcMJp638Vfw7wRRtWJI7zeA/NQDzV7QHtMnwOCfOoKEY+kScKKJ+F6E
-	 F5ajgB36zPnd7iqliCGOlajSP0gglUQrzsSDnZbczT17cVj4WRdJk4ujmvjyuHRAZhWd/mKWwzx3
-	 dG0AHTz5ujbBeudGeceJMDA9vUqDxLPS/0kxK1jjO1DYSD4q+wen+fOm6eevUQTtfL3rIfXfR98p
-	 zU8nwNdKrXSQa8QII7ezW+9HWudarXNAm+nq7qhU4IBqsWS8Wet/rd77kR6EUdzU+9pZ72SX3uHt
-	 6IvxLLcR/M8oTluSU1k3IIulaowBb6JKzoS++HMGajjGWDfvQf1MVTVU0nB7BL0picGC/GfWKNpQ
-	 CM7VPpu1fwnNKuwhhlwOBPUbbWPJlJLWJWAxygFN3cTh6kDLfWti/m2e3q2Vs7yNd/Fu3X4damMH
-	 CJ3CJH8v4XHcVdv0bxlqW5gpdx8Rx0rUZ1uOrmMm0hC6571dlNJbspDfE4KaPpZ7yYkIWl5m+La4
-	 yFdAJ+VZyP/ZeDxfaKqmWGf4gN9u4DoKl601rc/mKtMJTzC4T4vyGlK/6FAe4wJ917J1wzzCKbUl
-	 JYJ8lF8ClYPR+nrplitwMHjH1In26Mq03Si7T31kwsnS2nfzmsi/jTMb6nzDhooSaIpo0PAdHyHB
-	 UbBUT1nBl4e5DYS8AUKuhV/0jIfeGlI6Cxe9XtbUuGkmdS0jKxPM3enuSn9zU=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-OQ-MSGID: <6d85677d-293d-4225-ae77-2d5387ecf676@qq.com>
-Date: Sat, 12 Dec 2026 17:07:26 +0800
+	Sat, 12 Dec 2026 13:26:27 +0000
+Received: from pku.edu.cn (unknown [120.244.216.120])
+	by mtasvr (Coremail) with SMTP id _____7Dwmt54Sx1rI9sCAA--.4231S3;
+	Sat, 12 Dec 2026 21:26:16 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=ocnBSuuZmnovcTGglprpkWkygies77ZPbkax6dTcBjk=; b=HVfCk6Dx8h496
+	vM5o66K0GFIiaDTjCa03Fx7PdkOiXGpcWbBanQxqFr1KxJaeMmXjFKklaTJcEeFM
+	zez6iir/KzkZghZI5ZtSF3T0Tm++2FiEJ4zYvX0jrKqAaO12JxOI/iydQsJXIJ1x
+	At7exILX+rihaM9xZGewGw9qKB/AGs=
+Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
+ ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:24:58 +0800
+ (GMT+08:00)
+Date: Sat, 12 Dec 2026 21:24:58 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xinyu Wang" <xywang2018@pku.edu.cn>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
+	"Richard Weinberger" <richard@nod.at>,
+	"Vignesh Raghavendra" <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: [PATCH] mtd: nand: mtk-ecc: disable the IRQ before gating the clock
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
+ 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
+X-CM-CTRLMSGS: =?B?uvzXRDiH6nJ5xwDR7hwMki1N8jM=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mtd: spinand: foresee: Drop QE bit of FS35ND01G-S1Y2
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-mtd@lists.infradead.org
-Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra
- <vigneshr@ti.com>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
- linux-kernel@vger.kernel.org
-References: <20261211103629.353092-1-angelo.compagnucci@gmail.com>
- <20261211103629.353092-2-angelo.compagnucci@gmail.com>
-Content-Language: en-US
-From: Pengji Li <wjjsn@qq.com>
-In-Reply-To: <20261211103629.353092-2-angelo.compagnucci@gmail.com>
+Message-ID: <7a9fd12a.412d4.1a26a6d9c34.Coremail.xywang2018@pku.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: 5oFpogD3Ny0qSx1rSH9wAQ--.19994W
+X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigACsR
+X-CM-DELIVERINFO: =?B?DqKbgKaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
+	76NGDB1V+/qPNYJIXrEi074swivfVkH02ku4KMu4u/eVAoyl+zKZqZXdSD6FxYXzKh3h/C
+	vD62ebcOWT/cFDsy99Y7LdAfQt8h4KSLzqJCFiF6iEcmj1tQelkK41QttrUybg==
+X-Coremail-Antispam: 1Uk129KBj93XoWxAF15Zry5JryDGF1xKFWfWFX_yoW5XrW3pr
+	y7GayvyFWDGFW093Zrua18uFy8Aa18JFZ2ywn8Jw17uas8GrySkFy8Za45ZF42qw43Z3WS
+	y390q34Uua4DZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOT7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
+	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
+	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UMVCEFc
+	xC0VAYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7IU8tUU5UUUUU==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_010738_798294_FB8653D8 
-X-CRM114-Status: GOOD (  20.24  )
-X-Spam-Score: 0.2 (/)
+X-CRM114-CacheID: sfid-20261212_052625_810280_4A6E4757 
+X-CRM114-Status: UNSURE (   9.61  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,79 +98,93 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FORGED_MUA_MOZILLA,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/2026 6:36 PM, Angelo Compagnucci wrote:
-> The FS35ND01G-S1Y2 has no QE bit. In the datasheet (Rev 1.4,
-> figure 3-26b), bit 0 of the configuration register (B0h) is reserved.
-> Section 2.1.3 says that the quad commands need a QE bit, but no
-> register has one.
-> 
-> The quad commands are disabled only by WP-E in the protection
-> register (A0h), see note 10 of table 4. The core leaves WP-E at 0,
-> so the quad commands work with no setup.
-> 
-> The FS35ND02G-S3Y2, the 2 Gbit part of the same family, was tested in
-> quad mode without setting any QE bit: the 6Bh and EBh reads work with
-> bit 0 of B0h left clear.
-> 
-> With SPINAND_HAS_QE_BIT, the core sets the reserved bit when it picks
-> a quad op. Drop the flag.
-> 
-> Link: https://datasheet.lcsc.com/datasheet/pdf/675207bf902e7778b52e6f0f18fb2d89.pdf?productCode=C719495
-> Fixes: b239bcea9269 ("mtd: spinand: foresee: Add support for FS35ND01G-S1Y2")
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
->   drivers/mtd/nand/spi/foresee.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
-> index c12591395a300..b06e3b15fd198 100644
-> --- a/drivers/mtd/nand/spi/foresee.c
-> +++ b/drivers/mtd/nand/spi/foresee.c
-> @@ -140,7 +140,7 @@ static const struct spinand_info foresee_spinand_table[] = {
->   		     SPINAND_INFO_OP_VARIANTS(&fs35nd01g_read_cache_variants,
->   					      &write_cache_variants,
->   					      &update_cache_variants),
-> -		     SPINAND_HAS_QE_BIT, SPINAND_ECCINFO(NULL, NULL)),
-> +		     0, SPINAND_ECCINFO(NULL, NULL)),
->   };
->   
->   static const struct spinand_manufacturer_ops foresee_spinand_manuf_ops = {
-Hi Angelo,
+mtk_ecc_release() disables the ECC clock without disabling or synchronizing
+the interrupt that the ECC platform device requested in mtk_ecc_probe().
+A pending ECC interrupt from the last operation can therefore run
+mtk_ecc_irq() after the clock has been gated and read the ECC registers.
 
-Thanks for looking into this.
+In the test environment the clock gate is modelled by making the driver's
+ioremap()ed register window non-present while the clock is disabled; a pending
+interrupt is injected in the window and the access faults in the driver:
 
-In section 2.1.3 of the datasheet in the link you provided, it is 
-clearly written that "The FS35ND01G-S1Y2 supports Quad SPI operation ... 
-Quad SPI instructions require the Quad Enable bit (QE) to be set.", but 
-Figure 3-26b marks bit 0 of the configuration register
-(B0h) as reserved, and no QE bit is defined elsewhere in the
-datasheet.
+  BUG: unable to handle page fault for address: ffffc90000195204
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:mtk_ecc_irq+0xb1/0x440 [ecc_mtk]
+  Call Trace:
+   <IRQ>
+   ? handle_irq_event+0x9c/0x1b0
+   ? __pfx_mtk_ecc_irq+0x10/0x10 [ecc_mtk]
+   __handle_irq_event_percpu+0x133/0x570
+   handle_irq_event+0xa4/0x1b0
+   handle_simple_irq+0x1c6/0x240
+   ? __pfx_virq_fn+0x10/0x10 [gate_stub]
 
-I did test quad reads (6Bh and EBh) and quad program loads (32h and
-34h) on the FS35ND01G-S1Y2 (ID CD EA 11) on a TCL T20 Pro, and all
-of them worked correctly.
+Disable and synchronize the interrupt before disabling the clock, and
+re-enable it when a new client gets the ECC engine in mtk_ecc_get().  This
+keeps the shared ECC device usable; freeing the IRQ here would break the next
+client.
 
-However, those tests were performed with SPINAND_HAS_QE_BIT set.
-While I confirmed that bit 0 of B0h could be set and read back, I did
-not verify whether setting it was actually correct for quad
-operations.
+Fixes: 1d6b1e464950 ("mtd: mediatek: driver for MTK Smart Device")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Xinyu Wang <xywang2018@pku.edu.cn>
+---
+Tested on v7.4-rc6 with CONFIG_KASAN=y and CONFIG_DEBUG_OBJECTS=y in QEMU.
+The test pre-enables the ECC clock (as mtk_ecc_get() does for a client) and
+models the clock gate by marking the driver's ioremap()ed register window
+non-present when the clock is disabled.  A hrtimer injects the pending ECC
+interrupt.  Without this patch the page fault appears in 3 of 3 runs; with it
+applied the same trigger produces no fault (1 run).  The driver is unmodified.
+The test module and reproducer can be provided privately.
 
-Given the register definition and the description of WP-E in section
-3.8.1, I agree that we should avoid writing to a reserved bit and
-drop the flag.
-
-Acked-by: Pengji Li <wjjsn@qq.com>
+diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
+--- a/drivers/mtd/nand/ecc-mtk.c
++++ b/drivers/mtd/nand/ecc-mtk.c
+@@ -249,6 +249,13 @@
+ 
+ void mtk_ecc_release(struct mtk_ecc *ecc)
+ {
++	int irq = platform_get_irq(to_platform_device(ecc->dev), 0);
++
++	if (irq > 0) {
++		disable_irq(irq);
++		synchronize_irq(irq);
++	}
++
+ 	clk_disable_unprepare(ecc->clk);
+ 	put_device(ecc->dev);
+ }
+@@ -267,6 +274,7 @@
+ {
+ 	struct platform_device *pdev;
+ 	struct mtk_ecc *ecc;
++	int irq;
+ 	int ret;
+ 
+ 	pdev = of_find_device_by_node(np);
+@@ -285,6 +293,10 @@
+ 		return ERR_PTR(ret);
+ 	}
+ 
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		enable_irq(irq);
++
+ 	mtk_ecc_hw_init(ecc);
+ 
+ 	return ecc;
 
 
 ______________________________________________________
