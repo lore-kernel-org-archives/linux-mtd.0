@@ -2,98 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AB5606A325
-	for <linux-mtd@archiver.kernel.org>; Sat, 12 Dec 2026 06:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B212606A681
+	for <linux-mtd@archiver.kernel.org>; Sat, 12 Dec 2026 06:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0ivOHbnU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyryXoak
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Lup4TmPp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8GgZP6f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pzbhlZSbKTgR2JizWxWuGRH+XGeF01z+rcvf/PzwWX8=; b=0ivOHbnUl6A165kg+Xy9591liu
-	tar/5wc4D2E5PWzoMQJ8moQedvQQOyYOgEq2bGUjpYZPB8buq+4N/AIByfbhg409isIWrSvO9Qpzc
-	zTI3pyqIu024huV5XI8lmt95rzcxfRnuhE9FlgRjDt0pqJCcxvI43V0MKEYXNKSwsxL41v+ff/h2B
-	UdqfEwSykuaFJ835JZj+aNbC+QmQo1xvOj3soTuDaR5NkbPI//UrcOjUw6FITiKjiqgbsTsRcBMu3
-	8hrVJuadrgE1W73xR0vOyxBYqTS154Qug1nf9/YGYLsFKVVSyxfPfcavogpA0Q4yaQPtAaFJwSkyi
-	Y5x8qC1A==;
+	bh=MqEHMOdKkWdn5KoPUafTS3psOciaAuK9qwCBZpLFQyc=; b=Lup4TmPpCOtgTVkhPq/0XhPL0H
+	CEyeRIdzunPQcqQ2NnrxJkG23+3ApVvW9ZxWCAUsqt9zqc293rAjY0YQsThX1V9f/bTDclor9H6Tw
+	dMEpL1AIViKpLWjYU/cZNFTEYukQ++IP/Cjg2wW86ZE9wqZyudHtzpiLfEe9VBMTj7HDHo8ooDqLO
+	IR2MkI/L9KTjo6NZjgwmhnhmWn0k/iOlfR8HGtcznZVDO3zq7K5gecpWCeXhXJvtuHp6T0jGb6Qag
+	d78yrTJ3YiSUFK+EC9GvrDmZGnP83Sb6h9+rxZBfSUrZr1qoZWS3I89vqU2eyFhkRwYadzeI2owQm
+	N7UzOV4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcGcS-00000002aom-1TOb;
-	Sat, 12 Dec 2026 06:30:08 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcGgo-00000002bH4-04G6;
+	Sat, 12 Dec 2026 06:34:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcGcQ-00000002anS-3dEX
+	id 1xcGgl-00000002bGZ-26Sr
 	for linux-mtd@lists.infradead.org;
-	Sat, 12 Dec 2026 06:30:07 +0000
+	Sat, 12 Dec 2026 06:34:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 03A65611AA;
-	Sat, 12 Dec 2026 06:30:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A023844B7E;
+	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797057005;
-	b=OshgJjAwWWkhpPzoVc8Gs4dOG3L/mE6i3k5JZnxLlI7YVFhA3Wvg4BOXL6mkh9xCKUKw
-	 paaYkXE6kWiQ76ZB6Yf7f490XurXkcRFIwfsSaCp+fKbDpJE+zhGC7Hsw4X1cwY4LFsTH
-	 8wbgtwUPKJa4V6NXcpgYUVEqEJuQZFOoyQeKUSyfaXRZNcQCTdACy7sx6yUq0DR2o4II5
-	 y6numVf0gFFkzYrDdLFdvXy9xNx9+NfeRPuUF6hhkkfgL/PctD2U4Eew/NGHjBZIJs5Ug
-	 j4al9b94CKD6FHc9mVNTX7wfVmGwD9aGV7Sn9tPd4aZayWZ8sii2T0xhkE4TRkeWc+w==
+	t=1797057274;
+	b=H3XBHOspO5ZTSX4f9nQ7c/uuogXQy43T2IDE9+4wdRgO3bVVSTT1flP991KYd31oYfwU
+	 nc83RK4WdRBaq29W+80o2h1YoWFA6OYD8s+Gegxb3aG7586eqe8bLSS3lcmoAro9NhlL7
+	 Lrw9FvZqpBcPLz0zLjUo7Zmn5ho0qSCMXBD7Us1LH71785Kn7ldQXLCWQ/aly/4X0LMRA
+	 +xJbfGbjkLUdHP5NTbDRB6loV7gaxYvtSIRnbJYJMHg3Nng0bwGPJgjIm6ge0CRoi3QUW
+	 ENlYh9WD2YKZqTcWNgEErXaEMiDUZr36CJMn3go0CstXdmXIg2+NLHZEok9o9uHW2GA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797057005;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=r68myJP87fafKO+lYVnORYWQeLuX9PFfAo86JSXfLwc=;
-	b=AIDrjsE5yFAWCT9zV04WSxufdJK2o9C5NVFjDjZVcGCQr9wcOiQU2jU8I/Y6BItgz8Vp
-	 HIz0IK9km1igkbJAoD9wjo9w+sSyEj79dlC7JrMFhHC2kw3Uwu5dKkbvgFmvBgylyKXiF
-	 Mey6zl1uuyRb4ptbgs4596xpRpFBX1Tqj+D7GIvLPtGtyD1/Jt4BbcryOvXKTbr1YAbSf
-	 tSRFMDckpgP/DYr0TQnHpE+I2cFeccgO/5KkWoBRzVTkMEwpSEf2oBMX5EoUSmiAshwU7
-	 Zz06/pSJpXa4xeuO77ANkb1Le6QEuDB4hDeR/4I9CAmNqwckqN7E/3bqO7KU2+0H6lg==
+	c=relaxed/relaxed; t=1797057274;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
+	b=FYW8vI20SnB398IndYbJtt43ZzGJoclChF9QaWGwbqeqXIEQ9BUzmmQXRawGRvSrg+ed
+	 YE5USve4XHZsakJk3w1Nyd5dp3JobSuDUaMlg+Z2DP0dmZBV6mqf1T4l+ATFO6hIZ/2RW
+	 f46QU0x2eEx+rwTXCz6GFNackQaYMkNz1T3UYOQE7NuwrpK1vdYkClYdF85U6kEKWNriE
+	 FcL9wHbZFeaJL8uNNpfCjDrXkrpqN7DnLRWhdtTwSFemUn/iUuzk0lZcyddTtUG1XTYu0
+	 VmZx/mpja/7Ym3hlDAvJz1XLP0q/qWl2caFZ948e5XjqfA0QDsyD9imRHM+cZOybGWw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32BB61F01562;
-	Sat, 12 Dec 2026 06:30:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 07A951F01562;
+	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797057005;
-	bh=r68myJP87fafKO+lYVnORYWQeLuX9PFfAo86JSXfLwc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=OyryXoakBzSl0RQ8r6Q3wsTxPQV0d/lg81OQgY0g2Za+o6cQoxEh50EBYLCKhP46N
-	 TH9rmh4OMXz5ZNse26kA+IpPGFl7GICzRijXS1BeUXoGU2m4z0AilnD5A9OeUAijEQ
-	 jkebOiZghfkHcodOGqlUEHG6wqBPAuOuYXBFtqTueNkNUMsDw4Fi1NOY9ASnQGrWHd
-	 qPQmJrRY8D86fGTcjoBBOB17YJAcoVJWyLU/C0CHlcyPfPcnDDRAJc6KMxt6ms6HqB
-	 VT2nqi0bxnBiOxX4mrCY3IotMonFCF9Qq+Ti1r2OiqfV88MW6u4cEmcCxfpb+r+dPX
-	 FD9hKesFK3QbA==
+	s=k20260515; t=1797057274;
+	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=R8GgZP6f58qMPXebEJtKQBK4hwLxfjebhmtevRWEcnAz4VLkWaw/9X2nDWGB/TyYN
+	 4kFA2FTpj9rZAMX9w9XHVclYMWPRwgyUqWoRzYPJ9CRPpz3QKSm6qWu2quufhYRTmg
+	 PeLnFIvlHcHGWQ3NsahXRAHPD1OO02H9ttEHrQ0qJHIAD50GJDo6+y29pCg5zHYnQH
+	 uV8bJPG0JA8mbtNODNgBH5E6/mEu8tQg2JoPOGvdnHQQ4rY7kU6mRUmGkOui4i3fX3
+	 KfgUt6FLeBrfMemv6W0seGD2j0uz9c9Ikxa2eHjkRaK0ex9xryOsyO4tt+hRJ7cZHq
+	 z1wyz2uTSySig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BA0852AE6;
-	Sat, 12 Dec 2026 06:30:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8FA8D52CCA;
+	Sat, 12 Dec 2026 06:34:33 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/2] mtd: Keep the owner pinned during device callbacks
- and review unregister
-Date: Sat, 12 Dec 2026 09:30:03 +0300
-Message-Id: <20261212-mtd-callbacks-v1-0-66268d573fdc@gmail.com>
+Date: Sat, 12 Dec 2026 09:34:32 +0300
+Subject: [PATCH v15 1/4] mtd: rawnand: Honor controller raw page callbacks
+ in ECC_NONE
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Mj3dySFN3kxJycpMTk7GJd47S01CRLo0TDpOQUJaCegqLUtMwKsHn
- RSkFuzkqxEMHi0qSs1OQSkElKtbUAc2bdWnYAAAA=
-X-Change-ID: 20261212-mtd-callbacks-3ffeb92a1bcd
+Message-Id: <20261212-b4-cs7542-nand-v15-1-178a2b9d060e@gmail.com>
+References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
+In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: James Hilliard <james.hilliard1@gmail.com>, 
- linux-mtd@lists.infradead.org
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057003; l=2284;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057272; l=1619;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=NyZDMUzdAW17vP4rbDOr4SSCMnfMI4zYwiQfqsimazY=;
- b=b/hfOS7nMssmjR2Ay/I2TCot3KvlTOf40DiXiEKI3GxbZWEVT9phQTQ1HBNF74GJr4UtpwwWd
- vjaUYHiXf9eAVh/9PokuI60TlZksEik12ibw1saFuBBWyvdDyoIsmpj
+ bh=ndNMXaNVt0TK7DnNpupiMIoJ+/vj81MtQTfkGEmXoqo=;
+ b=tyNdM+fS+WRE6bZoZGOdTsv6pSdAPoFCdoN4gnH7YxOSmWjqFQtkTLZJsZ9Epz6ZVUh2bWyz5
+ jatifUJq/6nCJjCiRtMfXaXl7KgdvVPwHksRg4Hy9y9QFogSLhDpmu0
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -112,62 +112,54 @@ Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This RFC grew out of the CS7542 NAND review [1] and the discussion
-about retaining an MTD object across unbind [2]. The controller has
-managed hardware resources. An open partition can keep a separate
-reference to the chip state until the last close.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Patch 1 moves the existing module reference around both driver
-callbacks. This lets a driver drop its last private reference in
-_put_device() without having to manage a second module reference in
-the callback. The driver still has to stop I/O before its registers
-and clocks go away. Is this the right contract for these hooks?
+The ECC_NONE path installs the generic raw page helpers unconditionally.
+These helpers split main and OOB accesses and split the program
+transaction. Controllers which require a single transaction provide
+monolithic raw callbacks, but the ECC_NONE path discards them.
 
-Patch 2 is a separate question about error handling. When removing a
-partition returns -ENODEV, the partition walk continues, but the
-caller skips removal of the registered master. Should we finish that
-step and preserve the partition error, or treat a missing partition
-as an invariant violation? I have no reproducer for a missing entry
-in normal use. This path was tested with an injected return value.
+Keep the controller callbacks when supplied and install the normal
+generic fallbacks otherwise. Use those same raw callbacks for page I/O
+when ECC is disabled. Preserve the existing OOB helpers and geometry.
 
-Neither patch changes virtual concatenation or converts drivers away
-from managed resources.
-
-Testing on v7.4-rc6 included ARM builds and a host harness compiled
-with GCC and Clang. It exercised the three MTD core functions with
-stubbed module, reference and unregister operations, including failed
-gets and the two partitioned-master settings. On a Securifi Almond+
-the combined RAM kernel with the local CS7542 driver removed and
-restored 16 read-only partitions. Samples from two partitions matched
-after rebind. All files were closed before unbind on the board.
-
-OpenAI Codex helped review the lifetime rules, draft the changes and
-this message, and run the build, harness and board checks.
-
-[1] https://lore.kernel.org/all/sashiko-outbox-258556@kernel.org/
-[2] https://lore.kernel.org/all/878q26k5g0.fsf@bootlin.com/
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (2):
-      mtd: Hold the owner across the device callbacks
-      mtd: Finish removing the master if a partition was already absent
+ drivers/mtd/nand/raw/nand_base.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
- drivers/mtd/mtdcore.c | 35 ++++++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 15 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-mtd-callbacks-3ffeb92a1bcd
+diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
+index fe8c6dcc9c07..200d507b6889 100644
+--- a/drivers/mtd/nand/raw/nand_base.c
++++ b/drivers/mtd/nand/raw/nand_base.c
+@@ -6301,11 +6301,13 @@ static int nand_scan_tail(struct nand_chip *chip)
+ 
+ 	case NAND_ECC_ENGINE_TYPE_NONE:
+ 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
+-		ecc->read_page = nand_read_page_raw;
+-		ecc->write_page = nand_write_page_raw;
++		if (!ecc->read_page_raw)
++			ecc->read_page_raw = nand_read_page_raw;
++		if (!ecc->write_page_raw)
++			ecc->write_page_raw = nand_write_page_raw;
++		ecc->read_page = ecc->read_page_raw;
++		ecc->write_page = ecc->write_page_raw;
+ 		ecc->read_oob = nand_read_oob_std;
+-		ecc->read_page_raw = nand_read_page_raw;
+-		ecc->write_page_raw = nand_write_page_raw;
+ 		ecc->write_oob = nand_write_oob_std;
+ 		ecc->size = mtd->writesize;
+ 		ecc->bytes = 0;
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
 
