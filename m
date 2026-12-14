@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BD0606A329
-	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 13:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C7E606A6AF
+	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 13:18:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vZ4fFFo8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlrT/dvR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hbEXjLz1;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kOssdeQD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Date:
-	Message-Id:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yoIMQSM0jvzzN4LC11Y+8+n74H2VOdGPtGr29WeZBfw=; b=vZ4fFFo83p7Dw/z3Ouq/DTtgEc
-	TVcYxYHIW6i+uxjXdGgn683Z3D2RNbABAR8QO3qYfb1WyXtwUtPGhiZjEGIYneeHGxXPGaROMCrl9
-	LyLHX1LDeYz4TQ8CMyqpd9euunTPj+WymYlvFSLcfKKssX9QCTHptK7/qTY5rdL1zYLw8dEDDtpFb
-	DZ+EX8A4uro13MkIOHaGjdqSeE1p/AvVQSgvaZSZXXjU4WkGloi5OrxhXmqK3r1a09dI9hkDF+vif
-	8OxxqrMs/yAmleCiMImInOLPxYAyjj6JwYS1BD96sc0EptUiZ0pScVcUvy7gQ+rLxkJmMdIIZ2t8C
-	mqMd+34Q==;
+	bh=sSfgtSTXhMH0YU+TKklWgqIcmGoTrJ4U7lgjm+VqzMs=; b=hbEXjLz15Y3Gd3GwmHsPL1SjBk
+	OZB1qq5aFl5Vd8HMUkoxXUdW0xJjJqG6AgONd6ikBhNc1wwo4gyt521doxwqYnVXiNJ8BbTsxQGWH
+	/DaMOsHytA6dVEafa4lh624Rp8M2BNkH4/OrMUGDL3SfWXgtLNq+tf2x/HatBkgvfogRgD+v9WU3Z
+	kfy4osjKgOeLniTEykldFaVfwoYfHfOrBcL4FEN1kWnnET4jMgxL3/Vrz9g7V4IKH7qxQG7rL5WBL
+	volJxOeOVcHU2JLhshBgoloIYtPfGYGt3ekaLiBsS0D8wkS8h1SKadb9Cbv76N4VGAn9fs1CMey2T
+	vH8dcB3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5f0-00000007Zah-1fFz;
-	Mon, 14 Dec 2026 13:00:10 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xd5wK-00000007e62-4AGi;
+	Mon, 14 Dec 2026 13:18:04 +0000
+Received: from out28-218.mail.aliyun.com ([115.124.28.218])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5ey-00000007Za0-2B0L
+	id 1xd5wI-00000007e4Y-09Ig
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 13:00:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F062B6190A;
-	Mon, 14 Dec 2026 13:00:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50F61F01563;
-	Mon, 14 Dec 2026 13:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253207;
-	bh=MmCNVd91aVeQEHJVcE1F0Yz0vNbEjzjcALROd3iliSE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QlrT/dvRxCo3cUWTe7rPKy67LpJGOt8TJz2zc7aXvLQ4uHTQBpskQ0a7+QlTywL5C
-	 lgmHb+PduJSAXWDue7D6aZtKh+2zBqj04h3bNXmvGAJGtBdT8yMjsG+KBv2ojqi79k
-	 956KptoCVlb5oL0qFw1Wv8L7jrnPY1AFfqre8bwiiKQIJe3aZBF/FnCxCX6IcWF1Aa
-	 R+INUwSzvlFNwlcjav7gRVvkF++u3z9vSCokFeBvdBliQ7+yJP1JLJt7AaI3SFeoBn
-	 3aCoPWntLZ7jMQLSNBlEZx8Dd5kdJBIBcSgHWgOzxa/s5IXKbj63Su5HXv2ZDp/o9G
-	 GklHtGyNFUbEg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 9B0D23808236;
-	Mon, 14 Dec 2026 13:00:07 +0000 (UTC)
+	Mon, 14 Dec 2026 13:18:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797254274; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=jXHgEjWymTbV4CmiYx4b8giT+QKWzNkxId7HpwM/510=;
+	b=kOssdeQDCefnE2WJW3841uVwq16xMfy7ZKn+yE3KfgS1dm8Fsa7pWifAixy6JzvjO0B3pLR/kv+R2Z0J7FcQwRxbvqL/lmjF63Z7lmOjHbrEC0IcvwDJFmmo3CYjk2sgpKrQRc9Kan20UumxYJK3pfyvHj380wDxRIIY57ZmrrU=
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04822898|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00387515-0.000198205-0.995927;FP=12415970336949492293|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNfrtDg_1797254271;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kNfrtDg_1797254271 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 21:17:54 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: miquel.raynal@bootlin.com
+Cc: richard@nod.at,
+	vigneshr@ti.com,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] mtd: rawnand: diskonchip: size inftl parts[] for the worst-case partition count
+Date: Mon, 14 Dec 2026 21:17:45 +0800
+Message-ID: <20261214131746.53932-2-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214131746.53932-1-fangxy@xiaopeng.com>
+References: <20261214131746.53932-1-fangxy@xiaopeng.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2] mtd: spi-nor: spansion: remove the duplicate s25fl064k
- entry
-From: patchwork-bot+linux-mtd@kernel.org
-Message-Id: <179725320639.2900845.13859984478671579546.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 13:00:06 +0000
-References: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
-In-Reply-To: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
-To: Naresh Solanki <naresh.solanki.2011@gmail.com>
-Cc: linux-mtd@lists.infradead.org
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_051802_399614_3D6A3D2C 
+X-CRM114-Status: GOOD (  11.62  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,42 +69,58 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+inftl_scan_bbt() declares struct mtd_partition parts[5] on its stack
+and passes it to inftl_partscan().  The callee writes parts[numparts]
+from three sites: an IPL entry when show_firmware_partition is set,
+up to four BDK/BDTL entries from the i < 4 loop, and one Remainder
+entry after the loop -- a worst case of 6.  The tail entry writes
+past the caller's array.
 
-This patch was applied to mtd/linux.git (spi-nor/next)
-by Michael Walle <mwalle@kernel.org>:
+Enlarge parts[] to 6.  The overflow is reachable only when
+show_firmware_partition != 0, so the default path is unchanged;
+memset(parts, 0, sizeof(parts)) at the call site scales with the
+array automatically.
 
-On Thu, 10 Dec 2026 20:18:15 +0530 you wrote:
-> The S25FL064K uses the Winbond manufacturer ID and has the same JEDEC
-> ID as the W25Q64, ef4017. Its data sheet (Spansion S25FL064K_00,
-> revision 03) also shows the same status registers: BP0-2, TB and SEC in
-> SR1, CMP in bit 6 of SR2, and it supports Quad Page Program (32h).
-> 
-> The spansion table is searched before the winbond one, so ef4017 always
-> matches s25fl064k, and the w25q64 entry, which has the locking
-> information since commit 3b1fba74306b ("mtd: spi-nor: winbond:
-> W25Q64JV-Q/N: Fill locking information"), is never used. As s25fl064k
-> has no SPI_NOR_HAS_LOCK, the block protection is never cleared, so on a
-> W25Q64 that ships fully protected, erases and writes silently fail.
-> 
-> [...]
+Fixes: 1a78ff6b4114 ("[MTD] Fixups for the DiskOnChip 2001 Millennium driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Base: mainline v7.4-rc5; inftl_partscan() unchanged since
+1a78ff6b4114 added show_firmware_partition.
 
-Here is the summary with links:
-  - [v2] mtd: spi-nor: spansion: remove the duplicate s25fl064k entry
-    https://git.kernel.org/mtd/c/30ddb852ec65
+Boundary: one IPL entry (only at i == 0) + up to four BDK/BDTL
+writes from the i < 4 loop + one Remainder = 6.  New size matches
+the maximum.
 
-You are awesome, thank you!
+Testing: compile-tested against v7.4-rc5 with MTD_DOC2001.  No
+DiskOnChip Millennium board for a runtime reproducer.
+---
+ drivers/mtd/nand/raw/diskonchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/nand/raw/diskonchip.c b/drivers/mtd/nand/raw/diskonchip.c
+index 540b6baf8..361e12627 100644
+--- a/drivers/mtd/nand/raw/diskonchip.c
++++ b/drivers/mtd/nand/raw/diskonchip.c
+@@ -1167,7 +1167,7 @@ static int __init inftl_scan_bbt(struct mtd_info *mtd)
+ 	int ret, numparts;
+ 	struct nand_chip *this = mtd_to_nand(mtd);
+ 	struct doc_priv *doc = nand_get_controller_data(this);
+-	struct mtd_partition parts[5];
++	struct mtd_partition parts[6];
+ 
+ 	if (nanddev_ntargets(&this->base) > doc->chips_per_floor) {
+ 		pr_err("Multi-floor INFTL devices not yet supported.\n");
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.50.1 (Apple Git-155)
 
 
 ______________________________________________________
