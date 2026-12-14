@@ -2,64 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669A6606A31D
-	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 13:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A914606A31D
+	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 13:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K0IrFrXI;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=osUHypt3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4GzNRPZW;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=v2hbkflscfbhrptxbdtkplzpra.protonmail2 header.b=Q92p8DoB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:Cc:From
+	:To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5UANVlsk91Sj+/LWSOdRZWruqiQp70HkLKzPx3EV7MM=; b=K0IrFrXI7VE/95rv/+s3jS1dA2
-	kP55GLDCBBLihggg9yXlv9ockEKr0mJ9czo2nL/7kneLZedSsB9W5hNNgG+F7xIFud68G/KM0ldMW
-	3mVCCCX5Ol0tH7ztjTT9KrMYZiiv5/nWZtneZctXUbx6L6T0U0Rgb91bRZX3atCqBPQuEdNLFuwcA
-	EZHPsnvlSlRN3t0BvOaOvW4EP8OxGggeH8YKrK4l4ayp1sKVAgS1UZINOfoW8KfWywk+k9+OAafeZ
-	JyaL/erh2MogSMhD/CgjDvfoLkccMQmPOHAE1SwsVC1X7wlEvqDfylRTA5jHo/bJj+4740ukJBlg1
-	QnMYEUuw==;
+	bh=XZVt9aONCFjPj3eVak7RL0eLGCGGiprbXlvJ3cdmVS8=; b=4GzNRPZWj+YWe7N9lC42x/7WFx
+	crQwaa4SO0q2fs8dvNdC9OmKtQgHRIlMpTk6Te4c0G66qD4RRUI0lgE+xzkZL9cGwuPbC8Pa/WsEy
+	HM/wo2u+WVlKTbYiYHop0Na1Bc5ieQZiB1Ah7DvOtg/2TjLPxcrI3QjOuejZ/Rfkb18pvDWNi4RMg
+	0yWv0ivt39piUXoP9K6iVUaPQlHyrrEpVSBm23cQ3bLVtra/KwnwIC19YPeioNFDeJItpxN3EW00v
+	B78MMFfl0zXFsBukWtTfTC+St5rJAXN/d07nwPd/MmRzkVd3oxFYlYXX1vmTKvmO6zm9u8YaqCld4
+	/xLQriaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd63J-00000007fOm-0JM4;
-	Mon, 14 Dec 2026 13:25:17 +0000
-Received: from m16.mail.163.com ([117.135.210.5])
+	id 1xd6DM-00000007gz0-2zwH;
+	Mon, 14 Dec 2026 13:35:40 +0000
+Received: from mail-106104.protonmail.ch ([79.135.106.104])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd63G-00000007fMR-1RfC
+	id 1xd6DJ-00000007gya-2s9X
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 13:25:16 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hu
-	SkbgaGGuLrnwoX77wOxVJLw2zZfALDCD4+D06TpnQ=; b=osUHypt3hzGGPVjRYO
-	aiks87FuMh6mKUGh8CgUEO4fdeJPe12w47unTk9Xjq60skKpaSJ53AxAAHZhTyLn
-	lTn0DuuOKQYx8KZgZP6M7KWa7HWfozOphIM7fwYAZmpx9K+KtByjRx6QZ7T6j1tf
-	feT53grkgV2m4VrIWXvoAaxJE=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9Uu7h9rRjowPw--.24070S2;
-	Mon, 14 Dec 2026 21:25:02 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Richard Weinberger <richard@nod.at>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ubifs: stop background thread and timers before freeing mount resources
-Date: Mon, 14 Dec 2026 21:25:01 +0800
-Message-ID: <20261214132501.227820-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 14 Dec 2026 13:35:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=v2hbkflscfbhrptxbdtkplzpra.protonmail2; t=1797255330;
+	x=1797514530; bh=7EnuzH5KA+UE8JqB39a3ZQsE0npCzLjElLIEEhx9izw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Q92p8DoBwlkaPIFt5ijQlf8qPpq9/AzhYfT1McNqwYGDV8BN4wAzZQqxKz8K2uQ4Y
+	 85sCmMDbjbz5ykR0X44hwsANjv2PvXs7+7WRdYG4Y8DyP04kKVtPbgZeIkCFaJKVmj
+	 uwMQRiQURmWAEkVhAvtTCj9kdiTLw44xxk2tUl4dYsNkAJoRf23a61xwTKg1Q2/K3b
+	 NvouSTimwmTZUVVheLJyjR8DtuJ3peA5n9BLSyJhXgnScy0r0/S17tnmAZkmWTQt90
+	 7VFft9VHYFZNwafqgfT/DjmO3GbRYh7GAjtOZ63ZRzyIQIv+w+NRLTdF4FiXFNKn0n
+	 5rUbLpCOHdHGg==
+Date: Mon, 14 Dec 2026 13:35:20 +0000
+To: "dwmw2@infradead.org" <dwmw2@infradead.org>
+From: contectforbusiness@proton.me
+Cc: "richard@nod.at" <richard@nod.at>, "linux-mtd@lists.infradead.org" <linux-mtd@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] jffs2: handle INO_STATE_CLEARING in jffs2_do_read_inode
+Message-ID: <_69nITVsyRBqXuP8ZkjaSuOokoQZdP-05KpD-hGDMNRl5bBzJYr4ss0VxagpS07ewXLlXNo30XN_385czbdf-xxqF16j3BOlJwDm2s3wmXc=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 12da30028bd38dcdf7bead8625fb22412c65b4f9
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3v9Uu7h9rRjowPw--.24070S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrW3JFWUGw1fWrWfZFW3trb_yoW5Xr1xpF
-	WrKryfKr1kGa4I9Fn5XF4kZFWrtw4kCa45urWUCw1fZw4akr12qFWj9FyFgr4UGFWfGa12
-	9w48W3sxGr4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZ9N-UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q9puWsf7i8LkAAA3c
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_052514_851806_D71FC81C 
-X-CRM114-Status: GOOD (  10.88  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261214_053537_879252_3DC56A6F 
+X-CRM114-Status: GOOD (  11.49  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,104 +63,89 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In mount_ubifs(), the background thread c->bgt is started before
-ubifs_read_master(), LPT setup, journal replay, and recovery. On a failure
-after kthread_run(), the error path currently frees orphans, destroys the
-journal, frees LPT structures, and frees c->mst_node and c->rcvrd_mst_node
-before calling kthread_stop(c->bgt), while free_wbufs() also frees
-c->jheads without canceling write-buffer hrtimers.
-
-During a read/write recovery mount (such as ubifs_recover_size()),
-non-synchronous journal writes can arm write-buffer timers whose callback
-wakes c->bgt. Stopping c->bgt and freeing c->jheads without first
-canceling those timers leaves both c->bgt and wbuf_timer_callback_nolock()
-able to access freed mount state.
-
-Add a ubifs_stop_bgt() helper above mount_ubifs()'s kernel-doc comment
-to cancel write-buffer timers and stop c->bgt, invoke it at out_orphans,
-out_journal, out_lpt, and out_master, and cancel wbuf timers inside
-free_wbufs() before freeing c->jheads.
-
-Compile-tested only on x86_64.
-
-Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- fs/ubifs/super.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-index 38972786817e..7e12b3105971 100644
---- a/fs/ubifs/super.c
-+++ b/fs/ubifs/super.c
-@@ -875,6 +875,7 @@ static void free_wbufs(struct ubifs_info *c)
- 
- 	if (c->jheads) {
- 		for (i = 0; i < c->jhead_cnt; i++) {
-+			hrtimer_cancel(&c->jheads[i].wbuf.timer);
- 			kfree(c->jheads[i].wbuf.buf);
- 			kfree(c->jheads[i].wbuf.inodes);
- 			kfree(c->jheads[i].log_hash);
-@@ -1189,6 +1190,20 @@ static int check_free_space(struct ubifs_info *c)
- 	return 0;
- }
- 
-+static void ubifs_stop_bgt(struct ubifs_info *c)
-+{
-+	int i;
-+
-+	if (c->jheads) {
-+		for (i = 0; i < c->jhead_cnt; i++)
-+			hrtimer_cancel(&c->jheads[i].wbuf.timer);
-+	}
-+	if (c->bgt) {
-+		kthread_stop(c->bgt);
-+		c->bgt = NULL;
-+	}
-+}
-+
- /**
-  * mount_ubifs - mount UBIFS file-system.
-  * @c: UBIFS file-system description object
-@@ -1570,16 +1585,18 @@ out_infos:
- 	list_del(&c->infos_list);
- 	spin_unlock(&ubifs_infos_lock);
- out_orphans:
-+	ubifs_stop_bgt(c);
- 	free_orphans(c);
- out_journal:
-+	ubifs_stop_bgt(c);
- 	destroy_journal(c);
- out_lpt:
-+	ubifs_stop_bgt(c);
- 	ubifs_lpt_free(c, 0);
- out_master:
-+	ubifs_stop_bgt(c);
- 	kfree(c->mst_node);
- 	kfree(c->rcvrd_mst_node);
--	if (c->bgt)
--		kthread_stop(c->bgt);
- out_wbufs:
- 	free_wbufs(c);
- out_cbuf:
--- 
-2.43.0
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+amZmczJfZG9fcmVhZF9pbm9kZSgpIHN3aXRjaGVzIG9uIHRoZSBpbm9jYWNoZSBzdGF0ZSB1bmRl
+cmlub2NhY2hlX2xvY2ssIGJ1dCBoYXMgbm8gSU5PX1NUQVRFX0NMRUFSSU5HIGNhc2UsIHNvIGEg
+Y29uY3VycmVudApyZWFkZXIgcmFjaW5nIGpmZnMyX2RvX2NsZWFyX2lub2RlKCkgZmFsbHMgaW50
+byB0aGUgZGVmYXVsdCBCVUcoKS4KCkNMRUFSSU5HIGlzIG5vcm1hbGx5IHVucmVhY2hhYmxlIGZv
+ciBhIHNlY29uZCByZWFkZXI6IGV2aWN0KCkKY2FsbHMgZXZpY3RfaW5vZGUoKSB3aGlsZSB0aGUg
+ZHlpbmcgaW5vZGUgaXMgc3RpbGwgaGFzaGVkIHdpdGgKSV9GUkVFSU5HLCBzbyBpZ2V0X2xvY2tl
+ZCgpIHdhaXRzIGluIF9fd2FpdF9vbl9mcmVlaW5nX2lub2RlKCkuCkl0IGJlY29tZXMgcmVhY2hh
+YmxlIHZpYSBpZ2V0X2ZhaWxlZCgpOiBtYWtlX2JhZF9pbm9kZSgpIHVuaGFzaGVzCnRoZSBpbm9k
+ZSBiZWZvcmUgaXB1dCgpIGRyaXZlcyBldmljdGlvbiwgYnlwYXNzaW5nIHRoYXQgd2FpdC4gwqBB
+CmZhaWxlZCBmaXJzdCByZWFkIChlLmcuIGEgc3ltbGluayB3aXRoIGNzaXplID4gSkZGUzJfTUFY
+X05BTUVfTEVOCmxlYXZpbmcgdGhlIHN0YXRlIGF0IFJFQURJTkcpIGZvbGxvd2VkIGJ5IGV2aWN0
+aW9uIHRoZXJlZm9yZQpleHBvc2VzIENMRUFSSU5HIHRvIGEgY29uY3VycmVudCBpZ2V0LCBlLmcu
+IHZpYSBvcGVuX2J5X2hhbmRsZV9hdCgpCm9yIHZpYSBqZmZzMl9nY19mZXRjaF9pbm9kZSgpIGZy
+b20gdGhlIEdDIHRocmVhZC4gwqBTeXpib3QgaGl0cwp0aGUgQlVHKCkgYXQgcmVhZGlub2RlLmM6
+MTM2NSBpbiBib3RoIHN0YWNrcy4KClRyZWF0IENMRUFSSU5HIGxpa2UgQ0hFQ0tJTkcvR0MgaW4g
+amZmczJfZG9fcmVhZF9pbm9kZSgpOiBzbGVlcCBvbgppbm9jYWNoZV93cSB2aWEgc2xlZXBfb25f
+c3BpbnVubG9jaygpIGFuZCByZXRyeS4gwqBUaGlzIGlzIHNhZmUKYmVjYXVzZSBqZmZzMl9kb19j
+bGVhcl9pbm9kZSgpIGFsd2F5cyBsZWF2ZXMgQ0xFQVJJTkcgdmlhCmpmZnMyX3NldF9pbm9jYWNo
+ZV9zdGF0ZSguLi4sIElOT19TVEFURV9DSEVDS0VEQUJTRU5UKSwgd2hpY2ggc2V0cwp0aGUgc3Rh
+dGUgdW5kZXIgaW5vY2FjaGVfbG9jayBhbmQgd2FrZXMgaW5vY2FjaGVfd3EsIHNvIHRoZSBzbGVl
+cApjYW5ub3QgYmUgbG9zdCBvciBsYXN0IGZvcmV2ZXIsIGFuZCB0aGUgc2xlZXBlciByZWxlYXNl
+cwppbm9jYWNoZV9sb2NrIHdoaWxlIHdhaXRpbmcgc28gdGhlIGNsZWFyZXIgY2FuIGZpbmlzaC4g
+wqBUaGUgcmV0cnkKdGhlbiBlaXRoZXIgY2xhaW1zIHRoZSBpbm9jYWNoZSBmcm9tIENIRUNLRURB
+QlNFTlQgYW5kIHJlYWRzIHRoZQppbm9kZSBhZnJlc2gsIG9yIGZpbmRzIGl0IGdvbmUgYW5kIGZh
+aWxzIGNsZWFubHkgd2l0aCAtRU5PRU5ULgpUaGUgd2FpdGVyIGhvbGRzIG9ubHkgaXRzIG93biBu
+ZXcgaW5vZGU7IGl0IG5ldmVyIGRlcmVmZXJlbmNlcwp0aGUgZHlpbmcgaW5vZGUsIGFuZCBqZmZz
+Ml9kZWxfaW5vX2NhY2hlKCkgYWxyZWFkeSByZWZ1c2VzIHRvCmZyZWUgYW4gaW5vY2FjaGUgaW4g
+UkVBRElORyBvciBDTEVBUklORyBzdGF0ZS4KCk1pcnJvciB0aGUgc2FtZSBoYW5kbGluZyBpbiB0
+aGUgdHdvIGpmZnMyX2dhcmJhZ2VfY29sbGVjdF9wYXNzKCkKc3dpdGNoZXMsIHdoaWNoIGFsc28g
+bGFjayBhIENMRUFSSU5HIGNhc2U6IHRoZSBDUkMtY2hlY2sgcGhhc2UKQlVHKClzIGluIGl0cyBk
+ZWZhdWx0LCBhbmQgdGhlIG1haW4gcGhhc2UgZmFsbHMgdGhyb3VnaCB0bwpqZmZzMl9nY19mZXRj
+aF9pbm9kZSgpIC0+IGpmZnMyX2lnZXQoKS4gwqBHcm91cCBDTEVBUklORyB3aXRoClJFQURJTkcg
+dGhlcmUsIGRyb3BwaW5nIGFsbG9jX3NlbSBiZWZvcmUgc2xlZXBpbmcgZXhhY3RseSBhcyB0aGUK
+UkVBRElORyBjYXNlIGFscmVhZHkgZG9lcywgYW5kIHJldHVybiB3aXRob3V0IG1ha2luZyBwcm9n
+cmVzczsKdGhlIG5leHQgR0MgcGFzcyByZS1ldmFsdWF0ZXMgdGhlIGlub2RlIGluIGl0cyBzZXR0
+bGVkIHN0YXRlLgpOZWl0aGVyIHN3aXRjaCBkZXJlZmVyZW5jZXMgdGhlIGlub2NhY2hlIGFmdGVy
+IHRoZSBzbGVlcC4KClRlc3Rpbmc6IHJlcHJvZHVjZWQgaW4gUUVNVSAoR2l0SHViIEFjdGlvbnMg
+cnVuCmh0dHBzOi8vZ2l0aHViLmNvbS90aGlzaXNmb3JsZWFybi9rcHJvb2YvYWN0aW9ucy9ydW5z
+LzQ4Nzc2Nzc3MDQzLAo0IHZDUFVzKTogdGhlIHN5emJvdCBDIHJlcHJvZHVjZXIgQlVHcyBhdApr
+ZXJuZWwgQlVHIGF0IGZzL2pmZnMyL3JlYWRpbm9kZS5jOjEzNjUgaW4KamZmczJfZG9fcmVhZF9p
+bm9kZSBvbiB0aGUgdW5wYXRjaGVkIGtlcm5lbDsgd2l0aCB0aGlzIHBhdGNoCnJlcGVhdGVkIHJl
+cHJvZHVjZXIgaXRlcmF0aW9ucyBjb21wbGV0ZSB3aXRoIG5vIEJVRy4KY2hlY2twYXRjaCAtLXN0
+cmljdDogMCBlcnJvcnMuIEhhcm5lc3M6Cmh0dHBzOi8vZ2l0aHViLmNvbS90aGlzaXNmb3JsZWFy
+bi9rcHJvb2YKClJlcG9ydGVkLWJ5OiBzeXpib3QrNDAxNzlhNmIxZjg2Mjg3ZDI4NDhAc3l6a2Fs
+bGVyLmFwcHNwb3RtYWlsLmNvbQpDbG9zZXM6IGh0dHBzOi8vc3l6a2FsbGVyLmFwcHNwb3QuY29t
+L2J1Zz9leHRpZD00MDE3OWE2YjFmODYyODdkMjg0OApTaWduZWQtb2ZmLWJ5OiBWYWliaGF2IEFn
+YXJ3YWwgPGNvbnRlY3Rmb3JidXNpbmVzc0Bwcm90b24ubWU+Ci0tLQrCoDIgZmlsZXMgY2hhbmdl
+ZCwgNCBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9ucygtKQoKwqBmcy9qZmZzMi9nYy5jIMKgIMKg
+IMKgIMKgfCDCoCAyICsrCsKgZnMvamZmczIvcmVhZGlub2RlLmMgfCDCoCAzICsrLQoKZGlmZiAt
+LWdpdCBhL2ZzL2pmZnMyL2djLmMgYi9mcy9qZmZzMi9nYy5jCmluZGV4IDFiODMzYmIuLjNmYTA3
+YmEgMTAwNjQ0Ci0tLSBhL2ZzL2pmZnMyL2djLmMKKysrIGIvZnMvamZmczIvZ2MuYwpAQCAtMjA5
+LDYgKzIwOSw3IEBAIGludCBqZmZzMl9nYXJiYWdlX2NvbGxlY3RfcGFzcyhzdHJ1Y3QgamZmczJf
+c2JfaW5mbyAqYykKwqAgQlVHKCk7CgrCoCBjYXNlIElOT19TVEFURV9SRUFESU5HOgorIGNhc2Ug
+SU5PX1NUQVRFX0NMRUFSSU5HOgrCoCAvKiBXZSBuZWVkIHRvIHdhaXQgZm9yIGl0IHRvIGZpbmlz
+aCwgbGVzdCB3ZSBtb3ZlIG9uCsKgIMKgIGFuZCB0cmlnZ2VyIHRoZSBCVUcoKSBhYm92ZSB3aGls
+ZSB3ZSBoYXZlbid0IHlldArCoCDCoCBmaW5pc2hlZCBjaGVja2luZyBhbGwgaXRzIG5vZGVzICov
+CkBAIC0zOTUsNiArMzk2LDcgQEAgaW50IGpmZnMyX2dhcmJhZ2VfY29sbGVjdF9wYXNzKHN0cnVj
+dCBqZmZzMl9zYl9pbmZvICpjKQrCoCBCVUcoKTsKCsKgIGNhc2UgSU5PX1NUQVRFX1JFQURJTkc6
+CisgY2FzZSBJTk9fU1RBVEVfQ0xFQVJJTkc6CsKgIC8qIFNvbWVvbmUncyBjdXJyZW50bHkgdHJ5
+aW5nIHRvIHJlYWQgaXQuIFdlIG11c3Qgd2FpdCBmb3IKwqAgwqAgdGhlbSB0byBmaW5pc2ggYW5k
+IHRoZW4gZ28gdGhyb3VnaCB0aGUgZnVsbCBpZ2V0KCkgcm91dGUKwqAgwqAgdG8gZG8gdGhlIEdD
+LiBIb3dldmVyLCBzb21ldGltZXMgcmVhZF9pbm9kZSgpIG5lZWRzIHRvIGdldApkaWZmIC0tZ2l0
+IGEvZnMvamZmczIvcmVhZGlub2RlLmMgYi9mcy9qZmZzMi9yZWFkaW5vZGUuYwppbmRleCAxY2Fh
+YmZmLi43MGRmMDI0IDEwMDY0NAotLS0gYS9mcy9qZmZzMi9yZWFkaW5vZGUuYworKysgYi9mcy9q
+ZmZzMi9yZWFkaW5vZGUuYwpAQCAtMTM0NCw3ICsxMzQ0LDggQEAgaW50IGpmZnMyX2RvX3JlYWRf
+aW5vZGUoc3RydWN0IGpmZnMyX3NiX2luZm8gKmMsIHN0cnVjdCBqZmZzMl9pbm9kZV9pbmZvICpm
+LAoKwqAgY2FzZSBJTk9fU1RBVEVfQ0hFQ0tJTkc6CsKgIGNhc2UgSU5PX1NUQVRFX0dDOgotIC8q
+IElmIGl0J3MgaW4gZWl0aGVyIG9mIHRoZXNlIHN0YXRlcywgd2UgbmVlZAorIGNhc2UgSU5PX1NU
+QVRFX0NMRUFSSU5HOgorIC8qIElmIGl0J3MgaW4gYW55IG9mIHRoZXNlIHN0YXRlcywgd2UgbmVl
+ZArCoCDCoCB0byB3YWl0IGZvciB3aG9ldmVyJ3MgZ290IGl0IHRvIGZpbmlzaCBhbmQKwqAgwqAg
+cHV0IGl0IGJhY2suICovCsKgIGRiZ19yZWFkaW5vZGUoIndhaXRpbmcgZm9yIGlubyAjJXUgaW4g
+c3RhdGUgJWRcbiIsIGlubywgZi0+aW5vY2FjaGUtPnN0YXRlKTsKCl9fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lv
+biBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
+by9saW51eC1tdGQvCg==
