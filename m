@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842FE60A260A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE80606A68F
 	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 10:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=keVHvodg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qO74G+G/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=amKUtgB1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ext3iArg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,75 +14,76 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/TyTEKBa4ZYHv+rIrc/i1QBletuEeKkIiC80bADcLxg=; b=keVHvodgqrfRz9/oujmGjm35lQ
-	rddv4IepB8WVfK1j74B3DiXaC101pztX8Zf+8JeNZqoFje8LXfxQ39HESkfaTXMlHUYTBzMwj2lQf
-	9YD+NfCQi7/1CIBchbrsnyIkjRWlz9uFqEf1WjloTG7MVGlwZJdilnJL5P3kH9rt8sYbMiwk16WCh
-	EYahuGJuGRcpZ5mi6kF5b6TG0jHsmL/N5EBp3koB39XUbtSobMqPMIrNyrwrNTmbIExi7RQh5ts/e
-	u70jHNNOczq4oex0/QlXBeVOjFuP+Tr52v67C1SApaXoWO7EKE3d0rV4xiudYTX/pnB5F7cDz61Yl
-	jZ8HHe3Q==;
+	bh=ORQhHfCKTksy1GXR/4H5AD5EpvwHPliVuSd9+jJEvR4=; b=amKUtgB1WjnpaPAUhLXpqfL6Q4
+	a0+nsHOPR7j48/hnJbgIEHR60+scHAfKWUzHA8/35tV7QoBtK2a07Oh8c5+zPiN2xrLLvuimPChLa
+	cUFxF+9JFKz/AfEfqXdX7JM858f4RJOv5DX1tAjUnW3CbGuZcw2iDhgvYwZ3YRnI38JAvaTrgzxl/
+	ZMz57cbv5IfoaA+tEivk+nYAlZCW8GscNigGE+Ruk7uvLJvlzwN6/IgpCgSKVmOdC0JjvJFOGDTgb
+	qDZGUii/ilA0RfzVKkEkXZtlH9am+0+NpJNGIyXFhVRXaeOpNMTIUMCu/uhNSjI6d96P+HBXmlVBN
+	Hdqp8WAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd35K-000000074dw-0hBD;
+	id 1xd35K-000000074eY-1QPq;
 	Mon, 14 Dec 2026 10:15:10 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+Received: from mail-ot1-x329.google.com ([2607:f8b0:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd35F-000000074W3-0buj
+	id 1xd35F-000000074Xc-3imW
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 10:15:06 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-862b98b2e47so1387117a34.2
-        for <linux-mtd@lists.infradead.org>; Mon, 14 Dec 2026 02:15:03 -0800 (PST)
+	Mon, 14 Dec 2026 10:15:07 +0000
+Received: by mail-ot1-x329.google.com with SMTP id 46e09a7af769-847ac7ccd85so2923031a34.3
+        for <linux-mtd@lists.infradead.org>; Mon, 14 Dec 2026 02:15:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243302; x=1797848102; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797243305; x=1797848105; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wQDTwCbbuncD1dzRRUadTVvHcBx5tfrZRHiVMLsYcyY=;
-        b=qO74G+G/JTPo78RS+tK8gxcEKQGRjlRz6su25rbg1qvUd3t2H/xQf5vhqqToTjGMSv
-         vnAU2Z5PgaboM6FtLPPEPrOIMk01DJuUdp1c9GAhCCTmtYK2EPQzKzz3xF3K0XHz1e6m
-         tltv9329pG1tpElA22UUn4BVlGTK8rF4w17/1mDrW90/9rdSVuTfu0MneZm3wOrct9Ux
-         cwuAEkgKHFe8hAl+KWaDem+8JS9sd08pzkpRcAOLr/qyhqd9wWW6GhyNTwEo41bci8b5
-         hmy+s0blDCMuOHA1ze2F3EL1hMf0I+KfVaql+WiRFcZwKY+OIHA4NhPds597D4M5BAe7
-         51OA==
+        bh=NXp5iOjvWxTu9A26llM8XjZCOIjdGPOlFLLLonSP5Y4=;
+        b=Ext3iArg/kz1/Q4dV0X323fUxelOMP36kGnefmbwd+ruS1iBdRsEsc5HPM4Z+V96nP
+         PaFKsl0t91fTlnIM0KxqCx703L1JzlUYHn16Lar9vbe4AI8i1jLJdcWSCaFcEnt9ViQ6
+         s+GVw3KbL+w58M+nfxk4cqyVmDIjunhSgUdSXtvsxwl7oFvxHNrY9hNbIhZJPKb5QsgF
+         NKl+GRTEq26viP5BijtIeJoHfo9K/ApiPBeL+8tW99Ea4/gpbml6iIDFp2h/JldnRr+U
+         uiG2SofVqrEOsUy0P+ojLggxntPFwuAnhdAmLTtnaooZLS/TPKf/X6vRQyJcRkGVkahR
+         1Img==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243302; x=1797848102;
+        d=1e100.net; s=20260707; t=1797243305; x=1797848105;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wQDTwCbbuncD1dzRRUadTVvHcBx5tfrZRHiVMLsYcyY=;
-        b=qACVwK+jZVWgo60/jn/Lpt2c+jAw7ws2s+UJbFL063ZeCZBYif1Rwrkq6Z/kHG34OI
-         QCSoBrJKgKktmmie7hRJJDt8mEIrWNAPfJj9Uwoql9bO2Iulx2SRqBuRkr/6F+esUT8Q
-         uKRNLDdn4wi2z/sc+dXRBIsH+hMWMUXcSb05ah3gchT3FwClJWcIBQUiReUB/FBoHvR9
-         LSIzN5QWsk9M0xxKsO2TnXtE9ougd8hPsSMSN5Uai2LlbALQuQTIFlf7wWjlGLUmk0lc
-         L4tb23WHvSmcEqNbpnfqChJRM3Qbmh/zTmFo7GK53gv+AdxOyUkBevvA2a5MDTvbfOyi
-         5Tsg==
-X-Forwarded-Encrypted: i=1; AL+hErFyl+BGclQydvi7Mwx59ckqDPKQCvvawPnirsS747VTAWOgaS2bA0iJ8+lShAZnGSMMqoCg+7OYOI0=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9+D3kKiHl5jr9vCJEqKYvi4k58pCrX+XkjGXPvI+8ft563d8su
-	KzLE/tSibJAfhWd0geLL38NlCIjdG1UHHad5BQSHeXGgk2nQbCP+yQVF
-X-Gm-Gg: AZFdTZeVz4ukB1+cKPjenUQwzFUehmfkcAZwIoi0xT5BpNpVKdsOC6C07C0RvaEzhDh
-	+w0Vq+wETWSnJtUXLuqFkB/LcVw7fZQZTtx8FVcVwcO8/pfhJlGbeTaS5KUqwqMOv6A0zsdODmF
-	5X5tsedkDDboCQh9dQSE0whEeW+7DXbDB16TxtoPhUhqh+TZmRwfR5ygw9IZSZ5kNmpam6dtg6k
-	H3aw16wBI3XHcfej+dTMLmbCIeDla2q0btoq1H9H1oW61DW+PXMixw1WHdfLMf9NdjeWnB2c4u8
-	1W2IuvVxMQqsKHXB5jcuGDDpFAlOpUu2UykkAbVjjF0h9E2oSIkqkjXbP9FwRJY5mM8pm51HVEL
-	ku7uVGqHPaLHK/bZ661y1klTZumUWith9ClAXYCjRug19LqLbSmQPfQgUPlT6yaeq81JMhnvDIN
-	nPvR52nmnkiCvVqTr3i5p/U5PUOo0gq3YEN9HE9UicbbYZKtkw6StlGBRZzvEyzeewllPzrjUUx
-	J0Wl1jRgC1ilSWGDxis5aIrURt8VrdCy628DPwa0iZt/E8N4FPz5Rf3az21GyjxL/b8W5WgfW8M
-	Q1+Th0ift4SVITvRqoHucBi7n2LScHTDgc2Dlw8y8DnYD/MCdFwh65S/zqQ+831n1Cy8vLZHsH9
-	X2drNAZDqYklpwZ0lFtf4N0KNA8vZ+kBj3g270dGKsj0A+dL2Hu2yaL+FM7KfXK759pCIRyzsZJ
-	b/ojzw8pmD1yrAwuKenDfjakrXV+9TxFGjoFNGdPapz5djVc1lZAG8gKGBz3+HaMPh6YF4qs6Eb
-	qQ=
-X-Received: by 2002:a05:6820:a09:b0:71b:ad61:fa56 with SMTP id 006d021491bc7-71c5fc54bbamr6415976eaf.78.1797243302101;
-        Mon, 14 Dec 2026 02:15:02 -0800 (PST)
+        bh=NXp5iOjvWxTu9A26llM8XjZCOIjdGPOlFLLLonSP5Y4=;
+        b=1sq1KMH+tNP7rKuiPmXtfvy80XcP2DMb0VGPhw8y5ecOr+bhxdtjCe3nzTUjC8wHiu
+         d6sdlwFQcSn/vXUVPHZM87rP8Li2i1lJwjgPi+PXsj/zk5wUKYPsa7+j3Oq8uYLt1orX
+         X7ThOW7m4W1Gb7EduHOuASp7+JJqwqJcZc7VWIJMeRbu4kzhCP+T57bREMEt7iQaYAhC
+         qqILF5Y14w+pLzsO8AJd9bZ8cZWIDNxO7AL9C7Mc5cbHV+CBn8hvbbGZTlhTuV1TbjpU
+         P56MupgbkotCU2y9qt7Ie4WEhx+/n9UznYu3J0u3EqBD0ZNPVFJBTTjl4pCeQD5/xiXj
+         NmvA==
+X-Forwarded-Encrypted: i=1; AL+hErEKtxnGrRY+axmehtSFk8iZWNQpmleBpw0evZPjazkc28zq2TCeXHpseFrFCNsicKsYVvW8JDo+wuk=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9+USDOpELbAVsuuK31uR3QTzTYDFPqfaffnlqs0HmhorXnDJpP
+	+OZlMW071VeLj1QphK6BuRBy2uw0tVw/1wTipNYc2cJ+4MwVMl4zT7+B
+X-Gm-Gg: AZFdTZfMjt4XOHX2vdeLTHvEu96IF5z9PT72VYK3QjSMno3wOC3uDL7eDTShnoEq8wZ
+	GsoJ5rwhZLyMywySmz9NlyREE5OC6+73AV8lCMF1HscE8f2yxBb3NsvfqnefHocCFKAjTO4SWJj
+	MyxzUemBmCuftFbmcPQ9PXaiPqzCWXnrtmNYZMZdr1TqP2AtU4ZHqjkN6YfLMgeRhdhLGrsfaS8
+	hu39Ner9eiLkb5p/IZ3hcX7tuUfmHo3sHQdyMh9zEeAMCUIal3hinDUjNpwYBbHF21+TTsJEfcx
+	4kqSv16fOSit6+sToryEmsDsx8yal7aqkuAHP2WGeCnuNO29fZltgskIGgFedyPk5qxOiF5yXtx
+	xtCP8dE+GJU5PotfncX064gyvCeDf8Vgk5r99SuZo12JekuCDhiuzvwOtrXs11Ot3TzusRZyh8J
+	G6Sfbvx5/yOH5tJSjABfxzkiFh+7EJDNiP3rfG/3h0nFsLmggk/FOfUiLcK9QMqbQlrnTV9Tzcz
+	vx75fgwTNSIxiFqcO5P2b9aL4qtXBuc8h1/WJ+fqnBoYIuOb/MUqPpFwZZLM/wl9XM+AaqKMo1M
+	vNd4heT4dOS1SbM8qfo/pHLhiMIEVYOnMA8McLKxaaAzlXtJdeQEmEa3sMWwTbKQ0Sqkvu9KorX
+	f+PL27+ecFsy6IKNlR+HoU379/Yj8C54rkLnE+NZxTtnE7XTnXzmbn69DR/notrMNSQJA4gYVRl
+	EQj+R04q44o1nBQHZHBzAVhe/foT1GqOsChWKx42J42BjGr54fX2igKlhRQtkdU/JHhFqXuqIPY
+	HOCwBL/pIuN7k6+wl0J8fhV
+X-Received: by 2002:a05:6830:82f5:b0:863:43a6:24e7 with SMTP id 46e09a7af769-8646f77066bmr8603081a34.23.1797243304796;
+        Mon, 14 Dec 2026 02:15:04 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4999495a34.11.2026.12.14.02.15.01
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4999495a34.11.2026.12.14.02.15.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:15:01 -0800 (PST)
+        Mon, 14 Dec 2026 02:15:04 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 14 Dec 2026 03:14:52 -0700
-Subject: [PATCH v6 5/7] nvmem: manage sysfs files per cell
+Date: Mon, 14 Dec 2026 03:14:54 -0700
+Subject: [PATCH v6 7/7] nvmem: u-boot-env: propagate cell registration
+ errors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-submit-nvmem-provider-lifetime-v1-v6-5-6d0b64fc971f@gmail.com>
+Message-Id: <20261214-submit-nvmem-provider-lifetime-v1-v6-7-6d0b64fc971f@gmail.com>
 References: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
 In-Reply-To: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -95,11 +96,13 @@ Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Miquel Raynal <miquel.raynal@bootlin.com>, 
  Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>
+ linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
+ stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_021505_214091_5D15A19D 
-X-CRM114-Status: GOOD (  18.79  )
+X-CRM114-CacheID: sfid-20261214_021505_934823_0A3AFB85 
+X-CRM114-Status: UNSURE (   9.74  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,243 +124,49 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The cells directory contains attributes from both the provider and its
-layout. A single attribute group gives the core no way to remove just
-one layout's files without also invalidating open provider files.
+When registration of an environment variable fails, the parser reports
+success with an incomplete set of cells. It also leaves the OF node
+reference for the rejected cell unclaimed.
 
-Keep the directory until provider unregistration and store each binary
-attribute with its cell. Remove the file and drain its readers before
-dropping the registration reference. Release the cell-list mutex before
-waiting for readers. Keep the existing one-time publication for now.
+Return the error and release that node. The layout core now removes
+cells added earlier in a failed probe; the legacy provider already
+unregisters its managed NVMEM device when its probe fails.
 
-Each cell now owns its attribute and name, so the provider no longer
-needs the attribute arrays and group it kept for removal at
-unregistration.
-
+Fixes: 7c8979b42b1a ("nvmem: u-boot-env: use nvmem_add_one_cell() nvmem subsystem helper")
+Cc: <stable+noautosel@kernel.org> # needs preceding layout-cell cleanup patches
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/nvmem/core.c      | 133 +++++++++++++++++++++++++---------------------
- drivers/nvmem/internals.h |   8 ++-
- 2 files changed, 74 insertions(+), 67 deletions(-)
+ drivers/nvmem/layouts/u-boot-env.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 000fa31e2201..e0dfbd05d05c 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -42,6 +42,9 @@ struct nvmem_cell_entry {
- 	struct device_node	*np;
- 	struct nvmem_device	*nvmem;
- 	struct list_head	node;
-+#ifdef CONFIG_NVMEM_SYSFS
-+	struct bin_attribute	attr;
-+#endif
- };
- 
- struct nvmem_cell {
-@@ -484,83 +487,80 @@ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
- 		device_remove_bin_file(nvmem->base_dev, &nvmem->eeprom);
- }
- 
--static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
-+static int nvmem_sysfs_add_cell(struct nvmem_cell_entry *cell)
+diff --git a/drivers/nvmem/layouts/u-boot-env.c b/drivers/nvmem/layouts/u-boot-env.c
+index f1fb206846ff..96be020f0fbf 100644
+--- a/drivers/nvmem/layouts/u-boot-env.c
++++ b/drivers/nvmem/layouts/u-boot-env.c
+@@ -55,6 +55,7 @@ static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem
  {
--	struct nvmem_cell_entry *entry;
--	unsigned int ncells = 0, i = 0;
-+	struct nvmem_device *nvmem = cell->nvmem;
-+	struct bin_attribute *attr = &cell->attr;
- 	int ret;
- 
--	guard(mutex)(&nvmem_mutex);
--
--	if (list_empty(&nvmem->cells) || nvmem->sysfs_cells_populated)
-+	if (attr->attr.name)
- 		return 0;
- 
--	/* Allocate an array of attributes with a sentinel */
--	ncells = list_count_nodes(&nvmem->cells);
--
--	const struct bin_attribute **pattrs __free(kfree) = kzalloc_objs(*pattrs, ncells + 1);
--	if (!pattrs)
-+	sysfs_bin_attr_init(attr);
-+	attr->attr.name = kasprintf(GFP_KERNEL, "%s@%x,%x", cell->name,
-+				    cell->offset, cell->bit_offset);
-+	if (!attr->attr.name)
- 		return -ENOMEM;
- 
--	struct bin_attribute *attrs __free(kfree) = kzalloc_objs(*attrs, ncells);
--	if (!attrs)
--		return -ENOMEM;
-+	attr->attr.mode = 0444 & nvmem_bin_attr_get_umode(nvmem);
-+	attr->size = cell->bytes;
-+	attr->read = nvmem_cell_attr_read;
-+	attr->private = cell;
- 
--	/* Initialize each attribute to take the name and size of the cell */
--	list_for_each_entry(entry, &nvmem->cells, node) {
--		sysfs_bin_attr_init(&attrs[i]);
--		attrs[i].attr.name = kasprintf(GFP_KERNEL, "%s@%x,%x", entry->name,
--					       entry->offset, entry->bit_offset);
--		if (!attrs[i].attr.name) {
--			list_for_each_entry_continue_reverse(entry, &nvmem->cells, node)
--				kfree(attrs[--i].attr.name);
--			return -ENOMEM;
--		}
-+	ret = sysfs_create_bin_file(nvmem->cells_dir, attr);
-+	if (ret) {
-+		kfree(attr->attr.name);
-+		attr->attr.name = NULL;
-+	}
- 
--		attrs[i].attr.mode = 0444 & nvmem_bin_attr_get_umode(nvmem);
--		attrs[i].size = entry->bytes;
--		attrs[i].read = &nvmem_cell_attr_read;
--		attrs[i].private = entry;
-+	return ret;
-+}
- 
--		pattrs[i] = &attrs[i];
--		i++;
--	}
-+static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
-+{
-+	struct nvmem_cell_entry *cell;
+ 	char *data = buf + data_offset;
+ 	char *var, *value, *eq;
 +	int ret;
-+
-+	guard(mutex)(&nvmem_mutex);
-+	if (!rcu_access_pointer(nvmem->ops))
-+		return -ENODEV;
-+	if (nvmem->sysfs_cells_populated || list_empty(&nvmem->cells))
-+		return 0;
  
--	memset(&nvmem->sysfs_group, 0, sizeof(nvmem->sysfs_group));
--	nvmem->sysfs_group.name = "cells";
--	nvmem->sysfs_group.bin_attrs = pattrs;
-+	if (!nvmem->cells_dir) {
-+		nvmem->cells_dir = kobject_create_and_add("cells", &nvmem->dev.kobj);
-+		if (!nvmem->cells_dir)
-+			return -ENOMEM;
-+	}
+ 	for (var = data;
+ 	     var < data + data_len && *var;
+@@ -80,9 +81,13 @@ static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem
+ 		}
  
--	ret = device_add_group(&nvmem->dev, &nvmem->sysfs_group);
--	if (ret) {
--		i = 0;
--		list_for_each_entry(entry, &nvmem->cells, node)
--			kfree(attrs[i++].attr.name);
--		return ret;
-+	list_for_each_entry(cell, &nvmem->cells, node) {
-+		ret = nvmem_sysfs_add_cell(cell);
-+		if (ret)
+ 		if (layout)
+-			nvmem_layout_add_cell(layout, &info);
++			ret = nvmem_layout_add_cell(layout, &info);
+ 		else
+-			nvmem_add_one_cell(nvmem, &info);
++			ret = nvmem_add_one_cell(nvmem, &info);
++		if (ret) {
++			of_node_put(info.np);
 +			return ret;
++		}
  	}
  
- 	nvmem->sysfs_cells_populated = true;
--	nvmem->sysfs_attrs = no_free_ptr(attrs);
--	nvmem->sysfs_pattrs = no_free_ptr(pattrs);
--
--	return ret;
-+	return 0;
- }
- 
--static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+static void nvmem_sysfs_remove_cell(struct nvmem_cell_entry *cell)
- {
--	int i;
--
--	if (!nvmem->sysfs_cells_populated)
-+	if (!cell->attr.attr.name)
- 		return;
- 
--	device_remove_group(&nvmem->dev, &nvmem->sysfs_group);
--
--	for (i = 0; nvmem->sysfs_pattrs[i]; i++)
--		kfree(nvmem->sysfs_pattrs[i]->attr.name);
--
--	kfree(nvmem->sysfs_attrs);
--	kfree(nvmem->sysfs_pattrs);
-+	if (cell->nvmem->cells_dir)
-+		sysfs_remove_bin_file(cell->nvmem->cells_dir, &cell->attr);
-+	kfree(cell->attr.attr.name);
-+	cell->attr.attr.name = NULL;
-+}
- 
--	nvmem->sysfs_cells_populated = false;
-+static void nvmem_sysfs_remove_cells_dir(struct nvmem_device *nvmem)
-+{
-+	if (nvmem->cells_dir) {
-+		kobject_del(nvmem->cells_dir);
-+		kobject_put(nvmem->cells_dir);
-+		nvmem->cells_dir = NULL;
-+	}
- }
- 
- #else /* CONFIG_NVMEM_SYSFS */
-@@ -573,7 +573,12 @@ static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
- static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
- {
- }
--static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+
-+static void nvmem_sysfs_remove_cell(struct nvmem_cell_entry *cell)
-+{
-+}
-+
-+static void nvmem_sysfs_remove_cells_dir(struct nvmem_device *nvmem)
- {
- }
- 
-@@ -593,14 +598,18 @@ static void nvmem_cell_entry_put(struct nvmem_cell_entry *cell)
- 	kref_put(&cell->refcnt, nvmem_cell_entry_release);
- }
- 
--static void nvmem_device_remove_all_cells(const struct nvmem_device *nvmem)
-+static void nvmem_device_remove_all_cells(struct nvmem_device *nvmem)
- {
- 	struct nvmem_cell_entry *cell, *p;
-+	LIST_HEAD(cells);
-+
-+	scoped_guard(mutex, &nvmem_mutex)
-+		list_splice_init(&nvmem->cells, &cells);
- 
--	list_for_each_entry_safe(cell, p, &nvmem->cells, node) {
-+	list_for_each_entry_safe(cell, p, &cells, node) {
-+		nvmem_sysfs_remove_cell(cell);
- 		srcu_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_REMOVE, cell);
--		scoped_guard(mutex, &nvmem_mutex)
--			list_del(&cell->node);
-+		list_del(&cell->node);
- 		nvmem_cell_entry_put(cell);
- 	}
- }
-@@ -1195,8 +1204,8 @@ void nvmem_unregister(struct nvmem_device *nvmem)
- 
- 	nvmem_sysfs_remove_compat(nvmem);
- 	nvmem_destroy_layout(nvmem);
--	nvmem_sysfs_remove_cells(nvmem);
- 
-+	nvmem_sysfs_remove_cells_dir(nvmem);
- 	device_unregister(&nvmem->dev);
- }
- EXPORT_SYMBOL_GPL(nvmem_unregister);
-diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
-index 8dfc992cbf8f..af16acb06bf1 100644
---- a/drivers/nvmem/internals.h
-+++ b/drivers/nvmem/internals.h
-@@ -38,12 +38,10 @@ struct nvmem_device {
- 	struct nvmem_layout	*layout;
- 	struct nvmem_operations __rcu *ops;
- 	void *priv;
--#if IS_ENABLED(CONFIG_NVMEM_SYSFS)
-+#ifdef CONFIG_NVMEM_SYSFS
-+	struct kobject		*cells_dir;
- 	bool			sysfs_cells_populated;
--	struct attribute_group	sysfs_group;
--	struct bin_attribute	*sysfs_attrs;
--	const struct bin_attribute **sysfs_pattrs;
--#endif /* CONFIG_NVMEM_SYSFS */
-+#endif
- };
- 
- int nvmem_layout_add_cells_from_dt(struct nvmem_layout *layout, struct device_node *np);
+ 	return 0;
 
 -- 
 2.53.0
