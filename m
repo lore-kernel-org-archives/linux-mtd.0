@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967AF606A338
-	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32359606A31D
+	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 11:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PDUxvLBf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jk94+v3Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UsZcdyvY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2PxQ9ZY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,48 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aswz1PS+QveUCjfUnSGpEjnjXkjLEWARySwAS4p8iuY=; b=PDUxvLBf1DwP2zejrREe4714AY
-	LX9rf2WI+j+vt5W0+yy0pbliMnzLRku7lfGpFPi3YZN8tA6fQV5G/0ypWITmmJXSMYt7TF2x3qyhc
-	gTtCa02sG4tKPAJZO1w2y/2HCCPc2jJw5+Isa5gWZ74g6jBQnoOxDXuScwQE0urMbCZ3rbTSn5ZQQ
-	hItFuf+t09MTG9nrfZomXeCQpFORYft3X86E3CPU54RFPaLgavxsajilRsN/fZKCL02EXCXxhBrG4
-	Rx9bLOabpVzi8N4OiI2/XzDIwtMBN8pzFwrC2ouzh0PIEC/5VYEmd0wC6ryXox3TOrj/ni/8LJYuw
-	LvpUkAWw==;
+	bh=4wZwUER5FC8k6gNjkatMyyhyE1WCZwIozIGMaqt8Nq4=; b=UsZcdyvYcZwIsz7orVWibMNM+9
+	9H6n1fDCNwJeAIvXnK/JDjNywW1rv+1eqet9xrNTXBVEBE/T1Ecp9W4ZMjdL9HJiMAHxG43QYvV5R
+	rK2s1KO311LA6sjG+r6V9sWdgYlNpXD1JIRNSa1GNQTsZYV2OUIWHGbJJUlaXQ9L+yXmXPjmetQok
+	V4frBEc7OVGGkoCghdNiiGPKCUmdO8cwZxnCcsh6P1jbEyNk+BL5t22UUDi7L1QCwpI7x8TIsQ/+e
+	3ZkK2dWpFiN7C09buH8Ibsijw27AVLLi8tbrZ3818MbNh2mq8deN6JAZwvEoJRYaTKtCcpJnQvwVv
+	F82egyLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Pk-00000007NqW-1KRk;
-	Mon, 14 Dec 2026 11:40:20 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xd4Po-00000007NuY-2aQc;
+	Mon, 14 Dec 2026 11:40:24 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Pk-00000007NqB-0D3x
+	id 1xd4Pl-00000007Nr8-30xu
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 11:40:20 +0000
+	Mon, 14 Dec 2026 11:40:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BB5E543B7A;
-	Mon, 14 Dec 2026 11:40:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F60C1F01563;
-	Mon, 14 Dec 2026 11:40:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3F2DE43FF1;
+	Mon, 14 Dec 2026 11:40:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26CCB1F01564;
+	Mon, 14 Dec 2026 11:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248419;
-	bh=WXLwsQJj4E0HE/tgMHs8qFGMle0kfT06P/c1+xNTeHI=;
+	s=k20260515; t=1797248421;
+	bh=BkpovuJQHW78N/FTF9UiuPRdEkq5lXkmolO3ojxmtxo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Jk94+v3ZYdTh8o8/4bQSYfmRvn0j+/CvixaFf0R1uXC2u5jATnKFrOblKiLhXVMHS
-	 cZvnE4IluaB5iVFHE/3C9BmfV27EqhrSZu39LcktQZSzH3HX8Gq6xagwwenc4ilVIi
-	 GlqZOvleTr/F9tnqVqJQI37jXwzvmYu+QvdYiKZDu4Tf6O508xd3/tgYHclVgCdowc
-	 55aNM+gbNqgkzOsHiqHeIuOV/iZsXjzF7wqsAfhplGNEIP7ZNp6skT48hete92No70
-	 zjhiNor4Nf8H3+Uc2AJ6ksaspYASCGDdgA4hK+7t/s0pBBbJPa+sTSfgyo0L7WSl6x
-	 VoQwkgKfWxLVg==
+	b=o2PxQ9ZYpkSZL0jmJ2xV7Nn9hEJfaLiIo2ZXQGYcM2yaHgsto2iBpDD5vFcN8c49U
+	 B0f/XcExGwT5vhvQVB0Cm5Ez+Slh/XpGeZsy3na77+MF7CHiHwccGOvQ7u15Ti13qC
+	 94L063EPNkMurPQBVQeJOr03XhZq2ak6fZE3WDWjHHIeN59fcKf0drJQfUZ0yWwLSC
+	 mn2UZnL6TIEfnZfAWULwyQHLSXZZgazg+DApqtR5DR6PTm0oYM9/ECafxpDcA/+4zN
+	 xnkjEFL9ZkQCTgSdOhRUtxFRYrFcv1ER2eVa+R12YEnoXTOfsCot2hYof/WXs43ukT
+	 eak+5ggohRPuA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B3D3808236;
-	Mon, 14 Dec 2026 11:40:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C8D13808236;
+	Mon, 14 Dec 2026 11:40:21 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2] mtd: nand: spi: fmsh: add FM25S01 support
+Subject: Re: [PATCH v3 0/2] mtd: rawnand: serialize OTP and BBT recovery
+ operations
 From: patchwork-bot+linux-mtd@kernel.org
-Message-Id: <179724841825.2863862.17164289839243049853.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 11:40:18 +0000
-References: <20261201175120.3131416-1-florian.fainelli@broadcom.com>
-In-Reply-To: <20261201175120.3131416-1-florian.fainelli@broadcom.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
+Message-Id: <179724841964.2863862.10375854254686179082.git-patchwork-notify@kernel.org>
+Date: Mon, 14 Dec 2026 11:40:19 +0000
+References: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
+In-Reply-To: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
+To: James Hilliard <james.hilliard1@gmail.com>
 Cc: linux-mtd@lists.infradead.org
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,23 +79,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hello:
 
-This patch was applied to mtd/linux.git (nand/next)
+This series was applied to mtd/linux.git (nand/next)
 by Miquel Raynal <miquel.raynal@bootlin.com>:
 
-On Tue,  1 Dec 2026 09:51:20 -0800 you wrote:
-> From: David Regan <david.regan@broadcom.com>
+On Thu, 26 Nov 2026 13:04:50 -0700 you wrote:
+> Route raw NAND OTP callbacks through core wrappers that hold the chip
+> and controller locks, and protect marker writes performed by BBT
+> failure recovery. Both paths issue NAND commands outside the ordinary
+> MTD read/write wrappers, so they need the same serialization and
+> suspend handling as normal operations.
 > 
-> Add support for the FM25S01, identified by device ID 0xa1. It has the
-> same manufacturer ID, read/write/update cache variants, 1 Gbit array
-> organization and 1 bit/512 bytes ECC requirement as the already
-> supported FM25S01A, but has a 128 byte OOB area per page instead of 64
-> bytes.
+> The first patch registers manufacturer OTP operations with the raw NAND
+> core, which invokes them under the normal locks. The second uses those
+> locks around BBT recovery marker writes.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v2] mtd: nand: spi: fmsh: add FM25S01 support
-    https://git.kernel.org/mtd/c/390fd2b83044
+  - [v3,1/2] mtd: rawnand: serialize OTP operations in the core
+    https://git.kernel.org/mtd/c/ed66525b3be8
+  - [v3,2/2] mtd: rawnand: serialize bad-block marker writes during BBT recovery
+    https://git.kernel.org/mtd/c/4d96721597b2
 
 You are awesome, thank you!
 -- 
