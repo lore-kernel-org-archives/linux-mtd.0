@@ -2,95 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8249606A6AC
-	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 10:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1301A60A2612
+	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 10:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PfyymYfj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpDcLujR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=14zAeeiD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cCYLsahS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jS5TRBQSbpMMr/m1WL+wMmKMACMl+LJ7mkgs8z/PBNw=; b=PfyymYfjHvweHIs0hKcJkKCg8e
-	GJlG2NFf7fTNlrCQ+5TeBCo2FRgVVpvP/QkBQaDB3nRe5evj9XO1MAy5FRklcmDtUaiGHJr6wA908
-	YmbEXCabi24IrzEPhiUT0pFDfBwZt20iiIntrB8pH5jwjSr5RJG1tkyhat8Y8Y7dnUARNeosTEZl8
-	//SsABQ5BtcPtgpTxF9Lhxvp+/UShG8IU+uoSggcTTQ0UTpDNc0OHdn07Jld8wmUzbA2wnd+AK/Yn
-	T9C3MOug8DbZjOfZlImllwEUdV8stfrrm6Hpg1Iy0U+AJlEE2NvguGeBDrupslf6nVk8mkG52gZAX
-	UuSnEfeg==;
+	bh=fx28GmofOI3vLUK2qdGp9GAmxbcdb8zq6SD2pIuvtlQ=; b=14zAeeiDit4vv420mKqkSw8urm
+	tDGQ3KDYU/l34LYSGyYwW2MS41F6ozq+SItcMxapvtPtR7j1RsDITxOkkLtwuu3zBjJuQ3ckexmgx
+	8AR/lBaHGLMB3bTkhobStSbNbElKko7H13Rgrg81Z7VeTrv8LQUqN7RsPVKfpDDZQq3N6ytxRFj37
+	5ry7PNYIWtCVGWbtn2e0s8l+M8eEXd0/ou0QdfXsCgIx41VuZO9FtTU9A2as0YeTBpaAdELP8mLXS
+	lnfsmuepD06Xzjzp6cjtgaAkpB0JfzbJkzULGYFQ6XYbLlcECWqoHpEfwVhZFXFfxCVZQDWBXLP7Y
+	7354/dGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd359-000000074SB-1Je2;
-	Mon, 14 Dec 2026 10:14:59 +0000
-Received: from mail-oi1-x22d.google.com ([2607:f8b0:4864:20::22d])
+	id 1xd35C-000000074Vt-2uvq;
+	Mon, 14 Dec 2026 10:15:02 +0000
+Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd356-000000074QJ-3YIQ
+	id 1xd359-000000074Rw-1frk
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 10:14:58 +0000
-Received: by mail-oi1-x22d.google.com with SMTP id 5614622812f47-57e4bd7fb1eso1020160b6e.0
-        for <linux-mtd@lists.infradead.org>; Mon, 14 Dec 2026 02:14:56 -0800 (PST)
+	Mon, 14 Dec 2026 10:15:00 +0000
+Received: by mail-ot1-x32f.google.com with SMTP id 46e09a7af769-864199c81d2so1734282a34.0
+        for <linux-mtd@lists.infradead.org>; Mon, 14 Dec 2026 02:14:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243296; x=1797848096; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8hfmoKZeB8d81jeq4+bw1sVJmsY7d3EBytk3P/uQQfA=;
-        b=BpDcLujRUrKx64iEEieou15huRgOUzJo8Co94MFIBseXrc9ifs5jgkWqm5isImRSBX
-         jXx0aGDsqQkvqDusaCxkD2ocglYftdxqSUDFMJu1HInStvQ4pvUTRN+bLUZR9jHNCfJr
-         jNLuIn38VgGG6P/BygxfNEInrJ9EnuoWuZcD2bPORxuCfNvtYZ9qZpSzPM26WrRcr46+
-         MmOY2OkOYOWTws/FQ9gjkIB9XIp4KgYVglKhfDBuM0Jyl0sXk5FHYmSyEThXsWBH07id
-         5WVh/hijcq1m15R8NzUQOH+uSPHeWOxcq8LmT7WJd8i8eLCjU8ZV1gPEByJnN5RLbvoA
-         +ccw==
+        d=gmail.com; s=20260707; t=1797243298; x=1797848098; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y4qaFZ/aaOI63ak0SRsMrju3L4yLb77qt7eNX4fBqlk=;
+        b=cCYLsahStZAA/vBZnAW5m55adPnLkXDE5mQwkj6QaMDzPMpNw+NC3Gcj/XC1N6FLOk
+         rqEKPWkXnoBtW/vdRwNt7vkF4kaST339nFLypd9zb+e+K0RlCiV9nWN7Wjl3bfa0obbK
+         pRbq+yB5wJwaIR3cv1bVbIDkk9Q+v8ZRb9HLUytfYmS+4mhJe69sreRJ6bI6ZVzbS6FI
+         jzuDK6rYPrS10mRY+6jzQoqrDxpZihj4NbfF8Yhupa0Gajq4NMTQ0yeprwssd2/8MBU8
+         Yv9jBp4bG4iV6Dp04syHr6G0uHOoeuOSKZHucmP2hDUpUT/SoQ2QIt08OJnlysJWnrBH
+         K/gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243296; x=1797848096;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8hfmoKZeB8d81jeq4+bw1sVJmsY7d3EBytk3P/uQQfA=;
-        b=fp3OdSY/PTVc2CR3Pu87d57Fj77rUGq6b/towimjlEJvOLuYI3CQlEg0Pxsn7jwC/S
-         Wj8n0ID/mIxFezXdNdcZD0H7Ejx+1Uvzwq7bTonsu3xXHqLlsvbDzhwHWQC5f8bf7XmH
-         TBzY8+MGs4mWafbkc7lv/J2YdzgDO7BeFRYt5EtXKwjLJ2SigljUR+0RMEIXQoQoFaQz
-         LiWPSUcGBSMFfMWInPUOnxe7FlKZNuuJucvG7ZGR2HkCnLUSvl2MKCggcy9GW2XWYBsn
-         FxFXPal7aY/n7jEGv1az7/1nnkme1nm53rFd5x2fw3BfPe77EO6WgGFIbH0RmGvQdRNn
-         dj3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHm14J9qYXt3wO8xF5lJgOzzih+FveZImA3GD4LGmOxo00Ul0Bcn0aa1DAvZgstdC5ysQ7cgfapw9I=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/HhfhC1xvRb24KMz9uynnyhat9LFbz4v9JkanIpMd00wPknSTU
-	eAqF5Bj5LBbHmEEL0Yy9qfd954J71zDkI6TCK488sRueWM0tLBNks22S
-X-Gm-Gg: AZFdTZc7yGzv1A+kPxlL9HG23QfXkJI6+HtGkTt+v45Kjsqi7RJpgRRBp3MJuoIUw/Y
-	Xit7uDgbtdUiYgFnkWjWFyWbOVdAYgxljuNGNuVIH6C1GaRkLJ0i5lCZ3P8tKR7jGmTujlzoNbz
-	WMaYb2kcFa6Nyx9Nfpz3SSXbdAmIxg4OHPixxpK9jgcKfJUzU1Vfe5pGpEbHpoY7lIgbxapzAKW
-	YEQx80/NKQdPa6gShxjhHgT6uZ/JoFMTcUMzmCbat64yuf55BRVH2SjYh65tJiBq571XLL1qq4+
-	yzTcK0xunBKrVu1+vU7IKISzCDfQjP/yJFEgpdMznoh1y97uofe4atvo00zYgx4UlhSQgZAF8OZ
-	7Z4IsAYPxmfamsQXRcsHqdbkB6+IhOVhcqQ2f8Exsn00/SpgcmWaFsreLfJHcRWsyXS2ZmDAjWp
-	3KWZztWEhX0FjP9ApX66JM2nJHuDmCUZiGzoU0S97O7sBDkbcYJTXb7M5aDnyEUsuUrM3WVE34h
-	u4i12srIBPKBYbT86UQHWuR7GumLul7iu8hfwL9rL7L6CjzI4YqASTG8hsaPNDrqoUMIDdodNdj
-	KisYkHsm5wj+zFsNRCrQChWcxucXLcvTONK4fysDb5YbAaq6KjZJ56zGzMNvz/Oras2iYMTdqnL
-	iBmQylSF1p4SWBQvumLIZSeA5eK91qosmglKjUT8zxrnK1nIVVAXY7k+7wwyqKxuIrFo2/1FUvh
-	hQxhq8udCIbtFCEfSHxrD/+R6VjCtLqNYaLSIZ/TkuIUm8SxFyk2wJ43qpErtijuytR5yjDhfEF
-	Y0=
-X-Received: by 2002:a05:6820:f026:b0:71a:de33:922c with SMTP id 006d021491bc7-71c623a884emr6058322eaf.45.1797243295698;
-        Mon, 14 Dec 2026 02:14:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797243298; x=1797848098;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y4qaFZ/aaOI63ak0SRsMrju3L4yLb77qt7eNX4fBqlk=;
+        b=jQdQo5YuXDFb0CIw+FS899ppGmtWgxW9Ae8qNqzvQ0xnoy2iHO/l+reMedQgEg/VOB
+         bSefb3Qng6slKumE0GzJlzvwNYwfBlME1AWEBeZ3Msj3ImDFUK+rb3pkZnJkYGIovVsv
+         mg/x8EeThpAjgO00fzIQvs/KW0WWoxqj5Hd93PZ6vw198i4JZe0aGwEudKUFNUJa5um8
+         jHRBgRBOxTpGCfM18EMQTpYmYgSHuSmEM4k84RGtcZhNsuSe94R+i7U9iqrIi/AKRS6v
+         q4jPsIy9qKM943VsVngmk1bigHDJdiYQflVY6TYV/86oI6CSEh2XR24fx5Zwsc55QLKl
+         c4kg==
+X-Forwarded-Encrypted: i=1; AL+hErEvi/S0vnmy28TdzYyoRYzxAKyYd8vKzVX6q4fI+csxA9zbqCtfC/XHgfSKgK808JnKheYtly0x4VE=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+LQiUeS5pLPuhXZs0kEvHCdvANGpFY54GKBmgmz1353Q87BQVC
+	Q9aK2NvgfHozoNFMqUIbcL70CiP4MXJrBbB1yLBdi0cjLxw+1fRyfz3G
+X-Gm-Gg: AZFdTZdXjO1SC2lqvwSX0NIHeWrY5lT8RwCL7HR6ZxgsI0Y9AirCz/q+vorl2d5njAr
+	1nUkL9EongAZQS1Wq0i5fqyq5hvB0nEzFsERyG1pvNDnLtLM77YMHXLYBxu3lSLCm9niiXge7nK
+	9ZN6VnSCVEhl1qbOm/9QQ7JclUPdIVnQ+Ycp+hLHk764AxiKQa8vs2j23T21axhyJJYWg+hs6+6
+	7Ko2t/7Ln9tAu8rbmFA4dMfTMr1QpBkKDNgI9Ef/02IPkt3sP3xXZPuCseTr60qJ001bpYNBOaa
+	8YU4PU9c2ATe5jSI9v7dwCFoTFI5ujKfs0x77cNPvV6GrFHJ96Gt5eZDqWgK84JSY4WZjSEyPlM
+	3T3bvC2TVyi03rVfTRYPRaXByv7/+c795c58qdGF6396ZhbtjCIGWYTY9wg8LxvIdwO/6hvTFBd
+	nC0mGL7FLC8/He6awyuAvYQcB9vM5M1PSvVWnvWqkI+hrGRfUFvv0Hcke3g5qmTvREzYVYuovCF
+	xaC7nVAqvh1J6OowMuiOaSIS/Bc3u5T3fO2ZCEtnkl5uYm7MK0l7PcrpoEI+GxUmdZajYnvxfgt
+	ItNNp35MRIKP5pyixOkjRcVEdSsW9msdUUeOqTFBm/L9szgLeEkMvQSkJbthnSXl4YzMX5+ht9D
+	cMacFH3IpDPCyXor8Om+hiuOHnrQLJAl8P+UaEDC1WcAGtDwVhdnJZ/GTmkS9o+IM3Q/njDwgCo
+	hqvbvvKSyVed02FMDblINN+rhrXCaFyNMQIsAcnje3JUCAwfmMMaGKv9mL0XiuefPI8btjfZrBm
+	KDj
+X-Received: by 2002:a05:6830:4ac5:b0:864:4f17:868b with SMTP id 46e09a7af769-86474e5d2c5mr6633585a34.1.1797243298325;
+        Mon, 14 Dec 2026 02:14:58 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4999495a34.11.2026.12.14.02.14.54
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4999495a34.11.2026.12.14.02.14.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:14:55 -0800 (PST)
+        Mon, 14 Dec 2026 02:14:57 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v6 0/7] nvmem: disconnect layout cells on unbind
-Date: Mon, 14 Dec 2026 03:14:47 -0700
-Message-Id: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
+Date: Mon, 14 Dec 2026 03:14:49 -0700
+Subject: [PATCH v6 2/7] nvmem: core: bound sysfs reads to the cell contents
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WRy27DIBREf8Xyuti8jB+qqvxH1QXgi0PrVwFbq
- aL8e7FTqWlWqcRmxOXMzOWcenAWfNok59TBar2dxijEU5Lqoxw7QLaNOqWYCkJIifyiBhvQuA4
- woNlNq23Bod4aCHYAtBJkFFWsJTU1WqaRMzsw9rR7vL5ddYS8gw4b+GfCwecSzcN1LFXSAwoOo
- EmOIcy+yfPOhuwD3Ah9NrkunxeVez3kvR2XU3692GZy7+xo8z1fFnViJodGOIXNaADv5d6pSZ7
- 3ShQzjBmnVUYrUeKaIIK89EfZH37NXra3eyQ9DbF9kzDJNZMSlAGOta5aUZBSlbyuKcaiMrKUd
- VtLnG6Fj9aHyX3tO17J3u8f64wHI6aNanlVEaqKQzdI22cxyk5f6S2xfoRII7GKv8NAF4ZU+p7
- IbogUP0JkkVhQJggWBeWY3hP5L5Hih1rzSKxLUxbGSADR3hOLGyJ5KGMRiUKb+NttyQ37s8fL5
- fINhzJU1gsDAAA=
-X-Change-ID: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
+Message-Id: <20261214-submit-nvmem-provider-lifetime-v1-v6-2-6d0b64fc971f@gmail.com>
+References: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
+In-Reply-To: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
  Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
  Michael Walle <mwalle@kernel.org>, 
@@ -102,11 +96,11 @@ Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  Miquel Raynal <miquel.raynal@bootlin.com>, 
  Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
  linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org, stable+noautosel@kernel.org
+ stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_021456_903336_57713C36 
-X-CRM114-Status: GOOD (  11.27  )
+X-CRM114-CacheID: sfid-20261214_021459_454739_30B6BBEA 
+X-CRM114-Status: GOOD (  13.19  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,107 +114,83 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A layout can be unbound while a consumer still holds one of its cells.
-Remove the layout's cells from lookup and drain accesses before its
-callbacks go away. Existing handles then return -ENODEV, provider cells
-remain accessible, and the layout can bind again.
+A U-Boot environment variable with an empty value can expose a
+zero-length NVMEM cell. For a binary attribute with size zero, sysfs
+leaves the read bounds to the driver. At a nonzero offset the cell
+reader subtracts the offset from zero and can copy beyond the buffer
+instead of returning EOF.
 
-The first two fixes can be picked independently: one drains provider I/O
-on registration failure, and the other bounds sysfs reads to the cell
-length. The later patches handle cells retained across layout unbind,
-keep provider cell files available, and retire cells published by a
-failed layout probe. The U-Boot environment parser can then propagate a
-cell registration error safely.
+Use memory_read_from_buffer() to check the offset before subtracting it
+and limit each read to the remaining bytes. Return EOF for an empty
+cell without reading the provider.
 
+Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
+Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v6:
-- Defer OF cell lookup if the provider disconnects between matching
-  the provider and looking up the cell.
-- Document the layout helper's node reference ownership and context.
-- Pack the cell reference count and disconnect flag into existing
-  padding on 64-bit systems.
-- Link to v5: https://patch.msgid.link/20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com
+ drivers/nvmem/core.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Changes in v5:
-- Remove layout cells without another SRCU grace period once the
-  provider's disconnection has drained all readers.
-- Remove nvmem_add_cells_from_dt(), whose only external user now calls
-  the layout helper, and a redundant forward declaration.
-- Link to v4: https://patch.msgid.link/20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0ac27a13b43e..df1dbfc6d08c 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -20,6 +20,7 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/of.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ 
+ #include "internals.h"
+ 
+@@ -369,8 +370,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
+ {
+ 	struct nvmem_cell_entry *entry;
+ 	struct nvmem_cell *cell = NULL;
+-	size_t cell_sz, read_len;
++	size_t cell_sz;
+ 	void *content;
++	ssize_t ret;
++
++	if (!attr->size)
++		return 0;
+ 
+ 	entry = attr->private;
+ 	cell = nvmem_create_cell(entry, entry->name, 0);
+@@ -382,19 +387,18 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
+ 
+ 	content = nvmem_cell_read(cell, &cell_sz);
+ 	if (IS_ERR(content)) {
+-		read_len = PTR_ERR(content);
++		ret = PTR_ERR(content);
+ 		goto destroy_cell;
+ 	}
+ 
+-	read_len = min_t(unsigned int, cell_sz - pos, count);
+-	memcpy(buf, content + pos, read_len);
++	ret = memory_read_from_buffer(buf, count, &pos, content, cell_sz);
+ 	kfree(content);
+ 
+ destroy_cell:
+ 	kfree_const(cell->id);
+ 	kfree(cell);
+ 
+-	return read_len;
++	return ret;
+ }
+ 
+ /* default read/write permissions */
 
-Changes in v4:
-- Rebase on nvmem/for-next and drop the four applied provider fixes.
-- Build the per-cell sysfs files on Bartosz's devres removal [0]; each
-  cell now owns its attribute instead of the provider's arrays.
-- Depend on Sasha's removal of the leftover kfree(ops) [1], which
-  nvmem/for-next needs to build.
-- Put the independent registration fix first and mark fixes for stable.
-- Remove only the layout's files on unbind or failed probe; keep provider
-  files in place. Propagate U-Boot environment parser errors after adding
-  partial-probe cleanup.
-- Bound sysfs reads before publishing late provider cells. Leave the
-  explicit module-owner override with its MTD consumer.
-- Link to v3: https://patch.msgid.link/20261120-submit-nvmem-provider-lifetime-v1-v3-0-523610652402@gmail.com
-
-[0] https://lore.kernel.org/all/20261028-nvmem-no-devm-in-core-v2-1-8ad001474cc4@oss.qualcomm.com/
-[1] https://lore.kernel.org/all/20261203003428.2867091-1-sashal@kernel.org/
-
-Changes in v3:
-- Correct the Fixes tag in patch 4 to point to the commit that
-  disconnected provider writes but kept the write-protect GPIO held.
-- Link to v2: https://patch.msgid.link/20261119-submit-nvmem-provider-lifetime-v1-v2-0-8fca3ec5f18c@gmail.com
-
-Changes in v2:
-- Use one SRCU read-side section per register or cell access, including
-  keepout traversal, partial-byte writes and cell post-processing.
-- Use device_set_of_node_from_dev() when inheriting the provider's OF
-  node, following Bartosz's review.
-- Use an SRCU notifier chain so listeners can register another provider
-  while a cell notification is in progress.
-- Check cell publication against disconnection under the list lock and
-  drain cell-add notifications before reporting provider removal.
-- Simplify error unwinding in sysfs cell creation and layout registration.
-- Link to v1: https://patch.msgid.link/20261117-submit-nvmem-provider-lifetime-v1-v1-0-3cfbd48812b5@gmail.com
-
----
-James Hilliard (7):
-      nvmem: disconnect published devices before registration rollback
-      nvmem: core: bound sysfs reads to the cell contents
-      nvmem: reference cell entries independently of their provider list
-      nvmem: distinguish layout cells from provider cells
-      nvmem: manage sysfs files per cell
-      nvmem: disconnect cells before removing their layout
-      nvmem: u-boot-env: propagate cell registration errors
-
- drivers/nvmem/core.c                 | 380 +++++++++++++++++++++--------------
- drivers/nvmem/internals.h            |  13 +-
- drivers/nvmem/layouts.c              |   4 +-
- drivers/nvmem/layouts/fixed-layout.c |   2 +-
- drivers/nvmem/layouts/onie-tlv.c     |  19 +-
- drivers/nvmem/layouts/sl28vpd.c      |   2 +-
- drivers/nvmem/layouts/u-boot-env.c   |  27 ++-
- include/linux/nvmem-provider.h       |  11 +-
- 8 files changed, 284 insertions(+), 174 deletions(-)
----
-base-commit: 3a4c3aaebfe40cc8d6517b749920068fa7a9d9a0
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git for-next
-change-id: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
-prerequisite-message-id: <20261203003428.2867091-1-sashal@kernel.org>
-prerequisite-patch-id: 05bfd644ee49ab62ffcc695e54131b0bf8757524
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
 
 ______________________________________________________
