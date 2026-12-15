@@ -2,58 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A755F606A31F
-	for <linux-mtd@archiver.kernel.org>; Tue, 15 Dec 2026 14:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A57606A31F
+	for <linux-mtd@archiver.kernel.org>; Tue, 15 Dec 2026 15:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2AYL9mPl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA/QnCo4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I2wPLCQ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=136ctbuOrOq8GqvQE/EwPQk/Mb3TJ3gT1CkqEFKFWh0=; b=2AYL9mPlu7yLQImJgrO8qca/cr
-	lAKOJI8IeHrSlK6ACGZRDHQlihssI3t9dMUXhomdRDUcY9gyEEURkFdx8VcEUIBICZrVhkbaWJ2RT
-	vSCWhbSbOOomWVvC/OmWsYOtdGU2R0lYzzG4pn0pM5rRLQe2IBKYwftHG76hOuNO8uixmdqf84Vgd
-	mwOIT4dyjo/OnrGmANnGnHzdDJbvEsXzeuREpLeKYJrJb2dnFxq4yfpKJ7GzK3tFgGuJVcgpcFBmw
-	k/JS3j4GWs36owapG35HqYKEtKlwEJEzUHIBRTi75PCb09079y6ykDSDNOvtnA5Qvv/jVRczJhQkl
-	juHCH1KA==;
+	bh=2xHJGLu45jfMYTGNM9NPpHmXiDPpiKnNw+onw/MKx0o=; b=I2wPLCQ/wT9sUzch9h+4PsFon5
+	7b+HRg0P90BHOsxpqFBXn/mPIqzg8MpWvyJ37cPTgsNdcGV+bQVklMcGZVfdVogRp+o0Xv3S4IvrO
+	YGLw/S37S1cCH1rE/3NfTTr4GmAXTrhauoCipsEgrM0MbdRDQsnKSmTXRno1soh88mK1b5hIeDVC/
+	837Cq/Uvg+2HsiFt443NLOCSblR0fKeNu93sviZRn9PnqTeCL+2lrFFFW2soR2UFxKQfWKVVxM/cL
+	EPoDKm4uA5F074IuJCxv++BoCk5fQIbBGtMd2Mm/qWmx+KbA/DqYzDd55SJbAgQLvtmOlIbChbSOJ
+	TxdZqFVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTh8-0000000Aryd-1eUY;
-	Tue, 15 Dec 2026 14:39:58 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdUel-0000000B2De-2Mih;
+	Tue, 15 Dec 2026 15:41:35 +0000
+Received: from air.basealt.ru ([193.43.8.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTh6-0000000AryW-3w1A
-	for linux-mtd@lists.infradead.org;
-	Tue, 15 Dec 2026 14:39:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 48A52605C6;
-	Tue, 15 Dec 2026 14:39:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E381F00936;
-	Tue, 15 Dec 2026 14:39:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345596;
-	bh=vPvTYIVlHXfBVYwyM/k9x2X+A4qfO1KCJa4G6OEhv78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HA/QnCo4VnFGgIDzIzRbkXN3GXZpSJLhzg/Fx/8Hhn6IaozJbAx4euk3qWZ462YHu
-	 iJY+nSpSDtstt3V3uFC4kdzIa8WOFdBiSEzP7EnYbgU2PPjOKSHGaEi3PZ1zjel3WY
-	 pKG0TxrFceAmAasgRHcnbD9auXZxR/ZopUT6W0R8Ib5zWoAZQH0e+2UoNnDX1JAfTN
-	 +VqR9IugCOEg0h5FFzsdq7veQxpKb93cvq6F9DK0LyJlKJV7gr6D4TVkx0NuHB8GeB
-	 QfnYEosZU1BQRDxuc2Mjlf2+5MxmIbSyEwjrXOZgVkx34qjLFsM5dXeMYsirxoSnO+
-	 LUYNd51YRhaTA==
-Message-ID: <sashiko-outbox-270844@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] jffs2: reject undersized XREF nodes during scan
-To: "Shawn Shao" <shawnq1@163.com>, dwmw2@infradead.org, richard@nod.at
-Cc: linux-mtd@lists.infradead.org
-In-Reply-To: <20261215142505.1841858-1-shawnq1@163.com>
-References: <20261215142505.1841858-1-shawnq1@163.com>
+	id 1xdUeh-0000000B2Cc-2pHi;
+	Tue, 15 Dec 2026 15:41:33 +0000
+Received: from Dragon.ipa.basealt.ru (unknown [193.43.11.2])
+	(Authenticated sender: dovydenkovas)
+	by air.basealt.ru (Postfix) with ESMTPSA id 288E8233AC;
+	Tue, 15 Dec 2026 18:41:20 +0300 (MSK)
+From: Aleksandr Dovydenkov <asd@altlinux.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	linux-mtd@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Yifeng Zhao <yifeng.zhao@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	asd@altlinux.org
+Subject: [PATCH] mtd: rawnand: rockchip: write nfc->page_buf in raw page write
+Date: Tue, 15 Dec 2026 18:41:19 +0300
+Message-ID: <20261215154119.1005865-1-asd@altlinux.org>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:39:55 +0000
+X-Spam: Yes
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_074131_884575_50DA399F 
+X-CRM114-Status: GOOD (  12.98  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,35 +64,70 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gamZmczI6IG1pc3NpbmcgRml4
-ZXMgdHJhaWxlciBmb3IgY29tbWl0IGFhOThkN2NmNTliNQotLQoKY29tbWl0IGNlMmE1NzYxODgx
-MGZiZmRiYzQwODQ0MmUwZGI4ZTA3NDRlOWQyZWQKQXV0aG9yOiBTaGF3biBTaGFvIDxzaGF3bnEx
-QDE2My5jb20+Cgo+IGpmZnMyOiByZWplY3QgdW5kZXJzaXplZCBYUkVGIG5vZGVzIGR1cmluZyBz
-Y2FuCj4KPiBBIEpGRlMyIFhSRUYgbm9kZSBjYW4gYWR2ZXJ0aXNlIGEgdG90YWwgbGVuZ3RoIHNt
-YWxsZXIgdGhhbiBzdHJ1Y3QKPiBqZmZzMl9yYXdfeHJlZi4gVGhlIHNjYW5uZXIgcGFzc2VzIGl0
-IHRvIGpmZnMyX3NjYW5feHJlZl9ub2RlKCksIHdoaWNoCj4gY2hlY2tzIGEgQ1JDIG92ZXIgdGhl
-IGZpeGVkLXNpemUgc3RydWN0dXJlLiBXaGVuIHRoZSBub2RlIGVuZHMgYXQgdGhlCj4gc2Nhbi1i
-dWZmZXIgYm91bmRhcnksIHRoYXQgcmVhZCBnb2VzIGJleW9uZCB0aGUgYnVmZmVyLgo+Cj4gUmVq
-ZWN0IGEgbm9kZSBzaG9ydGVyIHRoYW4gaXRzIGZpeGVkIGhlYWRlciBiZWZvcmUgY2FsbGluZyB0
-aGUgWFJFRgo+IHNjYW5uZXIsIGFuZCBhY2NvdW50IGZvciB0aGUgcmVqZWN0ZWQgYnl0ZXMgYXMg
-ZGlydHkgc3BhY2UuCj4KPiBTaWduZWQtb2ZmLWJ5OiBTaGF3biBTaGFvIDxzaGF3bnExQDE2My5j
-b20+CgpbU2V2ZXJpdHk6IExvd10KVGhpcyBsb29rcyBsaWtlIGEgYnVnIGZpeCBmb3IgeHJlZiBu
-b2RlIHNjYW5uaW5nLiAgU2hvdWxkIHRoaXMgaW5jbHVkZToKCiAgRml4ZXM6IGFhOThkN2NmNTli
-NSAoIltKRkZTMl1bWEFUVFJdIFhBVFRSIHN1cHBvcnQgb24gSkZGUzIgKHZlcnNpb24uIDUpIikK
-Ci0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQv
-MjAyNjEyMTUxNDI1MDUuMTg0MTg1OC0xLXNoYXducTFAMTYzLmNvbT9wYXJ0PTEKCl9fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQg
-ZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1h
-bi9saXN0aW5mby9saW51eC1tdGQvCg==
+In rk_nfc_write_page_raw(), the driver prepares the page in the
+controller layout: data, system data and ECC bytes for each step in
+nfc->page_buf, but then passes the original 'buf' to rk_nfc_write_buf()
+instead of nfc->page_buf.
+
+This leads to:
+1. The page being written to the flash in a wrong layout, so a raw
+   write followed by a raw read does not round-trip.
+2. An out-of-bounds read: 'buf' is only guaranteed to hold
+   mtd->writesize bytes, while rk_nfc_write_buf() sends
+   mtd->writesize + mtd->oobsize bytes. This may happen when the NAND
+   core passes the caller's buffer directly.
+
+Pass nfc->page_buf instead, matching rk_nfc_read_page_raw(). Also clear
+nfc->page_buf unconditionally, so that bytes not covered by the ECC
+steps do not carry stale data to the flash.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 058e0e847d54 ("mtd: rawnand: rockchip: NFC driver for RK3308, RK2928 and others")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aleksandr Dovydenkov <asd@altlinux.org>
+---
+ drivers/mtd/nand/raw/rockchip-nand-controller.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/rockchip-nand-controller.c b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+index dbc195db9ef0..abca227b323e 100644
+--- a/drivers/mtd/nand/raw/rockchip-nand-controller.c
++++ b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+@@ -523,8 +523,8 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
+ 		return -EIO;
+ 	}
+ 
+-	if (!buf)
+-		memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
++	/* Bytes not covered by the ECC steps below must not leak stale data. */
++	memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
+ 
+ 	for (i = 0; i < ecc->steps; i++) {
+ 		/* Copy data to the NFC buffer. */
+@@ -581,7 +581,7 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
+ 	}
+ 
+ 	nand_prog_page_begin_op(chip, page, 0, NULL, 0);
+-	rk_nfc_write_buf(nfc, buf, mtd->writesize + mtd->oobsize);
++	rk_nfc_write_buf(nfc, nfc->page_buf, mtd->writesize + mtd->oobsize);
+ 	return nand_prog_page_end_op(chip);
+ }
+ 
+-- 
+2.50.1
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
