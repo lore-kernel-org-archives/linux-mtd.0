@@ -2,137 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7824A606A321
-	for <linux-mtd@archiver.kernel.org>; Mon, 14 Dec 2026 22:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01D2606A31F
+	for <linux-mtd@archiver.kernel.org>; Tue, 15 Dec 2026 03:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bzEZ6bXX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PkI3SNKW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D/KF5wYd;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PmKfoVqL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zeNs4CiZea1KqpuRC2yaswthsn5Ve8an/cVbdZv2v2U=; b=bzEZ6bXX0cqFCEHZnHJ+lq+gEi
-	qFeOhS0Z2qpneGXLKA1Pwj2Q6S7XAK8uU+2Va5gF5ChsByKDB7H8uCiF4FrBHaUmIgSUNgsGeOiYy
-	uvzl0pgmkvh5n9qZWk9jMbO4TiZNRVgtTrugWgD2RBhcSOJNPdipPDZNQ0aLs3Iqy+KNfAfUDlpE7
-	5c4WrG7U/2Gd++Bc4bqxFr9KomexMeLPm6r1OIa0vr2wxFoQ1rH9x+dp+9vuT5K1JvNCBdGFgv7K1
-	CpgE3njlkmJ59QeMBzlluF/kUQm5OUHSYHazEdrsG2yk3Z1Y8FJq++LdTScNg2pUOiGFvAhvDG3lH
-	azI+RQaA==;
+	bh=dgRzciclOKs5h/2fq044lnlVDPs0xMsiMQWzlm/z+3s=; b=D/KF5wYdwhnI2CpnRiWuVxCdvX
+	c3jU6mBT/7jPl0N1dalcyMGfa55jU3Cqa/TrNTChN+2gX2zddg2AHYkJTqllkkYryHRTqQXM9z8Fk
+	Ett1HLStRzT+iHif7x6NAI2PRb3KjlmofRJKTH/lMvD52LxsukWC5f67pedfByUfcH/ZXhq4nLxaL
+	7tLMaw5poMb/aULlgDdaWMDFPeP902OY7VFovSdNRokfOwjcldksPN2STt2kUtpvho57ciLxbb4Mc
+	X5H8ha6KwqBuQiyR5U0gyGigXxuLcDmMrJi6T5/bngXur8rvnyTcFGZW+/T2Y+nSxfxWbX3pRA63f
+	9xZswXbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEcm-000000094Dx-0lB5;
-	Mon, 14 Dec 2026 22:34:28 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xdJMI-00000009Xsc-1mRr;
+	Tue, 15 Dec 2026 03:37:46 +0000
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEcj-000000094Ci-2MPX
+	id 1xdJME-00000009Xre-0Vpu
 	for linux-mtd@lists.infradead.org;
-	Mon, 14 Dec 2026 22:34:26 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bH3XVSA/kTTWpxURwm9TQ8NLfQ6pvUc1Alh+0BtjAHmsfv25GLVkKNfOoIRMKAz1NDlEKgWGqGS29Klu6cog7hU6eQlr0ijKWNat+hVrpJU+mjUkaE7nPBceLDwnCm5iaFbBxnPlVe7T1nf3GzEdoK7pUhN+iByPD2Bk4rasAvvjp06JwzOWj4k01NjWoUZxZG+AHTczqDcARVu53vaIdlrx0eBxaDUOT+T1DlChENTjMAT2KA3JcI8dEEYWVfgtzg5u0oMxIqrMAtfmJ3aajjG6A5lTj8lRcXogcF73D6QbgM+B38+cCQ9x1ZeL8A/g7/yRLG57nJLXODwA3Y0VqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=znRf0g81FtN84o5QGnz7fTOfZYDbCCFhpT4iiNBNypw=;
- b=hktmI5dx556KUecYuVz8EBu98wCx8sZUNkpMutYU8lzYChuUQxL7KQKg5t944Hm5AaD+qgaYp4HJZ5gOTta8uU82H/FNDVQoeG+0LCJ4m3QCSSIcmxYI/0uGplWdOkBjlS7ZPXbs6l8KRcsSF/tSoOf7NDVgTpULpEJhKYM13pTfnS6X9OmJ7qmIY5xNMKoSK2WxPUZCiZkPSL7AYLE7J596GjwATMNBg/2Qpr09lvqp3eW8/Qh+qT213ejy8thgtZd8NpRFAMMz9hCQPx6swMy1wx+1DhN5G1mbYB5NwjP9xnDo86CmrIvPVmKazLNsfpDkHgIYcxawKAbQxM0NVw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=znRf0g81FtN84o5QGnz7fTOfZYDbCCFhpT4iiNBNypw=;
- b=PkI3SNKWr5XX8UGEcgd+NA2dBFRA/f6EajxodRrGpn3dhOg1vIIa9iN4BHbak5BkCOd6jWaXQJpQSv0Qo2QmZBiorLurU0mVfvEOiLgO9DuFGaFIjy3iwGxaeCvSwBIdi5brmsZIfAchsiy7fvNikwQCKcNy8hrfiHbq19sMsB4DTQ5++rwDi1teSDVyU4h9IV3EVB0npx3IWkyEf0ALu7C0Wd6FLqcmaINbhE8lGRGPhZJVOe7KPdM7j288FoLsQcT+f7C5tlLwI4rnmExBKI4E8AbjLDIVcpf3N04YZ0CYh6q/dNNEGn+Fy5Ff7OfB/yOgJiJpskam3UvySfavnQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA2PR04MB10129.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 22:34:20 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 22:34:20 +0000
-Date: Mon, 14 Dec 2026 17:34:13 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
-Subject: Re: [PATCH v3 3/3] dmaengine: drop the DMA_PREP_CMD flag from the
- generic API
-Message-ID: <ayBu5ZjAlr6aKKlp@lizhi-Precision-Tower-5810>
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
- <20261211-qcom-bam-dma-immediate-v3-3-16e37f15a672@mainlining.org>
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-3-16e37f15a672@mainlining.org>
-X-ClientProxiedBy: CPH0EPF000005F3.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::62c) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Tue, 15 Dec 2026 03:37:45 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=v4mVqQIiArSqW2CpApobtIP3/zwxaEPubGN1dFQ61b4=;
+	b=PmKfoVqLwlALACQFLeBKmIWqZ0c+QSdtcpjQUOFtJBVFk110JtrGFzvaZnCtWJqUBVbyJitKM
+	2VtAlmHFE4ip34X4VI4RoGGUssa5TW/dvu0EUG9bGEQtfIcsqiwDSbC3DtjNCylpg/NklBB1vST
+	UZqocFtRi7vU5FDmhr7YWJA=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jpN486r9BznTVr;
+	Tue, 15 Dec 2026 11:35:52 +0800 (CST)
+Received: from dggpemr500003.china.huawei.com (unknown [7.185.36.129])
+	by mail.maildlp.com (Postfix) with ESMTPS id 6C4FB4057C;
+	Tue, 15 Dec 2026 11:37:33 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr500003.china.huawei.com (7.185.36.129) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 11:37:33 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 11:37:32 +0800
+Message-ID: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
+Date: Tue, 15 Dec 2026 11:37:31 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA2PR04MB10129:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 68f64db6-988b-4c18-8fa4-b01e6ce3b601
-request-id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
-X-MS-Office365-Filtering-Correlation-Id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|261028144727099003|261021135927099003|261102123227099003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: L9zBNC748quN7yP1N1diaNXASURdJkRCdx309F1mHJ8zjLcAbLi9jzadUTckGzWEPea8DB/xgv7c8BXVRW6UHExeWFKF51a6QQ1BvMlEJtHNu3FR20hrvJ4CPqekHin20TADdR/0zjmTXbbHwP1FghIvDlsRwJUPfZe6YCGqHBnwSYEbO6pJQKaMl20zWPKJNcYAkpfyyHxt5bZ03KXynelerLRc5DqnUtvruFeCT3vgDLTtiNBfuS1fCv5GgycW2h586QCdk9OiW+DjBf0oDtfP76AVTJoq8W/evGiozRulVHEZWRgHnzZfhQTjRTDRVz7i6/BJRbLolUnr37ZNeZOu+PqlzmI25eq5BmGBE283+o6SL2ymdG8N+V6Km9ybhDuXBujYddPq9OCfespE56nH/K8xL+n79iR19PpV7ChYtjDnCgovT+QAKu9/qDWEfi1ZCqhG4gIYcDxIEOGjxKdT1yxeygSJKM9M7HW4Es3XGhgMRltW6HyHZFcLeBqmWEQpm0dJ6eBHPDUFTGDg6FGSEVq8lN+nHejyJ4muvRd/gk+gwJwsA9bQJ9z1xvd5Iv0UB6r502bMswD9d7yRBhiHUIWhGm3qEOuOzCVEHgEd2VYP3/g1/mOqaasM/4AxbjmCAplxLFKWE6R6IJAsREjzvfJiFgbBdi8/gv2s1T4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(261028144727099003)(261021135927099003)(261102123227099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?qchFqpHNhND/Sp7NYDlPKZph5P1T/X2Di87JS9AGHalA+yoxQT1bRjatXfu8?=
- =?us-ascii?Q?v/7KQRIkIDYoZYTihDDE20ilSDVsf1ynjEbyuZMGD9QpVLQxML3BnWZZUE15?=
- =?us-ascii?Q?PYJfdaZTFsGPCBY+2SbCuIW/U7om7cMXXyWgTgL4tdMArxI/JJxVqlj4gnHl?=
- =?us-ascii?Q?NJddJsk7N5qj9LNtT6PHUx1ev0iJ9p4TX7RKYRGWHbY4Mvl3oYqKWKFtlm9O?=
- =?us-ascii?Q?3OXBlDjqN9BuwJlw2GREEgtDSDYkAzQpJEFVlD0DE1+suT8vO5abNzdcC4iB?=
- =?us-ascii?Q?YdIEiwC9pNgV4tljBXObf5Je9qBB+Brc4pDnGnLOfOG8v9dTMtE4NeP8ED1M?=
- =?us-ascii?Q?4EPI554C+TZUgsFyNrCeX/sHzlJX2O8P061+EKQ+Ugy6WrdQyK9IPm6eM840?=
- =?us-ascii?Q?HhfWXjedyrvnF6JUrqAcosR2WAjtCZwrnr4Vi+LHCocSMqyicgQJHJyMDptK?=
- =?us-ascii?Q?N+SRKZhEvF5RH5wlaP27ox/qGvHxzQW0Hb6L7QFDEhLeP2V3Gf3fp9JULgTC?=
- =?us-ascii?Q?lyiiLiQGOUamMVF2tLc2BfWiHtpOZl/ZLHKVKzoH5n5CqnC8fPUcKKbJvhS0?=
- =?us-ascii?Q?QuNE69RR4sDgtEdcBwmnpSMwUrD2aAPn+HM2XJ3eWHVBJqkXLEkE67bORUoF?=
- =?us-ascii?Q?hX4+2eaEclOMQs/gVzW5K+XvF+6BFXpQ3deguS2/OF2SJHVrYcF2mqOKQHyq?=
- =?us-ascii?Q?I4gfGPc9krZlT0JtjBzcU/8/5C5E13yD32iSGbyhGDzddFF62gLehUKh8AGC?=
- =?us-ascii?Q?OnsUIkWUcx0dh9/V32/jWJZoE/TRsD9Inym1zTGsaiMb5CkrczAptm0qPR31?=
- =?us-ascii?Q?ZbH+9c4YjESwGo+ayI1m9PFoF4pStPD5Ku3P1eeCeTSpXdPIp9pcH3rJFlWt?=
- =?us-ascii?Q?dqrx3p6HQyDAMJeAUPnhb9i+l87Kyxk1w/PizyxfFnBKQoNEXLWMXDKkq/fg?=
- =?us-ascii?Q?lROCJjvqWutrrc9ox3B77+Bo3S0heZF7mQHqSGw/O/j1zNuTtRVzSx4TxZsi?=
- =?us-ascii?Q?goRhROw1zkTrV204dF7XdMu0Ozq9cvI1SGccdgdjdir0uJ4TdCv4snTwfTHp?=
- =?us-ascii?Q?/EhBEPSxh6+9cWIGuWaF12ii6eY+GAsU7aHofSC32hxCZ69Jos1DtTuwx/y2?=
- =?us-ascii?Q?p5qyqFNvkiUsfv8SgOpBNo6GOSDaAfPNJex59kANNM62mt32PS6KIyEya2+L?=
- =?us-ascii?Q?QRMp/t7N2+hIK3jh2fwt3jjo5xzFQwLpzMqiuSxb/h7oBZGSElbIhlVJxt67?=
- =?us-ascii?Q?G+ZHKvGQCaUC2J+1hfSznIxHpW/p2MJsjos+sSbwGz8uw/iajljCrc4kaESR?=
- =?us-ascii?Q?h8CTn3OYEUqf43Q63twBAPgMTH6cZS8Ur/skqYMrAmD0kJx2xq7mknBwrxu/?=
- =?us-ascii?Q?f4I7oHt2IuzZoqQ+qJhLCRwtSSHwhsBUvuvO5PXiI+7LW/RMh+BjyCon3Oub?=
- =?us-ascii?Q?SWRqv5hTFrzDHAEXet25Tse/1U4rLPCG7v+9ko6iamcnEDtn0eHnifEo/6XQ?=
- =?us-ascii?Q?OhU1JgQf76BMnE/If6ZqDpC/fLRe3lBqwTt8K+TjbUYayl60mkWamYayTfMp?=
- =?us-ascii?Q?f3nIH/IDMfTP1y2fjsV+yz1Tk+I9Hp3hDxbOmbWhVyGhzIWR1m/qcQilUp0P?=
- =?us-ascii?Q?K+yz0oXzylF6vweziTcqa/ylnCkVXI7scRM9cE5LS9JVQUonshpOh3y2BLcS?=
- =?us-ascii?Q?MvnWKVOD3gRt99hOYEsMOgqSjSvxbCocWmgXW2zzNwy+tCkNqjnH7j2CBXmk?=
- =?us-ascii?Q?P76PpfN/fGyonPSSV7mlBwgPcgZDd86vZqujD+JFQpx8lkknFU0S?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:34:19.9988
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HcsDNOsxp5Vx4CWHB2renN+vcEtIVG/5snyddk+KaoGT+dvk+AE3SN7xXfF7VRVaFnGEkR8ElgLX5Q1e6q4lM+Qae3pOQOFuo3ROXf/gNJpBKizrcNMoWQy5f+k0NNl9
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10129
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing
+ mount resources
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261214132501.227820-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261214132501.227820-1-zihengw03@163.com>
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_143425_617762_3FAB36A7 
-X-CRM114-Status: GOOD (  23.95  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261214_193743_068576_14890CB6 
+X-CRM114-Status: GOOD (  21.65  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,97 +78,86 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 12:13:08AM +0300, Nickolay Goppen wrote:
-> DMA_PREP_CMD told a DMA controller driver that the data passed to the
-> DMA API is command data, requiring a controller-specific descriptor
-> format.  Its only user was the qpic NAND driver talking to bam_dma,
-> which now uses the driver-private BAM_DMA_PREP_CMD flag anchored at
-> DMA_PREP_VENDOR.  No driver uses the generic flag anymore, so drop it
-> from enum dma_ctrl_flags together with its documentation.
->
-> No functional change.
->
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  Documentation/driver-api/dmaengine/provider.rst | 10 ----------
->  drivers/dma/qcom/bam_dma.c                      |  2 +-
->  include/linux/dmaengine.h                       |  4 ----
->  3 files changed, 1 insertion(+), 15 deletions(-)
->
-> diff --git a/Documentation/driver-api/dmaengine/provider.rst b/Documentation/driver-api/dmaengine/provider.rst
-> index be47852e5a0f..eb1027d15235 100644
-> --- a/Documentation/driver-api/dmaengine/provider.rst
-> +++ b/Documentation/driver-api/dmaengine/provider.rst
-> @@ -602,16 +602,6 @@ DMA_CTRL_REUSE
->
->    - Terminating the channel
->
-> -- DMA_PREP_CMD
-> -
-> -  - If set, the client driver tells DMA controller that passed data in DMA
-> -    API is command data.
-> -
-> -  - Interpretation of command data is DMA controller specific. It can be
-> -    used for issuing commands to other peripherals/register reads/register
-> -    writes for which the descriptor should be in different format from
-> -    normal data descriptors.
-> -
->  - DMA_PREP_REPEAT
->
->    - If set, the transfer will be automatically repeated when it ends until a
-> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index 470a6c1e555f..7e2cd8261588 100644
-> --- a/drivers/dma/qcom/bam_dma.c
-> +++ b/drivers/dma/qcom/bam_dma.c
-> @@ -713,7 +713,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
->  		unsigned int curr_offset = 0;
->
->  		do {
-> -			if (flags & (DMA_PREP_CMD | BAM_DMA_PREP_CMD))
-> +			if (flags & BAM_DMA_PREP_CMD)
->  				desc->flags |= cpu_to_le16(DESC_FLAG_CMD);
->
->  			desc->addr = cpu_to_le32(sg_dma_address(sg) +
-> diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
-> index 74166a8bb289..de499758cecc 100644
-> --- a/include/linux/dmaengine.h
-> +++ b/include/linux/dmaengine.h
-> @@ -187,9 +187,6 @@ struct dma_vec {
->   *  on the result of this operation
->   * @DMA_CTRL_REUSE: client can reuse the descriptor and submit again till
->   *  cleared or freed
-> - * @DMA_PREP_CMD: tell the driver that the data passed to DMA API is command
-> - *  data and the descriptor should be in different format from normal
-> - *  data descriptors.
->   * @DMA_PREP_REPEAT: tell the driver that the transaction shall be automatically
->   *  repeated when it ends until a transaction is issued on the same channel
->   *  with the DMA_PREP_LOAD_EOT flag set. This flag is only applicable to
-> @@ -214,7 +211,6 @@ enum dma_ctrl_flags {
->  	DMA_PREP_CONTINUE = (1 << 4),
->  	DMA_PREP_FENCE = (1 << 5),
->  	DMA_CTRL_REUSE = (1 << 6),
-> -	DMA_PREP_CMD = (1 << 7),
->  	DMA_PREP_REPEAT = (1 << 8),
->  	DMA_PREP_LOAD_EOT = (1 << 9),
->
->
-> --
-> 2.56.1
->
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+CgrlnKggMjAyNi8xMi8xNCAyMToyNSwgWmloZW5nIFdlaSDlhpnpgZM6Cj4gSW4gbW91bnRfdWJp
+ZnMoKSwgdGhlIGJhY2tncm91bmQgdGhyZWFkIGMtPmJndCBpcyBzdGFydGVkIGJlZm9yZQo+IHVi
+aWZzX3JlYWRfbWFzdGVyKCksIExQVCBzZXR1cCwgam91cm5hbCByZXBsYXksIGFuZCByZWNvdmVy
+eS4gT24gYSBmYWlsdXJlCj4gYWZ0ZXIga3RocmVhZF9ydW4oKSwgdGhlIGVycm9yIHBhdGggY3Vy
+cmVudGx5IGZyZWVzIG9ycGhhbnMsIGRlc3Ryb3lzIHRoZQo+IGpvdXJuYWwsIGZyZWVzIExQVCBz
+dHJ1Y3R1cmVzLCBhbmQgZnJlZXMgYy0+bXN0X25vZGUgYW5kIGMtPnJjdnJkX21zdF9ub2RlCj4g
+YmVmb3JlIGNhbGxpbmcga3RocmVhZF9zdG9wKGMtPmJndCksIHdoaWxlIGZyZWVfd2J1ZnMoKSBh
+bHNvIGZyZWVzCj4gYy0+amhlYWRzIHdpdGhvdXQgY2FuY2VsaW5nIHdyaXRlLWJ1ZmZlciBocnRp
+bWVycy4KPiAKPiBEdXJpbmcgYSByZWFkL3dyaXRlIHJlY292ZXJ5IG1vdW50IChzdWNoIGFzIHVi
+aWZzX3JlY292ZXJfc2l6ZSgpKSwKPiBub24tc3luY2hyb25vdXMgam91cm5hbCB3cml0ZXMgY2Fu
+IGFybSB3cml0ZS1idWZmZXIgdGltZXJzIHdob3NlIGNhbGxiYWNrCj4gd2FrZXMgYy0+Ymd0LiBT
+dG9wcGluZyBjLT5iZ3QgYW5kIGZyZWVpbmcgYy0+amhlYWRzIHdpdGhvdXQgZmlyc3QKPiBjYW5j
+ZWxpbmcgdGhvc2UgdGltZXJzIGxlYXZlcyBib3RoIGMtPmJndCBhbmQgd2J1Zl90aW1lcl9jYWxs
+YmFja19ub2xvY2soKQo+IGFibGUgdG8gYWNjZXNzIGZyZWVkIG1vdW50IHN0YXRlLgoKSGkgWmlo
+ZW5nLApJIHRoaW5rIHRoZSBwcm9ibGVtIGNhbiB0aGVvcmV0aWNhbGx5IGhhcHBlbiBpbiB1Ymlm
+cyBhdXRoZW50aWNhdGlvbiAKbW9kZSwgYW5kIHRoZXJlIGlzIG9ubHkgb25lIHBsYWNlICgndWJp
+ZnNfcmVjb3Zlcl9zaXplKGMsIGZhbHNlKScpIGNvdWxkIAp0cmlnZ2VyIGF5c25jIGpvdXJuYWwg
+d3JpdGUuIEFuZCBJIGhvcGUgeW91IGNhbiBwcm92aWRlIGEgcmVwcm9kdWNlciB0byAKdmVyaWZ5
+IGl0LgoKSSB0aGluayBhIGJldHRlciBzb2x1dGlvbiBsb29rcyBsaWtlIHRoZSBlcnJvciBoYW5k
+bGluZyBwYXRoIGluIAp1Ymlmc19iZ193YnVmc19zeW5jLCBob3cgZG8geW91IHRoaW5rPwpkaWZm
+IC0tZ2l0IGEvZnMvdWJpZnMvc3VwZXIuYyBiL2ZzL3ViaWZzL3N1cGVyLmMKaW5kZXggMzg5NzI3
+ODY4MTdlLi43ZjRhNjRhZTgwMGIgMTAwNjQ0Ci0tLSBhL2ZzL3ViaWZzL3N1cGVyLmMKKysrIGIv
+ZnMvdWJpZnMvc3VwZXIuYwpAQCAtMTE5OCw3ICsxMTk4LDcgQEAgc3RhdGljIGludCBjaGVja19m
+cmVlX3NwYWNlKHN0cnVjdCB1Ymlmc19pbmZvICpjKQogICAqLwogIHN0YXRpYyBpbnQgbW91bnRf
+dWJpZnMoc3RydWN0IHViaWZzX2luZm8gKmMpCiAgewotICAgICAgIGludCBlcnI7CisgICAgICAg
+aW50IGVyciwgaTsKICAgICAgICAgbG9uZyBsb25nIHgsIHk7CiAgICAgICAgIHNpemVfdCBzejsK
+CkBAIC0xNTc4LDYgKzE1NzgsMTMgQEAgc3RhdGljIGludCBtb3VudF91YmlmcyhzdHJ1Y3QgdWJp
+ZnNfaW5mbyAqYykKICBvdXRfbWFzdGVyOgogICAgICAgICBrZnJlZShjLT5tc3Rfbm9kZSk7CiAg
+ICAgICAgIGtmcmVlKGMtPnJjdnJkX21zdF9ub2RlKTsKKyAgICAgICBmb3IgKGkgPSAwOyBpIDwg
+Yy0+amhlYWRfY250OyBpKyspIHsKKyAgICAgICAgICAgICAgIHN0cnVjdCB1Ymlmc193YnVmICp3
+YnVmID0gJmMtPmpoZWFkc1tpXS53YnVmOworCisgICAgICAgICAgICAgICBtdXRleF9sb2NrX25l
+c3RlZCgmd2J1Zi0+aW9fbXV0ZXgsIHdidWYtPmpoZWFkKTsKKyAgICAgICAgICAgICAgIGNhbmNl
+bF93YnVmX3RpbWVyX25vbG9jayh3YnVmKTsKKyAgICAgICAgICAgICAgIG11dGV4X3VubG9jaygm
+d2J1Zi0+aW9fbXV0ZXgpOworICAgICAgIH0KICAgICAgICAgaWYgKGMtPmJndCkKICAgICAgICAg
+ICAgICAgICBrdGhyZWFkX3N0b3AoYy0+Ymd0KTsKICBvdXRfd2J1ZnM6Cgo+IAo+IEFkZCBhIHVi
+aWZzX3N0b3BfYmd0KCkgaGVscGVyIGFib3ZlIG1vdW50X3ViaWZzKCkncyBrZXJuZWwtZG9jIGNv
+bW1lbnQKPiB0byBjYW5jZWwgd3JpdGUtYnVmZmVyIHRpbWVycyBhbmQgc3RvcCBjLT5iZ3QsIGlu
+dm9rZSBpdCBhdCBvdXRfb3JwaGFucywKPiBvdXRfam91cm5hbCwgb3V0X2xwdCwgYW5kIG91dF9t
+YXN0ZXIsIGFuZCBjYW5jZWwgd2J1ZiB0aW1lcnMgaW5zaWRlCj4gZnJlZV93YnVmcygpIGJlZm9y
+ZSBmcmVlaW5nIGMtPmpoZWFkcy4KPiAKPiBDb21waWxlLXRlc3RlZCBvbmx5IG9uIHg4Nl82NC4K
+PiAKPiBGaXhlczogMWU1MTc2NGEzYzJhICgiVUJJRlM6IGFkZCBuZXcgZmxhc2ggZmlsZSBzeXN0
+ZW0iKQo+IENjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnCj4gU2lnbmVkLW9mZi1ieTogWmloZW5n
+IFdlaSA8emloZW5ndzAzQDE2My5jb20+Cj4gLS0tCj4gICBmcy91Ymlmcy9zdXBlci5jIHwgMjEg
+KysrKysrKysrKysrKysrKysrKy0tCj4gICAxIGZpbGUgY2hhbmdlZCwgMTkgaW5zZXJ0aW9ucygr
+KSwgMiBkZWxldGlvbnMoLSkKPiAKPiBkaWZmIC0tZ2l0IGEvZnMvdWJpZnMvc3VwZXIuYyBiL2Zz
+L3ViaWZzL3N1cGVyLmMKPiBpbmRleCAzODk3Mjc4NjgxN2UuLjdlMTJiMzEwNTk3MSAxMDA2NDQK
+PiAtLS0gYS9mcy91Ymlmcy9zdXBlci5jCj4gKysrIGIvZnMvdWJpZnMvc3VwZXIuYwo+IEBAIC04
+NzUsNiArODc1LDcgQEAgc3RhdGljIHZvaWQgZnJlZV93YnVmcyhzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YykKPiAgIAo+ICAgCWlmIChjLT5qaGVhZHMpIHsKPiAgIAkJZm9yIChpID0gMDsgaSA8IGMtPmpo
+ZWFkX2NudDsgaSsrKSB7Cj4gKwkJCWhydGltZXJfY2FuY2VsKCZjLT5qaGVhZHNbaV0ud2J1Zi50
+aW1lcik7Cj4gICAJCQlrZnJlZShjLT5qaGVhZHNbaV0ud2J1Zi5idWYpOwo+ICAgCQkJa2ZyZWUo
+Yy0+amhlYWRzW2ldLndidWYuaW5vZGVzKTsKPiAgIAkJCWtmcmVlKGMtPmpoZWFkc1tpXS5sb2df
+aGFzaCk7Cj4gQEAgLTExODksNiArMTE5MCwyMCBAQCBzdGF0aWMgaW50IGNoZWNrX2ZyZWVfc3Bh
+Y2Uoc3RydWN0IHViaWZzX2luZm8gKmMpCj4gICAJcmV0dXJuIDA7Cj4gICB9Cj4gICAKPiArc3Rh
+dGljIHZvaWQgdWJpZnNfc3RvcF9iZ3Qoc3RydWN0IHViaWZzX2luZm8gKmMpCj4gK3sKPiArCWlu
+dCBpOwo+ICsKPiArCWlmIChjLT5qaGVhZHMpIHsKPiArCQlmb3IgKGkgPSAwOyBpIDwgYy0+amhl
+YWRfY250OyBpKyspCj4gKwkJCWhydGltZXJfY2FuY2VsKCZjLT5qaGVhZHNbaV0ud2J1Zi50aW1l
+cik7Cj4gKwl9Cj4gKwlpZiAoYy0+Ymd0KSB7Cj4gKwkJa3RocmVhZF9zdG9wKGMtPmJndCk7Cj4g
+KwkJYy0+Ymd0ID0gTlVMTDsKPiArCX0KPiArfQo+ICsKPiAgIC8qKgo+ICAgICogbW91bnRfdWJp
+ZnMgLSBtb3VudCBVQklGUyBmaWxlLXN5c3RlbS4KPiAgICAqIEBjOiBVQklGUyBmaWxlLXN5c3Rl
+bSBkZXNjcmlwdGlvbiBvYmplY3QKPiBAQCAtMTU3MCwxNiArMTU4NSwxOCBAQCBvdXRfaW5mb3M6
+Cj4gICAJbGlzdF9kZWwoJmMtPmluZm9zX2xpc3QpOwo+ICAgCXNwaW5fdW5sb2NrKCZ1Ymlmc19p
+bmZvc19sb2NrKTsKPiAgIG91dF9vcnBoYW5zOgo+ICsJdWJpZnNfc3RvcF9iZ3QoYyk7Cj4gICAJ
+ZnJlZV9vcnBoYW5zKGMpOwo+ICAgb3V0X2pvdXJuYWw6Cj4gKwl1Ymlmc19zdG9wX2JndChjKTsK
+PiAgIAlkZXN0cm95X2pvdXJuYWwoYyk7Cj4gICBvdXRfbHB0Ogo+ICsJdWJpZnNfc3RvcF9iZ3Qo
+Yyk7Cj4gICAJdWJpZnNfbHB0X2ZyZWUoYywgMCk7Cj4gICBvdXRfbWFzdGVyOgo+ICsJdWJpZnNf
+c3RvcF9iZ3QoYyk7Cj4gICAJa2ZyZWUoYy0+bXN0X25vZGUpOwo+ICAgCWtmcmVlKGMtPnJjdnJk
+X21zdF9ub2RlKTsKPiAtCWlmIChjLT5iZ3QpCj4gLQkJa3RocmVhZF9zdG9wKGMtPmJndCk7Cj4g
+ICBvdXRfd2J1ZnM6Cj4gICAJZnJlZV93YnVmcyhjKTsKPiAgIG91dF9jYnVmOgoKCl9fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eCBNVEQg
+ZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1h
+bi9saXN0aW5mby9saW51eC1tdGQvCg==
