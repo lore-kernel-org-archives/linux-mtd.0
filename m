@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB46A606A338
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 09:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F43606A32F
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 09:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JpB8guge;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XRWoavPP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YTfsWP8m;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cUdDKVs0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n8uaaIXdLnh99HsoYzzWAhLP8dhE5G1yXaTw2xUYFHk=; b=JpB8gugec2vVjQyYo0Ku0OaOeC
-	msPIakpLIrGX9lpZtM3wki1JfpamHEQPFp0cd1QBfFNKmJqQfmi+J2bqwqa8dAYJrb5ql/aZRcb68
-	mcS00/nLFfLeGWdu/38V9ueqlZznpnuAZBajB7jpo7sVtdb5vSisTZV2YV5s0fa5/U797buYP4b1K
-	OjjMeuPidetJq/nL6NjhyuFu1+NOGW7zVu4gUVyd1DIixrV+9Rf/ULth6FUqEB2dV2oK4YqrvquCm
-	eBpHLpceEPDCQ8oVmWy/FBKNFAaFUo02D3Pu3EGNO4/QmZ512QR7bdfbtVEwaSwoNaF3MErKsfSEo
-	7kYecSbw==;
+	bh=IUWjSCYoFBLa5J3xIQTyg1/mCaVeIO5ThAPdhw95Jts=; b=YTfsWP8muff21hQNJIuojd1QkW
+	62z2Aoqgsnhd8mHmcxTYgCxhsvJukyJrL/9qUteNJfQ2rgYtv1lpuYbISOCS+B59LwhTVNtC1vUgR
+	560+0sIGF5uFqv12MUSQnibRvjXJHVgs+uciZYMOnPeF8apF3mrKE5l29FE4VDRiBU3TYoEYmPrle
+	dhhJIfGFOrAnBO7PCcf8fqdd56uQYjXG1mO9JYM2LRYkv6A0mz6Ji8w+tDf2Xdl6CF0kY8IgOLijX
+	IhU2bDUjfmsY1hgGcib8vte5EOkBui8xUgvprq1w8LKeSF/QpIvJ9BNIxM4PI8DmUPO+jUleqeea+
+	TRE1aFJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlmn-0000000DGKm-2S02;
-	Wed, 16 Dec 2026 09:59:01 +0000
+	id 1xdlmx-0000000DGT1-1sWX;
+	Wed, 16 Dec 2026 09:59:11 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlmf-0000000DGEJ-3lVN
+	id 1xdlmh-0000000DGFa-440e
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 09:58:55 +0000
+	Wed, 16 Dec 2026 09:58:58 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 716701A1AE0;
-	Wed, 16 Dec 2026 09:58:52 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5AB231A1AE1;
+	Wed, 16 Dec 2026 09:58:54 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3ECDD60887;
-	Wed, 16 Dec 2026 09:58:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C248E103C1EE0;
-	Wed, 16 Dec 2026 10:58:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2766160887;
+	Wed, 16 Dec 2026 09:58:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 84931103C1EAA;
+	Wed, 16 Dec 2026 10:58:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797415131; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797415133; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=7hb1rB15u7jkZNjdtuuBN+WvBJ8jwagn/VjCC2dqXco=;
-	b=XRWoavPPeMGEEUS1miSUTddwOq2fbbxku9pHsPRxEIlGU7feJcdyvblAp0YYSYSVf/lq4Q
-	+gmp+ZgE3ezSVExT+dKlQLYnhimgguSuLXW292KLK4v5CgL2Llg8VPgOgXTmoCou83P9hG
-	MylRBlYvHF6gzrVDIbzOD7aGng6LI4Ud37Eh2i3gpSmIUuMWi4WkdvtL4S+cFCl7vP33PE
-	XLc+vL1Dj2PFBo5nhDsIarcdow/mvAcEEF01Da5qI/A1M5M2+neyB9Gu/ZpLPYxA1lR+3v
-	MN+qy4qtdcQtAuQVBnGTBf+3XBJYg73diYXpk5be7Sa1YpFzjkrpKKD9LAZPrA==
+	bh=WofhM2RvYFc50SWDUsGHYvQz/LDwhRuVI1otjU5tVlE=;
+	b=cUdDKVs0IiMWVJkBXGzBqH7Stvrot463Wtf9CDw8gqFzLLigfdd5PaExU3XrxseNGBwnOC
+	cx/ogo3zwO724xrl3BzI4dVvc13CHGzVluJ7oFVkr6sMYa/c95GSz/8hKvyD850Fi0gUak
+	5pzJxJKeklT8EqNFAk2tWmq8Zh0ITwtWNMfffadDMy/gsM8K9JoTD+h7VPGAHroqXt0AkE
+	9q7laYWPOYG81GTRpB64ZVPKCckF2tMGk7rxokka7bnSZ8JftwKG2njzOw99YD4NdqwdoO
+	hR0JsPcY3ds2s3aHiwqvauFNTMg5ckG5G8f2glCzjGrQMMy9csswlpSNzELBNQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 16 Dec 2026 10:58:27 +0100
-Subject: [PATCH v5 2/5] mtd: rawnand: cadence: Only copy the delivered OOB
- bytes
+Date: Wed, 16 Dec 2026 10:58:28 +0100
+Subject: [PATCH v5 3/5] mtd: rawnand: cadence: Size the bounce buffer
+ correctly
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261216-perso-upstreaming-rawnand-fixes-v5-2-bf3743f7ce32@bootlin.com>
+Message-Id: <20261216-perso-upstreaming-rawnand-fixes-v5-3-bf3743f7ce32@bootlin.com>
 References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
 In-Reply-To: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
@@ -67,8 +67,8 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_015854_114248_BDF92DB4 
-X-CRM114-Status: GOOD (  10.23  )
+X-CRM114-CacheID: sfid-20261216_015856_209871_6DAEB248 
+X-CRM114-Status: GOOD (  14.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,44 +89,78 @@ X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In the bounce read path, the controller transfers writesize +
-avail_oob_size bytes into the scratch buffer, but the driver then
-copies mtd->oobsize bytes into oob_poi. The bytes past the transferred
-data were never written by the controller. Only copy avail_oob_size
-bytes out of the bounce buffer.
+A 16kiB default is pretty big. Many devices feature 2 or 4kiB pages,
+which would be wasting several kiB or RAM for no good reason.
 
-Make sure the unwritten bytes remain 0xFF which is the default value for
-non programmed bytes, which applies for both path (bounce buffer or not).
+Even though 16kiB is big, Sahiko complained that this buffer is only
+resized after the BBT scan, which might be problematic if a chip had
+pages bigger than 16kiB. As of today, I know no device like that, but
+keeping this situation is not future proof.
+
+Since this buffer is first used during the identification phase (few
+hundred bytes needed), we can use 2kiB as a pretty safe default, which
+would also cover all the usual small chips. Resizing this buffer is
+therefore only needed for pages > 2kiB (or OOB > 64B) and should happen
+before BBT scran.
 
 Fixes: ec4ba01e894d ("mtd: rawnand: Add new Cadence NAND driver to MTD subsystem")
 Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- drivers/mtd/nand/raw/cadence-nand-controller.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/mtd/nand/raw/cadence-nand-controller.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mtd/nand/raw/cadence-nand-controller.c
-index 6828fced8291..346d4775f6ef 100644
+index 346d4775f6ef..49c500118819 100644
 --- a/drivers/mtd/nand/raw/cadence-nand-controller.c
 +++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
-@@ -1713,11 +1713,14 @@ static int cadence_nand_read_page(struct nand_chip *chip,
+@@ -2973,8 +2973,17 @@ static int cadence_nand_attach_chip(struct nand_chip *chip)
+ 	chip->ecc.read_oob_raw = cadence_nand_read_oob_raw;
+ 	chip->ecc.write_oob_raw = cadence_nand_write_oob_raw;
  
- 		memcpy(buf, cdns_ctrl->buf, mtd->writesize);
- 		if (oob_required)
--			memcpy(chip->oob_poi,
--			       cdns_ctrl->buf + mtd->writesize,
--			       mtd->oobsize);
-+			memcpy(chip->oob_poi, cdns_ctrl->buf + mtd->writesize,
-+			       cdns_chip->avail_oob_size);
+-	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size)
++	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size) {
++		u8 *buf;
++
++		buf = krealloc(cdns_ctrl->buf, mtd->writesize + mtd->oobsize,
++			       GFP_KERNEL);
++		if (!buf)
++			return -ENOMEM;
++
++		cdns_ctrl->buf = buf;
+ 		cdns_ctrl->buf_size = mtd->writesize + mtd->oobsize;
++	}
+ 
+ 	/* Is 32-bit DMA supported? */
+ 	ret = dma_set_mask(cdns_ctrl->dev, DMA_BIT_MASK(32));
+@@ -3139,7 +3148,12 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
+ 	if (!cdns_ctrl->cdma_desc)
+ 		return -ENOMEM;
+ 
+-	cdns_ctrl->buf_size = SZ_16K;
++	/*
++	 * Allocate a scratch buffer for the identification phase which already
++	 * covers the typical case of a 2kiB pages chip. This buffer can (only)
++	 * grow when chips with a bigger geometry are attached.
++	 */
++	cdns_ctrl->buf_size = SZ_2K + SZ_64;
+ 	cdns_ctrl->buf = kmalloc(cdns_ctrl->buf_size, GFP_KERNEL);
+ 	if (!cdns_ctrl->buf) {
+ 		ret = -ENOMEM;
+@@ -3197,13 +3211,6 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
+ 		goto unmap_dma_resource;
  	}
  
-+	if (oob_required)
-+		memset(chip->oob_poi + cdns_chip->avail_oob_size, 0xFF,
-+		       mtd->oobsize - cdns_chip->avail_oob_size);
-+
- 	switch (status) {
- 	case STAT_ECC_UNCORR:
- 		mtd->ecc_stats.failed++;
+-	kfree(cdns_ctrl->buf);
+-	cdns_ctrl->buf = kzalloc(cdns_ctrl->buf_size, GFP_KERNEL);
+-	if (!cdns_ctrl->buf) {
+-		ret = -ENOMEM;
+-		goto unmap_dma_resource;
+-	}
+-
+ 	return 0;
+ 
+ unmap_dma_resource:
 
 -- 
 2.56.0
