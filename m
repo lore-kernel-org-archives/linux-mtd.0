@@ -2,68 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1563606A31D
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 04:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AD6606A31D
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 07:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=poG9yRHJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P9H1U6I3;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QIwhw/Is
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:From:Subject:Message-ID:Date:
-	MIME-Version:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Unsubscribe-Post:List-Owner;
-	bh=oH7d+1ht2XPM8V97aUD/sSuL0TL5TfBtwn5f80VPBYY=; b=poG9yRHJTjEKjD/WlOo00z+Kbr
-	kFAaL+z2VyR81cDtvt63gMbYL/v6Vx0ht/wI51TnuDzgiiXFk2zyOuweaC9qun+r4ybN1lkL76EWd
-	Zvio6ll3tD5SOqla7sCHm7M8b6lX76OGORpBYUuPp6mCzZpalD5ophoqNFk0bY5DmVgjRlb/Wr6ty
-	OQ/R51uhwwGvyeuKFC1BP0SCtEu4mti/3CtG6y7U+n6EmN/DXYnslztejCznI+2HHElHQvq8AR+zm
-	wNnnA+rhSoNftxGSzhh6FpnFuad9afHXyyTfNuzI0mOblM3DgEQUwNTXNN9PxhUwyf4N3u9z8BjDi
-	lZBC1xcQ==;
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=l7I1hcqhrBolAiygZWqaJRUHWfPqO4Pd2m0STUPe8ks=; b=P9H1U6I3JpydbYggYZ/XyP3haM
+	xI2YNjhosSSVEut45bb0KZgUoMlKkkkIDnU+SUY+K8ZsuBhCss5mkJ4vQqt6lMCBQ1Qnlfw6o57V1
+	w8NHtsjOKSeOjJfXSl+gvC+fTD1du/PGom7X+CaqeLFpSzMqYcHn6VDvrKJIHIFvH4MDoGFrw/qP0
+	w6Zk/16wPm+2Jo7ej8JjElWEHHDfDm7sC+sz5m/y8bWH3U7Ul1DKcCoX7ranaF1ccj8iK8P+h9t/M
+	KgbHihRn5d0O8CADKO6sDcVMUBCIhBfr7hsw4RgC4kH5QCRBxIdMuynLIRd8FNuzoA2uYXTVFrwWL
+	yzIDbC6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgsc-0000000CPep-3de6;
-	Wed, 16 Dec 2026 04:44:42 +0000
-Received: from mail-oa2-f9.google.com ([74.125.231.73])
+	id 1xdjTz-0000000CpYq-1UL7;
+	Wed, 16 Dec 2026 07:31:27 +0000
+Received: from m16.mail.163.com ([117.135.210.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgsZ-0000000CPeS-3PwJ
+	id 1xdjTv-0000000CpXl-0ZsL
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 04:44:41 +0000
-Received: by mail-oa2-f9.google.com with SMTP id 586e51a60fabf-47bd4bcc3e2so411667fac.1
-        for <linux-mtd@lists.infradead.org>; Tue, 15 Dec 2026 20:44:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396278; x=1798001078;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=svoBRlBz38/jEv8B303obhBH6SeeiQFvWarWaLQDm5M=;
-        b=MSTjpzy1WIG2UHPg1AobOKSAPK+AmSFI0D/2Z/vqbDBJAvBKc5FDh41Jihq1aqD/1K
-         u2Z+UX4/DRNGyPtS6L5WQFt3Jrvym3a9FM/gUi8W3Lln4kKGPQ3NXtM7eux0lSVvcqLJ
-         3LPWQGMMDh2itQazatVXn6OcP+/4F75Kg9WR9M3ia/9V2FHLVWDJahztxQLP+/exZMig
-         JXjfQ9RynXHWR3/5VXAfVzA3qf/H937ZyYZTR1OJGJ/npBHLsmIM0r4IhvFrKLrYorWi
-         xxU8ZcRUPI+KHkACqGPcrcBw3jo9gdkmZmlmiLugZnqmlHCj+/jNb3zIIksTKmHhlopF
-         l2Cg==
-X-Forwarded-Encrypted: i=1; AL+hErG+Co/tgSLMLl5ZGOIMvq8suS0MS0cf8TNH1NkGefwNsnEXfaYmo8Z70wmjR87JGG5pCZHqj1fNqOg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlaaQ4k3a8XqZjN0sFu6aiL8GmHTSHoDzj4BFy58phCsmx7Plx
-	h20U9smbLY5Q9kgxwO+bzIUYRC/vp3nfsXFaeFsCtKwhfAvfRsiwu7+mbQbOkWby0ildmMkV9qM
-	659ighk/2Sf1Bu+3EE+g+7vuQcZB7nnmGZO/wv/1uuRfDmEyRs4NZlYk8c0A=
+	Wed, 16 Dec 2026 07:31:25 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=V+
+	PnyGNnahFYk+q/UYs83NVmcqMWjcFcO/QmI0IYouA=; b=QIwhw/IsYkFigu+ic4
+	13kUQDQvIUBERLJzsD0yMr7ln6xiwdUU38pxjIzUXxFtou5KDV6IIoHEVQuAhlUY
+	6P+bh1B70cczoBlfYKnVT6E9byCwcaHibQq2QBlFZocRGNe2u2za97Vb5qFYehr3
+	b4ZImTkWzmaPbUy6G1iPuUgt8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3n5Q+PiJr6+LpQA--.25869S2;
+	Wed, 16 Dec 2026 15:31:11 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Richard Weinberger <richard@nod.at>,
+	Zhihao Cheng <chengzhihao1@huawei.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] ubifs: cancel write-buffer timers before stopping background thread
+Date: Wed, 16 Dec 2026 15:31:10 +0800
+Message-ID: <20261216073110.406894-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <8cc7ddeb-806c-4f05-b9fe-944bf76ac8dc@huawei.com>
+References: <8cc7ddeb-806c-4f05-b9fe-944bf76ac8dc@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:c748:b0:71b:7e78:65d0 with SMTP id
- 006d021491bc7-71ff28e0ff0mr778474eaf.37.1797396277848; Tue, 15 Dec 2026
- 20:44:37 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:44:37 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
-Subject: [syzbot] [jffs2?] KASAN: slab-use-after-free Read in do_verify_xattr_datum
-From: syzbot <syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com>
-To: dhowells@redhat.com, dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mtd@lists.infradead.org, richard@nod.at, 
-	syzkaller-bugs@googlegroups.com, viro@zeniv.linux.org.uk
+X-CM-TRANSID: _____wD3n5Q+PiJr6+LpQA--.25869S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar15CF1UWw1DJw48GF18Grg_yoWxKr1fpF
+	W2yry3JF48Gay29Fn5W3Z5ua4Fqr4kG3W3Cr48J3WfA39Iyr12qay5Kr1FvF47KFZ7Ca12
+	9r18WwnrWF4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jehFxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gADU2siPkCSMgAA3p
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_204439_889752_1C5B3576 
-X-CRM114-Status: GOOD (  10.41  )
-X-Spam-Score: 1.5 (+)
+X-CRM114-CacheID: sfid-20261215_233124_184877_CC3CD362 
+X-CRM114-Status: GOOD (  16.73  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,227 +74,227 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+During an authenticated read/write recovery mount or remount,
+mount_ubifs() and ubifs_remount_rw() call ubifs_recover_size(c, false)
+after ubifs_rcvry_gc_commit(). Writing updated inode nodes to the journal
+arms the BASEHD write-buffer hrtimer, whose callback wakes c->bgt.
 
-syzbot found the following issue on:
+If ubifs_recover_size() fails on a subsequent inode, or if
+ubifs_fill_super() later fails (for example, in ubifs_iget(UBIFS_ROOT_INO))
+and falls through to ubifs_umount(), the cleanup paths currently free
+orphans, journal state, and LPT structures (which bud_wbuf_callback()
+updates via c->bgt) before stopping c->bgt, and free c->jheads in
+free_wbufs() without canceling armed write-buffer timers.
 
-HEAD commit:    e1a93c191830 Merge tag 'bootconfig-fixes-v7.4-rc7' of git:..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15819573580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-dashboard link: https://syzkaller.appspot.com/bug?extid=1989e204392f8731ab08
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Extract ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
+out_timers path and call it before stopping c->bgt at mount_ubifs()'s
+out_orphans label, in ubifs_umount(), in ubifs_put_super() (removing the
+redundant open-coded hrtimer_cancel() loop), and at ubifs_remount_rw()'s
+out label before freeing recovery/mount structures. In addition, move
+c->bgt creation after ubifs_mount_orphans() in mount_ubifs() and drop
+the now-unused out_wbufs label and kthread_stop() at out_master:.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Found by LLM-assisted static analysis. Verified in QEMU with nandsim,
+UBIFS authentication, failslab, KASAN, LOCKDEP, and DEBUG_OBJECTS.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d9e14e00daea/disk-e1a93c19.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/955168432735/vmlinux-e1a93c19.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/63200835f883/bzImage-e1a93c19.xz
-
-The issue was bisected by AI to:
-
-commit ec10a24f10c8fbb6fd45701c795b6173e7dc80cc
-Author: David Howells <dhowells@redhat.com>
-Date:   Mon Mar 25 16:38:32 2019 +0000
-
-    vfs: Convert jffs2 to use the new mount API
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=46b2ffc4-e1a3-44af-9515-8ea917f8bded
-
-AI-generated root cause summary:
-In jffs2_do_remount_fs() (fs/jffs2/fs.c), reconfiguring a JFFS2 superblock
-without explicitly changing the read-only flag (such as via fspick() and
-fsconfig(FSCONFIG_CMD_RECONFIGURE), where fc->sb_flags and fc->sb_flags_mask are
-both 0) causes the check `!(fc->sb_flags & SB_RDONLY)` to evaluate to true even
-when the mount is read-only. As a result, jffs2_start_garbage_collect_thread()
-spawns the jffs2_gcd_mtdX thread while sb->s_flags retains SB_RDONLY because
-SB_RDONLY is not set in fc->sb_flags_mask. On subsequent unmount,
-jffs2_kill_sb() (fs/jffs2/super.c) skips jffs2_stop_garbage_collect_thread()
-because sb_rdonly(sb) is true, allowing jffs2_put_super() to free jffs2_refblock
-and other metadata while jffs2_gcd_mtdX is still active, causing a slab
-use-after-free in do_verify_xattr_datum() (fs/jffs2/xattr.c:143).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=1989e204392f8731ab08
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: ec10a24f10c8 ("vfs: Convert jffs2 to use the new mount API")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in do_verify_xattr_datum+0xa50/0xbf0 fs/jffs2/xattr.c:143
-Read of size 4 at addr ffff888055a153a8 by task jffs2_gcd_mtd0/11658
-
-CPU: 0 UID: 0 PID: 11658 Comm: jffs2_gcd_mtd0 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- do_verify_xattr_datum+0xa50/0xbf0 fs/jffs2/xattr.c:143
- jffs2_verify_xattr+0x129/0x740 fs/jffs2/xattr.c:1305
- jffs2_garbage_collect_pass+0x21f/0x2170 fs/jffs2/gc.c:149
- jffs2_garbage_collect_thread+0x693/0x720 fs/jffs2/background.c:155
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Allocated by task 11656:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_noprof+0x35b/0x680 mm/slub.c:5047
- jffs2_alloc_refblock fs/jffs2/malloc.c:172 [inline]
- jffs2_prealloc_raw_node_refs+0xf8/0x800 fs/jffs2/malloc.c:205
- jffs2_sum_process_sum_data fs/jffs2/summary.c:403 [inline]
- jffs2_sum_scan_sumnode+0x3d9/0x2870 fs/jffs2/summary.c:640
- jffs2_scan_eraseblock fs/jffs2/scan.c:546 [inline]
- jffs2_scan_medium+0x882/0x7240 fs/jffs2/scan.c:151
- jffs2_build_filesystem fs/jffs2/build.c:112 [inline]
- jffs2_do_mount_fs+0x775/0x22b0 fs/jffs2/build.c:416
- jffs2_do_fill_super+0x555/0xc60 fs/jffs2/fs.c:574
- mtd_get_sb+0x195/0x420 drivers/mtd/mtdsuper.c:59
- get_tree_mtd+0x597/0x7d0 drivers/mtd/mtdsuper.c:143
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4017
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 10362:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kmem_cache_free+0x189/0x6d0 mm/slub.c:6764
- jffs2_free_raw_node_refs+0x111/0x240 fs/jffs2/nodelist.c:517
- jffs2_put_super+0x74/0x170 fs/jffs2/super.c:336
- generic_shutdown_super+0x140/0x2d0 fs/super.c:723
- kill_mtd_super+0x23/0x70 drivers/mtd/mtdsuper.c:176
- jffs2_kill_sb+0x96/0xb0 fs/jffs2/super.c:350
- deactivate_locked_super+0xbe/0x110 fs/super.c:558
- cleanup_mnt+0x204/0x2a0 fs/namespace.c:1396
- task_work_run+0x1d9/0x260 kernel/task_work.c:233
- resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
- __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
- exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
- __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
- syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
- syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
- do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888055a15390
- which belongs to the cache jffs2_refblock of size 240
-The buggy address is located 24 bytes inside of
- freed 240-byte region [ffff888055a15390, ffff888055a15480)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff888055a154c0 pfn:0x55a15
-flags: 0x80000000000200(workingset|node=0|zone=1)
-page_type: f5(slab)
-raw: 0080000000000200 ffff888020383a00 ffff888020f38888 ffff888020f38888
-raw: ffff888055a154c0 00000002000d0004 00000000f5000000 0000000000000000
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2cc0(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 11656, tgid 11655 (syz.0.483), ts 681754602897
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
- get_page_from_freelist+0x280d/0x2850 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x230/0x470 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3499
- new_slab mm/slub.c:3550 [inline]
- refill_objects+0x2d8/0x350 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x339/0x690 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- kmem_cache_alloc_noprof+0x458/0x680 mm/slub.c:5047
- jffs2_alloc_refblock fs/jffs2/malloc.c:172 [inline]
- jffs2_prealloc_raw_node_refs+0xf8/0x800 fs/jffs2/malloc.c:205
- jffs2_sum_process_sum_data fs/jffs2/summary.c:403 [inline]
- jffs2_sum_scan_sumnode+0x3d9/0x2870 fs/jffs2/summary.c:640
- jffs2_scan_eraseblock fs/jffs2/scan.c:546 [inline]
- jffs2_scan_medium+0x882/0x7240 fs/jffs2/scan.c:151
- jffs2_build_filesystem fs/jffs2/build.c:112 [inline]
- jffs2_do_mount_fs+0x775/0x22b0 fs/jffs2/build.c:416
- jffs2_do_fill_super+0x555/0xc60 fs/jffs2/fs.c:574
- mtd_get_sb+0x195/0x420 drivers/mtd/mtdsuper.c:59
- get_tree_mtd+0x597/0x7d0 drivers/mtd/mtdsuper.c:143
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
-page last free pid 20 tgid 20 ts 681011905340 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1415 [inline]
- __free_frozen_pages+0xfb6/0x1090 mm/page_alloc.c:2971
- __tlb_remove_table_free mm/mmu_gather.c:228 [inline]
- tlb_remove_table_rcu+0x85/0x100 mm/mmu_gather.c:289
- rcu_do_batch kernel/rcu/tree.c:2650 [inline]
- rcu_core kernel/rcu/tree.c:2919 [inline]
- rcu_cpu_kthread+0xb2f/0x1700 kernel/rcu/tree.c:3007
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888055a15280: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888055a15300: fb fb fb fb fb fb fb fb fb fb fc fc fc fc fc fc
->ffff888055a15380: fc fc fa fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                  ^
- ffff888055a15400: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888055a15480: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-==================================================================
-
-
+Fixes: 1e76592f2c32 ("ubifs: Do not update inode size in-place in authenticated mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+v2 -> v3:
+- Move c->bgt initialization in mount_ubifs() between ubifs_mount_orphans()
+  and if (!c->ro_mount) and remove kthread_stop(c->bgt) from out_master:
+  (Zhihao Cheng).
+- Keep c->ro_mount = 1 in its original position at out: in
+  ubifs_remount_rw() (Zhihao Cheng).
+- Call ubifs_cancel_wbuf_timers(c) before kthread_stop(c->bgt) in
+  ubifs_put_super() and drop the redundant else hrtimer_cancel() loop
+  (Sashiko AI review, Zhihao Cheng).
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+v1 -> v2:
+- Extract ubifs_cancel_wbuf_timers() using wbuf->io_mutex and
+  cancel_wbuf_timer_nolock() instead of calling hrtimer_cancel() directly
+  (Zhihao Cheng).
+- Cancel wbuf timers and stop c->bgt at mount_ubifs() out_orphans:, in
+  ubifs_umount(), and before tearing down mount state in ubifs_remount_rw().
+- Fix the Fixes tag to 1e76592f2c32 and add QEMU authentication-mode
+  reproducer verification results.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+v2: https://lore.kernel.org/r/20261215080850.363967-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261214132501.227820-1-zihengw03@163.com
+ fs/ubifs/io.c    | 16 +++++++++++++++-
+ fs/ubifs/super.c | 45 +++++++++++++++++++++++----------------------
+ fs/ubifs/ubifs.h |  1 +
+ 3 files changed, 39 insertions(+), 23 deletions(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/fs/ubifs/io.c b/fs/ubifs/io.c
+index 6c6d68242..3d1c4c0d6 100644
+--- a/fs/ubifs/io.c
++++ b/fs/ubifs/io.c
+@@ -706,6 +706,21 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+ 
+ out_timers:
+ 	/* Cancel all timers to prevent repeated errors */
++	ubifs_cancel_wbuf_timers(c);
++	return err;
++}
++
++/**
++ * ubifs_cancel_wbuf_timers - cancel write-buffer timers for all journal heads.
++ * @c: UBIFS file-system description object
++ */
++void ubifs_cancel_wbuf_timers(struct ubifs_info *c)
++{
++	int i;
++
++	if (!c->jheads)
++		return;
++
+ 	for (i = 0; i < c->jhead_cnt; i++) {
+ 		struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
+ 
+@@ -713,7 +728,6 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+ 		cancel_wbuf_timer_nolock(wbuf);
+ 		mutex_unlock(&wbuf->io_mutex);
+ 	}
+-	return err;
+ }
+ 
+ /**
+diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+index 389727868..373feaf8d 100644
+--- a/fs/ubifs/super.c
++++ b/fs/ubifs/super.c
+@@ -1317,19 +1317,6 @@ static int mount_ubifs(struct ubifs_info *c)
+ 	if (err)
+ 		goto out_cbuf;
+ 
+-	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
+-	if (!c->ro_mount) {
+-		/* Create background thread */
+-		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
+-		if (IS_ERR(c->bgt)) {
+-			err = PTR_ERR(c->bgt);
+-			c->bgt = NULL;
+-			ubifs_err(c, "cannot spawn \"%s\", error %d",
+-				  c->bgt_name, err);
+-			goto out_wbufs;
+-		}
+-	}
+-
+ 	err = ubifs_read_master(c);
+ 	if (err)
+ 		goto out_master;
+@@ -1403,6 +1390,19 @@ static int mount_ubifs(struct ubifs_info *c)
+ 	if (err)
+ 		goto out_orphans;
+ 
++	sprintf(c->bgt_name, BGT_NAME_PATTERN, c->vi.ubi_num, c->vi.vol_id);
++	if (!c->ro_mount) {
++		/* Create background thread */
++		c->bgt = kthread_run(ubifs_bg_thread, c, "%s", c->bgt_name);
++		if (IS_ERR(c->bgt)) {
++			err = PTR_ERR(c->bgt);
++			c->bgt = NULL;
++			ubifs_err(c, "cannot spawn \"%s\", error %d",
++				  c->bgt_name, err);
++			goto out_orphans;
++		}
++	}
++
+ 	if (!c->ro_mount) {
+ 		int lnum;
+ 
+@@ -1570,6 +1570,11 @@ static int mount_ubifs(struct ubifs_info *c)
+ 	list_del(&c->infos_list);
+ 	spin_unlock(&ubifs_infos_lock);
+ out_orphans:
++	ubifs_cancel_wbuf_timers(c);
++	if (c->bgt) {
++		kthread_stop(c->bgt);
++		c->bgt = NULL;
++	}
+ 	free_orphans(c);
+ out_journal:
+ 	destroy_journal(c);
+@@ -1578,9 +1583,6 @@ static int mount_ubifs(struct ubifs_info *c)
+ out_master:
+ 	kfree(c->mst_node);
+ 	kfree(c->rcvrd_mst_node);
+-	if (c->bgt)
+-		kthread_stop(c->bgt);
+-out_wbufs:
+ 	free_wbufs(c);
+ out_cbuf:
+ 	kfree(c->cbuf);
+@@ -1618,6 +1620,7 @@ static void ubifs_umount(struct ubifs_info *c)
+ 	list_del(&c->infos_list);
+ 	spin_unlock(&ubifs_infos_lock);
+ 
++	ubifs_cancel_wbuf_timers(c);
+ 	if (c->bgt)
+ 		kthread_stop(c->bgt);
+ 
+@@ -1801,12 +1804,13 @@ static int ubifs_remount_rw(struct ubifs_info *c)
+ 
+ out:
+ 	c->ro_mount = 1;
+-	vfree(c->orph_buf);
+-	c->orph_buf = NULL;
++	ubifs_cancel_wbuf_timers(c);
+ 	if (c->bgt) {
+ 		kthread_stop(c->bgt);
+ 		c->bgt = NULL;
+ 	}
++	vfree(c->orph_buf);
++	c->orph_buf = NULL;
+ 	kfree(c->write_reserve_buf);
+ 	c->write_reserve_buf = NULL;
+ 	vfree(c->ileb_buf);
+@@ -1896,6 +1900,7 @@ static void ubifs_put_super(struct super_block *sb)
+ 		 * First of all kill the background thread to make sure it does
+ 		 * not interfere with un-mounting and freeing resources.
+ 		 */
++		ubifs_cancel_wbuf_timers(c);
+ 		if (c->bgt) {
+ 			kthread_stop(c->bgt);
+ 			c->bgt = NULL;
+@@ -1932,10 +1937,6 @@ static void ubifs_put_super(struct super_block *sb)
+ 				 */
+ 				ubifs_err(c, "failed to write master node, error %d",
+ 					  err);
+-		} else {
+-			for (i = 0; i < c->jhead_cnt; i++)
+-				/* Make sure write-buffer timers are canceled */
+-				hrtimer_cancel(&c->jheads[i].wbuf.timer);
+ 		}
+ 	}
+ 
+diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
+index b85b45a05..e55d37cec 100644
+--- a/fs/ubifs/ubifs.h
++++ b/fs/ubifs/ubifs.h
+@@ -1760,6 +1760,7 @@ int ubifs_io_init(struct ubifs_info *c);
+ void ubifs_pad(const struct ubifs_info *c, void *buf, int pad);
+ int ubifs_wbuf_sync_nolock(struct ubifs_wbuf *wbuf);
+ int ubifs_bg_wbufs_sync(struct ubifs_info *c);
++void ubifs_cancel_wbuf_timers(struct ubifs_info *c);
+ void ubifs_wbuf_add_ino_nolock(struct ubifs_wbuf *wbuf, ino_t inum);
+ int ubifs_sync_wbufs_by_inode(struct ubifs_info *c, struct inode *inode);
+ 
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-If you want to undo deduplication, reply with:
-#syz undup
 
 ______________________________________________________
 Linux MTD discussion mailing list
