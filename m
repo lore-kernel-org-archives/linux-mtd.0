@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B3E606A320
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 16:16:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B79606A331
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 16:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FkvoEW/P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vCP1e6tS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TsMrwJb6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cE6XnE4m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=79nW0qLRzhUCwMm8f3B4Jd8mOuslp8VEZMBIah49HjQ=; b=FkvoEW/PW1RTTaPE3IUa1UPF6D
-	r92eAgb0IBCUm0O/tHqDlhFgGgNrx65iOAoRwJguWUHnS8d3Oh3p2feF3B2qfO6gv836SMudSX10v
-	q5fT4lBzIgq1SSuQf3OAAacyuzdpXZupPo3nVeTWrLw9icA8gavN/yMM9AXhupGP5AU+pTuW3e1Rp
-	VMGIspX+yQYH/ifKuRtdF1EXQSZIywXmhIJakibiYxcd/5hnWVYQM5uHCXlz7kcehzNHRxb/ZLGCC
-	YkrU9lhw6T3M+2MUB5fX5kAwww99UpulzdXKMTIgjDJS+V0h/zEPRDLuh/lV7YKazajTs+lhp20ty
-	F5gWyjMQ==;
+	bh=uU+lA8fpNEKho5Lp/QAslyu4wnzzyObLjUrGisgCRVo=; b=TsMrwJb6WSQnnOADmvnVyBNe/V
+	g5Tm7UyZWVwePYgo1RAyIaf9NXxjtaHaEjeR5P+1QGsZdJgX4Uhw+3rKJr/gKf+sZMe5W18h2kK1z
+	FF6+isDjKMaS7pZlM88IA3VxKPR6HuHwmzqbgcSdU2UGRDq4PD0oMdsV5QXBjFDMVAk200jeUBIXR
+	FaMLA36gcx/44TFt2Gmwi8FRd75one0zXmKucoxQcLMB+b9RsFtGRjDpUeuKMC1N2WFQyeLcZbWg2
+	MvwGA55Msvp77YimOb990FbZBHXZWKcxsEy7VVnE2lVGP4TpDLM3zdJBq0lCtJXuIVMlrNwO0EktX
+	UsR42inA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrfh-0000000EL6a-2TO6;
-	Wed, 16 Dec 2026 16:16:05 +0000
+	id 1xds1L-0000000ERt5-3Fjd;
+	Wed, 16 Dec 2026 16:38:27 +0000
 Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrfd-0000000EL62-32tn
+	id 1xds1H-0000000ERrP-1jau
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 16:16:03 +0000
+	Wed, 16 Dec 2026 16:38:25 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 963A54E419E2;
-	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 8B0944E419DE;
+	Wed, 16 Dec 2026 16:38:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6B0AA60887;
-	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE751103C1F82;
-	Wed, 16 Dec 2026 17:15:54 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5E67F60887;
+	Wed, 16 Dec 2026 16:38:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C4CA103C1F84;
+	Wed, 16 Dec 2026 17:38:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797437757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797439100; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=sLsy8WPdEgQpEscLgQqRJgqf2muf4RreTo0xJ3zRKhQ=;
-	b=vCP1e6tS8pMvFsHLmgNoTNy3sALRWouG+0C3DhOgAQzAA74TLBd9X0lcG4jzUX/R90+eMz
-	Uwm2VCdTbVYiHYXaDRQpKTCbPpVtrQIpfM4m3d1yGUoqTTP/VOO9pE2AsoqKgO/8PTINre
-	FgX+FV8SfTmLUifWA8bF6yIPCZcFe+ULDGPaiWspc5Ek+JEbRRJpwEvcxBOg/Q5Lq/9Y6T
-	5WPHz3lMGVT/iZEg2MV1WVfm6ggBTJUO9FBWZLmiogd4FMK4yEyPxXfkUlMLALeHlnuOiw
-	SpgqWdbzjkr6PmxFJavsJGKzP4drS1iJsH2AZ9OfXlHskvAC1dwfsuyYgpbJPQ==
+	bh=vU9YZO7p6jXx/6hv/UIcXUiF3F0ic/mT7PVxtsz0KFk=;
+	b=cE6XnE4mkq/IeATeok0hgrwoKvhdchVRVYoqhAzBWzOWzFc07AS/53p/JrvH3xivFqh/Ag
+	3p1iZNbwPIFyEcjck8DmeRGYFEimZbO5qgFY8tuYuggQARZnIHGOVR/nnXbwmg173pOJbY
+	LS1VHXoGg9osaWlGRYZmRHi7C0zwdHP0xuF+EGXXOc2McGbnEzXyFey/Zrnu82dJmDgnJc
+	kOVcRm1R0k9g6IhEHCJnDQv7j8MM2bMn3ICDZa4SEuyY/dMOykyzjZNjsEnUq6WzGpqXfH
+	Rzsqq0VS5AOUc8XiXStHORmTMBgtIZXinbZytdkWAGO3X7611rzHaJaBKlDuUA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: sashiko-reviews@lists.linux.dev,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Kees Cook <kees@kernel.org>,
-  Tony Luck <tony.luck@intel.com>,  "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>,  WeiXiong Liao <gmpy.liaowx@gmail.com>,
-  linux-mtd@lists.infradead.org
-Subject: Re: mtd: mtdpstore: dumps corrupted or lost when zones are reused
-In-Reply-To: <20261216153730.323489-2-aambrozewicz@nvidia.com> (Adrian
-	Ambrozewicz's message of "Wed, 16 Dec 2026 16:37:31 +0100")
-References: <20261216131424.3587061-2-aambrozewicz@nvidia.com>
-	<sashiko-outbox-273072@kernel.org>
-	<20261216142836.712601-2-aambrozewicz@nvidia.com>
-	<87zeu58e3o.fsf@bootlin.com>
-	<20261216153730.323489-2-aambrozewicz@nvidia.com>
+To: <shao.mingyin@zte.com.cn>
+Cc: <sashiko-bot@kernel.org>,  <richard@nod.at>,  <vigneshr@ti.com>,
+  <linux-mtd@lists.infradead.org>, Adrian Ambrozewicz
+ <aambrozewicz@nvidia.com>
+Subject: Re: [PATCH 1/3] mtd: mtdpstore: preserve retained records when
+ flushing removals
+In-Reply-To: <20261216193542513vKunyXwwDdsJI9LGTyAnv@zte.com.cn> (shao
+	mingyin's message of "Wed, 16 Dec 2026 19:35:42 +0800 (CST)")
+References: <20261216193542513vKunyXwwDdsJI9LGTyAnv@zte.com.cn>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 17:15:53 +0100
-Message-ID: <87sdzx6w1y.fsf@bootlin.com>
+Date: Wed, 16 Dec 2026 17:38:15 +0100
+Message-ID: <87mrq56v0o.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_081601_900058_C84BFB78 
-X-CRM114-Status: GOOD (  11.25  )
+X-CRM114-CacheID: sfid-20261216_083823_592369_47992764 
+X-CRM114-Status: UNSURE (   4.53  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,21 +86,13 @@ X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTYvMTIvMjAyNiBhdCAxNjozNzozMSArMDEsIEFkcmlhbiBBbWJyb3pld2ljeiA8YWFtYnJv
-emV3aWN6QG52aWRpYS5jb20+IHdyb3RlOgoKPiBIaSBNaXF1w6hsLAo+Cj4gT24gV2VkLCBEZWMg
-MTYsIDIwMjYgYXQgMDQ6MDA6NDNQTSArMDEwMCwgTWlxdWVsIFJheW5hbCB3cm90ZToKPj4gVGhh
-bmtzIGZvciB0aGUgYnVnIHJlcG9ydCwgbWF5YmUgc29tZW9uZSB3aWxsIHBpY2sgdGhpcyB1cCwg
-YnV0IHNpbmNlCj4+IHRoaXMgaGFzIGFscmVhZHkgYmVlbiB0aHJvdWdoIGEgbnVtYmVyIG9mIGN5
-Y2xlcyBvbiB5b3VyIHNpZGUsIHdoeSBub3QKPj4gc3VibWl0dGluZyBhIHByb3BlciBzZXJpZXM/
-IEkgZG9uJ3QgbWluZCBpZiBub3QgYWxsIGlzc3VlcyBhcmUgcmVzb2x2ZWQsCj4+IGJ1dCB0aGUg
-b25lcyB0aGF0IHlvdSBjYW4gZml4IGFyZSB3ZWxjb21lLgo+Cj4gVGhhbmsgeW91LCB0aGF0IGlz
-IGtpbmQgb2YgeW91LCBhbmQgYSBwYXJ0aWFsIHNlcmllcyBtYWtlcyBpdCBtdWNoCj4gZWFzaWVy
-IGZvciBtZS4gSSBwbGFuIHRvIHR1cm4gdGhlIGZpeGVzIEkgY2FuIHRlc3QgaW50byBhIHByb3Bl
-cgo+IHNlcmllcywgYW5kIHRoZSBjb3ZlciBsZXR0ZXIgd2lsbCBsaXN0IHRoZSBpc3N1ZXMgaXQg
-bGVhdmVzIG9wZW4uCj4KPiBQbGVhc2UgZXhwZWN0IGEgZmV3IHdlZWtzIG9mIHNpbGVuY2UgZmly
-c3QsIHRob3VnaC4gVGhlIGhvbGlkYXkgYnJlYWsKPiBpcyBjbG9zZSBhbmQgb3RoZXIgcHJpb3Jp
-dGllcyBjb21lIGZpcnN0IHVudGlsIHRoZW4sIHNvIEkgZXhwZWN0IHRvCj4gZ2V0IGJhY2sgdG8g
-dGhpcyBpbiBKYW51YXJ5LgoKWWVzLCBubyBwcm9ibGVtLgoKQ2hlZXJzLApNaXF1w6hsCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgg
-TVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
+SGkgU2hhbywKCk9uIDE2LzEyLzIwMjYgYXQgMTk6MzU6NDIgKzA4LCA8c2hhby5taW5neWluQHp0
+ZS5jb20uY24+IHdyb3RlOgoKPj4gQ2FuIHRoaXMgbWlzYWxpZ24gd3JpdGVzIGFuZCBjb3JydXB0
+IHJldGFpbmVkIHpvbmVzIG9uIG5vbi16ZXJvIGVyYXNlYmxvY2tzCj4+IHdoZW4gbXRkLT5lcmFz
+ZXNpemUgaXMgbm90IGEgbXVsdGlwbGUgb2Yga21zZ19zaXplPwo+Cj4gQWdyZWVkLiBJJ2xsIGFk
+ZHJlc3MgdGhpcyBpbiB2MiBhbmQgcmVwb3N0IHRoZSBzZXJpZXMuCgpQbGVhc2UgYWRkIEFkcmlh
+biBBbWJyb3pld2ljeiA8YWFtYnJvemV3aWN6QG52aWRpYS5jb20+LCBpbiBjYXNlIHRoaXMKd291
+bGQgY29uZmxpY3Qgd2l0aCBoaXMgd29yay4KClRoYW5rcywKTWlxdcOobAoKX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNj
+dXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2xpbnV4LW10ZC8K
