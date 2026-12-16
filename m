@@ -2,61 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540F2606A327
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0F0606A698
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z4DXTGbi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TJdg1pnj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XsyUoaJK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CwTe2FSL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HNVySfo8zRnvrb9dfYngl9TzRC0ZAyzjv+qi1blmsoo=; b=Z4DXTGbi2OtPQ7VArfQNjlPd4l
-	lpUXxIrwTtQd3hmKWZuXGi+uFxbmH2tV91FUbxFOtXhy1i/YTO5Fua+rgF8ZqhcO72iQwto6N0p1M
-	3pR8AMgnwvkgWBWKq03ws7bkDonAgdwlCidyTAYg5IjZrvHvI3kBubO/8A8lgMwOKPPTUU1XXekOc
-	p/r9FMLlhlWpf4+XC/T+zGwjcXcMgnB6LMP9/DQXxLru25ZM8P9rAP8Q6KrBOG7Q+vzpUwjRcYtEz
-	N7ciaMbJ00ownGAjO23Pa/rvR29sAvtL8S0hiV0Gh9NIbROOb2HD6QyO+ieXHt0f46X3CKFKwuM0C
-	fxkYtSOA==;
+	bh=3GG1mxnPLpU74b9LEtz+WTB3E9osrQlB+K2SLJuuhl0=; b=XsyUoaJKjb0Zm8fBAT80S1T5k/
+	JVA3ShEC7UmpIhDyZpegcO3mIiXtcdVNjHCeMwpxhqA/+FApAiaO18PB5DIW0N2Olcs+4/FysVNem
+	XWg/BHXrjwGHbBNMr0rk4a/lbUYshQMdiOziOIUr7xvklTlAG3LZoHYGHFoc0Rnm5ykLuUioA9T0b
+	Gt6/xEHBbx6tsr2Nc7u4Ps/RmVxHon5peaKTPfT1OCrrCr7MYIxZgJlS67WqngewAadfNnXi73uSW
+	M19mZ/iU/KEnZd/qigt4FB97hmS3q7gNFn47oSUp/oFkNRFVIfPo9V2xyXL5BsZ0wH9yuw9Yno+j2
+	s4ka9gdw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmP9-0000000DQ6r-3Aoj;
-	Wed, 16 Dec 2026 10:38:39 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xdmPD-0000000DQ8B-3Xt5;
+	Wed, 16 Dec 2026 10:38:43 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmP6-0000000DQ6Z-3Ent
+	id 1xdmPB-0000000DQ77-3n46
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 10:38:38 +0000
+	Wed, 16 Dec 2026 10:38:43 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id BB266C0728F;
-	Wed, 16 Dec 2026 10:38:51 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 1615A4E419E0;
+	Wed, 16 Dec 2026 10:38:40 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A74F560887;
-	Wed, 16 Dec 2026 10:38:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9A4B5103C16ED;
-	Wed, 16 Dec 2026 11:38:27 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DFED360887;
+	Wed, 16 Dec 2026 10:38:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18945103C1F06;
+	Wed, 16 Dec 2026 11:38:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797417509; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=yY26baVagnrZF93arISTZVtSfIX0QhZrN0X98S8XjI4=;
-	b=TJdg1pnj46sa72GCoiD4+2va0zBxPaQq9EkC3y4My03TCmIbWTjCJtZ/+aBmFDBDcjxWp8
-	L5ONKbOYXoM/KAbp6Zc5jmGCwWap6WpY7NlJ6oJB+mI6fIQjmDGPNL6r0VEDmOLlEjhIxL
-	Kn/3SCHNVn0ET8ODoqMJc+FOWKtFsU2KM+mlF8eeHOoKpoSPSOrsfcwqSZq1bo2r3Nq52s
-	xf38PSHkdFzufdyTaO8l+sZ03Ogl6uf9WezN+XC2M8Dv3YLAy507l2QqJc5nxv0gk93Xv4
-	lOaf1OQrKyZ5mD4/hFqPn8d17Z/RIP4GTcXc6P3Rm9NSyfHJAeWHose4pZRu7Q==
+	t=1797417515; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nMp+OBczJyQGULV85NFOKHncU5lclPIWMrtyMRMoPYw=;
+	b=CwTe2FSLT2vAaZ32gu9wdGADMb0qXOl+rmNQzqgWBjB9mvPsV4P9wQT9bA2E1l5gTSRMUM
+	eS4VzCv8/mb7K0NrtvELXkJn2o1LG/Xv+sFb2MOIAuNST62RwiprcC2RBZzWSYQJKlhh1n
+	io4QxdWM6lCr5ioSGwjZ4NCGqWXNeiQoBEp1Ws5Ye/Zb4NVmTfRnkDQ2J2ENOddpCIo7rW
+	mNMuejZcu6GC3Jsf5xRzKA4lgF2AKrJcReNVxI/4bkp/xXs/TtGVa2lyGKWgNwjTuFLmkh
+	oBfjlOQ7owOKNn/l2KyUYYx6aXzBW2KZa+sz1LSIhl4XlCuIQdXb6aJcSvAn0Q==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH v2 00/13] mtd: spi-nor: winbond: Add support for the
- W25HxxRV family
-Date: Wed, 16 Dec 2026 11:38:21 +0100
-Message-Id: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
+Date: Wed, 16 Dec 2026 11:38:22 +0100
+Subject: [PATCH v2 01/13] mtd: spi-nor: winbond: Prepare introduction of
+ W25HxxRV parts
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WNQQ6CMBAAv0J6dg1tUxFP/sNwKHSBTWRLWgQN6
- d+t/MDjzGFmFxEDYRS3YhcBV4rkOYM6FaIbLQ8I5DILVaqLVFLCRtx6dvCa4xLQTsQDxJmAfYB
- NmRE6g66qddlaeRU5Mwfs6X0sHk3mkeLiw+c4rvJn/4ivEkqotEXX10ZrU99b75cn8bnzk2hSS
- l+O6C6Q0gAAAA==
-X-Change-ID: 20261211-winbond-upstreaming-spi-nor-w25h-c5ed7930ba18
+Message-Id: <20261216-winbond-upstreaming-spi-nor-w25h-v2-1-3be65906a0e1@bootlin.com>
+References: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
+In-Reply-To: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
 To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
  Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
@@ -66,9 +64,8 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_023836_954421_E96774FA 
-X-CRM114-Status: UNSURE (   7.21  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261216_023842_096238_E2FB54A6 
+X-CRM114-Status: GOOD (  15.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,8 +76,8 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -89,37 +86,109 @@ X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGVsbG8sCgpUaGlzIGFkZHMgdGhlIFdpbmJvbmQgVzI1SHh4UlYgYXV0b21vdGl2ZSAzLjNWIFNQ
-SS1OT1IgZmFtaWx5LCBvbmUgcGF0Y2gKcGVyIGRlbnNpdHkuIFRoZXNlIGFyZSBhdXRvbWF0aXZl
-IHBhcnRzLCB3aXRoIEVDQy4KClRoZSAtUSB2YXJpYW50cyBzaGFyZSB0aGUgVzI1UXh4UlYgSURz
-IGFuZCBhcmUgZGlzY3JpbWluYXRlZCB1c2luZyB0aGVpcgpTRkRQIHJldmlzaW9uLiAtTSBwYXJ0
-cyBoYXZlIHRoZWlyIG93biBKRURFQyBJRC4KClRlc3QgcnVucyBhcmUgZ2l2ZW4gZm9yIGV2ZXJ5
-IHBhcnQsIGV4Y2VwdCBvbmUgdGhhdCBJIGRvIG5vdCBvd24uCgpUaGFua3MsCk1pcXXDqGwKClNp
-Z25lZC1vZmYtYnk6IE1pcXVlbCBSYXluYWwgPG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+Ci0t
-LQpDaGFuZ2VzIGluIHYyOgotIERyb3AgdGhlIFFVQURfUFAgZmxhZyBpbiBsb3cgUlYtTSBkZW5z
-aXRpZXMsIGl0IGlzIG5vdCByZXF1aXJlZC4KLSBEaXNjYXJkZWQgdGhlIHR3byBvdGhlciAiZmlu
-ZGluZ3MiIGZyb20gU2FzaGlrby4KLSBMaW5rIHRvIHYxOiBodHRwczovL2xvcmUua2VybmVsLm9y
-Zy9yLzIwMjYxMjExLXdpbmJvbmQtdXBzdHJlYW1pbmctc3BpLW5vci13MjVoLXYxLTAtNzNhZWRm
-OTUzMzU5QGJvb3RsaW4uY29tCgotLS0KTWlxdWVsIFJheW5hbCAoMTMpOgogICAgICBtdGQ6IHNw
-aS1ub3I6IHdpbmJvbmQ6IFByZXBhcmUgaW50cm9kdWN0aW9uIG9mIFcyNUh4eFJWIHBhcnRzCiAg
-ICAgIG10ZDogc3BpLW5vcjogd2luYm9uZDogQWRkIHN1cHBvcnQgZm9yIFcyNUg2NFJWLVEKICAg
-ICAgbXRkOiBzcGktbm9yOiB3aW5ib25kOiBBZGQgc3VwcG9ydCBmb3IgVzI1SDY0UlYtTQogICAg
-ICBtdGQ6IHNwaS1ub3I6IHdpbmJvbmQ6IEFkZCBzdXBwb3J0IGZvciBXMjVIMTJSVi1RCiAgICAg
-IG10ZDogc3BpLW5vcjogd2luYm9uZDogQWRkIHN1cHBvcnQgZm9yIFcyNUgxMlJWLU0KICAgICAg
-bXRkOiBzcGktbm9yOiB3aW5ib25kOiBBZGQgc3VwcG9ydCBmb3IgVzI1SDI1UlYtUQogICAgICBt
-dGQ6IHNwaS1ub3I6IHdpbmJvbmQ6IEFkZCBzdXBwb3J0IGZvciBXMjVIMjVSVi1NCiAgICAgIG10
-ZDogc3BpLW5vcjogd2luYm9uZDogQWRkIHN1cHBvcnQgZm9yIFcyNUg1MVJWLVEKICAgICAgbXRk
-OiBzcGktbm9yOiB3aW5ib25kOiBBZGQgc3VwcG9ydCBmb3IgVzI1SDUxUlYtTQogICAgICBtdGQ6
-IHNwaS1ub3I6IHdpbmJvbmQ6IEFkZCBzdXBwb3J0IGZvciBXMjVIMDFSVi1RCiAgICAgIG10ZDog
-c3BpLW5vcjogd2luYm9uZDogQWRkIHN1cHBvcnQgZm9yIFcyNUgwMVJWLU0KICAgICAgbXRkOiBz
-cGktbm9yOiB3aW5ib25kOiBBZGQgc3VwcG9ydCBmb3IgVzI1SDAyUlYtUQogICAgICBtdGQ6IHNw
-aS1ub3I6IHdpbmJvbmQ6IEFkZCBzdXBwb3J0IGZvciBXMjVIMDJSVi1NCgogZHJpdmVycy9tdGQv
-c3BpLW5vci9zZmRwLmggICAgfCAgMSArCiBkcml2ZXJzL210ZC9zcGktbm9yL3dpbmJvbmQuYyB8
-IDcwICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0KIDIgZmlsZXMg
-Y2hhbmdlZCwgNjMgaW5zZXJ0aW9ucygrKSwgOCBkZWxldGlvbnMoLSkKLS0tCmJhc2UtY29tbWl0
-OiBiOTU5Y2UxNjE2Y2UwN2MyNDI2ZjE4MGFhNWI3Mjg2Njk5NTVmMzExCmNoYW5nZS1pZDogMjAy
-NjEyMTEtd2luYm9uZC11cHN0cmVhbWluZy1zcGktbm9yLXcyNWgtYzVlZDc5MzBiYTE4CgpCZXN0
-IHJlZ2FyZHMsCi0tIApNaXF1ZWwgUmF5bmFsIDxtaXF1ZWwucmF5bmFsQGJvb3RsaW4uY29tPgoK
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpM
-aW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5v
-cmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
+W25HxxRV devices are Winbond new automotive 3.3V SPI-NORs. The -Q
+variants share the JEDEC ID of the W25QxxRV family (EF40xx), but report
+a newer SFDP revision (minor 0Ch versus 0Ah), which allows
+discriminating them. The -M variants have their own JEDEC ID (EF90xx).
+
+They also feature the same on-chip ECC as the W25QxxPW family. 16 bytes
+chunks are protected against single errors. In case a non-aligned or
+repeated write happens, ECC is locally disabled until the next erase.
+Add a match helper and apply the ECC configuration fixup to the
+W25HxxRV-Q chips only, leaving the non-ECC W25QxxRV parts untouched.
+
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+ drivers/mtd/spi-nor/sfdp.h    |  1 +
+ drivers/mtd/spi-nor/winbond.c | 30 ++++++++++++++++++++++++++++--
+ 2 files changed, 29 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mtd/spi-nor/sfdp.h b/drivers/mtd/spi-nor/sfdp.h
+index 1e49ed548a7e..1cf02d141a72 100644
+--- a/drivers/mtd/spi-nor/sfdp.h
++++ b/drivers/mtd/spi-nor/sfdp.h
+@@ -13,6 +13,7 @@
+ #define SFDP_JESD216A_MINOR	5
+ #define SFDP_JESD216B_MINOR	6
+ #define SFDP_JESD216F_MINOR	10
++#define SFDP_JESD216H_MINOR	12
+ 
+ /* SFDP DWORDS are indexed from 1 but C arrays are indexed from 0. */
+ #define SFDP_DWORD(i)		((i) - 1)
+diff --git a/drivers/mtd/spi-nor/winbond.c b/drivers/mtd/spi-nor/winbond.c
+index 51f6bcd3f8e5..df1d4c7a95f6 100644
+--- a/drivers/mtd/spi-nor/winbond.c
++++ b/drivers/mtd/spi-nor/winbond.c
+@@ -43,6 +43,22 @@ static bool is_w25qxxrv(const struct spi_nor *nor)
+ 	return sfdp_h->minor >= SFDP_JESD216F_MINOR;
+ }
+ 
++static bool is_w25hxxrv(const struct spi_nor *nor)
++{
++	struct sfdp_header *sfdp_h = spi_nor_sfdp_get_header(nor);
++
++	/*
++	 * W25HxxRV chips are the automotive counterparts of the W25QxxRV
++	 * family. Their -Q variants re-use the same JEDEC ID as W25QxxRV.
++	 * Chips are very similar, but the W25HxxRV family features on-chip ECC.
++	 *
++	 * They can be distinguished based on their SFDP minor revision:
++	 * W25QxxRV: JESD216F, minor revision == 0Ah
++	 * W25HxxRV: JESD216H, minor revision >= 0Ch
++	 */
++	return sfdp_h->minor >= SFDP_JESD216H_MINOR;
++}
++
+ static bool is_zd25q128c(const struct spi_nor *nor,
+ 			 const struct sfdp_parameter_header *bfpt_header)
+ {
+@@ -71,6 +87,11 @@ static bool winbond_rv_match(const struct spi_nor *nor)
+ 	return nor->sfdp && is_w25qxxrv(nor);
+ }
+ 
++static bool winbond_w25h_q_match(const struct spi_nor *nor)
++{
++	return is_w25hxxrv(nor);
++}
++
+ static bool is_w25qxxpw(const struct spi_nor *nor)
+ {
+ 	struct sfdp_header *sfdp_h = spi_nor_sfdp_get_header(nor);
+@@ -239,8 +260,9 @@ static const struct spi_nor_fixups winbond_nor_partname_fixups = {
+ static int winbond_nor_ecc_configuration_post_sfdp_fixups(struct spi_nor *nor)
+ {
+ 	/*
+-	 * PW chips feature automatic error correction. Non 16-byte aligned
+-	 * writes work, but disable error correction on the region until next erase.
++	 * Chips featuring automatic error correction protect 16-byte chunks.
++	 * Non-aligned or repeated writes work, but disable error correction on
++	 * the region until the next erase.
+ 	 */
+ 	nor->params->writesize = 16;
+ 	nor->params->flags |= SNOR_F_ECC;
+@@ -669,6 +691,8 @@ static const struct spi_nor_fixup winbond_fixups[] = {
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x19), .fixups = &w25q256_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40), .match = winbond_rv_match,
+ 	  .fixups = &winbond_nor_partname_fixups },
++	{ .id = SNOR_ID(0xef, 0x40), .match = winbond_w25h_q_match,
++	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x21), .match = winbond_jv_match,
+ 	  .fixups = &winbond_nor_multi_die_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x40, 0x22), .match = winbond_jv_match,
+@@ -688,6 +712,8 @@ static const struct spi_nor_fixup winbond_fixups[] = {
+ 	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ 	{ .id = SNOR_ID(0xef, 0x80), .match = winbond_pw_match,
+ 	  .fixups = &winbond_nor_partname_fixups },
++	{ .id = SNOR_ID(0xef, 0x90),
++	  .fixups = &winbond_nor_ecc_configuration_fixups },
+ };
+ 
+ const struct spi_nor_manufacturer spi_nor_winbond = {
+
+-- 
+2.56.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
