@@ -2,64 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB7D606A31F
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:10:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3C2606A321
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q/YSFyoa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GU8lSASJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w2mDMd0P;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q+zTpx85
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TXERAOi70V0xXjXkn1wjqx0E1KyHJIGxnFqlSQHEXV4=; b=Q/YSFyoanilBPc3qYt+zBCwmOs
-	z6fCQfWBQcLHdSNn1QJuYL2vWB5J8585HpND2RgU/Z0VnSuky8x/cKhpzHk0wtTS/aZ/NVIE07fpC
-	dw4vtWujdBxVTHLRNMMyWcsIiFj4AWUByGilNxr1UrINN5ewwJeGuxaUFla2LoqFfBgErCagSESF9
-	7P6P4bR66X6tFkdWjuoKiful9cVyWctrkzA8uwoq/6oivvayRmYVQOliKdcIovO8LiOvYLcq8hx4m
-	GEGQYM9RW2LIZkb7AWt2bqcPbBqqzb9XSj1Uu2Vgel4c/HDu5T27IF9p3MJG+oKy2XRsIUnFWBEYA
-	oeOgla0g==;
+	bh=mUglaSEZZ29HPNzTA6AMMQp8uS8o8Z6M9EawSiGLYfg=; b=w2mDMd0Pmg0qrUCLYSxjKRLlG8
+	pLvcBMdOGhYFB5rRrCD2ifXs98s+u5H1ud2JI6siwyZ8ser/W0iy+ImCT+4oP8Fv8ZFC36381DHfp
+	W4YLg4r47r9gFXNuqPfJcLdu59RKZaR3YRbrkeXUxmEZdFv9Thj7A+074fc3gmYYulQQAALPvT9vl
+	+XJx6WM8ju5bG7cZzeil14CDMqs/2O7nMC5hXBLUmsw2QIzo+w/ihwSTyKOBoHlazXCR0EO2TNb+j
+	agKZr0wnJm6Nd/wVxvpRk41xk+FeMJuggvNvWlfxI1p+Nnpcpde+Cf/yS0BriPTj9oIFtvf4tI/Aq
+	tP8haQqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlxf-0000000DKDu-3Q7f;
-	Wed, 16 Dec 2026 10:10:15 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdlzZ-0000000DKgN-3lZy;
+	Wed, 16 Dec 2026 10:12:13 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlxe-0000000DKDo-3SKW
+	id 1xdlzX-0000000DKfe-1xkY
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 10:10:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01BA2625CC;
-	Wed, 16 Dec 2026 10:10:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233AE1F00936;
-	Wed, 16 Dec 2026 10:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415813;
-	bh=op258YFelsnSFuncH6iFonn/8LT4nxxMyOAJnQU75vY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GU8lSASJlMIwSTPByq5qhY+dRV4XqvrYYPdxr6oaAK0CErdRD4gw0FlGODKQLy9K0
-	 fvsmQbPOmc5R/we9fVLEw7IwMU4N9d/ri0OPqUTeg6IZW6L3othpbLyJj6cHwALAZm
-	 msgKeM4rtVyscPHjpCflwxZDYjFZdoTYcJ97e/lLCJKbNAoJUaZVzu8LbPWXdMizdz
-	 /UMwLVBU6BPSKi/x1eu0EgYCqFU10U6lL4bpFFvu0eR1j9fvQdX9m+SOV2UgHfLlKK
-	 dlbGogyeSLxxGNRhyf36PpK5M4VBrqQMbmI9lWvpNQiR9bjsZCi7sELJ47NLtT//6f
-	 Z7HgHM6ROODTA==
-Message-ID: <sashiko-outbox-272712@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/5] mtd: rawnand: cadence: Fix DMA device
- dereference when DMA is disabled
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>, "Niravkumar L Rabara" <niravkumarlaxmidas.rabara@altera.com>, "Piotr
- Sroka" <piotrs@cadence.com>, "Jacky Huang" <ychuang3@nuvoton.com>, "Shan-Chun
- Hung" <schung@nuvoton.com>, "Hui-Ping Chen" <hpchen0nvt@gmail.com>
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Lee Jones" <lee@kernel.org>, linux-mtd@lists.infradead.org, "kernel
- test robot" <lkp@intel.com>, "Dan Carpenter" <error27@gmail.com>
-In-Reply-To: <20261216-perso-upstreaming-rawnand-fixes-v5-1-bf3743f7ce32@bootlin.com>
-References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
- <20261216-perso-upstreaming-rawnand-fixes-v5-1-bf3743f7ce32@bootlin.com>
+	Wed, 16 Dec 2026 10:12:12 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 934B81A1ADD;
+	Wed, 16 Dec 2026 10:12:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 55D4B60887;
+	Wed, 16 Dec 2026 10:12:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2436F103C1EE3;
+	Wed, 16 Dec 2026 11:12:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797415927; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=JgIzK2L64jtcCeeSLBeC+CxZ422nKStl+ZyR0Sr5aFw=;
+	b=q+zTpx854LcVeKN0qo0qZSNjnexR6M8w2gjXnjV3RYjVDXpX2USg5Q9QlzPLxI/2SdMwFZ
+	qvr4QSz76IwXJfmJe1GK7IgJN5wNIXIxagAg4JXt34RYKXZuLDKLLoKRlPhEgKZQCrT5A4
+	2pFHuOJbBYmH76/XZL8TvDUmJmS7y6sw1RqzWapqyI/4vkus3rana8CRVWVfv0Mf8wn/KH
+	MJR90VCssK22GYimQq07hgSd5fCciGNWNBigyWHuiW4PbwjrKItZKlZiP9zJCNquUYvPg9
+	CNBiTEFylSOHwak//1/zORZR/L1cqg7AJ1mQYMEVt9tx+JeUgz5RXd2TJmgLdg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org
+Cc: "Pratyush Yadav" <pratyush@kernel.org>,  "Michael Walle"
+ <mwalle@kernel.org>,  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
+  "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  sashiko-reviews@lists.linux.dev,  "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>,  "Steam Lin" <STLin2@winbond.com>,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH 02/13] mtd: spi-nor: winbond: Add support for W25H64RV-Q
+In-Reply-To: <sashiko-outbox-263357@kernel.org> (sashiko-bot@kernel.org's
+	message of "Fri, 11 Dec 2026 12:16:51 +0000")
+References: <20261211-winbond-upstreaming-spi-nor-w25h-v1-0-73aedf953359@bootlin.com>
+	<20261211-winbond-upstreaming-spi-nor-w25h-v1-2-73aedf953359@bootlin.com>
+	<sashiko-outbox-263357@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 11:12:03 +0100
+Message-ID: <87wlp9edqk.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:10:12 +0000
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_021211_642426_D40C9C78 
+X-CRM114-Status: UNSURE (   6.10  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,47 +79,27 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gbXRkOiByYXduYW5kOiBjYWRl
-bmNlOiBGaXhlcyB0YWcgY2l0ZXMgNWM1NmJmMjE0YWY4IGluc3RlYWQgb2YKICBkNzZkMjJiNTA5
-NmMKLS0KCmNvbW1pdCBhM2YzYTdkMGU0MzZmM2E3MzY0MWY2ZmVmMDQ1OWY4NzlkOTc4NmYxCkF1
-dGhvcjogTWlxdWVsIFJheW5hbCA8bWlxdWVsLnJheW5hbEBib290bGluLmNvbT4KCj4gbXRkOiBy
-YXduYW5kOiBjYWRlbmNlOiBGaXggRE1BIGRldmljZSBkZXJlZmVyZW5jZSB3aGVuIERNQSBpcyBk
-aXNhYmxlZAo+Cj4gTW92ZSB0aGUgRE1BIHJlc291cmNlIG1hcHBpbmcgaW50byB0aGUgaGFzX2Rt
-YSBicmFuY2ggYW5kIG9ubHkgdW5tYXAgdGhlCj4gcmVzb3VyY2Ugd2hlbiBhIERNQSBjaGFubmVs
-IHdhcyBhY3R1YWxseSBhY3F1aXJlZC4KPgo+IEZpeGVzOiA1YzU2YmYyMTRhZjggKCJtdGQ6IHJh
-d25hbmQ6IGNhZGVuY2U6IGZpeCBETUEgZGV2aWNlIE5VTEwgcG9pbnRlciBkZXJlZmVyZW5jZSIp
-Cj4gUmVwb3J0ZWQtYnk6IGtlcm5lbCB0ZXN0IHJvYm90IDxsa3BAaW50ZWwuY29tPgo+IENsb3Nl
-czogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzIwMjYwMzI1MjMzOS5mUXpJNm9jOC1sa3BA
-aW50ZWwuY29tLwo+IFJlcG9ydGVkLWJ5OiBEYW4gQ2FycGVudGVyIDxlcnJvcjI3QGdtYWlsLmNv
-bT4KPiBDbG9zZXM6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8yMDI2MDkwMTA3NTguM044
-dFlaZEctbGtwQGludGVsLmNvbS8KPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IFNpZ25l
-ZC1vZmYtYnk6IE1pcXVlbCBSYXluYWwgPG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+CgpbU2V2
-ZXJpdHk6IExvd10KU2hvdWxkIHRoZSBGaXhlcyB0YWcgY2l0ZSBkNzZkMjJiNTA5NmMgKCJtdGQ6
-IHJhd25hbmQ6IGNhZGVuY2U6IHVzZQpkbWFfbWFwX3Jlc291cmNlIGZvciBzZG1hIGFkZHJlc3Mi
-KSBpbnN0ZWFkIG9mIDVjNTZiZjIxNGFmOCAoIm10ZDogcmF3bmFuZDoKY2FkZW5jZTogZml4IERN
-QSBkZXZpY2UgTlVMTCBwb2ludGVyIGRlcmVmZXJlbmNlIik/CgpUaGUgY2l0ZWQgY29tbWl0IG9u
-bHkgbW92ZWQgdGhlIGRtYV9kZXYgYXNzaWdubWVudCBiZWxvdyB0aGUgaGFzX2RtYSBibG9jayBh
-cwphbiBpbmNvbXBsZXRlIGZpeDsgdGhlIHVuZ3VhcmRlZCBjZG5zX2N0cmwtPmRtYWMgZGVyZWZl
-cmVuY2UgYW5kIERNQSByZXNvdXJjZQptYXBwaW5nIHdlcmUgb3JpZ2luYWxseSBpbnRyb2R1Y2Vk
-IGJ5IGQ3NmQyMmI1MDk2YyAoIm10ZDogcmF3bmFuZDogY2FkZW5jZToKdXNlIGRtYV9tYXBfcmVz
-b3VyY2UgZm9yIHNkbWEgYWRkcmVzcyIpLgoKQ2l0aW5nIHRoZSBmb2xsb3ctdXAgZml4IGNhbiBj
-YXVzZSBzdGFibGUgdHJhY2tpbmcgdG8gbWlzcyB0cmVlcyB0aGF0IG9ubHkKcGlja2VkIHRoZSBv
-cmlnaW5hbCBjb21taXQ6CgogIEZpeGVzOiBkNzZkMjJiNTA5NmMgKCJtdGQ6IHJhd25hbmQ6IGNh
-ZGVuY2U6IHVzZSBkbWFfbWFwX3Jlc291cmNlIGZvciBzZG1hIGFkZHJlc3MiKQoKLS0gClNhc2hp
-a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIxNi1w
-ZXJzby11cHN0cmVhbWluZy1yYXduYW5kLWZpeGVzLXY1LTAtYmYzNzQzZjdjZTMyQGJvb3RsaW4u
-Y29tP3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+On 11/12/2026 at 12:16:51 GMT, sashiko-bot@kernel.org wrote:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mtd: spi-nor: winbond: Spansion s25fl064k shadows W25H64RV-Q
+>   JEDEC ID
+
+Yes I know, that is what I said in the commit log. I have no solution
+for that yet, it is kind of orthogonal. This part already exists in the
+Winbond driver anyway, this is not a blocker.
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
