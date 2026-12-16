@@ -2,58 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819B7606A331
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 15:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAA7606A322
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 16:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Siy2LOIX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkGd53Nx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oOAF9LMh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlAGg0F/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8BeB0aOELkh2gq307+Uevzl+30iN7MhedynmLvzB5m0=; b=Siy2LOIXGIoYPGiL+QeAnjUnjH
-	xP4Hx3KUnHAWlm+uRxM9zAS+M2fodGXC2ZwW6W2T6IeUzNq+crhEpkJk/63eoPm4xz5rIdFDf0OGh
-	pvNgPRM9niF+RX5j8pnIvzrozslHGy8ByP/zUs6X54+BUyflxccVYQA033uoITFKyiYVSGJQYqPbh
-	MQNcLYuZaEqrEoBDDDON1S6+aGlj3Nqq8KDMyXLTPYSe2fG9CHkoEbP4Kd+rp12y9vAlr99+D28hx
-	Q3mN13wKeE7gBfta+5MV7SyMfn6toMffDvekVA9UQuc4TOQrgJd84WeUwHjD5hqYBVeUxIQjxwFoR
-	quM8BhMA==;
+	bh=PQRGuK/T/bcc2m+VgdpPm6vKF+4l/ZK4zA5BAYz6y98=; b=oOAF9LMhJYzayREZRPY4+k0XUp
+	BLVPLgNQ0VYy8PkZPp9O80appC01jZ6mSAZdAVru8t71L6rahbdlmv8E3Ba/eOaDx9FLL4roS/dny
+	ZxARmxQXALhaQMM5ve09FzgR+1tWd6/NFfmce2u7yAWpjO6AqTOOZ3iPfZDqWvtcQdfi4f8yBX1X9
+	413B08WqUOD2NV8/P8qPCIJGMp9ooDHs0/fIM+LtpkUcLzs+ocQbdRu2QgogfGNj1RdJnP55DJGSI
+	CSvAZQm22voX03+ranL/ml8DnCwbjWqp1vMKP59r7kprzl0rxFD7MjXAfNEFerQSANxRzLztQfM5S
+	M7gvWiKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrKU-0000000EFKD-3XAk;
-	Wed, 16 Dec 2026 15:54:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdrZZ-0000000EJvT-2WnR;
+	Wed, 16 Dec 2026 16:09:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrKT-0000000EFJq-1e0g
+	id 1xdrZY-0000000EJvL-4AW1
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 15:54:09 +0000
+	Wed, 16 Dec 2026 16:09:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3EA741770;
-	Wed, 16 Dec 2026 15:54:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F971F01566;
-	Wed, 16 Dec 2026 15:54:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1360462C89;
+	Wed, 16 Dec 2026 16:09:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 913901F01566;
+	Wed, 16 Dec 2026 16:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436448;
-	bh=XlCAPGgO4Mg5eljQNM3sBNslLvOwiXgPhvhzRA1bW4A=;
-	h=From:To:Cc:Subject:Date;
-	b=TkGd53NxFrsV/bWtNerH7qtQiumL837y0eovGKutPwCNk9sSWqMvYC+jWDAJKaa8q
-	 +n8PYzLZONwqYWLlULyXON+rqGEgl66Lk+ViVvOulmzJWflmIJYBrVWnvwzkBpIKPw
-	 JksM7/1+i50xB/L/z0FjZ4D5ELEnfvM8IKTjMyWSHvz0N894gdmRjRNAzwnO/LXLZT
-	 PDshNp5REW9ZXaeMy+r2+FSiPBHDC3dwdo2g4HS9QP4+xO1hlllOCxf6kOo2GIzp/I
-	 6e2Jxl/OEeOYIaACA1GgFYBfrk9M72+yoGAe8cNm1f/jCN98AADXT4xkkh3+zescRs
-	 hy7b4f75QZFvQ==
-From: Sasha Levin <sashal@kernel.org>
-To: David Woodhouse <dwmw2@infradead.org>,
-	Richard Weinberger <richard@nod.at>
+	s=k20260515; t=1797437383;
+	bh=Gz1JvlfzvMVBcg0Vo9wi0/VHTuo8+bKP62MSkTeMerg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YlAGg0F/yQlGQxRgdDFcYi3jmE05vlQTbZP6FQos6p4BMUuwB5acKp9sBEbF9skWt
+	 N2sqTFxky0x7+UkRj0eZV7uvk1T6e1Hcefunn+0iwURnURWGMmP4DUJkuwmhjWrCML
+	 ItuA6fjroxSYoiXP4e23jGBbVEnULfKOX1Imu5exd8yCoz0lCzWytuaq65QVl9GyeU
+	 XIIdu66i2nr4t4A9VAVoV/zJquN0JFJHx0EB44agvG6rK99Sfu5XehmVjhs37I9bS1
+	 QolefJ1u+KWMJPmkmqwHIOyCpL0DgmI+lpwwSs3kzGdurzzUxWmlhQHAR40+1fYbHE
+	 AwZYY0SHdRjwA==
+Message-ID: <sashiko-outbox-273423@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] jffs2: don't sleep under erase_completion_lock in
+ jffs2_wbuf_recover()
+To: "Sasha Levin" <sashal@kernel.org>, "David Woodhouse" <dwmw2@infradead.org>, "Richard
+ Weinberger" <richard@nod.at>
 Cc: linux-mtd@lists.infradead.org
-Subject: [PATCH] jffs2: don't sleep under erase_completion_lock in jffs2_wbuf_recover()
-Date: Wed, 16 Dec 2026 10:54:07 -0500
-Message-ID: <20261216155407.897943-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216155407.897943-1-sashal@kernel.org>
+References: <20261216155407.897943-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 16:09:41 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,204 +65,156 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A write on jffs2 over NAND or other write-buffered flash that hits a
-failed page program can end up sleeping in a spinlock. When the
-write-buffer flush fails, jffs2_wbuf_recover() moves the nodes from the
-buffer to a new eraseblock, and for every node of an in-core inode it
-calls jffs2_gc_fetch_inode() and jffs2_gc_release_inode() with
-c->erase_completion_lock held. Those are iget_locked() or ilookup() and
-iput(), which can sleep:
-
-  BUG: sleeping function called from invalid context at fs/inode.c:1478
-  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 273, name: dd
-  preempt_count: 1, expected: 0
-  RCU nest depth: 0, expected: 0
-  locks held by dd/273: 6, on CPU#0:
-   #0: ffff8880098c4450 (sb_writers#10){.+.+}-{0:0}, at: vfs_write+0x185/0xa20
-   #1: ffff88800e4d3860 (&sb->s_type->i_mutex_key#16){+.+.}-{4:4}, at: generic_file_write_iter+0x7d/0x260
-   #2: ffff8880060ee130 (&c->alloc_sem){+.+.}-{4:4}, at: jffs2_reserve_space+0x82/0xa80
-   #3: ffff88800e4d36c0 (&f->sem){+.+.}-{4:4}, at: jffs2_write_inode_range+0x18d/0xbb0
-   #4: ffff8880060ee4b8 (&c->wbuf_sem){++++}-{4:4}, at: jffs2_flash_writev+0x91/0x1170
-   #5: ffff8880060ee288 (&c->erase_completion_lock){+.+.}-{3:3}, at: __jffs2_flush_wbuf+0x1309/0x2cc0
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x54/0x70
-   __might_resched+0x339/0x490
-   iget_locked+0x79/0x560
-   jffs2_iget+0x24/0x9b0
-   jffs2_gc_fetch_inode+0xb0/0x200
-   __jffs2_flush_wbuf+0x159a/0x2cc0
-   jffs2_flash_writev+0x53d/0x1170
-   jffs2_write_dnode+0x381/0xc40
-   jffs2_write_inode_range+0x5a3/0xbb0
-   jffs2_write_end+0x442/0x9c0
-   generic_perform_write+0x421/0x5b0
-   generic_file_write_iter+0x9c/0x260
-   vfs_write+0x745/0xa20
-   ksys_write+0xba/0x180
-   do_syscall_64+0x15d/0x480
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-It can also hang. ilookup(), which is used for unlinked inodes, waits
-for an inode that is being freed, and the eviction of an unlinked inode
-marks its nodes obsolete in jffs2_mark_node_obsolete(), which spins on
-erase_completion_lock. If the reference dropped by
-jffs2_gc_release_inode() is the last one, the recovering task runs that
-eviction itself and spins on the lock it holds.
-
-Take the inode reference with the lock dropped and look at the node
-again once the lock is retaken, as the inode may have changed state in
-between. Keep the reference while the following nodes belong to the
-same inode, and drop the last one after the lock is released.
-
-While the lock is dropped, other tasks can mark the remaining nodes of
-the failed block obsolete. If that empties the block,
-jffs2_mark_node_obsolete() puts it on erasable_pending_wbuf_list while
-the write buffer is dirty, but on the erase lists otherwise, where the
-garbage collector could erase it and free the node refs being walked.
-The recovery can leave an empty write buffer, so set c->wbuf_len only
-after all the refs have been moved.
-
-Found with slockdep.
-
-Fixes: 9bfeb691e75b ("[JFFS2] Switch to using an array of jffs2_raw_node_refs instead of a list.")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/jffs2/wbuf.c | 48 +++++++++++++++++++++++++++++++++---------------
- 1 file changed, 33 insertions(+), 15 deletions(-)
-
-diff --git a/fs/jffs2/wbuf.c b/fs/jffs2/wbuf.c
-index 3b7803c75d582..7c540290d551c 100644
---- a/fs/jffs2/wbuf.c
-+++ b/fs/jffs2/wbuf.c
-@@ -276,11 +276,12 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- {
- 	struct jffs2_eraseblock *jeb, *new_jeb;
- 	struct jffs2_raw_node_ref *raw, *next, *first_raw = NULL;
-+	struct jffs2_inode_info *f = NULL;
- 	size_t retlen;
- 	int ret;
- 	int nr_refile = 0;
- 	unsigned char *buf;
--	uint32_t start, end, ofs, len;
-+	uint32_t start, end, ofs, len, wbuf_len;
- 
- 	jeb = &c->blocks[c->wbuf_ofs / c->sector_size];
- 
-@@ -441,9 +442,9 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 		}
- 		pr_notice("Recovery of wbuf succeeded to %08x\n", ofs);
- 
--		c->wbuf_len = (end - start) - towrite;
-+		wbuf_len = (end - start) - towrite;
- 		c->wbuf_ofs = ofs + towrite;
--		memmove(c->wbuf, rewrite_buf + towrite, c->wbuf_len);
-+		memmove(c->wbuf, rewrite_buf + towrite, wbuf_len);
- 		/* Don't muck about with c->wbuf_inodes. False positives are harmless. */
- 	} else {
- 		/* OK, now we're left with the dregs in whichever buffer we're using */
-@@ -453,7 +454,7 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 			memmove(c->wbuf, c->wbuf + (start - c->wbuf_ofs), end - start);
- 		}
- 		c->wbuf_ofs = ofs;
--		c->wbuf_len = end - start;
-+		wbuf_len = end - start;
- 	}
- 
- 	/* Now sort out the jffs2_raw_node_refs, moving them from the old to the next block */
-@@ -465,12 +466,30 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 		struct jffs2_inode_cache *ic;
- 		struct jffs2_raw_node_ref *new_ref;
- 		struct jffs2_raw_node_ref **adjust_ref = NULL;
--		struct jffs2_inode_info *f = NULL;
- 
- 		jffs2_dbg(1, "Refiling block of %08x at %08x(%d) to %08x\n",
- 			  rawlen, ref_offset(raw), ref_flags(raw), ofs);
- 
--		ic = jffs2_raw_ref_to_ic(raw);
-+		/* Getting the inode can sleep; look at the node again after it */
-+		while ((ic = jffs2_raw_ref_to_ic(raw)) &&
-+		       ic->class == RAWNODE_CLASS_INODE_CACHE &&
-+		       ic->state == INO_STATE_PRESENT && !ref_obsolete(raw) &&
-+		       (!f || f->inocache != ic)) {
-+			uint32_t ino = ic->ino;
-+			int unlinked = !ic->pino_nlink;
-+
-+			spin_unlock(&c->erase_completion_lock);
-+			if (f)
-+				jffs2_gc_release_inode(c, f);
-+			f = jffs2_gc_fetch_inode(c, ino, unlinked);
-+			if (IS_ERR(f)) {
-+				/* Should never happen; it _must_ be present */
-+				JFFS2_ERROR("Failed to iget() ino #%u, err %ld\n",
-+					    ino, PTR_ERR(f));
-+				BUG();
-+			}
-+			spin_lock(&c->erase_completion_lock);
-+		}
- 
- 		/* Ick. This XATTR mess should be fixed shortly... */
- 		if (ic && ic->class == RAWNODE_CLASS_XATTR_DATUM) {
-@@ -502,13 +521,6 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 				/* If it's an in-core inode, then we have to adjust any
- 				   full_dirent or full_dnode structure to point to the
- 				   new version instead of the old */
--				f = jffs2_gc_fetch_inode(c, ic->ino, !ic->pino_nlink);
--				if (IS_ERR(f)) {
--					/* Should never happen; it _must_ be present */
--					JFFS2_ERROR("Failed to iget() ino #%u, err %ld\n",
--						    ic->ino, PTR_ERR(f));
--					BUG();
--				}
- 				/* We don't lock f->sem. There's a number of ways we could
- 				   end up in here with it already being locked, and nobody's
- 				   going to modify it on us anyway because we hold the
-@@ -530,8 +542,6 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 			BUG_ON(*adjust_ref != raw);
- 			*adjust_ref = new_ref;
- 		}
--		if (f)
--			jffs2_gc_release_inode(c, f);
- 
- 		if (!ref_obsolete(raw)) {
- 			jeb->dirty_size += rawlen;
-@@ -544,6 +554,11 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 		ofs += rawlen;
- 	}
- 
-+	/*
-+	 * Set this only now: a dirty wbuf is what keeps the old block off
-+	 * the erase lists while the lock is dropped above.
-+	 */
-+	c->wbuf_len = wbuf_len;
- 	kfree(buf);
- 
- 	/* Fix up the original jeb now it's on the bad_list */
-@@ -563,6 +578,9 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
- 
- 	spin_unlock(&c->erase_completion_lock);
- 
-+	if (f)
-+		jffs2_gc_release_inode(c, f);
-+
- 	jffs2_dbg(1, "wbuf recovery completed OK. wbuf_ofs 0x%08x, len 0x%x\n",
- 		  c->wbuf_ofs, c->wbuf_len);
- 
--- 
-2.53.0
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+NCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBqZmZzMjogd2J1Zl9zZW0v
+eGF0dHJfc2VtL2YtPnNlbSBkZWFkbG9ja3MgaW4KICBqZmZzMl93YnVmX3JlY292ZXIoKQotIFtI
+aWdoXSBqZmZzMjogbWlzc2luZyBqZmZzMl9yZWZpbGVfd2J1Zl9ibG9ja3MoKSBpbgogIGpmZnMy
+X3didWZfcmVjb3ZlcigpIGxpdmVsb2NrcwotIFtIaWdoXSBqZmZzMjogSU5PX1NUQVRFX0NMRUFS
+SU5HL1JFQURJTkcgaGl0cyBCVUcoKSBpbgogIGpmZnMyX3didWZfcmVjb3ZlcigpCi0gW01lZGl1
+bV0gamZmczI6IGljLT5zdGF0ZSBUT0NUT1UgcGFzc2VzIE5VTEwgb3Igd3JvbmcgaW5vZGUgaW4K
+ICBqZmZzMl93YnVmX3JlY292ZXIoKQotLQoKY29tbWl0IDYwMzljMzliOGZmYzI1MmFlMTM1Yzc2
+N2E0MDczNTBmOWIzM2ExMjgKQXV0aG9yOiBTYXNoYSBMZXZpbiA8c2FzaGFsQGtlcm5lbC5vcmc+
+CgpqZmZzMjogZG9uJ3Qgc2xlZXAgdW5kZXIgZXJhc2VfY29tcGxldGlvbl9sb2NrIGluIGpmZnMy
+X3didWZfcmVjb3ZlcigpCgpUaGlzIGNvbW1pdCBkcm9wcyBjLT5lcmFzZV9jb21wbGV0aW9uX2xv
+Y2sgYXJvdW5kIGpmZnMyX2djX2ZldGNoX2lub2RlKCkKYW5kIGpmZnMyX2djX3JlbGVhc2VfaW5v
+ZGUoKSBpbiBqZmZzMl93YnVmX3JlY292ZXIoKSwgaG9sZHMgdGhlIGlub2RlCnJlZmVyZW5jZSBh
+Y3Jvc3MgY29uc2VjdXRpdmUgbm9kZXMgb2YgdGhlIHNhbWUgaW5vZGUsIGFuZCBkZWZlcnMgdXBk
+YXRpbmcKYy0+d2J1Zl9sZW4gdW50aWwgYWxsIG5vZGUgcmVmcyBoYXZlIGJlZW4gbW92ZWQuCgo+
+IGRpZmYgLS1naXQgYS9mcy9qZmZzMi93YnVmLmMgYi9mcy9qZmZzMi93YnVmLmMKPiBpbmRleCAz
+Yjc4MDNjNzVkNTgyLi43YzU0MDI5MGQ1NTFjIDEwMDY0NAo+IC0tLSBhL2ZzL2pmZnMyL3didWYu
+Ywo+ICsrKyBiL2ZzL2pmZnMyL3didWYuYwoKWyAuLi4gXQoKPiBAQCAtNDY1LDEyICs0NjYsMzAg
+QEAgc3RhdGljIHZvaWQgamZmczJfd2J1Zl9yZWNvdmVyKHN0cnVjdCBqZmZzMl9zYl9pbmZvICpj
+KQo+ICAJCXN0cnVjdCBqZmZzMl9pbm9kZV9jYWNoZSAqaWM7Cj4gIAkJc3RydWN0IGpmZnMyX3Jh
+d19ub2RlX3JlZiAqbmV3X3JlZjsKPiAgCQlzdHJ1Y3QgamZmczJfcmF3X25vZGVfcmVmICoqYWRq
+dXN0X3JlZiA9IE5VTEw7Cj4gLQkJc3RydWN0IGpmZnMyX2lub2RlX2luZm8gKmYgPSBOVUxMOwo+
+ICAKPiAgCQlqZmZzMl9kYmcoMSwgIlJlZmlsaW5nIGJsb2NrIG9mICUwOHggYXQgJTA4eCglZCkg
+dG8gJTA4eFxuIiwKPiAgCQkJICByYXdsZW4sIHJlZl9vZmZzZXQocmF3KSwgcmVmX2ZsYWdzKHJh
+dyksIG9mcyk7Cj4gIAo+IC0JCWljID0gamZmczJfcmF3X3JlZl90b19pYyhyYXcpOwo+ICsJCS8q
+IEdldHRpbmcgdGhlIGlub2RlIGNhbiBzbGVlcDsgbG9vayBhdCB0aGUgbm9kZSBhZ2FpbiBhZnRl
+ciBpdCAqLwo+ICsJCXdoaWxlICgoaWMgPSBqZmZzMl9yYXdfcmVmX3RvX2ljKHJhdykpICYmCj4g
+KwkJICAgICAgIGljLT5jbGFzcyA9PSBSQVdOT0RFX0NMQVNTX0lOT0RFX0NBQ0hFICYmCj4gKwkJ
+ICAgICAgIGljLT5zdGF0ZSA9PSBJTk9fU1RBVEVfUFJFU0VOVCAmJiAhcmVmX29ic29sZXRlKHJh
+dykgJiYKPiArCQkgICAgICAgKCFmIHx8IGYtPmlub2NhY2hlICE9IGljKSkgewo+ICsJCQl1aW50
+MzJfdCBpbm8gPSBpYy0+aW5vOwo+ICsJCQlpbnQgdW5saW5rZWQgPSAhaWMtPnBpbm9fbmxpbms7
+Cj4gKwo+ICsJCQlzcGluX3VubG9jaygmYy0+ZXJhc2VfY29tcGxldGlvbl9sb2NrKTsKPiArCQkJ
+aWYgKGYpCj4gKwkJCQlqZmZzMl9nY19yZWxlYXNlX2lub2RlKGMsIGYpOwo+ICsJCQlmID0gamZm
+czJfZ2NfZmV0Y2hfaW5vZGUoYywgaW5vLCB1bmxpbmtlZCk7Cj4gKwkJCWlmIChJU19FUlIoZikp
+IHsKPiArCQkJCS8qIFNob3VsZCBuZXZlciBoYXBwZW47IGl0IF9tdXN0XyBiZSBwcmVzZW50ICov
+Cj4gKwkJCQlKRkZTMl9FUlJPUigiRmFpbGVkIHRvIGlnZXQoKSBpbm8gIyV1LCBlcnIgJWxkXG4i
+LAo+ICsJCQkJCSAgICBpbm8sIFBUUl9FUlIoZikpOwo+ICsJCQkJQlVHKCk7Cj4gKwkJCX0KPiAr
+CQkJc3Bpbl9sb2NrKCZjLT5lcmFzZV9jb21wbGV0aW9uX2xvY2spOwo+ICsJCX0KCltTZXZlcml0
+eTogSGlnaF0KQ2FuIGNhbGxpbmcgamZmczJfZ2NfZmV0Y2hfaW5vZGUoKSBhbmQgamZmczJfZ2Nf
+cmVsZWFzZV9pbm9kZSgpIHdoaWxlCnN0aWxsIGhvbGRpbmcgZG93bl93cml0ZSgmYy0+d2J1Zl9z
+ZW0pLCBjLT5hbGxvY19zZW0sIGFuZCB0aGUgY2FsbGVyJ3MKZi0+c2VtIG9yIGRvd25fd3JpdGUo
+JmMtPnhhdHRyX3NlbSkgc3RpbGwgZGVhZGxvY2s/CgpEcm9wcGluZyBjLT5lcmFzZV9jb21wbGV0
+aW9uX2xvY2sgb3BlbnMgYSB3aW5kb3cgd2hlcmUgYW5vdGhlciB0aHJlYWQgY2FuCmV2aWN0IGEg
+bGlua2VkIGlub2RlIGZyb20gdGhlIFZGUyBjYWNoZSBiZWZvcmUgamZmczJfZ2NfZmV0Y2hfaW5v
+ZGUoKQpjYWxscyBqZmZzMl9pZ2V0KCk6CgpDUFUwIChqZmZzMl93YnVmX3JlY292ZXIpICAgICAg
+ICAgICAgIENQVTEgKGV2aWN0KQpob2xkcyBkb3duX3dyaXRlKCZjLT53YnVmX3NlbSkKc3Bpbl91
+bmxvY2soJmMtPmVyYXNlX2NvbXBsZXRpb25fbG9jaykKICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICBldmljdChpbm9kZSkKamZmczJfZ2NfZmV0Y2hfaW5vZGUoKQogIGpmZnMy
+X2lnZXQoKSAtPiBpZ2V0X2xvY2tlZCgpCiAgICBtdXRleF9sb2NrKCZmLT5zZW0pCiAgICBqZmZz
+Ml9kb19yZWFkX2lub2RlKCkKICAgICAgLi4uIC0+IGpmZnMyX2ZsYXNoX3JlYWQoKQogICAgICAg
+IGRvd25fcmVhZCgmYy0+d2J1Zl9zZW0pICAgICAgIDwtLSBzZWxmLWRlYWRsb2NrCgpBIHNpbWls
+YXIgQUJCQSBkZWFkbG9jayBvbiBJX05FVyBvY2N1cnMgaWYgYW5vdGhlciB0aHJlYWQgaXMgaW4K
+amZmczJfaWdldCgpIGZvciBhIGRldmljZSBpbm9kZSBhZnRlciBzZXR0aW5nIElOT19TVEFURV9Q
+UkVTRU5UIGFuZApibG9ja3Mgb24gZG93bl9yZWFkKCZjLT53YnVmX3NlbSkgaW4gamZmczJfcmVh
+ZF9kbm9kZSgpIHdoaWxlCmpmZnMyX3didWZfcmVjb3ZlcigpIHdhaXRzIG9uIElfTkVXIGluIGln
+ZXRfbG9ja2VkKCkuCgpIb2xkaW5nIGYgYWNyb3NzIGxvb3AgaXRlcmF0aW9ucyBhbHNvIGxldHMg
+amZmczJfZ2NfcmVsZWFzZV9pbm9kZSgpIChoZXJlCmFuZCBhZnRlciB0aGUgbG9vcCkgZHJvcCB0
+aGUgZmluYWwgcmVmZXJlbmNlIHRvIGFuIHVubGlua2VkIGlub2RlIGFuZCBydW4KamZmczJfZXZp
+Y3RfaW5vZGUoKSAtPiBqZmZzMl9kb19jbGVhcl9pbm9kZSgpLCB3aGljaCB0YWtlcwpkb3duX3dy
+aXRlKCZjLT54YXR0cl9zZW0pIGluIGpmZnMyX3hhdHRyX2RlbGV0ZV9pbm9kZSgpIChzZWxmLWRl
+YWRsb2NraW5nCmlmIHJlY292ZXJ5IHdhcyBlbnRlcmVkIGZyb20gc2F2ZV94YXR0cl9kYXR1bSgp
+IG9yIHNhdmVfeGF0dHJfcmVmKCkpIGFuZAptdXRleF9sb2NrKCZmLT5zZW0pIGluIHZpb2xhdGlv
+biBvZiB3YnVmX3NlbSAtPiBmLT5zZW0gb3JkZXJpbmcuCgpbU2V2ZXJpdHk6IEhpZ2hdCldpbGwg
+dGhlIHdoaWxlIGxvb3AgZXhpdCBvbiBJTk9fU1RBVEVfQ0xFQVJJTkcgYW5kIGhpdCBCVUcoKSBi
+ZWxvdyB3aGVuCmFuIHVubGlua2VkIGlub2RlIGlzIGNvbmN1cnJlbnRseSBiZWluZyBldmljdGVk
+PwoKV2hlbiBpbG9va3VwKCkgaW4gamZmczJfZ2NfZmV0Y2hfaW5vZGUoKSByZXR1cm5zIE5VTEwg
+Zm9yIGFuIHVubGlua2VkCmlub2RlLCBpdCBzbGVlcHMgb24gYy0+aW5vY2FjaGVfd3EuICBqZmZz
+Ml9kb19jbGVhcl9pbm9kZSgpIHdha2VzIHRoYXQKd2FpdHF1ZXVlIGFzIHNvb24gYXMgaXQgdHJh
+bnNpdGlvbnMgaWMtPnN0YXRlIHRvIElOT19TVEFURV9DTEVBUklORywKYmVmb3JlIG9ic29sZXRp
+bmcgdGhlIGlub2RlJ3Mgbm9kZXMgb3IgcmVhY2hpbmcgSU5PX1NUQVRFX0NIRUNLRURBQlNFTlQ6
+CgpDUFUwIChqZmZzMl93YnVmX3JlY292ZXIpICAgICAgICAgICAgIENQVTEgKGpmZnMyX2RvX2Ns
+ZWFyX2lub2RlKQpqZmZzMl9nY19mZXRjaF9pbm9kZSh1bmxpbmtlZD0xKQogIGlsb29rdXAoKSA9
+PSBOVUxMCiAgc2xlZXBfb25fc3BpbnVubG9jaygmYy0+aW5vY2FjaGVfd3EpCiAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgamZmczJfc2V0X2lub2NhY2hlX3N0YXRlKC4uLiwK
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgSU5PX1NUQVRFX0NMRUFS
+SU5HKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgd2FrZV91cCgmYy0+
+aW5vY2FjaGVfd3EpCnJldHVybnMgTlVMTAp3aGlsZSAoaWMtPnN0YXRlID09IElOT19TVEFURV9Q
+UkVTRU5UKSBleGl0cwplbHNlIGlmIChpYy0+c3RhdGUgIT0gLi4uKQogIEJVRygpICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIDwtLSBwYW5pYyBvbiBJTk9fU1RBVEVfQ0xFQVJJTkcKClRo
+ZSBzYW1lIEJVRygpIHRyaWdnZXJzIGlmIGFueSBpbm9kZSBpbiB0aGUgYmxvY2sgaXMgY29uY3Vy
+cmVudGx5IGluCklOT19TVEFURV9DTEVBUklORyBvciBJTk9fU1RBVEVfUkVBRElORy4gIE1lcmVs
+eSBwZXJtaXR0aW5nCklOT19TVEFURV9DTEVBUklORyB3aXRob3V0IHdhaXRpbmcgZm9yIGV2aWN0
+aW9uIHRvIGZpbmlzaCB3b3VsZCBhbHNvIHJhY2UKd2l0aCBqZmZzMl9kb19jbGVhcl9pbm9kZSgp
+IG9ic29sZXRpbmcgdGhlIG9sZCByZWYgYW5kIGxlYWsgYSBsaXZlIG5vZGUKb24gbmV3X2plYi4K
+ClsgLi4uIF0KCj4gQEAgLTUwMiwxMyArNTIxLDYgQEAgc3RhdGljIHZvaWQgamZmczJfd2J1Zl9y
+ZWNvdmVyKHN0cnVjdCBqZmZzMl9zYl9pbmZvICpjKQo+ICAJCQkJLyogSWYgaXQncyBhbiBpbi1j
+b3JlIGlub2RlLCB0aGVuIHdlIGhhdmUgdG8gYWRqdXN0IGFueQo+ICAJCQkJICAgZnVsbF9kaXJl
+bnQgb3IgZnVsbF9kbm9kZSBzdHJ1Y3R1cmUgdG8gcG9pbnQgdG8gdGhlCj4gIAkJCQkgICBuZXcg
+dmVyc2lvbiBpbnN0ZWFkIG9mIHRoZSBvbGQgKi8KPiAtCQkJCWYgPSBqZmZzMl9nY19mZXRjaF9p
+bm9kZShjLCBpYy0+aW5vLCAhaWMtPnBpbm9fbmxpbmspOwo+IC0JCQkJaWYgKElTX0VSUihmKSkg
+ewo+IC0JCQkJCS8qIFNob3VsZCBuZXZlciBoYXBwZW47IGl0IF9tdXN0XyBiZSBwcmVzZW50ICov
+Cj4gLQkJCQkJSkZGUzJfRVJST1IoIkZhaWxlZCB0byBpZ2V0KCkgaW5vICMldSwgZXJyICVsZFxu
+IiwKPiAtCQkJCQkJICAgIGljLT5pbm8sIFBUUl9FUlIoZikpOwo+IC0JCQkJCUJVRygpOwo+IC0J
+CQkJfQo+ICAJCQkJLyogV2UgZG9uJ3QgbG9jayBmLT5zZW0uIFRoZXJlJ3MgYSBudW1iZXIgb2Yg
+d2F5cyB3ZSBjb3VsZAo+ICAJCQkJICAgZW5kIHVwIGluIGhlcmUgd2l0aCBpdCBhbHJlYWR5IGJl
+aW5nIGxvY2tlZCwgYW5kIG5vYm9keSdzCj4gIAkJCQkgICBnb2luZyB0byBtb2RpZnkgaXQgb24g
+dXMgYW55d2F5IGJlY2F1c2Ugd2UgaG9sZCB0aGUKCltTZXZlcml0eTogTWVkaXVtXQpEb2VzIHNw
+bGl0dGluZyB0aGUgaWMtPnN0YXRlID09IElOT19TVEFURV9QUkVTRU5UIGNoZWNrIGJldHdlZW4g
+dGhlIHdoaWxlCmxvb3AgYW5kIHRoaXMgYnJhbmNoIGFsbG93IGEgTlVMTCBvciBzdGFsZSBmIHRv
+IHJlYWNoCmpmZnMyX2luY29yZV9yZXBsYWNlX3JhdygpPwoKaWMtPnN0YXRlIGlzIHVwZGF0ZWQg
+dW5kZXIgYy0+aW5vY2FjaGVfbG9jaywgbm90IGMtPmVyYXNlX2NvbXBsZXRpb25fbG9jay4KamZm
+czJfZG9fcmVhZF9pbm9kZV9pbnRlcm5hbCgpIHRyYW5zaXRpb25zIGljLT5zdGF0ZSBmcm9tCklO
+T19TVEFURV9SRUFESU5HIHRvIElOT19TVEFURV9QUkVTRU5UIGFmdGVyIGl0cyBmbGFzaCByZWFk
+cyBmaW5pc2gsCndpdGhvdXQgdGFraW5nIGMtPmVyYXNlX2NvbXBsZXRpb25fbG9jayBvciBjLT53
+YnVmX3NlbToKCkNQVTAgKGpmZnMyX3didWZfcmVjb3ZlcikgICAgICAgICAgICAgQ1BVMSAoamZm
+czJfZG9fcmVhZF9pbm9kZV9pbnRlcm5hbCkKd2hpbGUgKC4uLiBpYy0+c3RhdGUgPT0gUFJFU0VO
+VCkKICBzZWVzIElOT19TVEFURV9SRUFESU5HLCBza2lwcwogICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgIGpmZnMyX3NldF9pbm9jYWNoZV9zdGF0ZSguLi4sCiAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIElOT19TVEFURV9QUkVTRU5UKQppZiAoaWMt
+PnN0YXRlID09IElOT19TVEFURV9QUkVTRU5UKQogIGpmZnMyX2luY29yZV9yZXBsYWNlX3Jhdyhj
+LCBmLCAuLi4pIDwtLSBmIGlzIE5VTEwgb3Igd3JvbmcgaW5vZGUKClBhc3NpbmcgYSBOVUxMIGYg
+Y2F1c2VzIGEgTlVMTCBwb2ludGVyIGRlcmVmZXJlbmNlIGluCmpmZnMyX2luY29yZV9yZXBsYWNl
+X3JhdygpLCBhbmQgcGFzc2luZyBhIHN0YWxlIGYgZnJvbSBhIHByZXZpb3VzCml0ZXJhdGlvbiBz
+ZWFyY2hlcyB0aGUgd3JvbmcgaW5vZGUgYW5kIGhpdHMgQlVHX09OKCFmcmFnKSBvciBCVUcoKS4K
+ClsgLi4uIF0KCj4gQEAgLTU0NCw2ICs1NTQsMTEgQEAgc3RhdGljIHZvaWQgamZmczJfd2J1Zl9y
+ZWNvdmVyKHN0cnVjdCBqZmZzMl9zYl9pbmZvICpjKQo+ICAJCW9mcyArPSByYXdsZW47Cj4gIAl9
+Cj4gIAo+ICsJLyoKPiArCSAqIFNldCB0aGlzIG9ubHkgbm93OiBhIGRpcnR5IHdidWYgaXMgd2hh
+dCBrZWVwcyB0aGUgb2xkIGJsb2NrIG9mZgo+ICsJICogdGhlIGVyYXNlIGxpc3RzIHdoaWxlIHRo
+ZSBsb2NrIGlzIGRyb3BwZWQgYWJvdmUuCj4gKwkgKi8KPiArCWMtPndidWZfbGVuID0gd2J1Zl9s
+ZW47Cj4gIAlrZnJlZShidWYpOwo+ICAKPiAgCS8qIEZpeCB1cCB0aGUgb3JpZ2luYWwgamViIG5v
+dyBpdCdzIG9uIHRoZSBiYWRfbGlzdCAqLwoKW1NldmVyaXR5OiBIaWdoXQpJZiB3YnVmX2xlbiBp
+cyAwIGhlcmUsIGRvZXNuJ3Qgc2V0dGluZyBjLT53YnVmX2xlbiA9IDAgd2l0aG91dCBjYWxsaW5n
+CmpmZnMyX3JlZmlsZV93YnVmX2Jsb2NrcyhjKSBzdHJhbmQgYmxvY2tzIG9uIGMtPmVyYXNhYmxl
+X3BlbmRpbmdfd2J1Zl9saXN0CmFuZCBsaXZlbG9jayBHQyBhbmQgYmxvY2sgYWxsb2NhdGlvbj8K
+CkJlY2F1c2UgYy0+d2J1Zl9sZW4gc3RheWVkIG5vbi16ZXJvIHdoaWxlIGMtPmVyYXNlX2NvbXBs
+ZXRpb25fbG9jayB3YXMKZHJvcHBlZCwgYW55IGNvbmN1cnJlbnQgamZmczJfbWFya19ub2RlX29i
+c29sZXRlKCkgdGhhdCBlbXB0aWVkIGEgYmxvY2sKcGxhY2VkIGl0IG9uIGMtPmVyYXNhYmxlX3Bl
+bmRpbmdfd2J1Zl9saXN0LiAgV2hlbiAoZW5kIC0gc3RhcnQpIGlzIGFuCmV4YWN0IG11bHRpcGxl
+IG9mIGMtPndidWZfcGFnZXNpemUsIHdidWZfbGVuIGlzIDAsIGFuZCBfX2pmZnMyX2ZsdXNoX3di
+dWYoKQpyZXR1cm5zIHdpdGhvdXQgY2FsbGluZyBqZmZzMl9yZWZpbGVfd2J1Zl9ibG9ja3MoYyku
+CgpPbmNlIGMtPndidWZfbGVuIGlzIDAsIHN1YnNlcXVlbnQgamZmczJfZmx1c2hfd2J1Zl9wYWQo
+YykgY2FsbHMgcmV0dXJuCmVhcmx5IGluIF9famZmczJfZmx1c2hfd2J1ZigpIHdpdGhvdXQgcmVm
+aWxpbmcgdGhhdCBsaXN0LgpqZmZzMl9maW5kX2djX2Jsb2NrKCkgdGhlbiBzcGlucyBmb3JldmVy
+IG9uIGl0cyBnb3RvIGFnYWluIGxvb3Agd2hpbGUKaG9sZGluZyBjLT5hbGxvY19zZW0sIGFuZCBq
+ZmZzMl9maW5kX25leHRibG9jaygpIHJldHVybnMgLUVBR0FJTgppbmRlZmluaXRlbHkuICBDYWxs
+aW5nIGpmZnMyX3JlZmlsZV93YnVmX2Jsb2NrcyhjKSB1bmRlcgpjLT5lcmFzZV9jb21wbGV0aW9u
+X2xvY2sgd2hlbiAhYy0+d2J1Zl9sZW4gd291bGQgYXZvaWQgc3RyYW5kaW5nIHRoZW0uCgotLSAK
+U2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYx
+MjE2MTU1NDA3Ljg5Nzk0My0xLXNhc2hhbEBrZXJuZWwub3JnP3BhcnQ9MQoKX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNj
+dXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2xpbnV4LW10ZC8K
