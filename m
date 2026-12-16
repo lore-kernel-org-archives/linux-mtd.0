@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370C9606A68D
-	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2AB606A693
+	for <linux-mtd@archiver.kernel.org>; Wed, 16 Dec 2026 10:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kVyFDvrB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ge+sZbId
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z0ZxWIx/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LWXIm2T+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HJTNtFT/lPKgWKJz8haeAs4aORPboNeUSL7kNAsRm8c=; b=kVyFDvrBUL05UECDRjTu/rGeMD
-	H0KHWN9ByzDoS9XaNoH59Hama2MAE0tadsZ/blCsSlMM1b3qk36bjyw0E/FvLVCEAxY7HtXj9hEgK
-	3E03dERQ51o8HPVL3+jH2Tfih+HDHUUGw2e1MXX6ognmOsLmEmCIlJM6S8oVKA340kRKPB/rZuDyd
-	n+fA8knLjE63j4QTDD728hGVwmMm2xM0Q9YAOYcH92j6+htG11Am2bpz/pk7bmve7XTTB+OPMpCr8
-	scHEV9jRrsFYNSbvAjReGgCGvZkShzhkmMPqqhHMOvJENYv5HLaP581LKiV1WkHePhWsmGYaQtaGC
-	xrgX4E2w==;
+	bh=JtqHs5/pUeLjDF/tLZpaZvaZJbd7oK3qL76i5rEvvxo=; b=z0ZxWIx/u5rI2Kzh2KYIcLk31P
+	5aAS6FMoBp4nFL2FinheII6PL19mp1pnT1ezCav6bpCgjVMLKLe5bH9TiT+iyn4uxorImcGZf6Ab0
+	E1EkQvPESl70MSv4YJ/n96RT4GLkapxOKZiRgCd9oDGzy16q9jnlkRaicH2B1dEibu/YT2RT8kv+e
+	qPg8CduX8w5L2LGrPiKNfVY8vCoN5WwAyw/LZyPCw//3xJxrNa+R3o/xoA3x0aA8mxAk+cabLJlhy
+	FC29LjDMhzzFtf5H/Ey1xwiqgdRFRhhyhC44LJGfLli4e2wIZRLzc5n6PIy05hYWlHxGeHHuieRhd
+	TiI/H/Ww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmPI-0000000DQB5-3xRa;
-	Wed, 16 Dec 2026 10:38:48 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xdmPL-0000000DQCz-0Wvg;
+	Wed, 16 Dec 2026 10:38:51 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmPG-0000000DQ9a-40V9
+	id 1xdmPI-0000000DQA0-2JsQ
 	for linux-mtd@lists.infradead.org;
-	Wed, 16 Dec 2026 10:38:48 +0000
+	Wed, 16 Dec 2026 10:38:49 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6D8AE4E419E0
-	for <linux-mtd@lists.infradead.org>; Wed, 16 Dec 2026 10:38:45 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id DFA20C07290;
+	Wed, 16 Dec 2026 10:39:03 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 41BCD60887;
-	Wed, 16 Dec 2026 10:38:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83A40103C1EDE;
-	Wed, 16 Dec 2026 11:38:39 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CF56360887;
+	Wed, 16 Dec 2026 10:38:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D59F5103C1F07;
+	Wed, 16 Dec 2026 11:38:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797417520; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797417525; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=qJ6b7GVoOnCyq1Tf6t8nxxFFk1UT6ONC0M9m0WuCVtg=;
-	b=Ge+sZbIdn4PtIrNTfyEVwrO7HbQZ3PlURvoa51wwZWJauqxpfXxv5EEqLdYEZymoM/ZWGv
-	Z1Kr8RbCJBJ/NllFUwnJaAjCXJDRjo9P5RlO+jSuTfLhamMHpW2ghzVW4E1t70y55DuMNd
-	2BC8IRAtZOWzQbK3vRYfypmM7Oboj40gUetP4JUy1lrgL4mYf7RX4S3Bl3CrWYh0gkYlHS
-	TAt1MeHsTFg0tSw1IUfAT/to6dNNeN8XAkgSFJVESdTBh58WxCQPTJ/pPShkTJ1zJqnoN4
-	i+fHsrg2HSyOxyscZvUQaEJ7Vwtuk3I2N/LVk0OZqwE4cb6XQ67RGhy9ljDEmA==
+	bh=equvtN7oV/pRlKhJJZvHIaCs1KZMnPilm4rtnN2QpJI=;
+	b=LWXIm2T+SKcJeuhTeH+8651fPfCW90PxUtBBIe/CfhL18E1dA6D3ZiQqfy17DLhCcP6Oa7
+	O+AvKaROcqdPlc8QraHMEdOKlknT/Eok+FndOYZ225gRoZvQRAeDBC35FqMR5Wfxv6AA9W
+	jK9Zm87GRAcUoG46JxogOEomcIpGi9kGmx9PlVgJprwqgHN22hitLjwMdK2L6tcQrluyb2
+	+QPZ/fKcGyoAlaiVvwkUr4+Z5TashDvLUVWzIr+ULGXeE2Hx5sUV6bvosXNmiPaSfyB1HW
+	aefObE2ZK9Brpl0hjNxroJAsh+U7NIpRdKd5J3RihaYCl3Svi3RTdq97wpQZZA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 16 Dec 2026 11:38:23 +0100
-Subject: [PATCH v2 02/13] mtd: spi-nor: winbond: Add support for W25H64RV-Q
+Date: Wed, 16 Dec 2026 11:38:24 +0100
+Subject: [PATCH v2 03/13] mtd: spi-nor: winbond: Add support for W25H64RV-M
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261216-winbond-upstreaming-spi-nor-w25h-v2-2-3be65906a0e1@bootlin.com>
+Message-Id: <20261216-winbond-upstreaming-spi-nor-w25h-v2-3-3be65906a0e1@bootlin.com>
 References: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
 In-Reply-To: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
 To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
@@ -63,8 +63,8 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_023847_295829_94A8D30D 
-X-CRM114-Status: GOOD (  16.44  )
+X-CRM114-CacheID: sfid-20261216_023848_938392_9C3B6E03 
+X-CRM114-Status: GOOD (  12.94  )
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,20 +86,18 @@ X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-W25HxxRV devices are Winbond new automotive 3.3V SPI-NORs. The -Q
-variants share the JEDEC ID of the W25QxxRV family (EF40xx).
+W25HxxRV devices are Winbond new automotive 3.3V SPI-NORs. The -M
+variants use a different JEDEC ID (EF90xx) than the -Q ones which share
+the W25QxxRV IDs (EF40xx).
 
-Document them next to their W25Q counterparts.
+16 bytes chunks are protected against single errors. In case a
+non-aligned or repeated write happens, ECC is locally disabled until
+the next erase.
 
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
-There is a conflicting Spansion chip which I had to comment out from the
-Spansion driver in order to test locking (since locking is not
-advertized there). I still haven't come up with a proper solution for
-that. Here are the test logs anyway:
-
 + cat /sys/bus/spi/devices/spi0.0/spi-nor/jedec_id
-ef4017
+ef9017
 + cat /sys/bus/spi/devices/spi0.0/spi-nor/manufacturer
 winbond
 + xxd -p /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
@@ -107,12 +105,13 @@ winbond
 00ff11000101fc0300ffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-ffffffffffffffffe520f3ffffffff0344eb086b083b42bbfeffffffffff
+ffffffffffffffffe520fbffffffff0344eb086b083b42bbfeffffffffff
 0000ffff44eb0c200f5210d8000078319d0082d614c3e96376337a757a75
-f7a4d55c39f66dffe970f9a50000000000002c0000000000f6ffffff0000
-00000000000000000000ffffffffff0a00fe21ffdcffffffffffffffffff
+f7a4d55c39f66dffe970f9a50000000000002c0000000000f6f5ffff0f00
+0000060d44bd27ed080dffffffffff8a00fe21ffdcffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffffffff[  110.711159] random: crng init done
+fffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -137,9 +136,9 @@ ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-b96c24c0
+7dfc311e
 + sha256sum /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
-efa342ea4e7819cb2aea8bdb69c6dc5d2fe930014eccc69917c23582defc5347  /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
+2b8f4a93c19a650cc96b56bc022179fd8d93cbf36fb4adfe64465f1c05594bde  /sys/bus/spi/devices/spi0.0/spi-nor/sfdp
 + cat /sys/kernel/debug/spi-nor/spi0.0/capabilities
 Supported read modes by the flash
  1S-1S-1S
@@ -174,7 +173,7 @@ Supported page program modes by the flash
   opcode	0x34
 + cat /sys/kernel/debug/spi-nor/spi0.0/params
 name		(null)
-id		ef 40 17 00 00 00
+id		ef 90 17 00 00 00
 size		8.00 MiB
 write size	16
 page size	256
@@ -213,7 +212,6 @@ locked sectors
  ------------------+----------+---------
  00000000-007fffff | unlocked | 64
 + dd 'if=/dev/urandom' 'of=./spi_test' 'bs=1M' 'count=2'
-[   32.834075] random: crng init done
 2+0 records in
 2+0 records out
 + mtd_debug erase /dev/mtd0 0 2097152
@@ -231,15 +229,15 @@ Copied 2097152 bytes from spi_test to address 0x00000000 in flash
 + mtd_debug read /dev/mtd0 0 2097152 spi_read
 Copied 2097152 bytes from address 0x00000000 in flash to spi_read
 + sha256sum spi_read spi_test
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_read
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_test
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_read
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_test
 + mtd_debug erase /dev/mtd0 0 2097152
 Erased 2097152 bytes from address 0x00000000 in flash
 + mtd_debug read /dev/mtd0 0 2097152 spi_read
 Copied 2097152 bytes from address 0x00000000 in flash to spi_read
 + sha256sum spi_read spi_test
 4bda3a28f4ffe603c0ec1258c0034d65a1a0d35ab7bd523a834608adabf03cc5  spi_read
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_test
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_test
 + mtd_debug info /dev/mtd0
 mtd.type = MTD_NORFLASH
 mtd.flags = MTD_CAP_NANDFLASH
@@ -264,8 +262,8 @@ Copied 2097152 bytes from spi_test to address 0x00000000 in flash
 + mtd_debug read /dev/mtd0 0 2097152 spi_read
 Copied 2097152 bytes from address 0x00000000 in flash to spi_read
 + sha256sum spi_read spi_test
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_read
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_test
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_read
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_test
 + grep -A4 'locked sectors' /sys/kernel/debug/spi-nor/spi0.0/params
 locked sectors
  region (in hex)   | status   | #sectors
@@ -283,8 +281,8 @@ Erased 2097152 bytes from address 0x00000000 in flash
 + mtd_debug read /dev/mtd0 0 2097152 spi_read
 Copied 2097152 bytes from address 0x00000000 in flash to spi_read
 + sha256sum spi_read spi_test
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_read
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_test
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_read
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_test
 + dd 'if=/dev/urandom' 'of=./spi_test2' 'bs=1M' 'count=2'
 2+0 records in
 2+0 records out
@@ -293,10 +291,10 @@ Copied 2097152 bytes from spi_test2 to address 0x00000000 in flash
 + mtd_debug read /dev/mtd0 0 2097152 spi_read2
 Copied 2097152 bytes from address 0x00000000 in flash to spi_read2
 + sha256sum spi_read spi_read2 spi_test spi_test2
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_read
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_read2
-821e6f282b42e90af98ce824362bab01f7b7a343778d514a1dc09bb14edafcc7  spi_test
-aed47c45737a673aa10d9151266160b868de66d3bf834f95c8da93718c31221f  spi_test2
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_read
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_read2
+293863594f78f7b3ed15ce7baecb9333e53b77f940ee3b2d96f082a94f9aa867  spi_test
+c67db200eecade2e3fbccfe36ebe77c792d293c971a7de9c4099daef77205f1c  spi_test2
 + grep -A4 'locked sectors' /sys/kernel/debug/spi-nor/spi0.0/params
 locked sectors
  region (in hex)   | status   | #sectors
@@ -380,22 +378,24 @@ locked sectors
  00000000-007bffff |   locked | 62
  007c0000-007fffff | unlocked | 2
 ---
- drivers/mtd/spi-nor/winbond.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mtd/spi-nor/winbond.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/mtd/spi-nor/winbond.c b/drivers/mtd/spi-nor/winbond.c
-index df1d4c7a95f6..1910c8faf43a 100644
+index 1910c8faf43a..b5360d4450c1 100644
 --- a/drivers/mtd/spi-nor/winbond.c
 +++ b/drivers/mtd/spi-nor/winbond.c
-@@ -333,7 +333,7 @@ static const struct flash_info winbond_nor_parts[] = {
- 		.no_sfdp_flags = SECT_4K,
- 		.flags = SPI_NOR_QUAD_PP | SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB | SPI_NOR_HAS_CMP,
+@@ -548,6 +548,10 @@ static const struct flash_info winbond_nor_parts[] = {
+ 		.id = SNOR_ID(0xef, 0xa0, 0x22),
+ 		.flags = SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB | SPI_NOR_TB_SR_BIT6 |
+ 			 SPI_NOR_4BIT_BP | SPI_NOR_HAS_CMP,
++	}, {
++		/* W25H64RV-M */
++		.id = SNOR_ID(0xef, 0x90, 0x17),
++		.flags = SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB | SPI_NOR_HAS_CMP,
  	}, {
--		/* W25Q64JV-Q/N, W25Q64RV-Q/N */
-+		/* W25Q64JV-Q/N, W25Q64RV-Q/N, W25H64RV-Q */
- 		.id = SNOR_ID(0xef, 0x40, 0x17),
- 		.name = "w25q64",
- 		.size = SZ_8M,
+ 		/*
+ 		 * Catch all entry to make sure all chips solely relying
 
 -- 
 2.56.0
