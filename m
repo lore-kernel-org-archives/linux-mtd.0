@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039E4606A320
-	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 02:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78F1606A31D
+	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 02:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wn7kIpqH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vq1C4U/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gRy72hCJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rGB7Dj7a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,83 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PQSok82GGcsKEAHSNvxk9OXU4Bh190V70G/pORt+Muo=; b=wn7kIpqHvSF3rm1+3nDWXQDsKu
-	F+D83D1hllraUfd16bVWiPcz6Yg7LmIMq62gafcSlqqSmqAaC/AYvCKzE0Yr0Mb4EJ7NLvAGSgSuq
-	VIw2HicImHxgJWGa2PyVTPjE4wtV2bD4ppOJLW0yIvZws21NrM9EKhM8KXbldlMotj4ktDKlDcIuQ
-	5OWTuhsZx+J0rbFUo4wkpVY95yI24qj9Kf8jUDHQZ7ctPwR41vXLy8oVm5GR7wHpjscwLADICl8Cs
-	t9hz0XGQJNrpeMw2bCOfE2qNd3MwH4biQg9Ctr+JdTG9zcCSdM8M2XJorTrjfFl60T0dy6AMr1Mbe
-	3KDuPp6A==;
+	bh=DuemaXisS53ML8nSdqVAR5Z+olqg+S+R2wLToOliN5A=; b=gRy72hCJ2s6aWJKJOVPyZ0mxtR
+	rGkhmw8cr/xLSLPpxIAyhIqt56S82SdIodv01wuHTfwRLBt5mssxrSH12iwSyTBfUWGhlkbRYZuML
+	pPcT4q8bE3CLsFPGbuOB3VNV2H6pB3De8XtbhYMEav6So8IBMos1dqt8h3Hv+PzlP4rV6ON1ZglOh
+	8BRaRVn5KYd4uENCiHco0e7nT7qMmIA/wLQSU5FjZg9IXNxZrmM5wevZwiVfFrsnH/rbYtNu/uYCo
+	eH7s6mG9dEI4K/FyFoxmev/lMDumX9XmUEbmHVMg8DnYfOMF5b+VGLf6VOSIawRXX6YRntaHT1VQL
+	h9vREDcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe18o-0000000FY5r-1e1C;
-	Thu, 17 Dec 2026 02:22:46 +0000
-Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+	id 1xe19Z-0000000FYGU-2fwz;
+	Thu, 17 Dec 2026 02:23:33 +0000
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe18m-0000000FY5I-1wCU
+	id 1xe19W-0000000FYFW-1vZw
 	for linux-mtd@lists.infradead.org;
-	Thu, 17 Dec 2026 02:22:45 +0000
-Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso120117a12.0
-        for <linux-mtd@lists.infradead.org>; Wed, 16 Dec 2026 18:22:44 -0800 (PST)
+	Thu, 17 Dec 2026 02:23:32 +0000
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f47a869962so984215ad.3
+        for <linux-mtd@lists.infradead.org>; Wed, 16 Dec 2026 18:23:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797474163; x=1798078963; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797474209; x=1798079009; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=czBAsM8iEW3lco8/FH++VZIbZPDuoh/g8Lel9TTcEto=;
-        b=vq1C4U/d7uOHFqSUdZeiuvD6z42iMQ22v3ncdCuTg+ik3BIMtgzx2kAjlT5otrqBre
-         p5i4xkCyl7ptw12eR4FzCW8jM4kYFZty3X+py6fmPB9ytT9Sino7Pv+6ns+9yjYnvp54
-         NDMy2skTr+n4nat/HPD0RiyZIxjg6um8qiFvTz7LOHMWqDfgvYOKwoZTNI1EFQDea2Ns
-         Ock+zgVrjJhQHLoork/Fe88g2e9f23BUHrnKD/Prv8EAXfZqw/9QRACzRoi2pUXda8L3
-         mI12fWFWeSA8sWmO7l87XfNFUVtZslPhYBGcjfyRXE/RVdnBTGL2TxrBF3odXzKFUDdk
-         tRPA==
+        bh=MgAHLreJ3Wvyhk5ZzTa+dUzIUdM+t5TEUfzE0kQ5qXw=;
+        b=rGB7Dj7aoAfxyKLnzKrzS+85mkbUBGM5t2ks+A+0ahnBsO4spSjumtrVbgsW5mkf3g
+         kdg0Eg0Kw1PcUm/ocIaSFcijNJvbcH3m+AvRT+72JVHPsAjEayb6FzHB/u3VSzspO+Oi
+         Pk2uQlVHnd+1jEAxCdoH7AL1djsIJuOjdFpgeQePvtSwxRjxY4WYJd+cIbCdDxG/87zY
+         c1CH4Cyz8OflGJgg6Km7f86ipV/mz4Vegw6d/A1Y2sUdp0hz+y6wvLXx6bYbHmoLtn9H
+         Cg8djMf6TI8tq3y+vk6nYEJEJjuN7pHMQJIE/ShexPCahUilIwxqMTXG4V+mkR9LIdap
+         wvIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797474163; x=1798078963;
+        d=1e100.net; s=20260707; t=1797474209; x=1798079009;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=czBAsM8iEW3lco8/FH++VZIbZPDuoh/g8Lel9TTcEto=;
-        b=YYDgsynLz1FaS4Z+Jqvw+meCIl065cF6Z2amcFUghAVt2MYjvXsIsJ1EzpNKSQmas9
-         CH+wFOqbimK6SN/lPLSJvWaqAWKeCCiE7iqtJZ6SH7yhgTyaHfwu2BsPd+X6FmeNHZ1Q
-         7kY+t1XmKJeOE7qzGnZZp9jZiN00Rjd8MpRuO+iglg0U4xXZ1Q5n+OjKKwdI+IZYDjQo
-         yBd/zy5utswjE8eN9VCSpUzl0iOWT9MSv7wNEdSCbrgsTQ8LX4Hfb4/BPvgC0hZOkxB/
-         0cKRFH8KGqveUD+DDOr4jvOpODE7C0yuugvTq+wzPVImveCBmwksxERJFg4R3YAreioY
-         a9yw==
-X-Gm-Message-State: AB4q+uHgKWf0/SoZOsmo4IpaV8U3L7+gPmSUE78+/qGj2e/2uTd7oKsn
-	oyXVQMER3h4+S4kiHc+J1jWKiPQu4D5qiUT52rvMIH1+Md5spbcOhAGb
-X-Gm-Gg: AZFdTZdgPfl6wt8Lb5w9piSRXW8LgsG/c4UVnzjAF8DMMIaM5FGn447OSqICJK05KPK
-	mzK89YzK61sBZzYkD4WfPJ4SNURsuM0FGElPKs1va9pSR9cHre94xb87m0FAWJHXAheKiMbtxTz
-	r8IP8ie3BOtTnElndGmpPV38iFQJbNjMlt/B45kBHMddi6vrgsTeLnA4ylIdynN6e0cJ5xD6nkK
-	5HrZWl4oBXBZ8NVsPVuV1/Vvjyxu4o2VoaimfbmHbqsqmQgwtkSJRsxyA+6zSpEJTctxpQAty54
-	zkEV+TbkjZU0FAFQqK8emd7WlvRs6mr6UX8BK+JuwUKWBsvxwub8hqPP8fes8cSdqOxp3WIrN8w
-	sSIDbdt0nVtmMU1m7z6k6IEZ62yrlktB7+A3h04J10lVRc/UB4ckYnjrdfvQSf6xFOq/v9zNHn1
-	1eBLeSMO7HRwMD5q13bUUPrep2iQyHyRcdC7YvhE140XDsk4T1+Ik8DVgeimwILQJEWmhMt1NIm
-	ZNdYqeuEMs/kk7OdxMK8+KhlUzfphsOYpDEZ9zquZmgMgxL5AKwjEMBzAPRHOjGiBWpuTedNCpn
-	ysMOGcVcTJt4GUv8t8EHWoy5DVCsygPHRrNtLOQvw1yJVyEusJm7QeA=
-X-Received: by 2002:a05:6a20:2583:b0:423:6335:4f6a with SMTP id adf61e73a8af0-429e63c4790mr533744637.10.1797474163432;
-        Wed, 16 Dec 2026 18:22:43 -0800 (PST)
+        bh=MgAHLreJ3Wvyhk5ZzTa+dUzIUdM+t5TEUfzE0kQ5qXw=;
+        b=fRca8hDq6ZVV5TuuZt5iPFIfEZQbzmLOKHj5dvnAYR1Pi8pEaXEtnd4B9CQIFLj0fD
+         CK7eiReMvJeijoAHm+1phrxOfuUXbq46VOC9r6+f5sbp0wl5NUhzlqi3+IdbQskbcvpq
+         dX/Fg99NCrAj0u/Kh6SyAas2eoZVZ67aKf6C+QO3RTgi6E+fcXyR1hayRb45Y+S+adcN
+         M28mYIe6R8og6hpIq8Zl+ugcoziok1EQOKYrcE9/xiWvdpnsNPJ7hfm/+w93EInYI3N0
+         FEQsi7/Rylga9oNultqgry+lccYAvcB2JrrPZSPVm6loXJCtrLFs/NS7WTOLQNDljHP+
+         /tCg==
+X-Gm-Message-State: AB4q+uFcOGe7atssT9rIruOQBp0AR4QhBZU/BfAp5HrNvHvipD8vzaNj
+	MPXm12qOiG0bVdWMesejGJe9r5HOA2JopoWVGELvcUfTM8vzfO2lPX2V
+X-Gm-Gg: AZFdTZfu1yb8t8tl1g2fDnhjqRJT6617gk87sDKw+dnrbpk84xCpMscdx8eK+sEHeND
+	/MnOycRrcDD1HcJ0IuLJ5aOi2Qq86SoSQwGWRgOW1bwxPiXlmM8RltALva4dY3kWq90Wbzk7sas
+	35VovqVNz2MxznZrpk9IpG5T93Wj//7SU86gTOZjkezKHBVuV1aDJMZ4CDb1EonUYvncFvVb4aG
+	KEEtN4cSD7a4crYlW7qs6+gbvvDmqZGufXIxQagBAX2Jye7N33fGTmQgGvwZpVdAP0zK55n3FeS
+	/cXX6znoMHIP9CH0orzUoj1DNzqBgDhhhpu95dl5B50hqxd8Y5d/z4P+aS39INKuThTiccNnuUQ
+	CN9ku6nmVCHALcUgYV0TGj5HjU+DusZYThKA4LIBfxHzYi8n0e4ZOj1uYietFZXSbqxi6CQKrM/
+	GwKmEe4SxTZT2Ht4qKt1xf6cXGKNvW63tHkGIETjS3bbpiglHeu8Evzbu708Ah1C4zke+LJPvnJ
+	c7QdqlgIbninB5QZ/RLq8vK/dU2HgyKgYKcV5EZTVj58AQo3sKEP0RkFjJnHLneeOAuX06H3878
+	gf2D42QDw8w7JYkk6Sz5NPC0g9xC7/WH+M6K2HILrQMU471UkJaMuac=
+X-Received: by 2002:a17:902:f789:b0:2e9:84f2:3738 with SMTP id d9443c01a7336-2f5488df80emr4184135ad.6.1797474209451;
+        Wed, 16 Dec 2026 18:23:29 -0800 (PST)
 Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e688cb96sm2827647a12.20.2026.12.16.18.22.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm61132095ad.9.2026.12.16.18.23.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:22:43 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:22:36 +0800
+        Wed, 16 Dec 2026 18:23:29 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:23:23 +0800
 From: Teng Wu <gigadevice2025@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Tudor Ambarus <tudor.ambarus@linaro.org>, teng.wu@gigadevice.com
-Subject: [PATCH v2 3/4] mtd: spinand: gigadevice: add continuous read op
- variants for GD5F1GM9
-Message-ID: <ayNHbPE3pHKzSIED@gigadevice>
+Subject: [PATCH v2 4/4] mtd: spinand: gigadevice: place GD5F1GM9 entries
+ before GD5F1GM7
+Message-ID: <ayNHm+CRl9BZtAYa@gigadevice>
 References: <52ac678e2bc94398abcee91d0fddbd4a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
 In-Reply-To: <52ac678e2bc94398abcee91d0fddbd4a@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_182244_503093_28CABF38 
-X-CRM114-Status: GOOD (  10.42  )
+X-CRM114-CacheID: sfid-20261216_182330_503770_FD61CC17 
+X-CRM114-Status: UNSURE (   9.96  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,78 +113,89 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In Continuous Read Mode 1 (NR=0, CRDC=0, default), GD5F1GM9 drops the
-column address and requires extra dummy cycles compared to normal read
-(4 bytes for 0x0b/0x3b/0x6b/0xbb, 6 bytes for 0xeb). Reusing the normal
-read template sent only 8 clocks for 0xeb instead of 12, causing a
-2-byte data shift during quad continuous reads.
+GD5F1GM7 uses a 1-byte device ID (0x91 / 0x81), whereas GD5F1GM9 uses a
+2-byte device ID sharing the same first byte (0x91 0x01 / 0x81 0x01).
+Because spinand_match_and_init() matches table entries in order using
+each entry's devid length, GD5F1GM7 shadowed GD5F1GM9 and prevented
+continuous read from being enabled.
 
-Add Mode 1 continuous read cache op variants using the shared
-SPINAND_CONT_READ_FROM_CACHE_*_OP macros, wire them via
-SPINAND_INFO_OP_VARIANTS_WITH_CONT(), and drop the unused
-GD_FEATURE_CRDC macro (note: on GD5F1GM9 CRDC resides in register 0x60
-bit 2, not 0xB0 where bit 2 is reserved).
+Move GD5F1GM9UExxG and GD5F1GM9RExxG before GD5F1GM7UExxG so the longer
+2-byte IDs are matched first, and add a comment noting why the ordering
+matters.
 
-Fixes: 49b925421704 ("mtd: spinand: gigadevice: Add continuous read support")
+Fixes: fdfb040d0bc5 ("mtd: spinand: gigadevice: Add support for GD5F1GM9 chips")
 Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
 ---
- drivers/mtd/nand/spi/gigadevice.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ drivers/mtd/nand/spi/gigadevice.c | 49 ++++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/mtd/nand/spi/gigadevice.c b/drivers/mtd/nand/spi/gigadevice.c
-index ed0243abac98..c38b08b31c3a 100644
+index c38b08b31c3a..fe2f3be21fd2 100644
 --- a/drivers/mtd/nand/spi/gigadevice.c
 +++ b/drivers/mtd/nand/spi/gigadevice.c
-@@ -26,7 +26,6 @@
- 
- /* Feature bit definitions */
- #define GD_FEATURE_NR	BIT(3)	/* Normal Read(1=normal,0=continuous) */
--#define GD_FEATURE_CRDC	BIT(2)	/* Continuous Read Dummy */
- 
- /* ECC status extraction helpers */
- #define GD_ECCSR_LAST_PAGE(eccsr)	FIELD_GET(GENMASK(3, 0), eccsr)
-@@ -74,6 +73,13 @@ static SPINAND_OP_VARIANTS(read_cache_variants_2gq5,
- 		SPINAND_PAGE_READ_FROM_CACHE_FAST_1S_1S_1S_OP(0, 1, NULL, 0, 0),
- 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
- 
-+static SPINAND_OP_VARIANTS(cont_read_cache_variants_gm9,
-+		SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
-+		SPINAND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
-+		SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
-+		SPINAND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
-+		SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0));
-+
- static SPINAND_OP_VARIANTS(write_cache_variants,
- 		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
- 		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
-@@ -666,9 +672,10 @@ static const struct spinand_info gigadevice_spinand_table[] = {
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
- 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
- 		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
--					      &write_cache_variants,
--					      &update_cache_variants),
+@@ -568,6 +568,31 @@ static const struct spinand_info gigadevice_spinand_table[] = {
+ 		     SPINAND_HAS_QE_BIT,
+ 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
+ 				     gd5fxgq5xexxg_ecc_get_status)),
++	/* Keep 2-byte devid GD5F1GM9 entries before 1-byte devid GD5F1GM7 */
++	SPINAND_INFO("GD5F1GM9UExxG",
++		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
++		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
++		     NAND_ECCREQ(8, 512),
 +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
 +							&write_cache_variants,
 +							&update_cache_variants,
 +							&cont_read_cache_variants_gm9),
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgm9_ecc_get_status),
-@@ -677,9 +684,10 @@ static const struct spinand_info gigadevice_spinand_table[] = {
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
- 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
- 		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
--					      &write_cache_variants,
--					      &update_cache_variants),
++		     SPINAND_HAS_QE_BIT,
++		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
++				     gd5fxgm9_ecc_get_status),
++		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
++	SPINAND_INFO("GD5F1GM9RExxG",
++		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
++		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
++		     NAND_ECCREQ(8, 512),
 +		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
 +							&write_cache_variants,
 +							&update_cache_variants,
 +							&cont_read_cache_variants_gm9),
++		     SPINAND_HAS_QE_BIT,
++		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
++				     gd5fxgm9_ecc_get_status),
++		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+ 	SPINAND_INFO("GD5F1GM7UExxG",
+ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91),
+ 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
+@@ -668,30 +693,6 @@ static const struct spinand_info gigadevice_spinand_table[] = {
  		     SPINAND_HAS_QE_BIT,
  		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgm9_ecc_get_status),
+ 				     gd5fxgq4uexxg_ecc_get_status)),
+-	SPINAND_INFO("GD5F1GM9UExxG",
+-		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
+-		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
+-		     NAND_ECCREQ(8, 512),
+-		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
+-							&write_cache_variants,
+-							&update_cache_variants,
+-							&cont_read_cache_variants_gm9),
+-		     SPINAND_HAS_QE_BIT,
+-		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
+-				     gd5fxgm9_ecc_get_status),
+-			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+-	SPINAND_INFO("GD5F1GM9RExxG",
+-		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
+-		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
+-		     NAND_ECCREQ(8, 512),
+-		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
+-							&write_cache_variants,
+-							&update_cache_variants,
+-							&cont_read_cache_variants_gm9),
+-		     SPINAND_HAS_QE_BIT,
+-		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
+-				     gd5fxgm9_ecc_get_status),
+-			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
+ };
+ 
+ static int gd5fxgm9_spinand_init(struct spinand_device *spinand)
 -- 
 2.34.1
 
