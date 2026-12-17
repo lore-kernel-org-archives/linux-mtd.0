@@ -2,74 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321D5606A323
-	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 12:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF05606A334
+	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 13:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HWJGQGjk;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=qKHD7wXU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4+QCO7B;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICQUWG8h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MwWY7Sj1Q3k9AuIwK5QgaaN9ZoSpGoeuoeJJRxKrL6U=; b=HWJGQGjk5/3MlCY+bgNZDpVjP5
-	8LH5s7I74fpGG3kvniLqCy5lzpbuptcK/aQwuI7tLxcLxneHA1CHHyC2LkqWaIbUyGpjgOno5L2G7
-	lvejXrTq8Wnaon2KyMqLKEIBezK6AdnJMNFQF43mq2R5Xu7YceU3up1dEQL62pcIqSqwpEr2tNX9V
-	/8FLt8bb9tFYviW5Ov/P73lf6uU4bxXfANp97eUYJFG04H2QCOvkUc3OM8/IsDJk4U4e7wYXfZuwX
-	w+kDIB++xp/TwjC4HjLmXHQWGjHxelEtY+WmFAsK4uK6phknfi0PDfwnWR8fbw+nqpUZPxg+UKhqC
-	lGLgpRIA==;
+	bh=sk2w2x95uKVKEpppQtAskJideKjYsQHlrM302fd4c2M=; b=H4+QCO7B+wAvA+Nnp7zTYaT7uk
+	sDv5A/y8b4M2rB3ayOY2ULhtmfdOTt/ieKBaiFG6VQ/7THvmzWbKIG9Op0oRW4jGs/UHOCnfHPgCi
+	QREX0ae7uWCRRQeHwzfmmqJxqlDdhgGZmTsmq40BIrpR8EUbeaXMpZ4TfZivl6+qx0c7mRWbyytIY
+	wcl4GAXt9Q6Z8+ZvbNey02QkIlVfZTqfbeiP5gTpaulzLPEoSvdUracxnWqmneZdgiILb59sd4uKI
+	CQ9ZraEnDPj6sG/LlFMb0fqf4/FjDScdZPoGOQ7ZkA2h0E+QlbzapmgxtrT8GPGgRzE10OITVj9xe
+	iCS0Icgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAxf-0000000GmR6-24Iw;
-	Thu, 17 Dec 2026 12:51:55 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xeB9S-0000000GpH5-0Dj3;
+	Thu, 17 Dec 2026 13:04:06 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAxW-0000000Glxo-4BbX
+	id 1xeB9Q-0000000GpGh-41e4
 	for linux-mtd@lists.infradead.org;
-	Thu, 17 Dec 2026 12:51:53 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=aXzFxx7nIjpz4epBjIpEJzjDC22kuYGpqQJu3KLIiMc=;
-	b=qKHD7wXUZNNq2AmCg0rcgRN7SLIOAEY4S/OAe4B+vzNOur5vQMoppg8mHz/PcMFvPsoYkAkt7
-	DplI1/emS66Pg9Ziwz8pN2U74fcI5eW30XXAw113LDCuacAo0QKu2SsnGPDQ4HPH9OiVELsjCBm
-	uB4TkMWcI7yiohYU6brGvS4=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jqrGR121zznTVd;
-	Thu, 17 Dec 2026 20:49:51 +0800 (CST)
-Received: from dggpemr500012.china.huawei.com (unknown [7.185.36.140])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3E69340563;
-	Thu, 17 Dec 2026 20:51:30 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr500012.china.huawei.com (7.185.36.140) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 20:51:30 +0800
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 20:51:28 +0800
-Message-ID: <454f1635-e77a-4571-b879-cfacbd7e7e94@huawei.com>
-Date: Thu, 17 Dec 2026 20:51:27 +0800
+	Thu, 17 Dec 2026 13:04:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 202356245C;
+	Thu, 17 Dec 2026 13:04:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A01D1F01567;
+	Thu, 17 Dec 2026 13:04:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797512643;
+	bh=Qv2AElpHv9GTo+U1ACBlp365o7K1iz2rAaKCAwp+vF0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ICQUWG8hpf9yUW+lvGXoLjv+CzHSMGFi0PSvMXfh8ARrhlkRwSQhIV5bhNTQFU162
+	 1xnxcZCYWT7RG3Dar2KVp25SJAw7INE78A7ZAhFVWpxvgOxabFDHu5/uEz36aR10Nz
+	 FdpienYRs50LTnQCozkWVJkTaKAyjEPOPdk8u8O4dROqgswP0TPuQbWtcqrfwxUItQ
+	 kiJxFfgQk+bVzHWRzewwkO+I9ruAFMGQpK7TiznSPfVJ4t77pi4xV3jNWwmosv3Ly5
+	 j0g/emg7feVb4JywvgJE4b8GzIc1eXqcrfof10U/m8iQcFFpjZdnJzCfy6b0vuUAXO
+	 PtBHKfAetvWhg==
+From: Sasha Levin <sashal@kernel.org>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Richard Weinberger <richard@nod.at>
+Cc: linux-mtd@lists.infradead.org
+Subject: [PATCH v2 2/2] jffs2: don't BUG() in jffs2_wbuf_recover() for an inode being created
+Date: Thu, 17 Dec 2026 08:04:01 -0500
+Message-ID: <20261217130401.2741020-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217130401.2741020-1-sashal@kernel.org>
+References: <20261217130401.2741020-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ubi: fastmap: Don't erase outdated anchors on a read-only
- attach
-To: <malcmacd@gmail.com>, Richard Weinberger <richard@nod.at>, Miquel Raynal
-	<miquel.raynal@bootlin.com>, Vignesh Raghavendra <vigneshr@ti.com>
-CC: Sascha Hauer <s.hauer@pengutronix.de>, <linux-mtd@lists.infradead.org>,
-	<stable@vger.kernel.org>
-References: <20261217-ubi-ro-anchor-v1-1-071ec384b589@gmail.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261217-ubi-ro-anchor-v1-1-071ec384b589@gmail.com>
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemq100015.china.huawei.com (7.152.185.230)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_045148_011593_1A913C77 
-X-CRM114-Status: GOOD (  39.06  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,115 +65,166 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CgrlnKggMjAyNi8xMi8xNyAyMDoxMSwgTWFsY29sbSBNYWNkb25hbGQgdmlhIEI0IFJlbGF5IOWG
-memBkzoKPiBGcm9tOiBNYWxjb2xtIE1hY2RvbmFsZCA8bWFsY21hY2RAZ21haWwuY29tPgo+IAo+
-IFNpbmNlIGNvbW1pdCBmNzhlNTYyM2Y0NWIgKCJ1Ymk6IGZhc3RtYXA6IEVyYXNlIG91dGRhdGVk
-IGFuY2hvciBQRUJzCj4gZHVyaW5nIGF0dGFjaCIpLCB1Ymlfd2xfaW5pdCgpIHN5bmNocm9ub3Vz
-bHkgZXJhc2VzIGV2ZXJ5IGZhc3RtYXAKPiBhbmNob3IgUEVCIHRoYXQgdGhlIGF0dGFjaCBkb2Vz
-bid0IHVzZSwgc28gdGhhdCBhIGxhdGVyIHBvd2VyIGN1dAo+IGNhbid0IGxlYXZlIGFuIG9sZCBh
-bmNob3IgZm9yIHRoZSBuZXh0IGZhc3RtYXAgYXR0YWNoIHRvIGZpbmQuIE9uIGEKPiByZWFkLW9u
-bHkgYXR0YWNoIChhIHdyaXRlLXByb3RlY3RlZCBNVEQgZGV2aWNlLCBvciBhbnkgb3RoZXIgcmVh
-c29uCj4gZm9yIHViaS0+cm9fbW9kZSkgdGhhdCBlcmFzZSBmYWlscyB3aXRoIC1FUk9GUywgdWJp
-X3dsX2luaXQoKSBmYWlscywKPiBhbmQgc28gZG9lcyB0aGUgd2hvbGUgYXR0YWNoOgo+IAo+ICAg
-IHViaTAgZXJyb3I6IHViaV9pb19zeW5jX2VyYXNlOiByZWFkLW9ubHkgbW9kZQo+ICAgIHViaTAg
-ZXJyb3I6IHViaV9hdHRhY2hfbXRkX2RldjogZmFpbGVkIHRvIGF0dGFjaCBtdGQxLCBlcnJvciAt
-MzAKPiAKPiBBbiBhdHRhY2ggd2l0aCBmYXN0bWFwIG9mZiBtZWV0cyBzdWNoIGFuY2hvcnMgb24g
-YW55IGRldmljZSB0aGF0IGhhcwo+IGEgZmFzdG1hcCwgYmVjYXVzZSBpdHMgZnVsbCBzY2FuIGNv
-dW50cyBldmVuIHRoZSBjdXJyZW50IGZhc3RtYXAncwo+IGFuY2hvciBhcyBvdXRkYXRlZC4gRmFz
-dG1hcCBvZmYgaXMgdGhlIGRlZmF1bHQgZm9yIHRoZSB1YmkubXRkPQo+IHBhcmFtZXRlciAoZW5h
-YmxlX2ZtIHVuc2V0KSBhbmQgd2hhdCB1YmlhdHRhY2ggLS1kaXNhYmxlLWZhc3RtYXAgYXNrcwo+
-IGZvciwgc28gYSBkZXZpY2Ugd2l0aCBhIGZhc3RtYXAgY2FuJ3QgYmUgYXR0YWNoZWQgcmVhZC1v
-bmx5IHRoYXQgd2F5Cj4gYXQgYWxsLiBXaXRoIGZhc3RtYXAgb24gaXQgaGFwcGVucyB3aGVuIGEg
-cG93ZXIgY3V0IGR1cmluZyBhIGZhc3RtYXAKPiB1cGRhdGUgbGVmdCB0aGUgcHJldmlvdXMgYW5j
-aG9yIG5leHQgdG8gdGhlIG5ldyBvbmUuIEEgcmVhZC1vbmx5Cj4gYXR0YWNoIGlzIHdoYXQgYSBi
-b290IGxvYWRlciBvciByZXNjdWUgc3lzdGVtIHVzZXMgcHJlY2lzZWx5IGJlY2F1c2UKPiBpdCBt
-dXN0IG5vdCB3cml0ZSwgc28gdGhlIGRldmljZSBiZWNvbWVzIHVucmVhZGFibGUgd2hlcmUgaXQg
-aXMgbmVlZGVkCj4gbW9zdC4KPiAKPiBBIHJlYWQtb25seSBhdHRhY2ggZG9lc24ndCBuZWVkIHRo
-ZSBlcmFzZS4gSXQgd3JpdGVzIG5vdGhpbmcsIHNvIGl0Cj4gY2FuJ3QgcnVuIHRoZSBmYXN0bWFw
-IHVwZGF0ZSB0aGF0IGY3OGU1NjIzZjQ1YiBwcm90ZWN0cyBhZ2FpbnN0LCBhbmQKPiBpdCBsZWF2
-ZXMgdGhlIGZsYXNoIGFzIGl0IGZvdW5kIGl0OiB0aGUgbmV4dCByZWFkLXdyaXRlIGF0dGFjaCBz
-ZWVzCj4gdGhlIHNhbWUgYW5jaG9ycyBhbmQgaGFuZGxlcyB0aGVtIGFzIGl0IHdvdWxkIGhhdmUg
-YW55d2F5LiBTY2hlZHVsZQo+IHRoZWlyIGVyYXN1cmUgbGlrZSBhbnkgb3RoZXIgb3V0ZGF0ZWQg
-ZmFzdG1hcCBQRUIgaW5zdGVhZDsgdGhlCj4gYmFja2dyb3VuZCB0aHJlYWQgZG9lc24ndCBydW4g
-d29yayBpbiByZWFkLW9ubHkgbW9kZSwgYW5kCj4gc2h1dGRvd25fd29yaygpIGRyb3BzIHRoZSB3
-b3JrIGF0IGRldGFjaC4KPiAKPiBSZXByb2R1Y2VyIHdpdGggc3RvY2sgZHJpdmVycyAoZmFzdG1h
-cC1lbmFibGVkIFVCSSBhcyBhIG1vZHVsZSk6Cj4gCj4gICAgdHJ1bmNhdGUgLXMgNjRNIC90bXAv
-dWJpLmltZzsgbG9zZXR1cCAvZGV2L2xvb3AwIC90bXAvdWJpLmltZwo+ICAgIG1vZHByb2JlIGNt
-ZGxpbmVwYXJ0ICdtdGRwYXJ0cz1yb2Rpc2s6LSh1Ymktcm8pcm8nCj4gICAgbW9kcHJvYmUgYmxv
-Y2sybXRkIGJsb2NrMm10ZD0vZGV2L2xvb3AwLDEyOEtpQixyd2Rpc2sgICMgbXRkMAo+ICAgIHVi
-aWZvcm1hdCAteSAvZGV2L210ZDAKPiAgICBtb2Rwcm9iZSB1YmkgZm1fYXV0b2NvbnZlcnQ9MQo+
-ICAgIHViaWF0dGFjaCAtcCAvZGV2L210ZDAKPiAgICB1YmlkZXRhY2ggLXAgL2Rldi9tdGQwICAg
-ICAgICAgICAgICAgIyB3cml0ZXMgYSBmYXN0bWFwCj4gICAgcm1tb2QgdWJpIGJsb2NrMm10ZAo+
-ICAgIG1vZHByb2JlIGJsb2NrMm10ZCBibG9jazJtdGQ9L2Rldi9sb29wMCwxMjhLaUIscm9kaXNr
-ICAjIG10ZDEgaXMgcm8KPiAgICBtb2Rwcm9iZSB1YmkgbXRkPXViaS1ybyAgICAgICAgICAgICAg
-IyAtRVJPRlMgd2l0aG91dCB0aGlzIGNoYW5nZQo+IAo+IFRlc3RlZCBvbiB4ODZfNjQgaW4gS1ZN
-LCB3aXRoIFVCSSBidWlsdCBmcm9tIHRoaXMgdHJlZSB3aXRoCj4gQ09ORklHX01URF9VQklfRkFT
-VE1BUDoKPiAgIC0gdGhlIGNvbW1hbmRzIGFib3ZlLCBhbmQgdGhlIHNhbWUgc3RlcHMgd2l0aCBk
-YXRhIGluIGEgc3RhdGljCj4gICAgIHZvbHVtZTogd2l0aG91dCB0aGlzIGNoYW5nZSB0aGUgcmVh
-ZC1vbmx5IGF0dGFjaGVzIHdpdGggZmFzdG1hcCBvZmYKPiAgICAgKHViaS5tdGQ9IGFuZCB1Ymlh
-dHRhY2ggLWYpIGZhaWwgd2l0aCAtRVJPRlM7IHdpdGggaXQgdGhleSBhdHRhY2gKPiAgICAgYnkg
-ZnVsbCBzY2FuLCB0aGUgZGF0YSByZWFkcyBiYWNrLCB0aGUgaW1hZ2UgaXMgdW5jaGFuZ2VkLCBh
-bmQgdGhlCj4gICAgIG5leHQgcmVhZC13cml0ZSBhdHRhY2ggc3RpbGwgYXR0YWNoZXMgYnkgZmFz
-dG1hcC4gQSByZWFkLW9ubHkKPiAgICAgdWJpYXR0YWNoIHdpdGggZmFzdG1hcCBhbGxvd2VkIGF0
-dGFjaGVzIGJ5IGZhc3RtYXAgZWl0aGVyIHdheTsKPiAgIC0gYSBzaW11bGF0ZWQgTkFORCAoMTYg
-S2lCIHBhZ2VzLCA1MTIgUEVCcykgdGhhdCBjb3VudHMgcHJvZ3JhbSBhbmQKPiAgICAgZXJhc2Ug
-b3BlcmF0aW9uczogYWZ0ZXIgNDAgcG93ZXIgY3V0cyBzcHJlYWQgb3ZlciB0aGUgMzMgcHJvZ3Jh
-bQo+ICAgICBhbmQgZXJhc2Ugb3BlcmF0aW9ucyBvZiBhIGRldGFjaCdzIGZhc3RtYXAgdXBkYXRl
-LCBlYWNoIGZvbGxvd2VkIGJ5Cj4gICAgIGEgd3JpdGUtcHJvdGVjdGVkIGF0dGFjaCB3aXRoIGZh
-c3RtYXAgYWxsb3dlZCwgMy80MCBvZiB0aG9zZSBhdHRhY2gKPiAgICAgd2l0aG91dCB0aGlzIGNo
-YW5nZSBhbmQgNDAvNDAgd2l0aCBpdC4gTm9uZSBvZiB0aGVtIHdyaXRlcywgYW5kIHRoZQo+ICAg
-ICByZWFkLXdyaXRlIGF0dGFjaCBhZnRlciBlYWNoIGN1dCBzdWNjZWVkcy4KPiBBbHNvIG9uIGFu
-IGlQYWQgbWluaSAxIChzNWw4OTQyeCwgcmF3IE5BTkQpIHdpdGggYSA2LjEyIGtlcm5lbCB0aGF0
-Cj4gaGFzIHRoZSBzYW1lIGNoYW5nZTogaXRzIGJhY2t1cCBib290IGxvYWRlciBhdHRhY2hlcyB0
-aGUgTkFORAo+IHdyaXRlLXByb3RlY3RlZCwgYW5kIG5vdyBib290cyB3aXRoIHRoZSBtYWluIGtl
-cm5lbCdzIGZhc3RtYXAgb24gdGhlCj4gZmxhc2guCj4gCj4gVGhpcyBjaGFuZ2Ugd2FzIGRldmVs
-b3BlZCB3aXRoIGFuIEFJIGNvZGluZyBhc3Npc3RhbnQgKEFudGhyb3BpYydzCj4gQ2xhdWRlLCBy
-dW4gdGhyb3VnaCBIZXJtZXMgQWdlbnQpOiBpdCB0cmFjZWQgdGhlIGJ1Zywgd3JvdGUgdGhlIGZp
-eCBhbmQKPiB0aGlzIGNoYW5nZWxvZywgYW5kIHJhbiB0aGUgdGVzdHMgZGVzY3JpYmVkIGFib3Zl
-Lgo+IAo+IEZpeGVzOiBmNzhlNTYyM2Y0NWIgKCJ1Ymk6IGZhc3RtYXA6IEVyYXNlIG91dGRhdGVk
-IGFuY2hvciBQRUJzIGR1cmluZyBhdHRhY2giKQo+IENjOiBzdGFibGVAdmdlci5rZXJuZWwub3Jn
-Cj4gU2lnbmVkLW9mZi1ieTogTWFsY29sbSBNYWNkb25hbGQgPG1hbGNtYWNkQGdtYWlsLmNvbT4K
-PiAtLS0KPiBOb3QgZG9uZTogdGhlIG1haW5saW5lIGNvZGUgcmFuIG9ubHkgaW4gS1ZNIG9uIHg4
-Nl82NCAoVUJJIGJ1aWx0IGZyb20KPiB0aGlzIHRyZWUgYXMgYSBtb2R1bGUsIHdpdGggQ09ORklH
-X01URF9VQklfRkFTVE1BUCksIG9uIGJsb2NrMm10ZCBhbmQKPiBvbiBhIHNpbXVsYXRlZCBOQU5E
-OyB0aGUgcnVuIG9uIHJlYWwgTkFORCAoYW4gaVBhZCBtaW5pIDEpIHVzZWQgYSA2LjEyCj4ga2Vy
-bmVsIHdpdGggdGhlIHNhbWUgaHVuay4gdWJpLm10ZD0gd2FzIHRlc3RlZCBhcyBhIG1vZHVsZSBw
-YXJhbWV0ZXIsCj4gbm90IG9uIHRoZSBrZXJuZWwgY29tbWFuZCBsaW5lIHdpdGggVUJJIGJ1aWx0
-IGluLiBuYW5kc2ltIHdhcyBub3QgdXNlZDoKPiBpdCBoYXMgbm8gd2F5IHRvIG1ha2UgdGhlIGRl
-dmljZSByZWFkLW9ubHksIGhlbmNlIGJsb2NrMm10ZCB3aXRoIGFuCj4gbXRkcGFydHMgInJvIiBw
-YXJ0aXRpb24uIEEgc2NyaXB0IHRoYXQgcnVucyB0aGUgcmVwcm9kdWNlciB3aXRoIGRhdGEKPiBj
-aGVja3MgaW4gYSBzdGF0aWMgdm9sdW1lIGlzIGF2YWlsYWJsZSBvbiByZXF1ZXN0Lgo+IC0tLQo+
-ICAgZHJpdmVycy9tdGQvdWJpL3dsLmMgfCA3ICsrKysrKy0KPiAgIDEgZmlsZSBjaGFuZ2VkLCA2
-IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKPiAKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9t
-dGQvdWJpL3dsLmMgYi9kcml2ZXJzL210ZC91Ymkvd2wuYwo+IGluZGV4IDVhMGRiOTI4YS4uNjk0
-ZGNiZGVlIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL3ViaS93bC5jCj4gKysrIGIvZHJpdmVy
-cy9tdGQvdWJpL3dsLmMKPiBAQCAtMTg5Miw4ICsxODkyLDEzIEBAIGludCB1Ymlfd2xfaW5pdChz
-dHJ1Y3QgdWJpX2RldmljZSAqdWJpLCBzdHJ1Y3QgdWJpX2F0dGFjaF9pbmZvICphaSkKPiAgIAkJ
-CSAqIG11c3QgbWFrZSBzdXJlIHRoYXQgdGhlIGZhc3RtYXAgYXR0YWNoIGNvZGUgZG9lc24ndAo+
-ICAgCQkJICogZmluZCBhbnkgb3V0ZGF0ZWQgZmFzdG1hcCBhbmNob3JzLCBoZW5jZSB3ZSBlcmFz
-ZSB0aGUKPiAgIAkJCSAqIG91dGRhdGVkIGZhc3RtYXAgYW5jaG9yIFBFQnMgc3luY2hyb25vdXNs
-eSBoZXJlLgo+ICsJCQkgKgo+ICsJCQkgKiBBIHJlYWQtb25seSBhdHRhY2ggY2FuJ3QgZXJhc2Ug
-YW55dGhpbmcgYW5kIGRvZXNuJ3QKPiArCQkJICogbmVlZCB0bzogaXQgd3JpdGVzIG5vdGhpbmcs
-IHNvIHRoZSBuZXh0IHJlYWQtd3JpdGUKPiArCQkJICogYXR0YWNoIGZpbmRzIHRoZSBmbGFzaCB1
-bmNoYW5nZWQgYW5kIGhhbmRsZXMgdGhlc2UKPiArCQkJICogYW5jaG9ycyBpdHNlbGYuCj4gICAJ
-CQkgKi8KPiAtCQkJaWYgKGFlYi0+dm9sX2lkID09IFVCSV9GTV9TQl9WT0xVTUVfSUQpCj4gKwkJ
-CWlmIChhZWItPnZvbF9pZCA9PSBVQklfRk1fU0JfVk9MVU1FX0lEICYmICF1YmktPnJvX21vZGUp
-Cj4gICAJCQkJc3luYyA9IHRydWU7CgpSZXZpZXdlZC1ieTogWmhpaGFvIENoZW5nIDxjaGVuZ3po
-aWhhbzFAaHVhd2VpLmNvbT4KPiAgIAo+ICAgCQkJZXJyID0gZXJhc2VfYWViKHViaSwgYWViLCBz
-eW5jKTsKPiAKPiAtLS0KPiBiYXNlLWNvbW1pdDogZDZlZDJjM2M1YmI2MGRjMTczYjJlZGYzODA0
-NDY5NWI2YWVmZWRkMgo+IGNoYW5nZS1pZDogMjAyNjEyMTctdWJpLXJvLWFuY2hvci1jNTUwZThh
-ZjU1OTQKPiAKPiBCZXN0IHJlZ2FyZHMsCj4gLS0KPiBNYWxjb2xtIE1hY2RvbmFsZCA8bWFsY21h
-Y2RAZ21haWwuY29tPgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
+Creating a file, directory, symlink or device node on jffs2 over NAND
+crashes the kernel when a failed page program makes the write buffer
+recovery move the metadata node of the new inode. jffs2_wbuf_recover()
+copies the buffered nodes to another eraseblock and, for every node of
+an in-core inode, gets the inode with jffs2_gc_fetch_inode() to point
+its in-core node at the new copy. jffs2_new_inode() hashes a new inode
+with insert_inode_locked(), and the inode stays I_NEW and I_CREATING
+until d_instantiate_new(), but its metadata node is written before that.
+iget_locked() returns NULL for such an inode, and the recovery hits
+BUG():
+
+  jffs2: jffs2_flush_wbuf(): Write failed with -5
+  jffs2: error: (242) jffs2_wbuf_recover: Failed to iget() ino #1451, err -12
+  kernel BUG at fs/jffs2/wbuf.c:489!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  CPU: 2 UID: 0 PID: 242 Comm: guest-create.sh Not tainted 7.4.0-rc7+ #1 PREEMPT(full)
+  RIP: 0010:__jffs2_flush_wbuf+0x2c62/0x2d40
+  Call Trace:
+   <TASK>
+   jffs2_flash_writev+0x53d/0x1170
+   jffs2_write_dirent+0x4ca/0xe10
+   jffs2_do_create+0x5e9/0xc10
+   jffs2_create+0x1b9/0x300
+   lookup_open+0xac7/0x1230
+   path_openat+0x539/0x16e0
+   do_file_open+0x197/0x360
+   do_sys_openat2+0x95/0x110
+   __x64_sys_openat+0xf3/0x120
+   do_syscall_64+0x15d/0x480
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The task dies with the alloc_sem held, so every later write to the
+filesystem hangs. Here the creating task ran the recovery itself while
+writing the directory entry. The garbage collector and any other writer
+that flushes the buffer while a create is in progress hit the same
+BUG(). Waiting for the inode does not work either, since its creator can
+be the recovering task itself or can be waiting for the alloc_sem that
+task holds. Before commit c2b6d621c4ff ("new primitive:
+discard_new_inode()"), iget_locked() did wait there.
+
+Look up an inode that is being created with find_inode_nowait() and
+take a reference to it without waiting for I_NEW to clear. Its metadata
+node is the only node of it that the recovery has to update, and
+f->metadata points to it, so the update is the same as for any other
+inode. The reference keeps the inode alive if its creation fails in the
+meantime. All other inodes are still fetched with jffs2_gc_fetch_inode().
+
+jffs2_symlink() set f->metadata only after copying the link target, and
+if that copy failed, it released the alloc_sem with the node written and
+f->metadata unset. A recovery at that point would find the inode without
+its node and hit the BUG_ON() in jffs2_incore_replace_raw(). Set
+f->metadata right after the node is written. On that error path the
+full_dnode is now freed with the inode, where it used to leak.
+
+Found while testing a fix for a report from slockdep.
+
+Fixes: e72e6497e748 ("jffs2: Fix NFS race by using insert_inode_locked()")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+New in v2.
+
+ fs/jffs2/dir.c  | 10 ++++++----
+ fs/jffs2/wbuf.c | 34 +++++++++++++++++++++++++++++++++-
+ 2 files changed, 39 insertions(+), 5 deletions(-)
+
+diff --git a/fs/jffs2/dir.c b/fs/jffs2/dir.c
+index 23813f1912818..38b984fe31016 100644
+--- a/fs/jffs2/dir.c
++++ b/fs/jffs2/dir.c
+@@ -355,6 +355,12 @@ static int jffs2_symlink (const struct mnt_idmap *idmap, struct inode *dir_i,
+ 		goto fail;
+ 	}
+ 
++	/*
++	 * No data here. Only a metadata node, which will be
++	 * obsoleted by the first data write
++	 */
++	f->metadata = fn;
++
+ 	/* We use f->target field to store the target path. */
+ 	f->target = kmemdup(target, targetlen + 1, GFP_KERNEL);
+ 	if (!f->target) {
+@@ -369,10 +375,6 @@ static int jffs2_symlink (const struct mnt_idmap *idmap, struct inode *dir_i,
+ 	jffs2_dbg(1, "%s(): symlink's target '%s' cached\n",
+ 		  __func__, (char *)f->target);
+ 
+-	/* No data here. Only a metadata node, which will be
+-	   obsoleted by the first data write
+-	*/
+-	f->metadata = fn;
+ 	mutex_unlock(&f->sem);
+ 
+ 	jffs2_complete_reservation(c);
+diff --git a/fs/jffs2/wbuf.c b/fs/jffs2/wbuf.c
+index 7ada419603f0c..32c0e82f560c2 100644
+--- a/fs/jffs2/wbuf.c
++++ b/fs/jffs2/wbuf.c
+@@ -226,6 +226,38 @@ static struct jffs2_raw_node_ref **jffs2_incore_replace_raw(struct jffs2_sb_info
+ 	return NULL;
+ }
+ 
++static int jffs2_match_creating(struct inode *inode, u64 ino, void *data)
++{
++	if (inode->i_ino != ino)
++		return 0;
++
++	guard(spinlock)(&inode->i_lock);
++	if ((inode_state_read(inode) & (I_CREATING | I_FREEING | I_WILL_FREE)) !=
++	    I_CREATING)
++		return 0;
++	__iget(inode);
++	return 1;
++}
++
++/*
++ * A new inode stays I_CREATING until d_instantiate_new(), but its metadata
++ * node can be in the wbuf before that. iget() fails for it, and waiting for
++ * I_NEW to clear could deadlock: the creator may be this task, or it may be
++ * waiting for the alloc_sem we hold.
++ */
++static struct jffs2_inode_info *jffs2_wbuf_fetch_inode(struct jffs2_sb_info *c,
++						       u32 ino, int unlinked)
++{
++	struct inode *inode;
++
++	inode = find_inode_nowait(OFNI_BS_2SFFJ(c), ino, jffs2_match_creating,
++				  NULL);
++	if (inode)
++		return JFFS2_INODE_INFO(inode);
++
++	return jffs2_gc_fetch_inode(c, ino, unlinked);
++}
++
+ #ifdef CONFIG_JFFS2_FS_WBUF_VERIFY
+ static int jffs2_verify_write(struct jffs2_sb_info *c, unsigned char *buf,
+ 			      uint32_t ofs)
+@@ -481,7 +513,7 @@ static void jffs2_wbuf_recover(struct jffs2_sb_info *c)
+ 			spin_unlock(&c->erase_completion_lock);
+ 			if (f)
+ 				jffs2_gc_release_inode(c, f);
+-			f = jffs2_gc_fetch_inode(c, ino, unlinked);
++			f = jffs2_wbuf_fetch_inode(c, ino, unlinked);
+ 			if (IS_ERR(f)) {
+ 				/* Should never happen; it _must_ be present */
+ 				JFFS2_ERROR("Failed to iget() ino #%u, err %ld\n",
+-- 
+2.53.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
