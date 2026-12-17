@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52204606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D402606A333
 	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 10:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4d5FBH9c;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlUzf1ZE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l86wGpXf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2NFfHoo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BkIloOGzL0kcibNAF/gyjzPbiDKEj7+e5qlogKfmchA=; b=4d5FBH9cpkhA03HyWuP5YDP7FU
-	TugqfW1XmEs1SecwOwM04rMY4DV6tMXG5StJyv7RtFyTd7BE7HUYuAke03RKFQ8Sj3rPo8mTi+bRc
-	DVfXgE3+WrhRFD1wrGV+EoAhKs4Pv128Xn1ElPoXf6BpGfmwu3OL4BS5bd0Yjq9Y6dHEUVCFUP6ps
-	rFm3nj/dzl5ExlnzBD/qUM+hGtxDzKEobh3BBWtI197yEPX5RrOWN8K/9Boz/6rgbRfb67FkD1km4
-	hewNzUFaykOGXNEDGpHpVN8lZxQ9kpXJubTKm9sigepYugMdTuK8IU7PiwnDuGzgiS+HRPUe0JL+J
-	3fqliUyA==;
+	bh=mC1PD+bdWbNsFasJCUZtqmFDFQASt+nRH3I46iVXFLI=; b=l86wGpXfS9BKrPl3au66kFnRD8
+	UHteJJQN+jhovgHzuwRXzF2Xlsj7zezeWFN8ULH7Sq3M80CMajVl3IBVhPymwDzXlKK+aIq75wrXu
+	ZL3AqEYEFXpsBbDUXgpAX2aXx0Cn0ch6XqSFjqqC8tJpZiMPbV6S+EbN8S0P3JsW3AlAd38zCR/Vc
+	F8cSBWCvaimym+Sx2X4hLFDgPqRg4oBb/Ce3XiX7kT1OKvjh1AwO6ECGax7/Xs/uGEf+DL5wNIwKR
+	Uts2LHWMDvj8HjsIsZh8Fxoak6m5mAF1/WJXNOPHWCik9JJt4CtcFRoWP/TSf81q1WiGkboQNwUX5
+	kXpO7wkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vP-0000000GRiA-06TQ;
+	id 1xe8vP-0000000GRiT-19O8;
 	Thu, 17 Dec 2026 10:41:27 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vN-0000000GRh9-2a8x
+	id 1xe8vN-0000000GRhB-3fsM
 	for linux-mtd@lists.infradead.org;
 	Thu, 17 Dec 2026 10:41:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AAF2D43C88;
+	by tor.source.kernel.org (Postfix) with ESMTP id EE27061FB4;
 	Thu, 17 Dec 2026 10:41:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797504084;
-	b=xAVSRnxT3idQlM6ZQSZBp6ANk0sxc+aV0Dv4NTDqdFPwBS49CASguPnoBrVjhgjnkas/
-	 coxUVAmgqBPKAAhEZ3MULv3wgLua5pqDiStwLrJVjF/gLWlSYBUktxXFtF7gwReYwiaG3
-	 82ldmGBLgaGEhRC7g6vWaznaZA/+wD0Sxlv/nAKnlRA69dOV+GQAep49aHoqzolUglNdi
-	 oV4vrZJTupwJikt4S5HB3rxpRDgtwNZsLtx2XHvB6X247RHDaHwdkgx+jAPeE08jom3Co
-	 KfBybsWs31hziklzfxiLxW0/r05ohFRE2GFYRCUztPAHOq1Tg1zpZUNxGnblj3tzBng==
+	b=1G8/iz3fD1mXYd45LLA+ZdfkVyZ1P+kPN4FigIQf5FgXPv/2VZsPzrdoqF4KNiLodsnw
+	 J+Q0veKvJIsOrQxn7U+823jy091TgHvaFrmxlHJXCqWlvSo+SDJSkN8/PdlXKiRqrzxoB
+	 Z83HxZmOcBrC/GFamJBH3Pno//dOVgZvUHnAR0muNojWABoac5ztNbfbsvfiAnq2OuuIe
+	 nk7VKxzI+DdtEWQmz159K0EkIPkSOtqRSzNKO6C0m+9IhfKt3H8net6vTld57OzJR46Ee
+	 dF4/R/gz7I0Zh/4IRwbXQn7W5eRVWnEkDGKS+Uu5iHvRbjmlwjg+hQoqIRymwWAQJUA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797504084;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UH85tttwXhNOQrg4mVVoMOXKXQIrDCsLj8JdA7P1JPg=;
-	b=SPOXkmDldJroL2WcA2AdjDyUjnI7/PBqGFMJKXRv+LrFlfjY3ASsJhOb66QvzgwbvmMV
-	 XgLch0yvFrFEblDtEbi5x31mUReopn1qe7X3ogt0B/Gcg8ojysOb1/bvzIqLJj5b3jpnr
-	 dcdtn261IwRtrAcMBNM9KEq0x9SvjX5ZXmwVyrN5aglvWXvcK2y15Y5ZyFYY0VP80g5uz
-	 Tn86fH3Ueuh7hrE27dd8YOlZ1+jbFMPksH6wQKWSjl+s1lmFtYu5sQ7xCgc5oRN6DvT48
-	 mUhz00n4FuezrHdE1iFpXQlwfTjywKFk3A7+iiY9e1MCeXM7QuM4Q1dWkMAi6HmSweQ==
+	bh=pCXT0DNxBNAtLaIC+kppml4/J7PDInFA+9GJVLKe9Oc=;
+	b=GZL+8Tax1FZI1LXXZB8Wbg+0+D1QMK6So+EVX2/ml3h1BU8xmH3FtnW34/UgKqkeQOHb
+	 4nAsNBDJhGynvlzRLyhQAwxohcQq/ahfLmCtVCH0Zka2Vqy8UeV8EKqHlqICqOHorQ0zk
+	 oHoqMAN11xIUBndYA9IyisDidfumPMyYDBeEFK+zal0BpCjWYMqEZ8rd/abtpIhWE1NUA
+	 Km+Zt/Oyjew9e3r8H84m88A6U42EHMi5ru1dmSAxQ8WqPCfIGBdH8uuvJrOPxdyVMj3XT
+	 cjNplBoee1WHg8vb9+0GFXI1s6U+wSyPQvwoCWY6dMzfQ92Qrc2fsSgQnU11QhVah6g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A8EA31F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id DBDDC1F01565;
 	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797504084;
-	bh=UH85tttwXhNOQrg4mVVoMOXKXQIrDCsLj8JdA7P1JPg=;
+	bh=pCXT0DNxBNAtLaIC+kppml4/J7PDInFA+9GJVLKe9Oc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KlUzf1ZEYIX4U+SA9vFg19nGRgnexy9408Vtnrw7vLPTUlKZnkT96Nvzz+CZLQyWQ
-	 o8vxm4rJ/bgrPTiwFQyooH48Qrx3Y1JDpy54zA1UVGBHAPfuRUM1VRhR0euq7JvGjF
-	 GMMRtwG/kP7I5txLzGA2lEzmgk6HEfsLHJsPWQtxZu8Oc6UHvtC7BxEwIoqiSEpQgC
-	 kpdOhan0kDOoeSQDpo2Hi0DiV2uOvgbQlPlKLOohMSE6CaoCg+bb6gMnufwLOkFaTz
-	 B+aoU6FK2EJ/OiL9D+Cgzx0P9+fJqlppycsFA1DLW235xcHLBxKQ3DF358le13ynwd
-	 yQPt0b3aC7duQ==
+	b=R2NFfHoowId16gJAkFSKiDIDVGzIDQYrwn2OyCxXkQewWDWxQG9j8A1iCFWxrbGpx
+	 GcsVKl/ZrGotyC6gyaqEJj8viSNdnu67UvWb06Bwa+f5/Kl+1+R51XBKvMeNC1dYQ6
+	 xG2miVvqT5MGtIpM+J0CoG9LQs+l8TXYOJrerD19vhXTl7QnutEXfY4LlschSIGOol
+	 9myFDXzgI9feWGXxC2ucKqcQnb2JDAur4+ikzHYJM9L932kkExI6t9RlzpaSZCTnO4
+	 haY6fYVSo7sc5rc9QAXsPwgIKmncgKqdS4dh1v1HriP06d54Xr/K+UCuC1EzvYqtkq
+	 v6Mf2GmBE4iWQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AE7A54BBA;
+	by lkml.kernel.org (Postfix) with ESMTP id 6B32E54BBC;
 	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
 From: Eric Yun Lin Chiang via B4 Relay <devnull+ericyunlinchiang.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 18:40:33 +0800
-Subject: [PATCH v2 1/3] mtd: spi-nor: spansion: fix the die count of 2 Gb
- parts
+Date: Thu, 17 Dec 2026 18:40:34 +0800
+Subject: [PATCH v2 2/3] mtd: spi-nor: sfdp: parse the SCCR multi-chip map
+ after the SCCR map
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-b4-spinor-dice-v2-v2-1-c3c9f1ade589@gmail.com>
+Message-Id: <20261217-b4-spinor-dice-v2-v2-2-c3c9f1ade589@gmail.com>
 References: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
 In-Reply-To: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
 To: pratyush@kernel.org, mwalle@kernel.org
@@ -88,11 +88,11 @@ Cc: miquel.raynal@bootlin.com, tudor.ambarus@linaro.org,
  linux-mtd@lists.infradead.org, takahiro.kuwano@infineon.com, 
  Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504050; l=7026;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504050; l=3369;
  i=ericyunlinchiang@gmail.com; s=buildserver; h=from:subject:message-id;
- bh=j0gexywJEjA3WkdhkY2mZ6eqrt9yiG0gEIERu+efaCo=;
- b=764YIlxVYxoSX+l4ocNkt0QZcLwHfv6LUP9PQsbSaDq7op8a1qToP0wQ/psMVm1quz0nNKecB
- uWgW/wz+hWfB/1HVrvWcNSQRYlWwk9yKOobYbiNx9+ygaow14A7jdk0
+ bh=R40x2EZRe15dMwa3UiPdqniWU/8GXEhdWEWPYEnBE1o=;
+ b=U7uYeQpunXYN0pWCaV+CzLnPyvd0zmSJmtaN86Qy1HsHmOQTVvGsKgMAx+eIcjk5d0aRiUalK
+ iPMjMYP7QGdDpRcYnsMW65NfUwKl0LG6NRZw8BRNt17wWMMhx/om/3d
 X-Developer-Key: i=ericyunlinchiang@gmail.com; a=ed25519;
  pk=SLmxL70hUNjRfGszN4A3xVdFdXkbmwKTu3X58JWsH2I=
 X-Endpoint-Received: by B4 Relay for ericyunlinchiang@gmail.com/buildserver
@@ -120,179 +120,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 
-The post_sfdp fixups of the s25hx_t and s28hx_t families set n_dice to 2
-on 2 Gb parts; the code comment says some SFDP tables advertise four
-dice. The assignment also raises the count when SFDP describes a
-single die, for example an SCCR map without an SCCR multi-chip map:
-spi_nor_parse_sccr() allocates one vreg_offset entry and sets n_dice to
-1. The per-die loops (page size detection and status checks) then read
-vreg_offset[1], which was never written, as a register address. The
-volatile quad enable and octal DTR setup loops use the same entry.
+spi_nor_parse_sccr_mc() resizes params->vreg_offset to one entry per die
+and fills entries 1 to n_dice - 1. Entry 0, the die 0 offset, comes from
+spi_nor_parse_sccr(). When SFDP lists the multi-chip map but no usable
+SCCR map (none, or one shorter than 22 DWORDs, which is rejected and
+rolled back), vreg_offset is still NULL, devm_krealloc() allocates it
+without zeroing, and entry 0 is never written. The Spansion fixups then
+use it as the die 0 register address; their check
+(!n_dice || !vreg_offset) does not catch it.
 
-The parts are dual-die, so keep at most two of the SFDP dice. When SFDP
-describes a single die:
+The parameter headers can come in any order, and when the multi-chip map
+is listed before the SCCR map, spi_nor_parse_sccr() later resets n_dice
+to 1 and the offsets of the other dice are lost.
 
-- s25hx_t: add die 1 (the datasheet's die 2) with the volatile register
-  offset 08800000h from the public datasheet 002-12340 Rev *S (Chinese
-  edition), table 87, p.206 (SCCR multi-chip map DWORD-1), but only when
-  the die 0 offset from SFDP is 00800000h, the value of the same table on
-  p.197 (SCCR map DWORD-1). Otherwise warn and use die 0 only.
-- s28hx_t: no public document gives the die 1 offset, so keep the single
-  die and warn.
+Parse the multi-chip map after all other parameter tables, so it always
+extends a parsed SCCR map, and reject it when there is none, so it is
+dropped like any other bad optional table.
 
 Found, fixed and tested with an AI coding assistant (Claude); reviewed
 and submitted by the author.
 
-Fixes: df6def86b9dc ("mtd: spi-nor: spansion: Add support for s25hl02gt and s25hs02gt")
-Fixes: 68a86d183390 ("mtd: spi-nor: spansion: add support for S28HS02GT")
+Fixes: 7ab8b810757a ("mtd: spi-nor: sfdp: Add support for SCCR map for multi-chip device")
 Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 ---
 v1 -> v2:
-- Subject was "only lower the die count of 2 Gb parts": s25hx_t parts
-  whose single SFDP die is at 00800000h now get die 1 from the datasheet
-  (Takahiro); other single-die cases still keep one die, now with a
-  warning.
-- More than two SFDP dice are lowered to two, as in v1.
-
-Tests: a KUnit suite (not part of this series) runs the real
-spi_nor_parse_sfdp() under QEMU with a fake spi-mem controller, for 2 Gb
-s25hx_t and s28hx_t IDs, with the datasheet's die offsets. Results on
-x86_64 KASAN, ARM32 KASAN and x86_64 KMSAN, no sanitizer reports:
-- SCCR plus a multi-chip map of 2 or of 4 dice, both families: two dice,
-  die 1 registers read at 08800000h.
-- SCCR only, s25hx_t: two dice, die 1 registers read at 08800000h.
-- SCCR only with die 0 at another offset, s25hx_t: one die, one warning,
-  die 1 never addressed.
-- SCCR only, s28hx_t: one die, one warning, die 1 never addressed.
-- 4 Gb density on the s25hx_t 2 Gb ID: unchanged.
-On the unfixed base the single-die cases read die 1 at an unwritten
-offset: KMSAN reports it, KASAN does not (devres rounds the allocation up
-to the kmalloc bucket). The Write Any Register paths (quad enable, octal
-DTR) were read, not run.
+- Subject was "ignore the SCCR multi-chip map without an SCCR map": the
+  multi-chip map is now parsed after all other parameter tables, so a
+  map listed before the SCCR map keeps its offsets (v1 left that case as
+  it was). A multi-chip map without an SCCR map is still dropped.
 ---
- drivers/mtd/spi-nor/spansion.c | 83 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 77 insertions(+), 6 deletions(-)
+ drivers/mtd/spi-nor/sfdp.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
-index b1b14ed0f..fdcc4505d 100644
---- a/drivers/mtd/spi-nor/spansion.c
-+++ b/drivers/mtd/spi-nor/spansion.c
-@@ -22,6 +22,15 @@
- #define SPINOR_OP_RD_ANY_REG			0x65	/* Read any register */
- #define SPINOR_OP_WR_ANY_REG			0x71	/* Write any register */
- #define SPINOR_REG_CYPRESS_VREG			0x00800000
-+/*
-+ * Volatile registers of die 1 (the datasheet's die 2) of the S25 2 Gb parts:
-+ * datasheet 002-12340 Rev *S (Chinese edition), table 87 "JEDEC SFDP Rev D
-+ * parameter table", p.206, SFDP bytes 1C8h-1CBh ("Status, control and
-+ * configuration register map offsets for multi-chip SPI memory devices
-+ * DWORD-1"). The same table gives SPINOR_REG_CYPRESS_VREG for die 0 on p.197,
-+ * bytes 158h-15Bh ("Status, control and configuration register map DWORD-1").
-+ */
-+#define SPINOR_REG_CYPRESS_2GB_DIE1_VREG	0x08800000
- #define SPINOR_REG_CYPRESS_STR1			0x0
- #define SPINOR_REG_CYPRESS_STR1V					\
- 	(SPINOR_REG_CYPRESS_VREG + SPINOR_REG_CYPRESS_STR1)
-@@ -632,11 +641,75 @@ s25hx_t_post_bfpt_fixup(struct spi_nor *nor,
- 	return 0;
- }
+diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
+index 4d77354ee..4baa1285f 100644
+--- a/drivers/mtd/spi-nor/sfdp.c
++++ b/drivers/mtd/spi-nor/sfdp.c
+@@ -1422,6 +1422,14 @@ static int spi_nor_parse_sccr_mc(struct spi_nor *nor,
+ 	size_t len;
+ 	int ret;
  
-+/**
-+ * s25hx_t_fix_2gb_dice() - Correct the die count of the S25 2 Gb parts.
-+ * @nor:	pointer to a 'struct spi_nor'
-+ *
-+ * The 2 Gb parts are made of two dice; keep at most two of the SFDP dice.
-+ * When SFDP describes a single die at the datasheet's die 0 offset, add
-+ * die 1 with the datasheet's offset. With any other die 0 offset the layout
-+ * is not the datasheet's, so keep the single die.
-+ *
-+ * Return: 0 on success, -ENOMEM otherwise.
-+ */
-+static int s25hx_t_fix_2gb_dice(struct spi_nor *nor)
-+{
-+	struct spi_nor_flash_parameter *params = nor->params;
-+	u32 *vreg_offset;
++	/*
++	 * The table only describes the additional dice. Die 0 comes from the
++	 * SCCR map, so without a parsed SCCR map vreg_offset[0] would be left
++	 * uninitialised.
++	 */
++	if (!params->n_dice || !params->vreg_offset)
++		return -EINVAL;
 +
-+	if (params->size != SZ_256M)
-+		return 0;
-+
-+	if (params->n_dice >= 2) {
-+		params->n_dice = 2;
-+		return 0;
-+	}
-+
-+	if (params->vreg_offset[0] != SPINOR_REG_CYPRESS_VREG) {
-+		dev_warn(nor->dev, "SFDP describes one die at register offset %#x, not the datasheet's, using die 0 only\n",
-+			 params->vreg_offset[0]);
-+		return 0;
-+	}
-+
-+	vreg_offset = devm_krealloc_array(nor->dev, params->vreg_offset, 2,
-+					  sizeof(*vreg_offset), GFP_KERNEL);
-+	if (!vreg_offset)
-+		return -ENOMEM;
-+
-+	vreg_offset[1] = SPINOR_REG_CYPRESS_2GB_DIE1_VREG;
-+	params->vreg_offset = vreg_offset;
-+	params->n_dice = 2;
-+
-+	return 0;
-+}
-+
-+/**
-+ * s28hx_t_fix_2gb_dice() - Correct the die count of the S28 2 Gb parts.
-+ * @nor:	pointer to a 'struct spi_nor'
-+ *
-+ * The 2 Gb parts are made of two dice; keep at most two of the SFDP dice.
-+ * The register offset of die 1 is only known from SFDP, so when SFDP
-+ * describes a single die, keep it and only use die 0.
-+ */
-+static void s28hx_t_fix_2gb_dice(struct spi_nor *nor)
-+{
-+	struct spi_nor_flash_parameter *params = nor->params;
-+
-+	if (params->size != SZ_256M)
-+		return;
-+
-+	if (params->n_dice > 2)
-+		params->n_dice = 2;
-+	else if (params->n_dice < 2)
-+		dev_warn(nor->dev, "SFDP describes one die and the die 1 register offset is not known, using die 0 only\n");
-+}
-+
- static int s25hx_t_post_sfdp_fixup(struct spi_nor *nor)
+ 	len = sccr_mc_header->length * sizeof(*dwords);
+ 	dwords = kmalloc(len, GFP_KERNEL);
+ 	if (!dwords)
+@@ -1537,6 +1545,7 @@ int spi_nor_check_sfdp_signature(struct spi_nor *nor)
+ int spi_nor_parse_sfdp(struct spi_nor *nor)
  {
- 	struct spi_nor_flash_parameter *params = nor->params;
- 	struct spi_nor_erase_type *erase_type = params->erase_map.erase_type;
- 	unsigned int i;
-+	int ret;
+ 	const struct sfdp_parameter_header *param_header, *bfpt_header;
++	const struct sfdp_parameter_header *sccr_mc_header = NULL;
+ 	struct sfdp_parameter_header *param_headers = NULL;
+ 	struct spi_nor_flash_parameter *save_params;
+ 	struct sfdp_header header;
+@@ -1695,7 +1704,8 @@ int spi_nor_parse_sfdp(struct spi_nor *nor)
+ 			break;
  
- 	if (!params->n_dice || !params->vreg_offset) {
- 		dev_err(nor->dev, "%s failed. The volatile register offset could not be retrieved from SFDP.\n",
-@@ -644,9 +717,9 @@ static int s25hx_t_post_sfdp_fixup(struct spi_nor *nor)
- 		return -EOPNOTSUPP;
+ 		case SFDP_SCCR_MAP_MC_ID:
+-			err = spi_nor_parse_sccr_mc(nor, param_header);
++			/* It extends the SCCR map: parse it after the loop. */
++			sccr_mc_header = param_header;
+ 			break;
+ 
+ 		default:
+@@ -1716,6 +1726,15 @@ int spi_nor_parse_sfdp(struct spi_nor *nor)
+ 		}
  	}
  
--	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
--	if (params->size == SZ_256M)
--		params->n_dice = 2;
-+	ret = s25hx_t_fix_2gb_dice(nor);
-+	if (ret)
-+		return ret;
- 
- 	/*
- 	 * In some parts, 3byte erase opcodes are advertised by 4BAIT.
-@@ -715,9 +788,7 @@ static int s28hx_t_post_sfdp_fixup(struct spi_nor *nor)
- 		return -EOPNOTSUPP;
- 	}
- 
--	/* The 2 Gb parts duplicate info and advertise 4 dice instead of 2. */
--	if (params->size == SZ_256M)
--		params->n_dice = 2;
-+	s28hx_t_fix_2gb_dice(nor);
- 
- 	/*
- 	 * On older versions of the flash the xSPI Profile 1.0 table has the
++	if (sccr_mc_header) {
++		save_params[1] = *nor->params;
++		if (spi_nor_parse_sccr_mc(nor, sccr_mc_header)) {
++			dev_warn(dev, "Failed to parse optional parameter table: %04x\n",
++				 SFDP_PARAM_HEADER_ID(sccr_mc_header));
++			*nor->params = save_params[1];
++		}
++	}
++
+ 	err = spi_nor_post_sfdp_fixups(nor);
+ 	if (err)
+ 		goto clear_sfdp_ptr;
 
 -- 
 2.53.0
