@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F089D606A320
-	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 02:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D7C606A322
+	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 02:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YT0uRES6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iLhrlYjf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xdXfYjwU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXv0rurY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,84 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IEkQeUX8Yxr486PzjIF/YITPAoONHThP9t9Rh8e46rs=; b=YT0uRES6VbeWFyb79NcY75tToU
-	LbWkvVaslZczc9wobbk5g2UD5BaZxmJefh63/7cjHcQ6cMg0F7vpNqAVd89gKyxDERZovmgB05M0V
-	KDScC6jgC19+RIeiHrjR+Bc4h3psilcuGsNDm3v7c1m9EArriEu/03c1iwsVTwAvRTcmyEDWrWvO0
-	j5alkDnPDD7mmCzHRQvwbE5GAaaqTxlJVHNgr69LgX9po5tR4Vq1av1zPQxLPkYBUHaZvfyh+uOf/
-	ithY8qKg1JjufLl0PY+irNusXlemJJSMBgTRpVWJ8wx6vhkfh/xTPMdRAzeElbBOqae4+Z6X4+bUm
-	jDdnVIwg==;
+	bh=CXar2r6ZKjzTGVVUeol0CDOtEP0EDYEbrCYu7P+Vad0=; b=xdXfYjwUGY4uITqKBrVvjo71S2
+	m3wXIVGGiO1ZlET7PKNOpuG/vH1jaGFozQNRsR9woyrsp2p0JsMUbVMVg4G1WZjBJawAn/GbJDFvO
+	RbeMXOMZ1v69C4UcQBkvxJzYOTm0mKMhIV2FJABgPCL6mbQksePcVAJqbesq3rsvaTVIpOCbs4dI/
+	93RUyOwgZpi4WnWFVyFTNoTJmS2ZoZo8LXgnxf+4Q4b8nWWHhjYVnV82s67KEZQvhboNBiDd/Sm7L
+	8MkN3+9oCo4Du34uMgejOuUiiDKQrAIVffeydoTZYqgw0XYaXMAQkiaKL9gbxMZSrAy/lzzTDLbIV
+	NSv4/KWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe13a-0000000FXf1-2xIC;
-	Thu, 17 Dec 2026 02:17:22 +0000
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+	id 1xe14H-0000000FXn5-41MF;
+	Thu, 17 Dec 2026 02:18:05 +0000
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe13Y-0000000FXeT-13iz
+	id 1xe14F-0000000FXmf-2LUs
 	for linux-mtd@lists.infradead.org;
-	Thu, 17 Dec 2026 02:17:21 +0000
-Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso91786a91.2
-        for <linux-mtd@lists.infradead.org>; Wed, 16 Dec 2026 18:17:20 -0800 (PST)
+	Thu, 17 Dec 2026 02:18:04 +0000
+Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so119612a91.0
+        for <linux-mtd@lists.infradead.org>; Wed, 16 Dec 2026 18:18:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797473839; x=1798078639; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797473882; x=1798078682; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WA2SFcDDWF9PKpqHyHDGOXCUhFfdVx8omt+C3n5U/I8=;
-        b=iLhrlYjfHcXN1Lx1TXuiFSY1vZbI8sBy33PcmzyVC9xcZ4ZgDxrGnhBNjXDBCNGoNe
-         I9MPFG7GFqq+rssJJweEv2oenlu9VmilSQys3mnzcN9yvGNMpR7lqjSX6oKlDske066a
-         u6pSUzzhd+5izf0IhugYVXvvrJaM7p1D3+EeACZWQTXJzzTRnfpuqWE4eyoGZiAA7y5m
-         lhwk0LXuIgSNCApxmhoOjYM6rVd9Z6jAiFyPToiQ6rq8yGMSu9k9kT6gm6lfRnQ/cV3n
-         GcPZEXQ3pxBRmil68QJMIFFoAHtegP8lRpOsadfZNNEnfmQFKZ5jpC8ekFi3GiJ/ZEgq
-         aNtA==
+        bh=Pch+SoLmvNq1D6EF2ytknw1LnusdP44QuouWeCt9p+M=;
+        b=VXv0rurYCZ04JpkJjSxFtFbMl0TFIdf9jUUyKq2Dsc4CyFT/TOHd0xS4SSKR3Ih3+8
+         hM0BG3NkcHZett6wRIzpSRvsXO8KEAPzRLdw8aPrJado6KaLGldoTQBl6XvyTH1DZBcB
+         d+T5/TF2CZrcN1hJtqYhLntZvAbyJveLLUj2Vpu6155yY0UeLK7Ha5Y1XUC5wMh3mULY
+         UEX+A6ZoxZd33jLoQJU8esoIFDIUQ5qhPGPjTVMurKVgUBhUNZfNa6Z8IaxN6jroHD84
+         oN/7sPZ0bp8clWRy7KTcSPXIKwsj1E1PDXH+DQClIU5qOmhc8djWoabPw6ESolA1U8Fp
+         HjNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797473839; x=1798078639;
+        d=1e100.net; s=20260707; t=1797473882; x=1798078682;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WA2SFcDDWF9PKpqHyHDGOXCUhFfdVx8omt+C3n5U/I8=;
-        b=udNfDdDMQx+d2DsdIqg9TTVjBq+ff7iq8CDaWeypnJGRunBd5Z2wnygwHrY47pYkvZ
-         /wpLjdrP4IpyNs+pVW8rsGi7TgrYzP4aUCb7WwEXNwHI31c6FAxGpKZixPS6+3e2Cvkw
-         idVtqWqWNrsYwa9K+ewIT/YGtAjznOpfKaTmbcMZ6i2QabOF6Gg4jUvU7J0XQ66/vhs+
-         23/c8E4Off952XSfy+AAN3F5yh+R0rvrhSj1Q1MNft1MBaAmjyxp6dKgmmLxGxpBnZrf
-         Kfo8X6MVGcOmX25WqePsiQrrxemIE0fmhxkLWDVOiEMJvyh5P1O6Zq8hpo6rckDVwhm6
-         Q5UQ==
-X-Gm-Message-State: AB4q+uHg8eDHUoXxYk851ynqZtmdNlFBXGbDUxFIPYMJOM8pISVc/RLj
-	l4aIaF8CM/6K7vq3qP2tmqlhYuk09qlN7JAyLIsAQv0JEupz1mXiZRht
-X-Gm-Gg: AZFdTZfbXe/WR9eIeI519RIZ1DhbzHs1IzOtNdF2jXHQfnpEXbAYLRSg5dm21enwHOV
-	Gy/HkCqpk/n1dZxB0ivGJoljcHHX7aq2f4Df+XFBR6AYl1XBwZ12eGshyep7xern/C/ng30Ukx4
-	jOORshx2dRNxihTxYzHbCXKNyy7+sdGfEGBl1rLcO7bVwJOuHoAZBJ1P6TEJhTT+86k7jee6mwr
-	KpvWEQNsoSPP4Tf7Tm5YVWZ1yd/BP5ayk6r054SdWdAsP+ZTwHDQ+PAfEF4CdnUSdMQ+YRXHIt4
-	CF/vhDgX9oi9nURaan8QommfUsBOCJD7FvdUaO1lR1d3Yvbx0tuWE9DPGZyPrgTt5qYh+asu5cq
-	dmRlMM+f84wTwPx++WjzU+rivMJ2mHt2JPuHg00scUm8yVTgb6lxxecnIZ8x8uJHhnaddVr53X/
-	TX6SktbSBQD4ssJVPionhlICDO8zAjWbgjiUnd3o4BF5PfSDSwBoBfQiHG5bxXBicHiE498Q88U
-	2Pu4f32Fsp+YbYz1Ng/SM+gCkKECWP9oiYMQ1Ax6IF1ytvynTq69fPTVL8y6QaMW0bk7fdN7KWN
-	bt1IEaTldMYSIIEc4QGAPihGIqJaU5xT76L43Dt/BLkBrpNVpxxZQMM=
-X-Received: by 2002:a17:90b:39ab:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3b970238f93mr152163a91.31.1797473839268;
-        Wed, 16 Dec 2026 18:17:19 -0800 (PST)
+        bh=Pch+SoLmvNq1D6EF2ytknw1LnusdP44QuouWeCt9p+M=;
+        b=2tsXvjNa1IFiVMLVeEtk026gg7q0TihSL58Isppd3nUIF0M2tUCHm1q791VrM5RYU4
+         ++hzwc/WiUaiYsrPlgjfBHMrduhQDkcFo5BOg+zP0534Hzeh/uhMM2bLEv2GVDPPgJD+
+         XD29y+LcVlOCnlV9SzlbS2Z7RTAXQi2aNJdUuv8/9iGBm48Ttq/4iRpqkTNaxwRrlfL1
+         ehfUxNbJWasL85xfBir+WJbe4YPLCnG4ypfdVBGKhoN8E/SKbZGjQKd9Ml0S5giG+TIJ
+         nS3YfD27wteg671WWPhiOddCD1Y0t4IauJPy0Tnd5K8zvmzJ4xZd3LvUL0ADS977xZFq
+         9M+g==
+X-Gm-Message-State: AB4q+uFy9dV5gE7UAb5DXyfCFVP3q1PC0I8oYvveU14ovDoFOI/31kP6
+	daOoeUTromFCwV3/s2hfyBNLWJX11COXF4vYDQDrDhqx7MyoiPFfZEp2
+X-Gm-Gg: AZFdTZe2uv71athxZQrTG8llFlJZOqTcalwdBkuy4H32ImmjQSxrkXPmo55TZ7esEuX
+	FUIy7SzXjMAvjJoiYcBZTejjxAxMlYT/q8/Ih7Zj08rK29YQZ9vbwNXqokiJ3SidZ5QXEE4l6bq
+	VIarp4u2T77CUoUtJ9OBaJ21clSXoVy3k3cF5uwSdTVCI+4UMimxKuRv4kP/cDoqYRRGcoewzA6
+	Dn0B6beb+6bN0I4UQ9hnPLboO+/jQYsSruFoOyzaRhiUGB47J0GOo/Gsprp2yw6YyFGyKLEiyxR
+	Td2lv/uhseMzKeYq/Gh58RtHnZSZOKvnWu5hK+kZn09IOTtlinycdYCzNxxvTUSusruC/Apf7NF
+	JARmyRQG3TxYT5Tu8/3ROuyE+4p/W+YUu8ws4j1BFqqtTGtpaO+cTm8MeuK0orK+P9T5GweA7Nn
+	kEMyK+NBsg1N+HdLAGdEHUyOkbdgPlj38f9Hhn8K7lbsXgilma9HfHcvtsSK2IIW9g8t6ek6mEv
+	zQ6C7FcZgVVlbYVZ+uwsAdylTl3vqyb8mnpmGXzNSFP59jzrqxoSwM1Pa5zYmiu4FyWmIeJJowa
+	1Cn1UoEqR3SwvXq9GP7PFGH4TzUN5diIJ0z9knLjabLYsIzQfBLqxig=
+X-Received: by 2002:a17:90b:180c:b0:3b9:5ed3:f549 with SMTP id 98e67ed59e1d1-3b96fad3d25mr199249a91.5.1797473882403;
+        Wed, 16 Dec 2026 18:18:02 -0800 (PST)
 Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aefd74asm4215032a91.4.2026.12.16.18.17.16
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b945e318c3sm4175569a91.1.2026.12.16.18.17.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:17:18 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:17:14 +0800
+        Wed, 16 Dec 2026 18:18:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:17:57 +0800
 From: Teng Wu <gigadevice2025@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Tudor Ambarus <tudor.ambarus@linaro.org>, teng.wu@gigadevice.com
-Subject: [PATCH v2 1/4] mtd: spinand: gigadevice: fix GD5F1GM9 ECC status
- handling
-Message-ID: <ayNGKnRGmC2vAy2T@gigadevice>
+Subject: [PATCH v2 2/4] mtd: spinand: move continuous read op macros to
+ spinand.h
+Message-ID: <ayNGVWZEP0Wp1thK@gigadevice>
 References: <52ac678e2bc94398abcee91d0fddbd4a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
 In-Reply-To: <52ac678e2bc94398abcee91d0fddbd4a@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_181720_320770_7FFCE0E7 
-X-CRM114-Status: GOOD (  16.72  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261216_181803_624280_386FC744 
+X-CRM114-Status: GOOD (  12.87  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,115 +108,367 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_50_75 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GD5F1GM9, status register C0h only reflects the ECC status of the
-last page read, while the upper nibble of command 7Ch reports the
-accumulated maximum ECC status across all pages in a continuous read.
-Filtering on C0h first silently misses errors on earlier pages when the
-last page has no bitflips.
+Other SPI NAND vendors such as GigaDevice share the exact same
+continuous read from cache op pattern as Winbond (dropping the column
+address on the wire while keeping a 1-byte zero address and reducing the
+dummy byte count by 1 for SPI controller dirmap compatibility).
 
-In addition, the 4-bit value returned by 7Ch is an encoded status
-(ECCS1, ECCS0, ECCSE1, ECCSE0) rather than a raw bitflip count
-(00xx=0, 0100=1..4, 0101..0111=5..7, 11xx=8, 10xx=uncorrectable).
-Treating it as a raw count misreported uncorrectable errors as 8
-corrected bitflips.
+Move the WINBOND_CONT_READ_FROM_CACHE_*_OP macros from winbond.c into
+include/linux/mtd/spinand.h as SPINAND_CONT_READ_FROM_CACHE_*_OP so they
+can be reused across vendor drivers. No functional change intended.
 
-Always query 7Ch in continuous read mode and decode the 4-bit ECC
-status code according to the datasheet.
-
-Fixes: 49b925421704 ("mtd: spinand: gigadevice: Add continuous read support")
 Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
 ---
- drivers/mtd/nand/spi/gigadevice.c | 54 ++++++++++++++++++++++++++-----
- 1 file changed, 46 insertions(+), 8 deletions(-)
+ drivers/mtd/nand/spi/winbond.c | 176 +++++++--------------------------
+ include/linux/mtd/spinand.h    | 106 ++++++++++++++++++++
+ 2 files changed, 141 insertions(+), 141 deletions(-)
 
-diff --git a/drivers/mtd/nand/spi/gigadevice.c b/drivers/mtd/nand/spi/gigadevice.c
-index 990f2d271d78..ed0243abac98 100644
---- a/drivers/mtd/nand/spi/gigadevice.c
-+++ b/drivers/mtd/nand/spi/gigadevice.c
-@@ -32,6 +32,12 @@
- #define GD_ECCSR_LAST_PAGE(eccsr)	FIELD_GET(GENMASK(3, 0), eccsr)
- #define GD_ECCSR_ACCUMULATED(eccsr)	FIELD_GET(GENMASK(7, 4), eccsr)
+diff --git a/drivers/mtd/nand/spi/winbond.c b/drivers/mtd/nand/spi/winbond.c
+index 1f7f5c7c8224..899dad77668b 100644
+--- a/drivers/mtd/nand/spi/winbond.c
++++ b/drivers/mtd/nand/spi/winbond.c
+@@ -31,112 +31,6 @@
+ #define W35N01JW_VCR_IO_MODE_OCTAL_DDR		0xC7
+ #define W35N01JW_VCR_DUMMY_CLOCK_REG	0x01
  
-+#define GD_ECCSR_STATUS_MASK		GENMASK(3, 2)
-+#define GD_ECCSR_NO_BITFLIPS		0
-+#define GD_ECCSR_1_7_BITFLIPS		1
-+#define GD_ECCSR_UNCOR_ERROR		2
-+#define GD_ECCSR_8_BITFLIPS		3
-+
- struct gigadevice_priv {
- 	bool continuous_read;
- };
-@@ -97,12 +103,48 @@ static int gd5fxgm9_get_eccsr(struct spinand_device *spinand, u8 *eccsr)
- 	return 0;
- }
- 
-+static int gd5fxgm9_decode_eccsr(u8 eccsr)
-+{
-+	switch (FIELD_GET(GD_ECCSR_STATUS_MASK, eccsr)) {
-+	case GD_ECCSR_NO_BITFLIPS:
-+		return 0;
-+
-+	case GD_ECCSR_1_7_BITFLIPS:
-+		/*
-+		 * 4..7 bits are flipped (1..4 cannot be distinguished, so
-+		 * 0100b reports the maximum of 4).
-+		 */
-+		return eccsr;
-+
-+	case GD_ECCSR_8_BITFLIPS:
-+		return 8;
-+
-+	case GD_ECCSR_UNCOR_ERROR:
-+		return -EBADMSG;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- static int gd5fxgm9_ecc_get_status(struct spinand_device *spinand, u8 status)
- {
--	struct nand_device *nand = spinand_to_nand(spinand);
--	u8 eccsr;
-+	struct gigadevice_priv *priv = spinand->priv;
- 	int ret;
- 
-+	/*
-+	 * In continuous read mode, status register C0h only reflects the last
-+	 * page read. Always query 7Ch to get the accumulated max ECC status
-+	 * across all pages read in the continuous transfer.
-+	 */
-+	if (priv->continuous_read) {
-+		ret = gd5fxgm9_get_eccsr(spinand, spinand->scratchbuf);
-+		if (ret)
-+			return ret;
-+
-+		return gd5fxgm9_decode_eccsr(*spinand->scratchbuf);
-+	}
-+
- 	switch (status & STATUS_ECC_MASK) {
- 	case STATUS_ECC_NO_BITFLIPS:
- 		return 0;
-@@ -110,13 +152,9 @@ static int gd5fxgm9_ecc_get_status(struct spinand_device *spinand, u8 status)
- 	case GD5FXGQ4XA_STATUS_ECC_1_7_BITFLIPS:
- 		ret = gd5fxgm9_get_eccsr(spinand, spinand->scratchbuf);
- 		if (ret)
--			return nanddev_get_ecc_conf(nand)->strength;
+-/*
+- * Winbond chips ignore the address bytes during continuous reads, and
+- * because the dummy cycles are enough they indicate dropping the
+- * address cycles from the continuous read from cache variants. This is
+- * very poorly supported by SPI controller drivers which are "wired" to
+- * always at least provide the column. Keep using address cycles, but
+- * reduce the number of dummy cycles accordingly.
+- */
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x03, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 1),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
 -
--		eccsr = *spinand->scratchbuf;
--		if (WARN_ON(!eccsr || eccsr > nanddev_get_ecc_conf(nand)->strength))
--			return nanddev_get_ecc_conf(nand)->strength;
-+			return ret;
+-#define WINBOND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x0b, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 1),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1D_1D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x0d, 1),				\
+-		   SPI_MEM_DTR_OP_ADDR(2, 0, 1),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy, 1),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 1),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x3b, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 1),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0xbb, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 2),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 2),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_2D_2D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0xbd, 1),				\
+-		   SPI_MEM_DTR_OP_ADDR(1, 0, 2),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy - 1, 2),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 2),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x6b, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 1),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x6d, 1),				\
+-		   SPI_MEM_DTR_OP_ADDR(1, 0, 1),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 4),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0xeb, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 4),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 4),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0xed, 1),				\
+-		   SPI_MEM_DTR_OP_ADDR(1, 0, 4),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy - 1, 4),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 4),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x8b, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 1),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 8),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0x9d, 1),				\
+-		   SPI_MEM_DTR_OP_ADDR(1, 0, 1),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy - 1, 1),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_OP_CMD(0xcb, 1),				\
+-		   SPI_MEM_OP_ADDR(1, 0, 8),				\
+-		   SPI_MEM_OP_DUMMY(ndummy - 1, 8),			\
+-		   SPI_MEM_OP_DATA_IN(len, buf, 8),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+-#define WINBOND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(ndummy, buf, len, freq) \
+-	SPI_MEM_OP(SPI_MEM_DTR_OP_RPT_CMD(0x9d, 8),			\
+-		   SPI_MEM_DTR_OP_ADDR(2, 0, 8),			\
+-		   SPI_MEM_DTR_OP_DUMMY(ndummy - 2, 8),			\
+-		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
+-		   SPI_MEM_OP_MAX_FREQ(freq))
+-
+ /*
+  * "X2" in the core is equivalent to "dual output" in the datasheets,
+  * "X4" in the core is equivalent to "quad output" in the datasheets.
+@@ -158,17 +52,17 @@ static SPINAND_OP_VARIANTS(read_cache_octal_variants,
+ 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
  
--		return eccsr;
-+		return gd5fxgm9_decode_eccsr(*spinand->scratchbuf);
+ static SPINAND_OP_VARIANTS(cont_read_cache_octal_variants,
+-		WINBOND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(24, NULL, 0, 120 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(16, NULL, 0, 86 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(3, NULL, 0, 120 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(2, NULL, 0, 105 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(20, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(16, NULL, 0, 162 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(12, NULL, 0, 124 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(8, NULL, 0, 86 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(2, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(1, NULL, 0, 133 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(1, NULL, 0, 0));
++		SPINAND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(24, NULL, 0, 120 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(16, NULL, 0, 86 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(3, NULL, 0, 120 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(2, NULL, 0, 105 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(20, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(16, NULL, 0, 162 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(12, NULL, 0, 124 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(8, NULL, 0, 86 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(2, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(1, NULL, 0, 133 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(1, NULL, 0, 0));
  
- 	case GD5FXGQ4XA_STATUS_ECC_8_BITFLIPS:
- 		return 8;
+ static SPINAND_OP_VARIANTS(write_cache_octal_variants,
+ 		SPINAND_PROG_LOAD_8D_8D_8D_OP(true, 0, NULL, 0),
+@@ -197,18 +91,18 @@ static SPINAND_OP_VARIANTS(read_cache_dual_quad_dtr_variants,
+ 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 54 * HZ_PER_MHZ));
+ 
+ static SPINAND_OP_VARIANTS(cont_read_cache_dual_quad_dtr_variants,
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(11, NULL, 0, 80 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(5, NULL, 0, 80 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(7, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 104 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_2D_2D_OP(6, NULL, 0, 80 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(11, NULL, 0, 80 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(5, NULL, 0, 80 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(7, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 104 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_2D_2D_OP(6, NULL, 0, 80 * HZ_PER_MHZ),
+ 		/* The 1S_1D_2D variant would require 4.5 dummy bytes, this is not possible */
+-		WINBOND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(5, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 104 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(5, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 104 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
+ 		/* The 1S_1D_1D variant would require 4.5 dummy bytes, this is not possible */
+-		WINBOND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0));
++		SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0));
+ 
+ /*
+  * Unlike the other devices, W25NxxLV/LW capable chips have an absolute maximum
+@@ -227,15 +121,15 @@ static SPINAND_OP_VARIANTS(w25nxxlv_read_cache_variants,
+ 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
+ 
+ static SPINAND_OP_VARIANTS(w25nxxlv_cont_read_cache_variants,
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(11, NULL, 0, 66 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(5, NULL, 0, 66 * HZ_PER_MHZ),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(11, NULL, 0, 66 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(5, NULL, 0, 66 * HZ_PER_MHZ),
++		SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
+ 		/* The 1S_1D_1D variant would require 4.5 dummy bytes, this is not possible */
+-		WINBOND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(3, NULL, 0, 0));
++		SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(3, NULL, 0, 0));
+ 
+ static SPINAND_OP_VARIANTS(read_cache_variants,
+ 		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 2, NULL, 0, 0),
+@@ -246,12 +140,12 @@ static SPINAND_OP_VARIANTS(read_cache_variants,
+ 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
+ 
+ static SPINAND_OP_VARIANTS(cont_read_cache_variants,
+-		WINBOND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0),
+-		WINBOND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(3, NULL, 0, 0));
++		SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0),
++		SPINAND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(3, NULL, 0, 0));
+ 
+ static SPINAND_OP_VARIANTS(write_cache_variants,
+ 		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
+diff --git a/include/linux/mtd/spinand.h b/include/linux/mtd/spinand.h
+index 90d98964c79b..1e421d624618 100644
+--- a/include/linux/mtd/spinand.h
++++ b/include/linux/mtd/spinand.h
+@@ -208,6 +208,105 @@
+ 		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
+ 		   SPI_MEM_OP_MAX_FREQ(freq))
+ 
++/*
++ * Some SPI NAND chips ignore the address bytes during continuous reads, and
++ * because the dummy cycles are enough they indicate dropping the address
++ * cycles from the continuous read from cache variants. This is very poorly
++ * supported by SPI controller drivers which are "wired" to always at least
++ * provide the column. Keep using address cycles, but reduce the number of
++ * dummy cycles accordingly.
++ */
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1S_1S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x03, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 1),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x0b, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 1),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1D_1D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x0d, 1),				\
++		   SPI_MEM_DTR_OP_ADDR(2, 0, 1),			\
++		   SPI_MEM_DTR_OP_DUMMY(ndummy, 1),			\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 1),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1S_2S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x3b, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 1),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_2S_2S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0xbb, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 2),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 2),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_2D_2D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0xbd, 1),				\
++		   SPI_MEM_DTR_OP_ADDR(1, 0, 2),			\
++		   SPI_MEM_DTR_OP_DUMMY((ndummy) - 1, 2),		\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 2),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1S_4S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x6b, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 1),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1D_4D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x6d, 1),				\
++		   SPI_MEM_DTR_OP_ADDR(1, 0, 1),			\
++		   SPI_MEM_DTR_OP_DUMMY((ndummy) - 1, 1),		\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 4),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_4S_4S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0xeb, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 4),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 4),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_4D_4D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0xed, 1),				\
++		   SPI_MEM_DTR_OP_ADDR(1, 0, 4),			\
++		   SPI_MEM_DTR_OP_DUMMY((ndummy) - 1, 4),		\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 4),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1S_8S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x8b, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 1),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 8),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_1D_8D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0x9d, 1),				\
++		   SPI_MEM_DTR_OP_ADDR(1, 0, 1),			\
++		   SPI_MEM_DTR_OP_DUMMY((ndummy) - 1, 1),		\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
++#define SPINAND_CONT_READ_FROM_CACHE_1S_8S_8S_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_OP_CMD(0xcb, 1),				\
++		   SPI_MEM_OP_ADDR(1, 0, 8),				\
++		   SPI_MEM_OP_DUMMY((ndummy) - 1, 8),			\
++		   SPI_MEM_OP_DATA_IN(len, buf, 8),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
+ #define SPINAND_PROG_EXEC_1S_1S_0_OP(addr)				\
+ 	SPI_MEM_OP(SPI_MEM_OP_CMD(0x10, 1),				\
+ 		   SPI_MEM_OP_ADDR(3, addr, 1),				\
+@@ -303,6 +402,13 @@
+ 		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
+ 		   SPI_MEM_OP_MAX_FREQ(freq))
+ 
++#define SPINAND_CONT_READ_FROM_CACHE_8D_8D_8D_OP(ndummy, buf, len, freq) \
++	SPI_MEM_OP(SPI_MEM_DTR_OP_RPT_CMD(0x9d, 8),			\
++		   SPI_MEM_DTR_OP_ADDR(2, 0, 8),			\
++		   SPI_MEM_DTR_OP_DUMMY((ndummy) - 2, 8),		\
++		   SPI_MEM_DTR_OP_DATA_IN(len, buf, 8),			\
++		   SPI_MEM_OP_MAX_FREQ(freq))
++
+ #define SPINAND_PROG_EXEC_8D_8D_0_OP(addr)				\
+ 	SPI_MEM_OP(SPI_MEM_DTR_OP_RPT_CMD(0x10, 8),			\
+ 		   SPI_MEM_DTR_OP_ADDR(2, addr, 8),			\
 -- 
 2.34.1
 
