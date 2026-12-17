@@ -2,102 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D402606A333
-	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 10:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568B4606A31D
+	for <linux-mtd@archiver.kernel.org>; Thu, 17 Dec 2026 10:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l86wGpXf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2NFfHoo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iD17UZCE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amVtuCDc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mC1PD+bdWbNsFasJCUZtqmFDFQASt+nRH3I46iVXFLI=; b=l86wGpXfS9BKrPl3au66kFnRD8
-	UHteJJQN+jhovgHzuwRXzF2Xlsj7zezeWFN8ULH7Sq3M80CMajVl3IBVhPymwDzXlKK+aIq75wrXu
-	ZL3AqEYEFXpsBbDUXgpAX2aXx0Cn0ch6XqSFjqqC8tJpZiMPbV6S+EbN8S0P3JsW3AlAd38zCR/Vc
-	F8cSBWCvaimym+Sx2X4hLFDgPqRg4oBb/Ce3XiX7kT1OKvjh1AwO6ECGax7/Xs/uGEf+DL5wNIwKR
-	Uts2LHWMDvj8HjsIsZh8Fxoak6m5mAF1/WJXNOPHWCik9JJt4CtcFRoWP/TSf81q1WiGkboQNwUX5
-	kXpO7wkA==;
+	bh=UY+IXZk3EmHBI9K/0DR86BRlXiGfx/hiTKl0CjUhNwo=; b=iD17UZCEyUJEA9bMQlMLMLmLdK
+	xaKpvl4bg/Njy137KJV37kcsJ2FefOUQfZkb354W3f8AiuDhKHPCk1n5MKdJIEfYiphh/MlW+Nipy
+	cpDVTgdlbqtGSpIClwjjeguqmLhVh2+NUZNIEqvgauah8IHfrPoVnTU0YfDRZrHmOLJT+Y1mqXcM5
+	5ZaDRkHbfX1ff/cwFlSpH5vyr4lUmb0wS/hGmH28+AZZXnwZK5kCY+oIkFueno9Z1tvoB4Pao+0+h
+	H0KljoQCW2V9ZU5EDS+DWdL58DqhiOZfzsoO83bSBQjc77c1D1Z7MoiPNmHyZW7iO8Zu16UTcVgam
+	i4fTFbqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vP-0000000GRiT-19O8;
-	Thu, 17 Dec 2026 10:41:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xe98N-0000000GUJ6-3eAL;
+	Thu, 17 Dec 2026 10:54:51 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vN-0000000GRhB-3fsM
+	id 1xe98M-0000000GUIi-3Z3K
 	for linux-mtd@lists.infradead.org;
-	Thu, 17 Dec 2026 10:41:25 +0000
+	Thu, 17 Dec 2026 10:54:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EE27061FB4;
-	Thu, 17 Dec 2026 10:41:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797504084;
-	b=1G8/iz3fD1mXYd45LLA+ZdfkVyZ1P+kPN4FigIQf5FgXPv/2VZsPzrdoqF4KNiLodsnw
-	 J+Q0veKvJIsOrQxn7U+823jy091TgHvaFrmxlHJXCqWlvSo+SDJSkN8/PdlXKiRqrzxoB
-	 Z83HxZmOcBrC/GFamJBH3Pno//dOVgZvUHnAR0muNojWABoac5ztNbfbsvfiAnq2OuuIe
-	 nk7VKxzI+DdtEWQmz159K0EkIPkSOtqRSzNKO6C0m+9IhfKt3H8net6vTld57OzJR46Ee
-	 dF4/R/gz7I0Zh/4IRwbXQn7W5eRVWnEkDGKS+Uu5iHvRbjmlwjg+hQoqIRymwWAQJUA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797504084;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pCXT0DNxBNAtLaIC+kppml4/J7PDInFA+9GJVLKe9Oc=;
-	b=GZL+8Tax1FZI1LXXZB8Wbg+0+D1QMK6So+EVX2/ml3h1BU8xmH3FtnW34/UgKqkeQOHb
-	 4nAsNBDJhGynvlzRLyhQAwxohcQq/ahfLmCtVCH0Zka2Vqy8UeV8EKqHlqICqOHorQ0zk
-	 oHoqMAN11xIUBndYA9IyisDidfumPMyYDBeEFK+zal0BpCjWYMqEZ8rd/abtpIhWE1NUA
-	 Km+Zt/Oyjew9e3r8H84m88A6U42EHMi5ru1dmSAxQ8WqPCfIGBdH8uuvJrOPxdyVMj3XT
-	 cjNplBoee1WHg8vb9+0GFXI1s6U+wSyPQvwoCWY6dMzfQ92Qrc2fsSgQnU11QhVah6g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DBDDC1F01565;
-	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E3E1262319;
+	Thu, 17 Dec 2026 10:54:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45EC71F00936;
+	Thu, 17 Dec 2026 10:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797504084;
-	bh=pCXT0DNxBNAtLaIC+kppml4/J7PDInFA+9GJVLKe9Oc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=R2NFfHoowId16gJAkFSKiDIDVGzIDQYrwn2OyCxXkQewWDWxQG9j8A1iCFWxrbGpx
-	 GcsVKl/ZrGotyC6gyaqEJj8viSNdnu67UvWb06Bwa+f5/Kl+1+R51XBKvMeNC1dYQ6
-	 xG2miVvqT5MGtIpM+J0CoG9LQs+l8TXYOJrerD19vhXTl7QnutEXfY4LlschSIGOol
-	 9myFDXzgI9feWGXxC2ucKqcQnb2JDAur4+ikzHYJM9L932kkExI6t9RlzpaSZCTnO4
-	 haY6fYVSo7sc5rc9QAXsPwgIKmncgKqdS4dh1v1HriP06d54Xr/K+UCuC1EzvYqtkq
-	 v6Mf2GmBE4iWQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6B32E54BBC;
-	Thu, 17 Dec 2026 10:41:23 +0000 (UTC)
-From: Eric Yun Lin Chiang via B4 Relay <devnull+ericyunlinchiang.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 18:40:34 +0800
-Subject: [PATCH v2 2/3] mtd: spi-nor: sfdp: parse the SCCR multi-chip map
- after the SCCR map
+	s=k20260515; t=1797504889;
+	bh=Wk7LBzjMTvtPeDh+Q9EYVE6P+gA0UM/tBW/kubu0oEk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=amVtuCDcKYWB0X+9cWX7F3hLy9i7/ARCQ9LvXapvcGkX/TIfqVmW7hAlyijW6Pc3d
+	 aAEITN9xjhaf3GuziRd0okja93pSHPdQnfa3vdshRgwwsbgYcUUdSRKUpdTKrv20Jo
+	 kDyYUEPEEPm6fRdJ/8im1+lKSSQiwWLACkrY4I55nNZtjgVIgAQZgRW9zv5wecnExB
+	 /pxZZis/WRPbAKu30nQnIr6UDP6apFA1BE7165akugDhpt5ESegpOz+aSDNxPb2gNJ
+	 Fk2y1VkDjIKG7vRUfMr8fIl/gzC2fWb6af8uo/UuOgns1Bg/9eFF1V5hEy9lPFgj9N
+	 +F0N6VD/qiFAA==
+Message-ID: <sashiko-outbox-275086@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] mtd: spi-nor: spansion: fix the die count of 2
+ Gb parts
+To: "Eric Yun Lin Chiang" <ericyunlinchiang@gmail.com>, pratyush@kernel.org, mwalle@kernel.org
+Cc: miquel.raynal@bootlin.com, tudor.ambarus@linaro.org, richard@nod.at, vigneshr@ti.com, linux-mtd@lists.infradead.org, takahiro.kuwano@infineon.com
+In-Reply-To: <20261217-b4-spinor-dice-v2-v2-1-c3c9f1ade589@gmail.com>
+References: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
+ <20261217-b4-spinor-dice-v2-v2-1-c3c9f1ade589@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-b4-spinor-dice-v2-v2-2-c3c9f1ade589@gmail.com>
-References: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
-In-Reply-To: <20261217-b4-spinor-dice-v2-v2-0-c3c9f1ade589@gmail.com>
-To: pratyush@kernel.org, mwalle@kernel.org
-Cc: miquel.raynal@bootlin.com, tudor.ambarus@linaro.org, 
- linux-kernel@vger.kernel.org, richard@nod.at, vigneshr@ti.com, 
- linux-mtd@lists.infradead.org, takahiro.kuwano@infineon.com, 
- Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504050; l=3369;
- i=ericyunlinchiang@gmail.com; s=buildserver; h=from:subject:message-id;
- bh=R40x2EZRe15dMwa3UiPdqniWU/8GXEhdWEWPYEnBE1o=;
- b=U7uYeQpunXYN0pWCaV+CzLnPyvd0zmSJmtaN86Qy1HsHmOQTVvGsKgMAx+eIcjk5d0aRiUalK
- iPMjMYP7QGdDpRcYnsMW65NfUwKl0LG6NRZw8BRNt17wWMMhx/om/3d
-X-Developer-Key: i=ericyunlinchiang@gmail.com; a=ed25519;
- pk=SLmxL70hUNjRfGszN4A3xVdFdXkbmwKTu3X58JWsH2I=
-X-Endpoint-Received: by B4 Relay for ericyunlinchiang@gmail.com/buildserver
- with auth_id=1832
-X-Original-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Date: Thu, 17 Dec 2026 10:54:48 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,110 +65,86 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: ericyunlinchiang@gmail.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-
-spi_nor_parse_sccr_mc() resizes params->vreg_offset to one entry per die
-and fills entries 1 to n_dice - 1. Entry 0, the die 0 offset, comes from
-spi_nor_parse_sccr(). When SFDP lists the multi-chip map but no usable
-SCCR map (none, or one shorter than 22 DWORDs, which is rejected and
-rolled back), vreg_offset is still NULL, devm_krealloc() allocates it
-without zeroing, and entry 0 is never written. The Spansion fixups then
-use it as the die 0 register address; their check
-(!n_dice || !vreg_offset) does not catch it.
-
-The parameter headers can come in any order, and when the multi-chip map
-is listed before the SCCR map, spi_nor_parse_sccr() later resets n_dice
-to 1 and the offsets of the other dice are lost.
-
-Parse the multi-chip map after all other parameter tables, so it always
-extends a parsed SCCR map, and reject it when there is none, so it is
-dropped like any other bad optional table.
-
-Found, fixed and tested with an AI coding assistant (Claude); reviewed
-and submitted by the author.
-
-Fixes: 7ab8b810757a ("mtd: spi-nor: sfdp: Add support for SCCR map for multi-chip device")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-v1 -> v2:
-- Subject was "ignore the SCCR multi-chip map without an SCCR map": the
-  multi-chip map is now parsed after all other parameter tables, so a
-  map listed before the SCCR map keeps its offsets (v1 left that case as
-  it was). A multi-chip map without an SCCR map is still dropped.
----
- drivers/mtd/spi-nor/sfdp.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
-index 4d77354ee..4baa1285f 100644
---- a/drivers/mtd/spi-nor/sfdp.c
-+++ b/drivers/mtd/spi-nor/sfdp.c
-@@ -1422,6 +1422,14 @@ static int spi_nor_parse_sccr_mc(struct spi_nor *nor,
- 	size_t len;
- 	int ret;
- 
-+	/*
-+	 * The table only describes the additional dice. Die 0 comes from the
-+	 * SCCR map, so without a parsed SCCR map vreg_offset[0] would be left
-+	 * uninitialised.
-+	 */
-+	if (!params->n_dice || !params->vreg_offset)
-+		return -EINVAL;
-+
- 	len = sccr_mc_header->length * sizeof(*dwords);
- 	dwords = kmalloc(len, GFP_KERNEL);
- 	if (!dwords)
-@@ -1537,6 +1545,7 @@ int spi_nor_check_sfdp_signature(struct spi_nor *nor)
- int spi_nor_parse_sfdp(struct spi_nor *nor)
- {
- 	const struct sfdp_parameter_header *param_header, *bfpt_header;
-+	const struct sfdp_parameter_header *sccr_mc_header = NULL;
- 	struct sfdp_parameter_header *param_headers = NULL;
- 	struct spi_nor_flash_parameter *save_params;
- 	struct sfdp_header header;
-@@ -1695,7 +1704,8 @@ int spi_nor_parse_sfdp(struct spi_nor *nor)
- 			break;
- 
- 		case SFDP_SCCR_MAP_MC_ID:
--			err = spi_nor_parse_sccr_mc(nor, param_header);
-+			/* It extends the SCCR map: parse it after the loop. */
-+			sccr_mc_header = param_header;
- 			break;
- 
- 		default:
-@@ -1716,6 +1726,15 @@ int spi_nor_parse_sfdp(struct spi_nor *nor)
- 		}
- 	}
- 
-+	if (sccr_mc_header) {
-+		save_params[1] = *nor->params;
-+		if (spi_nor_parse_sccr_mc(nor, sccr_mc_header)) {
-+			dev_warn(dev, "Failed to parse optional parameter table: %04x\n",
-+				 SFDP_PARAM_HEADER_ID(sccr_mc_header));
-+			*nor->params = save_params[1];
-+		}
-+	}
-+
- 	err = spi_nor_post_sfdp_fixups(nor);
- 	if (err)
- 		goto clear_sfdp_ptr;
-
--- 
-2.53.0
-
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIG10ZDogc3BpLW5vcjog
+c3BhbnNpb246IDIgR2IgZml4dXBzIGxlYXZlIGRpZSAxIHVuY29uZmlndXJlZAogIHdpdGggbl9k
+aWNlID09IDEKLSBbTWVkaXVtXSBtdGQ6IHNwaS1ub3I6IHMyOGh4X3RfZml4XzJnYl9kaWNlKCkg
+bGVhdmVzIG5fZGljZSBhdCAxIG9uIDIKICBHYiBwYXJ0cwotLQoKY29tbWl0IGY1YmU3ZTkzMDg3
+ZGVlYTk5MmJjNmFlZTJlODUzNzBhZWZiYjBiMTEKQXV0aG9yOiBFcmljIFl1biBMaW4gQ2hpYW5n
+IDxlcmljeXVubGluY2hpYW5nQGdtYWlsLmNvbT4KCm10ZDogc3BpLW5vcjogc3BhbnNpb246IGZp
+eCB0aGUgZGllIGNvdW50IG9mIDIgR2IgcGFydHMKClRoaXMgY29tbWl0IHJlcGxhY2VzIHRoZSB1
+bmNvbmRpdGlvbmFsIG5fZGljZSA9IDIgYXNzaWdubWVudCBpbiB0aGUgczI1aHhfdAphbmQgczI4
+aHhfdCBwb3N0LVNGRFAgZml4dXBzIHdpdGggcGVyLWZhbWlseSBoZWxwZXJzIHRoYXQgY2xhbXAg
+bl9kaWNlIHRvIDIKd2hlbiBTRkRQIHJlcG9ydHMgbW9yZSBkaWNlLCBhZGQgdGhlIGRhdGFzaGVl
+dCBkaWUgMSByZWdpc3RlciBvZmZzZXQgZm9yCnNpbmdsZS1kaWUgczI1aHhfdCBwYXJ0cyBtYXRj
+aGluZyBTUElOT1JfUkVHX0NZUFJFU1NfVlJFRywgYW5kIHdhcm4gd2hpbGUKa2VlcGluZyBuX2Rp
+Y2UgYXQgMSBvdGhlcndpc2UuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL210ZC9zcGktbm9yL3Nw
+YW5zaW9uLmMgYi9kcml2ZXJzL210ZC9zcGktbm9yL3NwYW5zaW9uLmMKPiBpbmRleCBiMWIxNGVk
+MGZkNDY3Li5mZGNjNDUwNWQ3MTRiIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL3NwaS1ub3Iv
+c3BhbnNpb24uYwo+ICsrKyBiL2RyaXZlcnMvbXRkL3NwaS1ub3Ivc3BhbnNpb24uYwoKWyAuLi4g
+XQoKPiBAQCAtNjMyLDExICs2NDEsNzUgQEAgczI1aHhfdF9wb3N0X2JmcHRfZml4dXAoc3RydWN0
+IHNwaV9ub3IgKm5vciwKPiArc3RhdGljIGludCBzMjVoeF90X2ZpeF8yZ2JfZGljZShzdHJ1Y3Qg
+c3BpX25vciAqbm9yKQo+ICt7Cj4gKwlzdHJ1Y3Qgc3BpX25vcl9mbGFzaF9wYXJhbWV0ZXIgKnBh
+cmFtcyA9IG5vci0+cGFyYW1zOwo+ICsJdTMyICp2cmVnX29mZnNldDsKPiArCj4gKwlpZiAocGFy
+YW1zLT5zaXplICE9IFNaXzI1Nk0pCj4gKwkJcmV0dXJuIDA7Cj4gKwo+ICsJaWYgKHBhcmFtcy0+
+bl9kaWNlID49IDIpIHsKPiArCQlwYXJhbXMtPm5fZGljZSA9IDI7Cj4gKwkJcmV0dXJuIDA7Cj4g
+Kwl9Cj4gKwo+ICsJaWYgKHBhcmFtcy0+dnJlZ19vZmZzZXRbMF0gIT0gU1BJTk9SX1JFR19DWVBS
+RVNTX1ZSRUcpIHsKPiArCQlkZXZfd2Fybihub3ItPmRldiwgIlNGRFAgZGVzY3JpYmVzIG9uZSBk
+aWUgYXQgcmVnaXN0ZXIgb2Zmc2V0ICUjeCwgbm90IHRoZSBkYXRhc2hlZXQncywgdXNpbmcgZGll
+IDAgb25seVxuIiwKPiArCQkJIHBhcmFtcy0+dnJlZ19vZmZzZXRbMF0pOwo+ICsJCXJldHVybiAw
+Owo+ICsJfQoKW1NldmVyaXR5OiBNZWRpdW1dCkFzIHJlcG9ydGVkIGJ5IFRha2FoaXJvIEt1d2Fu
+byBvbiB2MSBbMV0sIGlzIGl0IHNhZmUgdG8gbGVhdmUgcGFyYW1zLT5uX2RpY2UKYXQgMSB3aGls
+ZSBwYXJhbXMtPnNpemUgcmVtYWlucyBTWl8yNTZNIHdoZW4gdGhlIGRpZSAwIHJlZ2lzdGVyIG9m
+ZnNldCBkb2VzCm5vdCBtYXRjaCBTUElOT1JfUkVHX0NZUFJFU1NfVlJFRz8KCkFsdGhvdWdoIHRo
+ZSB3YXJuaW5nIHNheXMgInVzaW5nIGRpZSAwIG9ubHkiLCB0aGUgcmVnaXN0ZXJlZCBNVEQgZGV2
+aWNlIHN0aWxsCmV4cG9zZXMgdGhlIGZ1bGwgMjU2IE1pQiBhZGRyZXNzIHNwYWNlIGNvdmVyaW5n
+IGJvdGggZGljZS4gIFdpdGggbl9kaWNlID09IDEsCmN5cHJlc3Nfbm9yX3NyX3JlYWR5X2FuZF9j
+bGVhcigpIG9ubHkgcG9sbHMgZGllIDAncyBTVFIxViwgc28gcHJvZ3JhbSBvcgplcmFzZSBvcGVy
+YXRpb25zIG9uIHRoZSB1cHBlciAxMjggTWlCIHJldHVybiByZWFkeSBpbW1lZGlhdGVseSB3aXRo
+b3V0CmNoZWNraW5nIGRpZSAxIFdJUCBvciBlcnJvciBiaXRzLgoKVGhlIG90aGVyIHBlci1kaWUg
+bG9vcHMgKHZvbGF0aWxlIHF1YWQgZW5hYmxlIGFuZCBwYWdlIHNpemUgZGV0ZWN0aW9uKSBhbHNv
+CnNraXAgZGllIDEsIGFuZCBzMjVoeF90X2xhdGVfaW5pdCgpIGxlYXZlcyBvcGNvZGVzLmRpZV9l
+cmFzZSB1bnNldCBzbwpzcGlfbm9yX2xhdGVfaW5pdF9wYXJhbXMoKSBmYWxscyBiYWNrIHRvIFNQ
+SU5PUl9PUF9DSElQX0VSQVNFIG9uIGEgZHVhbC1kaWUKcGFydCB0aGF0IGRvZXMgbm90IHN1cHBv
+cnQgY2hpcCBlcmFzZS4KClJldHVybmluZyAtRU9QTk9UU1VQUCBoZXJlLCBtYXRjaGluZyB0aGUg
+bWlzc2luZyB2cmVnX29mZnNldCBjaGVjayBpbgpzMjVoeF90X3Bvc3Rfc2ZkcF9maXh1cCgpLCB3
+b3VsZCBhdm9pZCByZWdpc3RlcmluZyBhIGhhbGYtY29uZmlndXJlZCBmbGFzaC4KClsgLi4uIF0K
+Cj4gK3N0YXRpYyB2b2lkIHMyOGh4X3RfZml4XzJnYl9kaWNlKHN0cnVjdCBzcGlfbm9yICpub3Ip
+Cj4gK3sKPiArCXN0cnVjdCBzcGlfbm9yX2ZsYXNoX3BhcmFtZXRlciAqcGFyYW1zID0gbm9yLT5w
+YXJhbXM7Cj4gKwo+ICsJaWYgKHBhcmFtcy0+c2l6ZSAhPSBTWl8yNTZNKQo+ICsJCXJldHVybjsK
+PiArCj4gKwlpZiAocGFyYW1zLT5uX2RpY2UgPiAyKQo+ICsJCXBhcmFtcy0+bl9kaWNlID0gMjsK
+PiArCWVsc2UgaWYgKHBhcmFtcy0+bl9kaWNlIDwgMikKPiArCQlkZXZfd2Fybihub3ItPmRldiwg
+IlNGRFAgZGVzY3JpYmVzIG9uZSBkaWUgYW5kIHRoZSBkaWUgMSByZWdpc3RlciBvZmZzZXQgaXMg
+bm90IGtub3duLCB1c2luZyBkaWUgMCBvbmx5XG4iKTsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1d
+CkFzIHJlcG9ydGVkIGJ5IFRha2FoaXJvIEt1d2FubyBvbiB2MSBbMV0sIHNob3VsZG4ndCBzMjho
+eF90X2ZpeF8yZ2JfZGljZSgpCmFsc28gYXZvaWQgY29udGludWluZyBwcm9iZSB3aXRoIHBhcmFt
+cy0+bl9kaWNlID09IDEgb24gYSBkdWFsLWRpZSAyIEdiIHBhcnQ/CgpJZiBTRkRQIG9taXRzIHRo
+ZSBTQ0NSIG11bHRpLWNoaXAgdGFibGUgKG9yIHNwaV9ub3JfcGFyc2Vfc2Njcl9tYygpIGZhaWxz
+KSwKY29udGludWluZyB3aXRoIG5fZGljZSA9PSAxIGNhdXNlcyBjeXByZXNzX25vcl9vY3RhbF9k
+dHJfZW4oKSB0byBjb25maWd1cmUKbGF0ZW5jeSBhbmQgOEQtOEQtOEQgbW9kZSBvbiBkaWUgMCBv
+bmx5LiAgQmVjYXVzZSBzcGlfbm9yX3JlYWRfaWQoKSBwYXNzZXMKdmlhIGRpZSAwLCB0aGUgZW50
+aXJlIDI1NiBNaUIgZmxhc2ggaXMgc3dpdGNoZWQgdG8gOEQtOEQtOEQgd2hpbGUgZGllIDEKcmVt
+YWlucyBpbiAxUy0xUy0xUyBtb2RlLgoKY3lwcmVzc19ub3Jfc3JfcmVhZHlfYW5kX2NsZWFyKCkg
+YWxzbyBza2lwcyBkaWUgMSBzdGF0dXMgYW5kIGVycm9yIGNoZWNrcywKYW5kIHMyOGh4X3RfbGF0
+ZV9pbml0KCkgbGVhdmVzIG9wY29kZXMuZGllX2VyYXNlIGF0IFNQSU5PUl9PUF9DSElQX0VSQVNF
+Cmluc3RlYWQgb2YgU1BJTk9SX09QX0NZUFJFU1NfRElFX0VSQVNFLiAgVW5sZXNzIHRoZSBkaWUg
+MSByZWdpc3RlciBvZmZzZXQgaXMKcG9wdWxhdGVkLCByZXR1cm5pbmcgLUVPUE5PVFNVUFAgaGVy
+ZSB3b3VsZCBiZSBzYWZlciB0aGFuIGNvbnRpbnVpbmcgd2l0aApuX2RpY2UgPT0gMS4KClsxXSBo
+dHRwczovL2xvcmUua2VybmVsLm9yZy9yL01BOVBSMDNNQjY3MjQzODRBOUY2OUZBNTE0QUMyOTA2
+RTZDOTM1RTJATUE5UFIwM01CNjcyNDM4LmV1cnByZDAzLnByb2Qub3V0bG9vay5jb20KCi0tIApT
+YXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEy
+MTctYjQtc3Bpbm9yLWRpY2UtdjItdjItMC1jM2M5ZjFhZGU1ODlAZ21haWwuY29tP3BhcnQ9MQoK
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxp
+bnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9y
+Zy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
