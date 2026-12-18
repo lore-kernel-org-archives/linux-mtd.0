@@ -2,69 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EBB7606A332
-	for <linux-mtd@archiver.kernel.org>; Fri, 18 Dec 2026 12:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494A5606A32E
+	for <linux-mtd@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yvsThP82
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0pbbYD1L;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:From:Subject:Message-ID:Date:
-	MIME-Version:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Unsubscribe-Post:List-Owner;
-	bh=zvUNpqJxj7Cr9K8byyawQ24gZQtly0qZc3nrneuvyPU=; b=yvsThP82rpVciIWZ6/hmjBGyg1
-	7UPuvW3Nw60ftOjpu/Cly5IpmKnyCZEEZG8XzKPVC+EqI0m3Np5bM6fXp/biZc+vAyq1NExy2nAoa
-	ahbSH+MqqTkqDUilhi424D7sclZrxZjB8yQ9+XgrI7Tp7z2JVrN1Wxv9w6X4zPxjvNUT43+wyAWXf
-	PVj5JDcevThk+pPwuHr470t3HMTFFt4VwvYuba63KElD0BE9WcBYN9Tb1Jo34zYZPDSIn3nfcMcil
-	nq+Ha/sUt0aPxUthY6G6AdNZHkryabDNt2fLNmzqdmcnLl0ir5SlTVgQ7zxxr4Dp4yfnfzAHE6DI8
-	qXRZ/luw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:References:From:Cc:Subject:To:Message-Id:Date:Mime-Version:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yQHXipSal0ms+c8OPTkGGBxiprLqEFJHxgyudsKADdM=; b=0pbbYD1LkQ5bDTvUJaG0UVPGzP
+	4ZBujZV7sbICEHRlWY9RlQNG/VgYBcgSz6nXHzr/NWJegkUPnejv9bfU02Wij6o1UJB2aknwdrDWe
+	oR3i9IJfq3PB1GFQxlb0ehFXSxtVn0nxoAKwibGFRrwcUVT1mokIC8m868+c2SJrigC94BvlRoRAN
+	+Qh9BzQuoMFCXCQ3+EbH6Az0Xj0yyIVA0Fwf+zFtnnHJ5qPsDOkxUFo9nCWMrJV5ZqU+XFm4u4dB9
+	2alpAj6AjKxx9fs3ZE4AEp/mMu5aC34/q64kw6ozhYeybfBdI/CL9XSby19u98IBuUVymw/dTvBt2
+	SEV5Uw8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeX9X-00000002QEN-1XK7;
-	Fri, 18 Dec 2026 12:33:39 +0000
-Received: from mail-oi1-f199.google.com ([209.85.167.199])
+	id 1xeZVm-00000002rIy-2apC;
+	Fri, 18 Dec 2026 15:04:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeX9S-00000002QCe-28NA
-	for linux-mtd@lists.infradead.org;
-	Fri, 18 Dec 2026 12:33:37 +0000
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57fbeb95fe9so2526285b6e.3
-        for <linux-mtd@lists.infradead.org>; Fri, 18 Dec 2026 04:33:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597212; x=1798202012;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sn1j35Yl9ypmjAcEpuA6HJlxcRzjMega0q2DD0tMTnw=;
-        b=S/6sxtUFRHI4gLgvdEGMPjZZjJOM1m4Dzgm/bYbr5WOenXc24LCN/t6c1ssXblo0qI
-         Kp1ljZzbeFvDyArtsDYiz5FeovZnPLwf/o5ql7auh/XhHevogkrmNF1PffhPQ3YSa4lw
-         n2mVpGA7XcF49PNnWA+44zWULzgwk93HHkF1gthRe3J1ZEDmw0E4xrkHAxQ/Q5ePUz3Y
-         7lvzE3fA1QjytuNFCTsQDOGxZ5p9YHogM6utepu7sKTdadpf4S4758P/w1yJ9NnNnGTa
-         KGopQk5voKzHM8VibBgwGyLwb8haGVwDv7cc17ZJZ9RskN+hqRcspK0B3fZ0lZWfPAP1
-         5lhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIVZ4p7vxMbhhymGMXBPmftQ4yineBjyMQvo5gmVz2PX4yp00NIxfki8q0DdrNrb2BBnwWrlSyaTI=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEX7dNwWhzWS6TlKbw8mvRpjobBw+h8AYmwX+T0ZLflFkmoE1z3
-	DWkqLYQer3WuUNTJ/T2OlRqk1L3lmhs2n3xhFmWCvRq2Txnrr+lJsPBrZV/m749H7qbcgKZLy92
-	W2tjCgku7CNS3+MKh3E14YYQ706WAnPgV1l3vVqE+NhaXr3dJUY/z/PmpMcU=
+	id 1xeZVl-00000002rHJ-0zwe;
+	Fri, 18 Dec 2026 15:04:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id A8C0241AEA;
+	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
+	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606284;
+	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
+	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
+	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
+	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
+	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
+	 C0uIs0Ul1V3GA==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:319a:b0:55c:844:98ff with SMTP id
- 5614622812f47-582716ce735mr3883901b6e.34.1797597212765; Fri, 18 Dec 2026
- 04:33:32 -0800 (PST)
-Date: Fri, 18 Dec 2026 04:33:32 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b25281c.aecb4db3.1d7cd8.0001.GAE@google.com>
-Subject: [syzbot] Monthly jffs2 report (Dec 2026)
-From: syzbot <syzbot+list36de621cdfd297d4c229@syzkaller.appspotmail.com>
-To: dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mtd@lists.infradead.org, richard@nod.at, 
-	syzkaller-bugs@googlegroups.com
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_043336_192741_5E885A5F 
-X-CRM114-Status: UNSURE (   4.38  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.0 (-)
+Mime-Version: 1.0
+Date: Fri, 18 Dec 2026 16:04:40 +0100
+Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
+ <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
+ <conor.dooley@microchip.com>, "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
+ <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
+ Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
+ "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+ <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+From: "Michael Walle" <mwalle@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+In-Reply-To: <87ld5mc329.fsf@bootlin.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,57 +93,104 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============8551696427583222616=="
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello jffs2 maintainers/developers,
+--===============8551696427583222616==
+Content-Type: multipart/signed;
+ boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
 
-This is a 31-day syzbot report for the jffs2 subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/jffs2
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-During the period, 3 new issues were detected and 0 were fixed.
-In total, 13 issues are still open and 1 has already been fixed.
-There is also 1 low-priority issue.
+On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
+> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+>
+>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>>> That being said, there is another angle to this: mode bits. At the
+>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>>> assuming they are only used for xip, which we don't support or ever
+>>>> intent to support. *But* the jedec standard says the controller
+>>>> shall tristate their output during dummy cycles, so they are not
+>>>> just wait states but also a turnaround time for bidirectional signal
+>>>> lines (so you don't have two drivers on one signal line). So if a
+>>>> controller will tristate it's output the (conflated) mode bits might
+>>>> sample as random values. Thus I think we must not conflate the mode
+>>>> cycles and the dummy cycles. During mode cycles the controller has
+>>>> to drive a known value on the bus; that is also what the standard
+>>>> says. If you prepare such a large series, I think it makes sense to
+>>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>>> both, buswidth and dtr should be ignored. If I read the standard
+>>>> correct, it assumes the mode bit width follows the bit width of the
+>>>> address phase.
+>>>
+>>> There are no users of those mode bits, so I didn't plan to describe use
+>>> them. But if we ever have such a need, the conversion will be much
+>>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>>> this stage.
+>>
+>> Even if there are no users of the mode bits, they actively has to be
+>> driven as either 0 or 1. While during the dummy cycles the IO lines
+>> has to be tristate. Yes, we probably don't do this today either -
+>> maybe some controllers do some magic - but that doesn't mean it is
+>> correct. Thus we need do distinguish between the dummy cycles and
+>> the mode cycles.
+>
+> Yes, but maybe not now? I honestly don't think controllers today make
+> any use of it, because it is too easy to just turn the lines tristate
+> sometimes during the dummy phase. If we ever need this, we can add a
+> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
+> SFDP data.
+>
+> But at this stage I would like to spare myself the need to think about
+> those other possible use cases. It's already quite complex to stop using
+> bytes, bus width and DTR information everywhere without breaking all
+> those controller drivers. Let's not extend this 70-patch series with a
+> feature nobody uses today?
 
-Some of the still happening issues:
+If I look at the NXP fspi driver (just because I know that driver),
+I see that it's actually wrong and it uses the dummy bits for
+everything. Honestly, not surprising as there are no mode cycles
+available. I don't expect you to fix all the drivers, but at least
+lay the ground work so that drivers can be fixed. I.e. split the
+dummy cycles into dummy cycles and mode cycles. The spi-nor already
+reads that from SFDP.
 
-Ref Crashes Repro Title
-<1> 59      Yes   KASAN: slab-use-after-free Read in jffs2_xattr_delete_inode
-                  https://syzkaller.appspot.com/bug?extid=3a8099322b09d8d073d1
-<2> 12      Yes   kernel BUG in jffs2_sum_write_sumnode (2)
-                  https://syzkaller.appspot.com/bug?extid=0727f46a0571de01bf93
-<3> 10      Yes   KASAN: invalid-free in jffs2_free_inode
-                  https://syzkaller.appspot.com/bug?extid=675e84fdf3dde67b4946
-<4> 4       Yes   WARNING: bad unlock balance in jffs2_do_create
-                  https://syzkaller.appspot.com/bug?extid=250fde257a3eebba4426
-<5> 19156   Yes   kernel BUG in jffs2_del_ino_cache
-                  https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
-<6> 32      Yes   KASAN: slab-use-after-free Read in jffs2_garbage_collect_pass
-                  https://syzkaller.appspot.com/bug?extid=e84662c5f30b8c401437
-<7> 12      Yes   kernel BUG in jffs2_start_garbage_collect_thread
-                  https://syzkaller.appspot.com/bug?extid=61a9d95630970eece39d
+-michael
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Type: application/pgp-signature; name="signature.asc"
 
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
+-----BEGIN PGP SIGNATURE-----
 
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
+zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
+fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
+=qysw
+-----END PGP SIGNATURE-----
 
-You may send multiple commands in a single email message.
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
+
+
+--===============8551696427583222616==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 ______________________________________________________
 Linux MTD discussion mailing list
 http://lists.infradead.org/mailman/listinfo/linux-mtd/
+
+--===============8551696427583222616==--
+
