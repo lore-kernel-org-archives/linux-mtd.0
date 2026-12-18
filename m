@@ -2,99 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6C5606A332
-	for <linux-mtd@archiver.kernel.org>; Fri, 18 Dec 2026 20:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C49606A331
+	for <linux-mtd@archiver.kernel.org>; Fri, 18 Dec 2026 21:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQmykf9o;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=nSXSm9Rb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T79vT20P;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=erWZeDSS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mJGkY0lf4bbHf2VLDFahcz9uriycinQ2oNzRXvE5pDY=; b=nQmykf9ogkqG3YgVMD4KPGN+MJ
-	4rg9Xt9Im+yQtQt+XyyJTtkZewZQy+f1aPfSjeZrc8xBhxUgtBn6KJ1Aiz1TKBg9jg6MK4GWP93pL
-	jp//2tCUtSTYxSPwkpJyTD300WUwPekBN2H/hfuoEqi3ukspKNPn6mNBxyxdIDan0lJYbJJhTS7k9
-	sIjZOR+7CAEwUFLxWGNr7C9aLdGBDL5FFDYprN4kwwANDBzQaDmfaSdocyIz1fwbKPmsh4sHVi+A5
-	XRu5BptQe+aG4S3/wK3hsxLPKnOtD26QRvq8AQNfWQktKEKh0ccPZPUQx9qXCjca6n9O8mz0JFGTE
-	JKVOzfeg==;
+	bh=3aKI3iutRkdsVAGizQnNChjgZ2qA32pcLBeBcTS8PL4=; b=T79vT20P73DCignrl6SnEbRTsa
+	qKPFwdOGV1t0zW41H3lD1iMGBTAf3rjawsVk0lgcusq4HjAwerL5+Ej+5GuULsxvC32B8B6X8ihfS
+	HuxYEGphcPbC8+dXJEJ1yjaBD9Bw4gwBNLwwiflcNXAi+vAnrzKfKiRxb4nXa6wEC3Q7IVgo2eFKS
+	LlllManU2tNI9SnxItZPnxjdCHi4hEtXikANO2intATdBjperCapsejJw6kEkOuljZ6wXXFA+2kJd
+	xZn5QBVHl0S4xWRCK5LcM9YgJKMnuU0HmJfYpeZcG2toUtEbk8j6aC6cCybl7GS9xqd/zsOQzyEqy
+	ibb2Wmvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeego-00000003day-41za;
-	Fri, 18 Dec 2026 20:36:30 +0000
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
+	id 1xefWg-00000003gOy-3Tqs;
+	Fri, 18 Dec 2026 21:30:06 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeegm-00000003dad-0pMj
+	id 1xefWc-00000003gOO-0hug
 	for linux-mtd@lists.infradead.org;
-	Fri, 18 Dec 2026 20:36:29 +0000
-Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-cd69954c755so1738421a12.3
-        for <linux-mtd@lists.infradead.org>; Fri, 18 Dec 2026 12:36:27 -0800 (PST)
+	Fri, 18 Dec 2026 21:30:03 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4a32576da88so1423465f8f.3
+        for <linux-mtd@lists.infradead.org>; Fri, 18 Dec 2026 13:30:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797626187; x=1798230987; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
-        b=nSXSm9Rb79pFteGTVIzrAsZPBMZK/AfRNKMDyuJpD69OMHAf67wkjV0lQXjUyec21t
-         F77eV9hFxDrLA6dk910ZuEBOWTZHWYPqcLhm41cRekxivgawQ9hkImP/jd7ylAcHskkr
-         Nvlr4Xzb06/j19Qd0LP6Eg6MmINkIc5yE9ao7PlXKXlXHKDXtyRgFiNgpfjTyMeK44re
-         tzi04PKq+8UiJmxjXLK4mpsUxOHZFu4Anfdop0J5jx1J8JceZyOUC2qPqvK474UZCKWr
-         CsyHJIdDTXJDgfpsBO91LEp2upL5DkBWxBLsALERAO8UPtg/J1skjNAu1Bj5Hj+leRFj
-         MUdg==
+        d=gmail.com; s=20260707; t=1797629400; x=1798234200; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fmRXeV0OHpcqpLf3u2aAsyIvA+uciW+tY9VwWVMCmsI=;
+        b=erWZeDSSXgcK6udVONecxJM/Vu/zwrfMeTGtacJlfQjGHa6M+ibsLpbjlcHRe2ckk4
+         p4Hx7cZZvDy9pylpGE6gfGnxVD956XmMkp3Sa9UeAfIeypToO+pGgJN9z2bbv24aeJxk
+         TgV9iDxEfcwe+XC7fYbHkHRTXLIDoTfdfQEb9WiIPpBJQB3NY2MoRxWMO2SoHhr2e6k0
+         kEONzKpnb+mm6e5+XtXT6nINqj/FE2P5BpMPINBRSri/FP0ABkv1DXcXMqAzARSx6KWN
+         eUuf+pSYLnXVox2S324jER4c0MVMNAV6SKSTB9pv8bqppN65qgnMzBf0SpJpDaB4MDZ6
+         mPYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797626187; x=1798230987;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
-        b=xd0HQg7vTsGrOAE5SK0rhUvyAKd+LzPR9yp1t/XJP6phcmN9FDWm6UZb4HiZkF6frR
-         8Jx6UNFjURTsIRXMMb+RW8J/9TvMVv2FBgLz+f9gbaVyHWPBYqmDoKX6DkPRCfcAsCZD
-         ucN1kiboFGwCYZHSflgCwrE6Z9KRaOigbcfmgst/+JODT/m6BIc9jOPHm7F+RB4m0cUh
-         ptHECibL4mj2Q7HJWt+BSOps7M2Akhhf0AsZRlPK6ThmmtIP6jN0Br3u7uycfD2wSy9+
-         ErHmWwrgKOcr8CTBvKq5NGtqfb9pwRwIEw50hwTDBHoxPoxITTCJmJuQZKCUGiJAnwmD
-         ygiA==
-X-Forwarded-Encrypted: i=1; AL+hErE/6FOAXiyizrT8v1Jba1zyZWB5yFDh0TRCTnmZifH3Muxix6nhResT1VP/N6feX5yQKOyU0yU082k=@lists.infradead.org
-X-Gm-Message-State: AB4q+uH9ade3RZJq54A9Y2qnThmkDsjtzqy8fZOpUzOjZXH7DZRhOkBi
-	29TMvRq551Pgck2IC6M6Klc+u8dXlMjf0jLeAVreHYJzT+qbidufVwRyh+ZbuBLfIfI=
-X-Gm-Gg: AZFdTZeJGVKLUM0FOxxX4qppPldN/SKwaAx2AVJdART1M0FjQPt2wiSvU30xM7x9N2B
-	Ta9phroA1qWamrVdTyr9Av20KC14zo+p4DeWMmVwtDpwk5rsLgA6YsnGqph9HNLJs9VCpyVX7YA
-	/7j/2nIm+WIoySmTY+PUJm8fYbbTcggwkioUYAOz53tXdh8jExCZmY+al4BpI+3Vv8CAHUGk4y0
-	M0FNaan6ybQvtghVin3t0jbahotpN1modqkvKOZz7uass3TNsBYla35iI8zvDunCrWZ5hAt+1AT
-	AvTHkI/QMpLDDIxCbBNWwNjj5WWtv5csqBdys6GBb+WE6g+iMq2eiD3cw3i50/2IwBrmHUdifcm
-	bJn0206s7SCG7ge7VzSwmjv3UGTlAmYUGnqtRqpa9eVOgHbK3Qo72oPNTSmFbxPScUEE9B7BdRy
-	+txjAIGOsRmxWHa4AEH5h8nyu2zZs5fE38Ui3Wxo6TBZU34O7WJpgjd+RXEX184To4t+Y/37Xqb
-	gCpN1y4HEPYtKGeToy2pUXKUsMqlSChK6kvmxYTZn4gz7XEFoUNyAmuylvXDV/cvDgWTsi8Xiy0
-	+fyi6og55HPqpdPMs7j+e4NWadXHIgZXi8igKOIbfDer49TbQ2eBJ11eNL2y2IH1slUe9JMfFNM
-	8xn3WlKsk73L0rJhrLZl3CNmyiGBtptRhBBs=
-X-Received: by 2002:a17:90b:388d:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b96ffa96c4mr5513896a91.47.1797626187137;
-        Fri, 18 Dec 2026 12:36:27 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm911383a91.7.2026.12.18.12.36.26
+        d=1e100.net; s=20260707; t=1797629400; x=1798234200;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fmRXeV0OHpcqpLf3u2aAsyIvA+uciW+tY9VwWVMCmsI=;
+        b=yannpO1ihsE2JVz4r3gJFOI3LcEVtgCGCyPAEDxhQr0VbHlKxvjdVwhjdud4Fh5NLR
+         8mNREh7qTwKthTr1oqBTyGTLUBhspg7M/mlC6rfnn7dKgqnvsXaqxo+d+llMFxAMOywY
+         jtllGovVwsNQo2wJ2HFLULNtaVEzsP/+fK+tpu6A3cqQ34wzKoCCsWkuv6ixBb5RQ84c
+         /3eLcrPhDwofMfk/bSGxwNwGMEkU/RaaaqyNEFHKEV+SBsZpLHtZX+e5a+YadsasrYO1
+         0sdqk8+GvLzPpWvVT/zHeAOtkmk3VXyI7qyFTUxvlhTaDL/Yu5MpM/SO8qVJSIcq2gK2
+         aB9g==
+X-Forwarded-Encrypted: i=1; AL+hErFDt41Nl36jo+zBmjXjRySjso7m45aHtkJTfK83AmqncXUXIh58W5BcoScUCnQPeb5uDFuI74GLziA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFFfE55s3n5JStcEHCYeM5s9pL2brlMrkPPPpGM+6HBc8xdOg7T
+	5ehubn83w7fPqXZdEj1xFN1GXaTjmeQlAgGj1BvXsFOPhRB5fbdwEzUcTxbz
+X-Gm-Gg: AZFdTZf9mLX3NoCgticGQ0//Z6UUeV99+w4Tk9qB5aiMuX3xLpUhopWHIwH9WHwOqK6
+	V3BOYMZ/hxfpHrXhsoSXNvrDol3NvOcb5KkayJpBQrluH/uEStEB3o901KlPEwENie1iF0Bg1zV
+	kME5wOwsZ/dI1pE/8YYZcFbJQqesaBSKGmzMX7kvFirDsP6r/XGyV9p23WDUGhjoWZj5m+yzLCp
+	z0jSWXVNFuG28EISC0JM8sjZE7X1DrWSNf1N2QBGafEaurBjJMi0hS35TwwYYfDKlRti3p5byMz
+	J68f0Z7IS9WYlige3D/EUmSjQoJgsopEsCP9dKb4oWWqD+pQpR42fssDBvVA0s117wcI8H8iZ66
+	vZ+b0r8fCb2So01b3In6fjVTnMtccTNCCbAAfOjsHD4oW+37x0jYNXkZnY4EvrqjAFZ202/l5nw
+	yXT0VVXxqL+PNS71/G1owDWrlzeNZ/1npN+20RzGdkq4rpoTM5/qNNOWsLpPszyjX044CPs9pLr
+	fpgTsx6/R98G9Rl93eLeSNSDxsV+UwuMYtfEcS95JANfDgz9yaIZLdn5K/LPqzTLoiii0QA0Bbd
+	iB3Xl96FzJI/woSQnDqyIeOlvVd6fYxNzzQO
+X-Received: by 2002:a05:6000:26d0:b0:4ec:b7a9:efa5 with SMTP id ffacd0b85a97d-4ecb7a9efccmr10445866f8f.23.1797629399761;
+        Fri, 18 Dec 2026 13:29:59 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm21886718f8f.38.2026.12.18.13.29.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:36:26 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+        Fri, 18 Dec 2026 13:29:59 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Richard Weinberger <richard@nod.at>
+Cc: KaiGai Kohei <kaigai@ak.jp.nec.com>,
+	Md Haris Iqbal <haris.iqbal@linux.dev>,
 	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mtd: spi-nor: release read lock and yield between read chunks
-Date: Fri, 18 Dec 2026 20:36:25 +0000
-Message-ID: <20261218203625.3992029-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <87fqvuc2we.fsf@bootlin.com>
-References: <20261218095406.4156626-1-william@wkennington.com> <87fqvuc2we.fsf@bootlin.com>
+	stable@vger.kernel.org,
+	syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
+	tristan@talencesecurity.com
+Subject: [PATCH v7] jffs2: skip inode cache deletion when xattr refs are present
+Date: Fri, 18 Dec 2026 21:29:50 +0000
+Message-ID: <20261218212950.2970754-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_123628_238873_C40FA1CB 
-X-CRM114-Status: GOOD (  11.39  )
-X-Spam-Score: 1.2 (+)
+X-CRM114-CacheID: sfid-20261218_133002_241438_CEF88878 
+X-CRM114-Status: GOOD (  15.52  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,58 +103,121 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Miquel,
+From: Tristan Madani <tristan@talencesecurity.com>
 
-On Fri, 18 Dec 2026 11:13:37 +0100, Miquel Raynal wrote:
-> Fine, the idea and the implementation is okay. It might invalidate my
-> recent change in the Nuvoton driver since there would be no longer the
-> need for individual controllers to call cond_resched() in those cases.
+jffs2_do_clear_inode() calls jffs2_del_ino_cache() when the inode
+cache has exhausted its raw node refs (nodes == ic, the self-pointer
+indicating no remaining nodes).  jffs2_del_ino_cache() then triggers
+BUG_ON(old->xref) if the cache still has xattr references.
 
-Thank you. We carry a similar downstream workaround in spi-npcm-fiu that
-calls cond_resched() after every 16-byte UMA chunk in npcm_fiu_read().
-That runs much too often and yields while still holding nor->lock,
-ctlr->bus_lock_mutex, and ctlr->io_mutex.
+This condition occurs for inodes like the root of a freshly erased
+filesystem that carry xattrs but have no data or metadata nodes of
+their own; inodes that still have their own nodes skip the deletion
+and unmount fine.
 
-In an isolated A/B test on an ARMv7 NPCM7xx board running Linux 5.15
-(HZ=250, addressed UMA reads capped at 4 KiB, ~2.3 MiB/s or ~1.65 ms per
-4 KiB chunk), comparing without vs with the 16-byte cond_resched():
+During unmount, generic_shutdown_super() calls evict_inodes() before
+put_super(), but jffs2_evict_inode -> jffs2_do_clear_inode ->
+jffs2_xattr_delete_inode only clears xrefs when pino_nlink == 0.
+For inodes with nlink > 0 at unmount time, xrefs survive past eviction
+and the subsequent jffs2_del_ino_cache() hits the BUG_ON.
 
-- Uncontended raw reads (nice -15) stayed flat (2.22-2.34 vs
-  2.28-2.37 MiB/s), and same-CPU wakeup latency against a 64 KiB reader
-  dropped from p50 862-956 us to 72-73 us.
-- Even for 512-byte reads (which already drop nor->lock per read) with
-  two CPU spinners on the reader's core, a concurrent 64-byte read on
-  another CPU rose from p50 58 us (p95 242 us) to 1.89 ms (p95 2.21 ms)
-  because the reader could be scheduled out mid-transfer while holding
-  the locks.
-- For 64 KiB reads, our downstream test also paired this with an earlier
-  need_resched()-gated spi_nor_read() unlock; the 16-byte cond_resched()
-  cleared TIF_NEED_RESCHED inside the transfer and prevented the outer
-  unlock, pushing concurrent 64-byte reads from p50 0.59 ms to 16.46 ms
-  with no spinners (0.41 ms to 72.60 ms with two). Boot read_ticks on
-  the rootfs mtdblock device also rose from 24.3-29.7 s to 40.6-48.8 s
-  across two reboots each (~77k-79k sectors read).
+Rather than freeing the xattr ref slabs at this point (which would leave
+dangling raw_node_refs reachable by GC), skip the inode cache deletion
+entirely when xrefs are still attached.  The inode cache and its xrefs
+are then torn down together by jffs2_free_ino_caches() during
+jffs2_put_super().
 
-Unconditionally unlocking around cond_resched() in spi_nor_read() avoids
-holding those locks across a yield, and we sent the companion
-spi-npcm-fiu RFC to speed up UMA reads and cap addressed reads to 4 KiB
-via adjust_op_size():
+Add a jffs2_ic_has_xrefs() helper that reads ic->xref with READ_ONCE() when
+CONFIG_JFFS2_FS_XATTR is enabled, so the check compiles cleanly in
+both xattr and non-xattr configurations.
 
-  https://lore.kernel.org/r/20261218095403.4156599-1-william@wkennington.com
+Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
+Suggested-by: Richard Weinberger <richard@nod.at>
+Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version. 5)")
+Cc: stable@vger.kernel.org
+Reviewed-by: Md Haris Iqbal <haris.iqbal@linux.dev>
+Tested-by: Md Haris Iqbal <haris.iqbal@linux.dev>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v7:
+ - Use READ_ONCE() for the ic->xref read in jffs2_ic_has_xrefs(),
+   which runs outside c->xattr_sem (sashiko-bot).
 
-Specifically patch 2/2 adds the 4 KiB cap:
+Changes in v6:
+ - Clarify commit message: name the nodes == ic condition under which
+   jffs2_del_ino_cache() is reached (Haris Iqbal).
+ - Collect Reviewed-by and Tested-by tags (Haris Iqbal).
 
-  https://lore.kernel.org/r/20261218095403.4156599-3-william@wkennington.com
+Changes in v5:
+ - Instead of freeing xattr ref slabs (which leaves dangling raw_node_refs
+   for GC), skip the inode cache deletion when xrefs are still attached
+   and let jffs2_free_ino_caches() tear down both at unmount.  This avoids
+   both the stale raw_node_ref issue and the sleeping-after-state-change
+   race identified in v4 review (Richard Weinberger).
 
-Thanks,
-William
+Changes in v4:
+ - Move jffs2_xattr_free_inode() call from jffs2_del_ino_cache() (which
+   can be called under spinlock) to jffs2_do_clear_inode() (which holds
+   only the inode mutex), avoiding sleeping-in-atomic (Richard Weinberger).
+ - Dropped patches 1/3 and 3/3 from the original series; this is a
+   standalone single patch replacing the entire series.
+
+Changes in v3:
+ - Replace BUG_ON with jffs2_xattr_free_inode() call (v2 downgrade to
+   WARN still triggered syzbot).
+
+Changes in v2:
+ - Downgrade BUG_ON to WARN_ON_ONCE (dropped in v3).
+ fs/jffs2/readinode.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+index 1caabff9dc910..dbc744aeaeb1a 100644
+--- a/fs/jffs2/readinode.c
++++ b/fs/jffs2/readinode.c
+@@ -1410,6 +1410,20 @@ int jffs2_do_crccheck_inode(struct jffs2_sb_info *c, struct jffs2_inode_cache *i
+ 	return ret;
+ }
+ 
++/*
++ * xrefs point to their inode cache and GC reaches them via the raw node
++ * refs, so an inode cache with xrefs has to stay until
++ * jffs2_free_ino_caches() tears down both.
++ */
++static bool jffs2_ic_has_xrefs(struct jffs2_inode_cache *ic)
++{
++#ifdef CONFIG_JFFS2_FS_XATTR
++	return READ_ONCE(ic->xref);
++#else
++	return false;
++#endif
++}
++
+ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
+ {
+ 	struct jffs2_full_dirent *fd, *fds;
+@@ -1439,7 +1453,8 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
+ 
+ 	if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
+ 		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
+-		if (f->inocache->nodes == (void *)f->inocache)
++		if (f->inocache->nodes == (void *)f->inocache &&
++		    !jffs2_ic_has_xrefs(f->inocache))
+ 			jffs2_del_ino_cache(c, f->inocache);
+ 	}
+ 
+-- 
+2.47.3
+
 
 ______________________________________________________
 Linux MTD discussion mailing list
