@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9356460A262C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969BB60A262D
 	for <linux-mtd@archiver.kernel.org>; Sat, 19 Dec 2026 14:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WbNYlk1B;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFwXedG1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AndWd2ym;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLcjamTn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0R2i6E2BcdRICXm4//qhedAmxmniiG0L8xPxLbrOWZY=; b=WbNYlk1B+kJMfZpS6AQnfEtFkd
-	IIblZXRADRfK6+IMZvBk4WbDRkkkhqNpXncydXHMT60Rkj0AWSbyMfFzHcsjjK4nc1SCUes94f8F7
-	XHxdl5pXWExLxxo6Fc9gN8lY0CTxRcQxN8gxKBHIqVyL1BQERgyTljOUi2Jv6q2Ov20Me0JVYrkjH
-	NFRHqOHtw9ZyR2GQpVDthgPG3LOgNfkJbYNcuQQpXAavjwKl1e/7mfdiZFi8kfevrvc3KrHpWmOfw
-	6AMpgS8lo7mQ0eGwkEIg+00h08D/eH+b0nRxsRB61om8ZvmGjNW6/atU6Las8S2TABo6/5GFSQeX1
-	by3vtQOA==;
+	bh=56GxBOxbucJ6/EVD5U3PvKJrogcdaRFs0NP9nq8sHHc=; b=AndWd2ymKMlqbV8gLRvB7VU4lw
+	8dAqovlfvog9DF0pZPZlg5DWKwQ+AQ1FChBV0ROkOgARXOVaN6/bqWtqKh+JdM8ycHM29cQvYJlgt
+	f8VXbwmUKUGv+ETqlRZ6kEtOaUAR6ioWKlCKUtROAJ0mXr5lrBYIh9v76imPY2ybjhdY/Z9lA/7Kg
+	LHLgWCBr6iDMcwGX7UJSN/zxVC4DetsP7o0Rg/RL2z03YiV+ToVgx2Q69OdICaKtX9GQ1JMSXLlhy
+	eTmzirLtCujrgjvbHREaGAJHr/1DdZWi8Tbtq/8o4u90TRmoguxiSg+4lAwJjIptSinTH7DqUuikZ
+	4F6HGj/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevaZ-00000004y5a-0ziS;
-	Sat, 19 Dec 2026 14:39:11 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xevaa-00000004y70-1HDw;
+	Sat, 19 Dec 2026 14:39:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevaW-00000004y4u-14wz
+	id 1xevaW-00000004y51-42hf
 	for linux-mtd@lists.infradead.org;
-	Sat, 19 Dec 2026 14:39:08 +0000
+	Sat, 19 Dec 2026 14:39:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 570EB600E2;
+	by sea.source.kernel.org (Postfix) with ESMTP id CD89C4411B;
 	Sat, 19 Dec 2026 14:39:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797691147;
-	b=PxL3VXx0EWNsVTDqqDhKlRS0fybWf1RhNNnqI0ga7JtMONxDaxaNayFWyWORfCqjtW8E
-	 9/S2G98X3AblWv9N2iu1wCwEnzm1UFfCf2Q+3ROeseb4KMeaJvmDMNnzkZy/xE5NUYtUV
-	 m6PsIx45LHiTu7pTPjOEMrbqraYwz1jgl+al9iMTT4zHX2f/c0IIX3PVUl1xdXo92lXoh
-	 sP2Do07nq5k5z4tDRi12gX6Ay/RwY29GNKVuApMhvvkZSrsXkPhUytfXvg/O32o4Pp/KG
-	 ouzngLxgcIeej4sPvrOs4KCo26POTekasdFWfcCS0g97504BZ+ctF/jbkvhzFOgZJ5Q==
+	b=N/MH7W5LJe2pnELXApvJUGrhJ7U/LNomJZIaeiMbdkaa27rYmsYH1FQkY9Gmx+7inQZx
+	 dItikGwlaR585AKd0fuV0p8OtftNwLlNimW5Dv+bAvjtwKCtyfszwatdZIlp/rjYcHI3V
+	 E1jssieH0YkJCseNAmmTF2pbEKRaYBd5e3wzlSWdOTalGiqbF2epB9XpPb2CJElksWtkC
+	 GpUcB0Dh2hxKXo+2swvgsuZ8RYSLI25CsCdCiISU3hde8hrmIHlrEL8LtTI0dq+xjDXz9
+	 PPWnFpvVYQYrKqUW5/dgv0leuCnGyWVDAwMCJeTSZK2oJR0cNPovOwaEOChWprVPLAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797691147;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WKRqDTHsbY9dwmLi/jjPbWcJXYRBCPHK8TnFk/U1RRk=;
-	b=btth4IfwPmr7oK5dScTIBHd1Hye9dVNfCmlnRet2acl56Ec+7gBodWf7INhcTdMcWqqC
-	 MJ/1J3LtRxTcYJFl+ZLQRh2aFUcvwrjH2GVoYIdnnCB+HQAmJSJ+qL18ZdJ0I/7GSReFe
-	 /rYtc/LJP2NK/+9jVyMdTSGCXqPbVJfgBDbXxw0yHj9evLCZEGyBQb+L3MiY5FqTEkQ17
-	 N33AaS2OvCzVkGf8tKta3ATysc8IwqWXtaKFqZQHy8wcDlv0/c0S2JWy2bK9qjaH6ALWk
-	 TJYvDp7VUFLtnSLfRa7snQi6dyihkLlhchePX/MNPrLbSCoSmgsV0Sb2HSmFjuTgG8Q==
+	bh=hbVtMMi/pLontuejdcOpAdt9RPgwabNOynRzQa5qIA4=;
+	b=PHaA3u3nkepqjf66Nl7nb9j7L8b/OqQSyohEy3ndGvuh7LNs3K7/W5ZXYOLLnsY5FRIB
+	 RIUzMGFC7L89pJ4oriU00ezlL4IICK5eGUk5JmdPZj7to/7MFogujpCRrcF120iL63qyF
+	 QHVWeo09zmqVVae3MgH4YYvpoZzz+sknyq6zg+uLz+OSQ2ZDvK3rXr5Y0/Xdb/f8T1naM
+	 H1c4U/QZB+/CUB7ho+I/6ALN3G2CnIw929UqBP3X9PP1K/MFIpy05ta1C1bBGLvuM8TmQ
+	 4wyV9Vj552+4Ke/KAhCZLVOIPKa8odwXGDkHq1xzRCtLQJvfuBqLkJDpbM+4TOx5/Hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 81EBE1F000DA;
-	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 229A61F000E4;
+	Sat, 19 Dec 2026 14:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797691147;
-	bh=WKRqDTHsbY9dwmLi/jjPbWcJXYRBCPHK8TnFk/U1RRk=;
+	bh=hbVtMMi/pLontuejdcOpAdt9RPgwabNOynRzQa5qIA4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WFwXedG190fFLjBCVRfSFdg0LAFZcG7rfse+VUcCKh7458njCcwx0OfVN0CA36fEe
-	 hmxSZNl/YSmOjejPS9uC17Pm3qrMPwYwwqLduRwNHCX7hikN+e7CRHvJp7SR9JsbiM
-	 GNxTGO4OOeso5SPYvWzqkVpzQ4QdkPJxSCHvW6ZI3Q7yNYS1UncOLVjOZfVuGlq7uG
-	 auvO3s4L8iICM6/7y2JfoqdBKlR6rNn4PQKKKlHrlLtHHcVOS0aHYcZ3XHo6VNZBh6
-	 CPRAesfIVZr1hsuCSH8jHd1nzl+1wZlY0ERKASNTY4ufh2xNiS37cFshb1u8G/rjls
-	 epwjbM+brC/nA==
+	b=iLcjamTnCko6ojMjghlf1/AlcLnqfINJ+yG8CUkJxivLOHxmCrzwfAK0hshfdW63Z
+	 7If9HQGoxr521F+pG5r9ujo0gEpLgbpv2L6GGlT2Laj1TWZUw9EEQs+eebv6+M+uRn
+	 byGZDCRnK3JpwgauEhTIYTVf2QJ+uWV0LXDRzbL2vG8taxe6T64CsfIZTw0lzrMw2h
+	 V3fb+odjvIQhXIGpd/AXEJQSY3vkw18OERUXAf0qHsujD27Lywf/vHNTP/kH0arhff
+	 e+3RySxppMBR8RblnkUEfS8L7s/6teNcGzGymkcV5798lrdqHFVcOEuAVjDnqVPflB
+	 YXYcUK2+aehCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 11502558B8;
+	by lkml.kernel.org (Postfix) with ESMTP id A3BB8558EA;
 	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:39:04 +0300
-Subject: [PATCH v16 1/7] mtd: rawnand: allow explicit monolithic page I/O
- without ECC
+Date: Sat, 19 Dec 2026 17:39:07 +0300
+Subject: [PATCH v16 4/7] mtd: rawnand: stop software ECC on raw read
+ failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261219-b4-cs7542-nand-v16-1-76c5fac6bae5@gmail.com>
+Message-Id: <20261219-b4-cs7542-nand-v16-4-76c5fac6bae5@gmail.com>
 References: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
 In-Reply-To: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -92,11 +92,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=2053;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=2614;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=23wEQXrKZgO8FJ4GtiHeBO5qVpTNh7SuFNkgRgSgvd8=;
- b=DJeULG0QY7Ah2KGYiVYxC99LSMCO+LJSk520DrXmqBw5llrF6riGYmpHwE79wvwli0KovmESC
- RC0KV0qLYAeBsmL/g1xw5OxvV1Njddax/TijNGKPjie03h3b7+WJN4G
+ bh=txlMmhdZZkJ2BDYFr12APGCG38cTTbyJ9kxMhfLXAAU=;
+ b=PRFXMI64cGA9w0HkppzlFd/+Sn+7dS7erbX3AlzG00NJT9FmFqB6tpIltitAbv3UHGPRJz1VQ
+ RhdLzlXbh5oDhJMCeTBelrUlUiIH9PIFpnL6wmisG++qOBdbTng1D0c
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -124,56 +124,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Some controllers need a combined data and OOB operation even when
-ECC is disabled. Let those controllers request the standard
-monolithic helpers for normal page I/O. Use the same functions
-for raw and normal access in this mode.
+A failed raw transfer can leave part of the data or spare area
+unchanged. Propagate its error before calculating ECC or updating
+the correction statistics. If the read failed during a retry,
+restore the default threshold before deselecting the target.
+Keep the first error if that cleanup also fails.
 
-A raw callback alone does not imply support for combined transfers
-in every configuration. Leave existing controllers that only set
-raw callbacks on their current path. When reading directly into
-the destination buffer, skip the redundant copy.
-
+Fixes: 90424de8d064 ("[MTD] [NAND] Use ecc.read/write_page_raw consequently")
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/mtd/nand/raw/nand_base.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/mtd/nand/raw/nand_base.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index fe8c6dcc9c071..6045a85cf9ff4 100644
+index c7f866fd934ce..9209a05379795 100644
 --- a/drivers/mtd/nand/raw/nand_base.c
 +++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -2863,7 +2863,7 @@ int nand_monolithic_read_page_raw(struct nand_chip *chip, u8 *buf,
- 	if (ret)
- 		return ret;
+@@ -2953,7 +2953,9 @@ static int nand_read_page_swecc(struct nand_chip *chip, uint8_t *buf,
+ 	uint8_t *ecc_code = chip->ecc.code_buf;
+ 	unsigned int max_bitflips = 0;
  
--	if (buf != chip->data_buf)
-+	if (buf != read_buf)
- 		memcpy(buf, read_buf, mtd->writesize);
+-	chip->ecc.read_page_raw(chip, buf, 1, page);
++	ret = chip->ecc.read_page_raw(chip, buf, 1, page);
++	if (ret < 0)
++		return ret;
  
- 	return 0;
-@@ -6301,11 +6301,17 @@ static int nand_scan_tail(struct nand_chip *chip)
+ 	for (i = 0; eccsteps; eccsteps--, i += eccbytes, p += eccsize)
+ 		chip->ecc.calculate(chip, p, &ecc_calc[i]);
+@@ -3551,11 +3553,10 @@ static int nand_do_read_ops(struct nand_chip *chip, loff_t from,
  
- 	case NAND_ECC_ENGINE_TYPE_NONE:
- 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
--		ecc->read_page = nand_read_page_raw;
--		ecc->write_page = nand_write_page_raw;
-+		/*
-+		 * A raw callback alone says nothing about normal page I/O.
-+		 * Only use monolithic transfers when explicitly requested.
-+		 */
-+		if (ecc->read_page != nand_monolithic_read_page_raw)
-+			ecc->read_page = nand_read_page_raw;
-+		if (ecc->write_page != nand_monolithic_write_page_raw)
-+			ecc->write_page = nand_write_page_raw;
-+		ecc->read_page_raw = ecc->read_page;
-+		ecc->write_page_raw = ecc->write_page;
- 		ecc->read_oob = nand_read_oob_std;
--		ecc->read_page_raw = nand_read_page_raw;
--		ecc->write_page_raw = nand_write_page_raw;
- 		ecc->write_oob = nand_write_oob_std;
- 		ecc->size = mtd->writesize;
- 		ecc->bytes = 0;
+ 			if (mtd->ecc_stats.failed - ecc_stats.failed) {
+ 				if (retry_mode + 1 < chip->read_retries) {
+-					retry_mode++;
+-					ret = nand_setup_read_retry(chip,
+-							retry_mode);
++					ret = nand_setup_read_retry(chip, retry_mode + 1);
+ 					if (ret < 0)
+ 						break;
++					retry_mode++;
+ 
+ 					/* Reset ecc_stats; retry */
+ 					mtd->ecc_stats = ecc_stats;
+@@ -3582,9 +3583,9 @@ static int nand_do_read_ops(struct nand_chip *chip, loff_t from,
+ 		/* Reset to retry mode 0 */
+ 		if (retry_mode) {
+ 			ret = nand_setup_read_retry(chip, 0);
++			retry_mode = 0;
+ 			if (ret < 0)
+ 				break;
+-			retry_mode = 0;
+ 		}
+ 
+ 		if (!readlen)
+@@ -3603,10 +3604,18 @@ static int nand_do_read_ops(struct nand_chip *chip, loff_t from,
+ 			nand_select_target(chip, chipnr);
+ 		}
+ 	}
++
++	/* Preserve the read error if restoring the default threshold fails. */
++	if (retry_mode && nand_setup_read_retry(chip, 0) < 0)
++		pr_warn_ratelimited("failed to restore NAND read retry mode\n");
++
+ 	nand_deselect_target(chip);
+ 
+-	if (WARN_ON_ONCE(chip->cont_read.ongoing))
++	if (chip->cont_read.ongoing) {
++		/* A transfer error can end the loop before the last page. */
++		WARN_ON_ONCE(ret >= 0);
+ 		chip->cont_read.ongoing = false;
++	}
+ 
+ 	ops->retlen = ops->len - (size_t) readlen;
+ 	if (oob)
 
 -- 
 2.53.0
