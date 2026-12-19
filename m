@@ -2,65 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C2F6606A32F
-	for <linux-mtd@archiver.kernel.org>; Sat, 19 Dec 2026 14:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7913A606A68B
+	for <linux-mtd@archiver.kernel.org>; Sat, 19 Dec 2026 22:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iFCLx7LP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJonOwWP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jKRMpfYW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=He0+sQkB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+ki0NWETv3ojcWkhnV9jegS2S+vWVN2qm4r58PhUfzM=; b=iFCLx7LPWpXjoDhYMUcLbhS6V6
-	ljSAKr9HPiSBk8AMsDi3rWXwYTPlHDyV73bnuiKLftZHzi+DLC4H1mBgNsDqPWuDY2IF3TPD4gtoR
-	tN5vtCFKn0bVo0O72kH0LOn6/VMLS6cU0d1IS2GcgLQoVO++FLVU5NmHJOitjNaNbBcKLGys5XcQc
-	M+2AWUnk/SA4xAu/555wEMqcdLddbstHrupBv+pJBy+e/0P2ex3c2g6NWA5qYuAUoqInY1rwkrkKO
-	eCTrFk/ff78HI1YE2HxsCSgFHFR2yy5/kPXvCaRdUjoWuki4VAMQk4WwFCpltpT6q884ZFiAkf9kY
-	J1WJkfTw==;
+	bh=ytJ5o7YKm4HyamJ7+ylPsv9CjaedCwcTWs6Glu2Shuo=; b=jKRMpfYWk4MClUEzIIfpA9pDGD
+	xzniCXozvEFdIQn6ZL7Lh9JukiqkqCDQVLudImpvaBMv+KWgK8XVdt/cv/uytM0tgqYn0ik1CtidJ
+	QkxTpkkU76hUntyoU/ah3JSkFOPH/YO1eD1qBL5P5LtwlN9k4fqglYmAVAZZ06t08lnitClfcfRbH
+	QedBnsZkiBYtSSz4zbIVkuQdGoong0edjuC5RcYEm8UqxkeqUs986AZaXR0iVgcbmDLwTpJPDOJkF
+	hPznqvth9hOjEal6+p98wpSdv51ri0fURaYTdVXbWWpywXIdHvjxbZ9AJ528ygZFQfKyGbnnFPFNv
+	BJyPm09Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevsY-000000050AM-3K67;
-	Sat, 19 Dec 2026 14:57:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xf3KG-00000005PTT-3hcw;
+	Sat, 19 Dec 2026 22:54:52 +0000
+Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevsX-000000050AG-1r2V
+	id 1xf3KD-00000005PST-3HU1
 	for linux-mtd@lists.infradead.org;
-	Sat, 19 Dec 2026 14:57:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E28DF41E78;
-	Sat, 19 Dec 2026 14:57:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 079EE1F000D9;
-	Sat, 19 Dec 2026 14:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692264;
-	bh=2uWJI77ENy3nTKtO9PAL50JeG4bvIzhhNfq154STVHI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OJonOwWPr4tj0gPX52/Lht+BNoJ+0U67+QgQe3K/Rhn80LWQWvmVV5ZsuDpV/TmzF
-	 +dlv2zkelU/BdVcvShDjJEqGzq2/TUGbVGYkgkDWDkigxM4ZNQl1O4SxmZTLmQ16gS
-	 e6Red7JpZVqFdBFWVbgXv/s7eu7kXcJ35WJZmxdF3/f+p3IYjI4lONGy+hczTWIjZJ
-	 CUnuV2mv4m+j/OkFcQJSO/QFuqjz103EoqaEnkOiEdLHoky3Ff1TBhwuuDXg8FPuz+
-	 WdxmPrtsO1DO3srenHZhym5ToWLPTvcslQVKCvNelMQZfz9nb3loO6g4+Nfk/ogKIp
-	 5v2IbsSvt9J4Q==
-Message-ID: <sashiko-outbox-279555@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 6/7] mtd: rawnand: Add Cortina CS7542 controller
- support
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Arseniy
- Krasnov" <AVKrasnov@sberdevices.ru>, "Thomas Gleixner" <tglx@inhell4.tec.linutronix.de>, "David
- Woodhouse" <dwmw2@infradead.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Philipp
- Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org
-In-Reply-To: <20261219-b4-cs7542-nand-v16-6-76c5fac6bae5@gmail.com>
-References: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
- <20261219-b4-cs7542-nand-v16-6-76c5fac6bae5@gmail.com>
+	Sat, 19 Dec 2026 22:54:51 +0000
+Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-8664d69383eso444286a34.3
+        for <linux-mtd@lists.infradead.org>; Sat, 19 Dec 2026 14:54:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797720888; x=1798325688; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5d57Al9+LJjXhzQ9Nb6cLfEIgzFr8mbmA204kc2Qp4E=;
+        b=He0+sQkB1NZ911kalOXV8t7O9Qr8ZKFAFqWFdqvJdOHCyRx5GpW/K9Q3+RFmzhkpi9
+         ydh+adm9Zm1TRZs4ISuha12/vMn6eVuQMHOTXTfGsJCG+M/PtOr8q8pMWTDKuhyAaM1C
+         MmDFuLzaQYKEqtXHuN+sh+TBW68MsFcvH0Qp7ioJXUSSwADXwpBkdn4+LArY9hGbUQWz
+         9TW7zvQDM8UIra7yZTzu/C52jycjEc4S7zifD3dqKOU9Mj14duukt59M6Ex2CslERJF2
+         t8b46z71EFmdly5XC170rVqEs4RA3B5iW2wk8XiKWQ1TMkETyC3tIogBObUwuIU2rSk/
+         4HuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797720888; x=1798325688;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5d57Al9+LJjXhzQ9Nb6cLfEIgzFr8mbmA204kc2Qp4E=;
+        b=TGErx/+zQjW2NSX33hedHiKj4MIHAFdGM8uJPEJpHn4RA9v4Q3EdMU1ettkm/OWXIF
+         v296vZzdKnTc0tPVf72jP3y8/y6XF4MvY5AV9kv8vLqeIMo3R3HZOS1ze3c2lrfLEALw
+         Z6t6+aVYE69KeWi100ZUAkZwm3F+Usn7CxdNdI32hSON+hDG+lQJPwlLZVlotQGKCaBR
+         OtHQvd+wzBfs/KsQSSFkmR9squLUGKEslyiXtiRbhBy6ELTZ2FLOkXPEACxQHN7Jbmr5
+         RHZj7B78dSMII3vekbzpeBM5z1eb0tUNQDa7ccfYhfln9TE/wGgHDtdd4WMDi2iCUTUi
+         +qdg==
+X-Forwarded-Encrypted: i=1; AL+hErFdCcR05atXHo7kpqbVDI6CDxPxKLNUw0/2M8pf6rLyMJLliC7EB+3IELAAl/ceq5EDrKCH0XoAmr8=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGMpVAOPxyY7fhJidN8gn50/3xjY1PWIXGbO9HE+rVs+eec+OjM
+	bXADrjGn5q1BC8axB5tc2+Q45EKX8eOjl5t/d2204Apm04qSHXp2Ywtc
+X-Gm-Gg: AZFdTZeqzTS/uF4kQnq4N1nFsu3Mx+rwIy5WWDwn/j4oQSVgSjkDvEPSf9en7ZUoPP8
+	DaFHOstyLwYI6Sa5rkrzjYxGkqPiPsXtUFZUME6qF+FYupF+Y9O/9O2BbJ6aahAHs7fi0AyNdSp
+	eHCgqGPVEP7z+l75Zd0KT4EpjWdibBOPE3H1NKm+gwPjRu0p5DUS9SNZZ8qCJQgcKedbFPgUN28
+	5JKyvs8+Bj7V3yF9DyynS9uP3TRoLujDQbgdxBGP4fNHrfBP+vaCH4UqLZVzpcVd+yuWaabuu7m
+	BCqqZ8hZtVAyYbtHaMdb+bmYnY1wGuAH+atGO8p3vuOtQKpaWnTVb0Vjha5tugyogb6HTFnF8JD
+	tt5zzhZ5zh2AjrfNmDK8J/eDYyc0zcX33jWAfaONmXe5v80hsOboBV4xc3F90+uoTLn70WhufM3
+	mWfq+/58Ns/KW1EsU0Q4bFVUe/4RM0EFUoxjFOePbFexfQaH9nlZoz/zJ7mXHHbRxC2rAzQ/772
+	wPgUKKX4ylBM2M3BUZ6vMe/Xk6hKkksp9kjc81x/DgCkAsy5TOXN3jQblL7cUXhl74M8Q0nRyI5
+	YYFxcjNzy2ecy0y8RlVsw/OfaINiHCXJoBudRObwCckue5IRvWk/7OJcEs6trtpzWY5kqbriU/z
+	/FAw9ma/vW4qRYCw1Bb62NN9lFRLfkASJMJHq3xPueFzKMOBD04eP5su/gtY3QGCSgDuqkZnMu7
+	RcBUEACjQyv2Ul1XikybTeP4wClNFVKkjDfBpquTKsonGRrSJDzE9bs5doAz4YWvkGYIpTSWq0+
+	G4=
+X-Received: by 2002:a05:6830:44a8:b0:864:4b22:cfff with SMTP id 46e09a7af769-8664bad3fc7mr2413774a34.30.1797720888462;
+        Sat, 19 Dec 2026 14:54:48 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664cfffe76sm3278501a34.3.2026.12.19.14.54.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 14:54:47 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v8 0/6] nvmem: disconnect layout cells on unbind
+Date: Sat, 19 Dec 2026 15:54:40 -0700
+Message-Id: <20261219-submit-nvmem-provider-lifetime-v1-v8-0-fefead5f6833@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 14:57:42 +0000
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XRzY7bIBAH8FexfC4xDB/GOe17rHowMCRsYzsLx
+ Eq1yrsXO5VqpRevxGXE6Dd/hq86YQyY6mP1VUecQwrTWAr9o6rtuR9PSIIrdQ0UFGOsJelmhpD
+ JOA84kGuc5uAwkkvwmMOAZGbEGzDcsQ687eviXCP6cF9nvP981gX5QJsX+G9HxM9bGZ6fbbXpE
+ 5IcEY/VOedrOjbNKeTDL4wjXg5TPDXXm2mSHZpLGG/35nmx9DQphjE0a75DqSs/RTLiPS+DVtZ
+ OQ3nBsVLcgNK9FKYFJTg1ivFeMe+Y1OC0AYrOI3f1EvocUp7i73VPM1szfmMl5VDCrTdOaM3Ay
+ LfT0IfLoURZ9Rm2YrdHhCLqsmGOVnqm7avINyLQPSIvogSuGFUSBIVXUfwTge56tShi1/pWet8
+ jKvcqyo3IdmWURVTWUy5cKzz/b49qK4o9olpEVz5feNu1zL+K7VaUe8S2iLRjQoNFpTnbio/H4
+ w8TGOgDcwMAAA==
+X-Change-ID: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Michael Walle <mwalle@kernel.org>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Michael Walle <michael@walle.cc>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
+ linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
+ stable@vger.kernel.org, stable+noautosel@kernel.org
+X-Mailer: b4 0.17-dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_145449_883127_7CDEFB1A 
+X-CRM114-Status: GOOD (  13.49  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,165 +117,120 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBtdGQ6IHJhd25hbmQ6IFVB
-RiBvZiBob3N0IGFuZCBOQU5EIGJ1ZmZlcnMgb24gdW5iaW5kIGluCiAgY3M3NTJ4X25hbmRfcmVt
-b3ZlKCkKLSBbTWVkaXVtXSBtdGQ6IHJhd25hbmQ6IGNzNzUyeF9uYW5kX3Byb2JlKCkgaWdub3Jl
-cyBzaWJsaW5nIE5PUi9TUEkKICBpbnRlcmZhY2VzCi0gW01lZGl1bV0gbXRkOiByYXduYW5kOiBj
-czc1MnhfbmFuZF9kZXRhY2goKSBiZWZvcmUgdW5yZWdpc3RlciBhYm9ydHMKICBmbHVzaGVzCi0g
-W01lZGl1bV0gbXRkOiByYXduYW5kOiBjczc1MnhfbmFuZF9waW8oKSBmb3JjZXMgOC1iaXQgUElP
-IGZvciBhbGlnbmVkCiAgcmVhZHMKLSBbTWVkaXVtXSBtdGQ6IHJhd25hbmQ6IHVkZWxheSgxKSBs
-b29wIHF1YW50aXplcyBQSU8gYW5kIHNwaW5zIHVwIHRvIDEwCiAgbXMKLSBbTWVkaXVtXSBtdGQ6
-IHJhd25hbmQ6IGNzNzUyeF9uYW5kX2NoZWNrX3dpcmluZygpIGFsbG93cyBtaXNzaW5nCiAgbmFu
-ZC1yYgotIFtMb3ddIG10ZDogcmF3bmFuZDogY3M3NTJ4X25hbmRfcHJvYmUoKSBtaXhlcyBfX2Zy
-ZWUoKSB3aXRoIGdvdG8KICBjbGVhbnVwCi0tCgpjb21taXQgODRmNDgzODJjOTRlMDdkNzg5YTg4
-NmFhNTRkMTMxMzIwNjgxYTMwMwpBdXRob3I6IEZpbCBEdW5za3kgPGZpbGlwcC5kdW5za3lAZ21h
-aWwuY29tPgoKbXRkOiByYXduYW5kOiBBZGQgQ29ydGluYSBDUzc1NDIgY29udHJvbGxlciBzdXBw
-b3J0CgpUaGlzIGNvbW1pdCBhZGRzIGEgcmF3IE5BTkQgY29udHJvbGxlciBkcml2ZXIgZm9yIHRo
-ZSBDb3J0aW5hIFN5c3RlbXMKQ1M3NTQyIHVzaW5nIHByb2dyYW1tZWQgSS9PLCB0aGUgTkFORCBv
-cGVyYXRpb24gcGFyc2VyLCBhbmQgb3B0aW9uYWwKMjU2LWJ5dGUgaGFyZHdhcmUgSGFtbWluZyBF
-Q0MuCgpMaW5rOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvc2FzaGlrby1vdXRib3gtMjY1
-MTQxQGtlcm5lbC5vcmcvCkxpbms6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC9zYXNoaWtv
-LW91dGJveC0yNTY2MzJAa2VybmVsLm9yZy8KTGluazogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcv
-YWxsL3Nhc2hpa28tb3V0Ym94LTI1ODU1NkBrZXJuZWwub3JnLwoKPiBkaWZmIC0tZ2l0IGEvZHJp
-dmVycy9tdGQvbmFuZC9yYXcvY3M3NTJ4X25hbmQuYyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L2Nz
-NzUyeF9uYW5kLmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4IDAwMDAwMDAwMDAwMDAu
-Ljg2NTNmNzI2OTczZGIKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZHJpdmVycy9tdGQvbmFuZC9y
-YXcvY3M3NTJ4X25hbmQuYwo+IEBAIC0wLDAgKzEsMTA2MSBAQAoKWyAuLi4gXQoKPiArc3RhdGlj
-IGludCBjczc1MnhfbmFuZF9yZXF1ZXN0KHN0cnVjdCBjczc1MnhfbmFuZF9ob3N0ICpoLCBib29s
-IHdyaXRlLAo+ICsJCQkgICAgICAgY29uc3QgdTggKmRhdGEsIHVuc2lnbmVkIGludCAqYnVkZ2V0
-KQo+ICt7Cj4gKwl1bnNpZ25lZCBpbnQgcmV0cmllczsKPiArCj4gKwkvKiBObyByZWdpc3RlciBy
-ZXF1ZXN0IGlzIGluIGZsaWdodCB3aGVuIHdlIGxldCBhbm90aGVyIHRhc2sgcnVuLiAqLwo+ICsJ
-Y29uZF9yZXNjaGVkKCk7Cj4gKwlpZiAoISpidWRnZXQpCj4gKwkJcmV0dXJuIC1FVElNRURPVVQ7
-Cj4gKwo+ICsJcmV0cmllcyA9IG1pbigqYnVkZ2V0LCBDUzc1WFhfUElPX1JFUVVFU1RfVElNRU9V
-VF9VUyk7Cj4gKwlpZiAoZGF0YSkKPiArCQlmbF93cml0ZWwoaCwgRkxBU0hfTkZfREFUQSwgZ2V0
-X3VuYWxpZ25lZF9sZTMyKGRhdGEpKTsKPiArCWZsX3dyaXRlbChoLCBGTEFTSF9GTEFTSF9BQ0NF
-U1NfU1RBUlQsCj4gKwkJICBGTEFTSF9TVEFSVF9SRUdSRVEgfCBGTEFTSF9TVEFSVF9DTUQod3Jp
-dGUgPyBGTEFTSF9XVCA6IEZMQVNIX1JEKSk7Cj4gKwo+ICsJLyogQ2hhcmdlIG9ubHkgZXhwbGlj
-aXQgYnVzeSB3YWl0cywgZXhjbHVkaW5nIHRpbWUgb2ZmIHRoZSBDUFUuICovCj4gKwl3aGlsZSAo
-ZmxfcmVhZGwoaCwgRkxBU0hfRkxBU0hfQUNDRVNTX1NUQVJUKSAmIEZMQVNIX1NUQVJUX1JFR1JF
-USkgewo+ICsJCWlmICghcmV0cmllcykKPiArCQkJcmV0dXJuIC1FVElNRURPVVQ7Cj4gKwo+ICsJ
-CXJldHJpZXMtLTsKPiArCQkoKmJ1ZGdldCktLTsKPiArCQl1ZGVsYXkoMSk7Cj4gKwl9Cj4gKwly
-ZXR1cm4gMDsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgY2FsbGluZyB1ZGVsYXkoMSkg
-b24gZXZlcnkgaW5jb21wbGV0ZSBwb2xsIHF1YW50aXplIHN1Yi1taWNyb3NlY29uZApQSU8gdHJh
-bnNmZXJzIGFuZCByaXNrIGEgMTAgbXMgbm9uLXlpZWxkaW5nIGJ1c3kgc3Bpbj8KCkJlY2F1c2Ug
-RkxBU0hfTkZfVElNSU5HIGlzIGZpeGVkIGF0IHRoZSByZXNldCB0aW1pbmdzLCB0aGUgZmlyc3Qg
-cmVhZGJhY2sKb2YgRkxBU0hfRkxBU0hfQUNDRVNTX1NUQVJUIHR5cGljYWxseSBzdGlsbCBzZWVz
-IEZMQVNIX1NUQVJUX1JFR1JFUSBzZXQsCnN0cmV0Y2hpbmcgZWFjaCBvZiB0aGUgNTI4IHRvIDQz
-MjAgcGVyLXBhZ2UgdHJhbnNmZXJzIHRvIGF0IGxlYXN0IDEgdXMuCkluIGFkZGl0aW9uLCBjb25k
-X3Jlc2NoZWQoKSBpcyBvbmx5IGNhbGxlZCBiZWZvcmUgc3RhcnRpbmcgdGhlIHJlcXVlc3QsCnNv
-IGEgc3RhbGxlZCByZXF1ZXN0IHNwaW5zIGluIHVkZWxheSgxKSBmb3IgdXAgdG8gMTAgbXMKKENT
-NzVYWF9QSU9fUkVRVUVTVF9USU1FT1VUX1VTKSB3aXRob3V0IHlpZWxkaW5nLiAgU3Bpbm5pbmcg
-YnJpZWZseSB3aXRoCmNwdV9yZWxheCgpIGFnYWluc3QgYSB0aW1lIGRlYWRsaW5lIGJlZm9yZSBi
-YWNraW5nIG9mZiBhbmQgeWllbGRpbmcgb24KbG9uZyB3YWl0cyB3b3VsZCBhdm9pZCBib3RoIGlz
-c3Vlcy4KClsgLi4uIF0KCj4gKwlpZiAod3JpdGUgJiYgbGVuICYmIElTX0FMSUdORUQobGVuLCBz
-aXplb2YodTMyKSkpCj4gKwkJc3RlcCA9IHNpemVvZih1MzIpOwo+ICsKPiArCWZsX3dyaXRlbCho
-LCBGTEFTSF9ORl9BQ0NFU1MsCj4gKwkJICAoc3RlcCA9PSBzaXplb2YodTMyKSA/IE5GX0FDQ0VT
-U19XSURUSDMyIDogTkZfQUNDRVNTX1dJRFRIOCkgfAo+ICsJCSAgKGgtPmNzID8gTkZfQUNDRVNT
-X0NFX0FMVCA6IDApKTsKPiArCj4gKwlmb3IgKGkgPSAwOyBpIDwgbWF4KGxlbiwgMVUpOyBpICs9
-IHN0ZXApIHsKPiArCQljb25zdCB1OCAqZGF0YSA9IHdyaXRlICYmIGxlbiA/IGJ1ZiArIGkgOiBO
-VUxMOwo+ICsJCXU4IGJ5dGVbc2l6ZW9mKHUzMildOwo+ICsKPiArCQlpZiAoZGF0YSAmJiBzdGVw
-ID09IDEpIHsKPiArCQkJLyogU3VwcGx5IHRoZSBzYW1lIGJ5dGUgb24gZXZlcnkgbGFuZSBvZiB0
-aGUgZGF0YSByZWdpc3Rlci4gKi8KPiArCQkJbWVtc2V0KGJ5dGUsICpkYXRhLCBzaXplb2YoYnl0
-ZSkpOwo+ICsJCQlkYXRhID0gYnl0ZTsKPiArCQl9Cj4gKwo+ICsJCXJldCA9IGNzNzUyeF9uYW5k
-X3JlcXVlc3QoaCwgd3JpdGUsIGRhdGEsICZidWRnZXQpOwo+ICsJCWlmIChyZXQpCj4gKwkJCWdv
-dG8gb3V0Owo+ICsJCWlmICghd3JpdGUgJiYgbGVuKQo+ICsJCQlidWZbaV0gPSBmbF9yZWFkbCho
-LCBGTEFTSF9ORl9EQVRBKSA+PiAoKGkgJSA0KSAqIDgpOwo+ICsJfQoKW1NldmVyaXR5OiBNZWRp
-dW1dCldoeSBpcyBORl9BQ0NFU1NfV0lEVEgzMiByZXN0cmljdGVkIHRvIHdyaXRlcyBpbiBjczc1
-MnhfbmFuZF9waW8oKT8KCmNzNzUyeF9uYW5kX2h3ZWNjX29wKCkgYWxyZWFkeSB1c2VzIE5GX0FD
-Q0VTU19XSURUSDMyIGZvciBQSU8gcmVhZHMgdmlhCmNzNzUyeF9uYW5kX3dvcmRzKCksIGFuZCBj
-czc1MnhfbmFuZF9hdHRhY2hfY2hpcCgpIHJlcXVpcmVzIDQtYnl0ZQphbGlnbm1lbnQgZm9yIGJv
-dGggd3JpdGVzaXplIGFuZCBvb2JzaXplLiAgR2F0aW5nIDMyLWJpdCB0cmFuc2ZlcnMgb24Kd3Jp
-dGUgZm9yY2VzIHNvZnR3YXJlLUVDQyBwYWdlIHJlYWRzLCByYXcgcGFnZSByZWFkcywgYW5kIE9P
-QiByZWFkcyBvbnRvCjgtYml0IFBJTywgcXVhZHJ1cGxpbmcgdGhlIG51bWJlciBvZiByZWdpc3Rl
-ciBoYW5kc2hha2VzIGFuZCB1ZGVsYXkoMSkKc3RhbGxzICg0MzIwIHJlcXVlc3RzIGluc3RlYWQg
-b2YgMTA4MCBmb3IgYSA0S0IgKyAyMjRCIHBhZ2UpLgoKWyAuLi4gXQoKPiArc3RhdGljIGludCBj
-czc1MnhfbmFuZF9jaGVja193aXJpbmcoc3RydWN0IGRldmljZV9ub2RlICpjb250cm9sbGVyLAo+
-ICsJCQkJICAgIHN0cnVjdCBkZXZpY2Vfbm9kZSAqZmxhc2gpCj4gK3sKPiArCXUzMiByYjsKPiAr
-Cj4gKwlpZiAob2ZfcHJvcGVydHlfcHJlc2VudChmbGFzaCwgInJiLWdwaW9zIikgfHwKPiArCSAg
-ICBvZl9wcm9wZXJ0eV9wcmVzZW50KGZsYXNoLCAid3AtZ3Bpb3MiKSkKPiArCQlyZXR1cm4gLUVP
-UE5PVFNVUFA7Cj4gKwo+ICsJLyogVGhlIHN0YXR1cyByZWdpc3RlciBzYW1wbGVzIGEgc2luZ2xl
-IG5hdGl2ZSBSL0IgaW5wdXQuICovCj4gKwlpZiAob2ZfcHJvcGVydHlfcHJlc2VudChmbGFzaCwg
-Im5hbmQtcmIiKSAmJgo+ICsJICAgIChvZl9wcm9wZXJ0eV9jb3VudF91MzJfZWxlbXMoZmxhc2gs
-ICJuYW5kLXJiIikgIT0gMSB8fAo+ICsJICAgICBvZl9wcm9wZXJ0eV9yZWFkX3UzMihmbGFzaCwg
-Im5hbmQtcmIiLCAmcmIpIHx8IHJiKSkKPiArCQlyZXR1cm4gLUVJTlZBTDsKCltTZXZlcml0eTog
-TWVkaXVtXQpTaG91bGQgY3M3NTJ4X25hbmRfY2hlY2tfd2lyaW5nKCkgcmVqZWN0IGRldmljZSB0
-cmVlcyB0aGF0IG9taXQgbmFuZC1yYj8KCkluIHRoZSBjb3J0aW5hLGNzNzU0Mi1mbGFzaCBiaW5k
-aW5nLCBuYW5kLXJiIGlzIG9wdGlvbmFsIGFuZCBvbWl0dGluZyBib3RoCm5hbmQtcmIgYW5kIHJi
-LWdwaW9zIG1lYW5zIG5vIFIvQiBwaW4gaXMgd2lyZWQuICBIb3dldmVyLApjczc1MnhfbmFuZF93
-YWl0X3JlYWR5KCkgdW5jb25kaXRpb25hbGx5IHBvbGxzIEZMQVNIX1NUQVRVUyBCSVQoMjYpLCBz
-byBvbgphIGJvYXJkIHdpdGhvdXQgYSB3aXJlZCBSL0IgcGluIHdhaXRzIHdpbGwgZWl0aGVyIHJl
-dHVybiBwcmVtYXR1cmVseSBpZgp0aGUgbGluZSByZWFkcyBoaWdoIG9yIHRpbWUgb3V0IGlmIGl0
-IHJlYWRzIGxvdy4gIEVpdGhlciByZXF1aXJlCm5hbmQtcmIgPSA8MD4gaGVyZSBvciBhZGQgYSBz
-b2Z0d2FyZSBzdGF0dXMtcG9sbGluZyBmYWxsYmFjayB3aGVuIG5hbmQtcmIKaXMgYWJzZW50LgoK
-WyAuLi4gXQoKPiArc3RhdGljIGludCBjczc1MnhfbmFuZF9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1f
-ZGV2aWNlICpwZGV2KQo+ICt7CgpbIC4uLiBdCgo+ICsJc3RydWN0IGRldmljZV9ub2RlICpjb250
-cm9sbGVyIF9fZnJlZShkZXZpY2Vfbm9kZSkgPQo+ICsJCW9mX2dldF9hdmFpbGFibGVfY2hpbGRf
-YnlfbmFtZShkZXYtPm9mX25vZGUsICJuYW5kLWNvbnRyb2xsZXIiKTsKPiArCWlmICghY29udHJv
-bGxlcikKPiArCQlyZXR1cm4gLUVOT0RFVjsKCltTZXZlcml0eTogTWVkaXVtXQpDYW4gY3M3NTJ4
-X25hbmRfcHJvYmUoKSBicmVhayBib2FyZHMgdGhhdCBlbmFibGUgc2libGluZyBOT1Igb3IgU1BJ
-IGZsYXNoCnVuZGVyIGNvcnRpbmEsY3M3NTQyLWZsYXNoPwoKVGhlIGNvcnRpbmEsY3M3NTQyLWZs
-YXNoIGJpbmRpbmcgYWxsb3dzIG5hbmQtY29udHJvbGxlciwgbm9yLWNvbnRyb2xsZXJAMCwKYW5k
-IHNwaSB0byBiZSBlbmFibGVkIHRvZ2V0aGVyIGFuZCByZXF1aXJlcyBzZXJpYWxpemluZyBhY2Nl
-c3MgdG8gdGhlCnNoYXJlZCByZWdpc3RlcnMgYW5kIEZMQVNIX1RZUEUgc2VsZWN0b3IuICBUaGlz
-IGRyaXZlciBiaW5kcyBkaXJlY3RseSB0bwoiY29ydGluYSxjczc1NDItZmxhc2giLCBjbGFpbXMg
-dGhlIHNoYXJlZCByZWdzIHdpbmRvdyBhbmQgZXhjbHVzaXZlIEFYSQpjbG9jayByYXRlLCBhbmQg
-bGVhdmVzIEZMQVNIX1RZUEUgaW4gTkFORCBtb2RlIHdpdGhvdXQgY2hlY2tpbmcgZm9yCmVuYWJs
-ZWQgc2libGluZyBpbnRlcmZhY2VzLiAgRWl0aGVyIHJlamVjdCBkZXZpY2UgdHJlZXMgdGhhdCBh
-bHNvIGVuYWJsZQpub3ItY29udHJvbGxlckAwIG9yIHNwaSwgb3IgbW92ZSBzaGFyZWQgcmVzb3Vy
-Y2Ugb3duZXJzaGlwIGludG8gYSBwYXJlbnQKY29udHJvbGxlciBkcml2ZXIuCgpbIC4uLiBdCgo+
-ICtjbGVhbnVwOgo+ICsJbmFuZF9jbGVhbnVwKGNoaXApOwo+ICsJcmV0dXJuIGVycjsKPiArfQoK
-W1NldmVyaXR5OiBMb3ddClRoaXMgaXNuJ3QgYSBidWcsIGJ1dCBjczc1MnhfbmFuZF9wcm9iZSgp
-IG1peGVzIF9fZnJlZShkZXZpY2Vfbm9kZSkgd2l0aApnb3RvLWJhc2VkIGVycm9yIHVud2luZGlu
-Zy4gIENsZWFudXAgQVBJIGNvbnZlbnRpb25zIHByZWZlciB1c2luZyBlaXRoZXIKc2NvcGUtYmFz
-ZWQgY2xlYW51cCBvciBnb3RvIHVud2luZGluZyBjb25zaXN0ZW50bHkgd2l0aGluIGEgZnVuY3Rp
-b24uCgo+ICtzdGF0aWMgdm9pZCBjczc1MnhfbmFuZF9yZW1vdmUoc3RydWN0IHBsYXRmb3JtX2Rl
-dmljZSAqcGRldikKPiArewo+ICsJc3RydWN0IGNzNzUyeF9uYW5kX2hvc3QgKmggPSBwbGF0Zm9y
-bV9nZXRfZHJ2ZGF0YShwZGV2KTsKPiArCXN0cnVjdCBuYW5kX2NoaXAgKmNoaXAgPSAmaC0+Y2hp
-cDsKPiArCj4gKwljczc1MnhfbmFuZF9kZXRhY2goaCk7Cj4gKwlXQVJOX09OKG10ZF9kZXZpY2Vf
-dW5yZWdpc3RlcihuYW5kX3RvX210ZChjaGlwKSkpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMg
-Y2FsbGluZyBjczc1MnhfbmFuZF9kZXRhY2goKSBiZWZvcmUgbXRkX2RldmljZV91bnJlZ2lzdGVy
-KCkgYWJvcnQKdGVhcmRvd24gZmx1c2hlcyBhbmQgZHJvcCBkaXJ0eSBjYWNoZWQgZGF0YT8KCk9u
-Y2UgaC0+ZGV0YWNoZWQgaXMgc2V0LCBjczc1MnhfbmFuZF9leGVjX29wKCkgcmVqZWN0cyBhbGwg
-SS9PIHdpdGgKLUVOT0RFVi4gIER1cmluZyBtdGRfZGV2aWNlX3VucmVnaXN0ZXIoKSwgcmVtb3Zh
-bCBub3RpZmllcnMgc3VjaCBhcwptdGRibG9ja19yZWxlYXNlKCkgY2FsbCB3cml0ZV9jYWNoZWRf
-ZGF0YSgpIHRvIGZsdXNoIGRpcnR5IGNhY2hlZAplcmFzZWJsb2NrcyBhbmQgdGhlbiBmcmVlIGNh
-Y2hlX2RhdGEgd2l0aG91dCBjaGVja2luZyB0aGUgZXJyb3IsIHNpbGVudGx5Cmxvc2luZyBkaXJ0
-eSBkYXRhIG9uIHVuYmluZC4KCkFsc28sIGJlY2F1c2UgY3M3NTJ4X25hbmRfZGV0YWNoKCkgZHJv
-cHMgY29udHJvbGxlci5sb2NrIGJlZm9yZQptdGRfZGV2aWNlX3VucmVnaXN0ZXIoKSBhbmQgaXMg
-bm90IHJlLXJ1biBhZnRlcndhcmRzLCBhIGNvbmN1cnJlbnQgY2FsbGVyCmVudGVyaW5nIG5hbmRf
-Z2V0X2RldmljZSgpIGR1cmluZyB1bnJlZ2lzdGVyIGNhbiBzdGlsbCBob2xkCmNvbnRyb2xsZXIu
-bG9jayB3aGVuIG5hbmRfY2xlYW51cCgpIHJ1bnMuICBDYWxsaW5nIG10ZF9kZXZpY2VfdW5yZWdp
-c3RlcigpCmJlZm9yZSBkZXRhY2hpbmcgYW5kIGRyYWluaW5nIHRoZSBjb250cm9sbGVyIHdvdWxk
-IGF2b2lkIGJvdGggcHJvYmxlbXMuCgo+ICsJbmFuZF9jbGVhbnVwKGNoaXApOwo+ICt9CgpbU2V2
-ZXJpdHk6IEhpZ2hdCkNhbiB1bmJpbmRpbmcgdGhlIGRyaXZlciB3aGlsZSAvZGV2L210ZFggaXMg
-b3BlbiBjYXVzZSBhIHVzZS1hZnRlci1mcmVlIG9mCmggYW5kIHRoZSBOQU5EIGJ1ZmZlcnM/Cgpt
-dGRfZGV2aWNlX3VucmVnaXN0ZXIoKSAtPiBkZWxfbXRkX2RldmljZSgpIHJldHVybnMgMCBldmVu
-IHdoZW4gYW4gb3BlbgpoYW5kbGUga2VlcHMgbXRkLT5yZWZjbnQgPiAwLCBkZWZlcnJpbmcgbXRk
-X2RldmljZV9yZWxlYXNlKCkgdW50aWwgdGhlCmhhbmRsZSBpcyBjbG9zZWQuICBCZWNhdXNlIGNz
-NzUyeF9uYW5kX2RyaXZlciBsZWF2ZXMgc3lzZnMgdW5iaW5kIGVuYWJsZWQKKHN1cHByZXNzX2Jp
-bmRfYXR0cnMgaXMgbm90IHNldCkgYW5kIGggaXMgYWxsb2NhdGVkIHdpdGgKZGV2bV9remFsbG9j
-X29iaigpLCBjczc1MnhfbmFuZF9yZW1vdmUoKSBydW5zIG5hbmRfY2xlYW51cChjaGlwKSBhbmQK
-cmV0dXJucyB0byBkZXZyZXNfcmVsZWFzZV9hbGwoKSwgZnJlZWluZyBoICh3aXRoIHRoZSBlbWJl
-ZGRlZCBtdGRfaW5mbywKbmFuZF9jaGlwLCBhbmQgbXV0ZXhlcykgYW5kIHRoZSBFQ0MgYnVmZmVy
-cy4gIEFueSBsYXRlciBJL08gb3IgY2xvc2UoKSBvbgp0aGUgb3BlbiAvZGV2L210ZFggZGVzY3Jp
-cHRvciB0aGVuIGRlcmVmZXJlbmNlcyBmcmVlZCBtZW1vcnkuCgpTZXR0aW5nIHN1cHByZXNzX2Jp
-bmRfYXR0cnMgPSB0cnVlIG9uIGNzNzUyeF9uYW5kX2RyaXZlci5kcml2ZXIsIG9yIHR5aW5nCmEg
-bm9uLWRldm0gaG9zdCBhbGxvY2F0aW9uIGFuZCBuYW5kX2NsZWFudXAoKSBsaWZldGltZSB0byBh
-IGtyZWYgdmlhCm10ZC0+X2dldF9kZXZpY2UgYW5kIG10ZC0+X3B1dF9kZXZpY2UsIHdvdWxkIHBy
-ZXZlbnQgdGhpcy4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2
-LyMvcGF0Y2hzZXQvMjAyNjEyMTktYjQtY3M3NTQyLW5hbmQtdjE2LTAtNzZjNWZhYzZiYWU1QGdt
-YWlsLmNvbT9wYXJ0PTYKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
+A layout can be unbound while a consumer still holds one of its cells.
+Remove the layout's cells from lookup and drain accesses before its
+callbacks go away. Existing handles then return -ENODEV, provider cells
+remain accessible, and the layout can bind again.
+
+Patch 1 drains provider I/O if registration fails after the device is
+published. It can be applied independently. Patches 2-5 track cell
+ownership and lifetime so the core can remove just the layout's cells
+on unbind or probe failure. Patch 6 relies on that cleanup to propagate
+cell registration errors from the U-Boot environment parser.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v8:
+- Keep the existing CONFIG_NVMEM_SYSFS guard in internals.h.
+- Collect Bartosz's Reviewed-by tags on patches 1, 3 and 6.
+- Link to v7: https://patch.msgid.link/20261215-submit-nvmem-provider-lifetime-v1-v7-0-091482ce6831@gmail.com
+
+Changes in v7:
+- Rebase on nvmem/for-next, which no longer needs Sasha's build fix.
+- Drop the sysfs read bounds fix, now covered by 2bdbc3500fe9.
+- Recheck the provider for lookup-table cells and defer missing cells
+  while initial registration is incomplete.
+- Link to v6: https://patch.msgid.link/20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com
+
+Changes in v6:
+- Defer OF cell lookup if the provider disconnects between matching
+  the provider and looking up the cell.
+- Document the layout helper's node reference ownership and context.
+- Pack the cell reference count and disconnect flag into existing
+  padding on 64-bit systems.
+- Link to v5: https://patch.msgid.link/20261210-submit-nvmem-provider-lifetime-v1-v5-0-6cf034d74f35@gmail.com
+
+Changes in v5:
+- Remove layout cells without another SRCU grace period once the
+  provider's disconnection has drained all readers.
+- Remove nvmem_add_cells_from_dt(), whose only external user now calls
+  the layout helper, and a redundant forward declaration.
+- Link to v4: https://patch.msgid.link/20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com
+
+Changes in v4:
+- Rebase on nvmem/for-next and drop the four applied provider fixes.
+- Build the per-cell sysfs files on Bartosz's devres removal [0]; each
+  cell now owns its attribute instead of the provider's arrays.
+- Depend on Sasha's removal of the leftover kfree(ops) [1], which
+  nvmem/for-next needs to build.
+- Put the independent registration fix first and mark fixes for stable.
+- Remove only the layout's files on unbind or failed probe; keep provider
+  files in place. Propagate U-Boot environment parser errors after adding
+  partial-probe cleanup.
+- Bound sysfs reads before publishing late provider cells. Leave the
+  explicit module-owner override with its MTD consumer.
+- Link to v3: https://patch.msgid.link/20261120-submit-nvmem-provider-lifetime-v1-v3-0-523610652402@gmail.com
+
+[0] https://lore.kernel.org/all/20261028-nvmem-no-devm-in-core-v2-1-8ad001474cc4@oss.qualcomm.com/
+[1] https://lore.kernel.org/all/20261203003428.2867091-1-sashal@kernel.org/
+
+Changes in v3:
+- Correct the Fixes tag in patch 4 to point to the commit that
+  disconnected provider writes but kept the write-protect GPIO held.
+- Link to v2: https://patch.msgid.link/20261119-submit-nvmem-provider-lifetime-v1-v2-0-8fca3ec5f18c@gmail.com
+
+Changes in v2:
+- Use one SRCU read-side section per register or cell access, including
+  keepout traversal, partial-byte writes and cell post-processing.
+- Use device_set_of_node_from_dev() when inheriting the provider's OF
+  node, following Bartosz's review.
+- Use an SRCU notifier chain so listeners can register another provider
+  while a cell notification is in progress.
+- Check cell publication against disconnection under the list lock and
+  drain cell-add notifications before reporting provider removal.
+- Simplify error unwinding in sysfs cell creation and layout registration.
+- Link to v1: https://patch.msgid.link/20261117-submit-nvmem-provider-lifetime-v1-v1-0-3cfbd48812b5@gmail.com
+
+---
+James Hilliard (6):
+      nvmem: disconnect published devices before registration rollback
+      nvmem: reference cell entries independently of their provider list
+      nvmem: distinguish layout cells from provider cells
+      nvmem: manage sysfs files per cell
+      nvmem: disconnect cells before removing their layout
+      nvmem: u-boot-env: propagate cell registration errors
+
+ drivers/nvmem/core.c                 | 397 ++++++++++++++++++++++-------------
+ drivers/nvmem/internals.h            |   9 +-
+ drivers/nvmem/layouts.c              |   4 +-
+ drivers/nvmem/layouts/fixed-layout.c |   2 +-
+ drivers/nvmem/layouts/onie-tlv.c     |  19 +-
+ drivers/nvmem/layouts/sl28vpd.c      |   2 +-
+ drivers/nvmem/layouts/u-boot-env.c   |  27 ++-
+ include/linux/nvmem-provider.h       |  11 +-
+ 8 files changed, 296 insertions(+), 175 deletions(-)
+---
+base-commit: 63b268a54b726430b613a61fd1582d8b20edfe3d
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git for-next
+change-id: 20261117-submit-nvmem-provider-lifetime-v1-fb2b3d192fca
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
