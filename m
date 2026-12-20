@@ -2,60 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1F3606A31A
-	for <linux-mtd@archiver.kernel.org>; Sun, 20 Dec 2026 09:43:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B1A606A31A
+	for <linux-mtd@archiver.kernel.org>; Sun, 20 Dec 2026 13:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d7GhI0ah;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYJSVz8M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b9NMNIX4;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Up+lZ0Ni
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FpuC23TMaCsEfGPyNZRJk+bd0YkD/qjeILgstY4034k=; b=d7GhI0ahcS1AbfGNPYwtVWWoSf
-	Vydb7PiG6bmnVqL6hi25WdWoLYJA/N0i3NP2E9GHeUNs03+Br0bYqpqpEacJlMCisSaW86khMNuwb
-	gOM2aSgeNXgOqrIQVU8utk+ITnC7vx3agbrOcKbEQza6a1TtA5/8/hUqjcu7pHb8QUbjlvyiI94LA
-	RDT1GOJiSZxpZK/7aQQafU3qDx9DgziphXvBrX9bLDKKkc9rHt13pncLHJohU04yO0wOcYYyB6T9K
-	YM6Gkh6NDGekP93MN4w/6Rq8TIPy/SJTmPi6bluzis/DqR+C1aEhk4//lOY0m51LcBqDZ5hg8NIxI
-	7uxcbh3w==;
+	bh=qJWQyUdEo3wlY8PHAJgZAM/VoCqGCrGqKsP/DtcO2Uc=; b=b9NMNIX4bRPDi75onc8lGz/Lwp
+	UpMooi4xmO9exWIHwFYAz3vxReXXoDflcFFNTphXmXbLMvCzVElN/FonLygzZ/pjtbR8M2k/nk7G8
+	Za5JbnAFkk0B+ehyo5NHsDWKujHryXrghMg20ypWs02ddnlec9YJH8mwUNIsPLE014Txdmxlzm3ji
+	/51vvjwFaiFtyqWN/psTgPlAzjT8luuQyMhNiJXNGKcj+p8G24Ryg/EDAOt3I+w2ue3K8tqkHdOu7
+	/jF0J+7EkA41z4rnIMU5UxmGBCOZRXK2scZmHZe2j4V69k3Or7QLB1OGW/GxEJd4g5KFcffOZUgRf
+	RI+jkISQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDRe-00000005xG4-17C8;
-	Sun, 20 Dec 2026 09:43:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfGau-00000006Cy9-3JZe;
+	Sun, 20 Dec 2026 13:04:56 +0000
+Received: from m16.mail.163.com ([117.135.210.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDRc-00000005xFX-00Mh
+	id 1xfGaq-00000006Cxm-1tj7
 	for linux-mtd@lists.infradead.org;
-	Sun, 20 Dec 2026 09:43:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DEF0F600E6;
-	Sun, 20 Dec 2026 09:43:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688B31F000D9;
-	Sun, 20 Dec 2026 09:43:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797759786;
-	bh=EB/B/YD0O+cVQgafwPNkMMgof6Adp8naf+VWrq+UpwQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GYJSVz8MXw+cIwg/1lvktCbpMi8ADo+eQZItCXPtzinsDNDy7dUTs+Ydkpg2X7djp
-	 DzPxh6CZMdVJ4TESu39xVScxYA5IbdBQHD81ZaI7JIg6DeNHnZlQrbOPXtLJz3cWNa
-	 DXMuD2kKtvclKXP9b1MVKo/c3ZJ6ueFD8yfHLDfYL7IWQ0MJ4Swq5FRnhAXfaivDIL
-	 yjcTL1o3oEhclx/wcY2MWIJxaggZEo7h3tyBgMGr5Wd8+FbkgmY1s9ZwFRTClUqstk
-	 SwBsaDfP9uYqDkznGF2/Sq4BtCwz0xIOS2vMkDdr8/QQ0rnBXV+sgyfUHIpTYlGeY6
-	 t96BUp9TA5fQA==
-Message-ID: <sashiko-outbox-280231@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mtd: rawnand: toshiba: use NAND_COMMON_TIMING_NS() for
- BENAND ECC status
-To: "Ziheng Wei" <zihengw03@163.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org
+	Sun, 20 Dec 2026 13:04:55 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1Q
+	gHekFa2i7IO0BynrawIIcdslcdfDQehrjMSRG3la0=; b=Up+lZ0NiPnQAIxr8wU
+	s2uJ7VAHP7mnr9C9c6r1LaUwbW7KHmQK7w1cytaw/Fwgc4D77rKuasxVM9WelOxB
+	Gz1MvmTPpMcwYgzARphyH7BAhsRiDWI1svZMshMTj8AorvzNOlYUhXqAOADRqwKb
+	cmw+6lzcAb/hi9PTWMgAaL8f8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXYHFX0idrH2pKLg--.21171S2;
+	Sun, 20 Dec 2026 21:04:23 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC status read
+Date: Sun, 20 Dec 2026 21:04:22 +0800
+Message-ID: <20261220130422.209542-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220093324.183232-1-zihengw03@163.com>
 References: <20261220093324.183232-1-zihengw03@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:43:06 +0000
+X-CM-TRANSID: PCgvCgAXYHFX0idrH2pKLg--.21171S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur1ktr4UAw4fXFyUJFWDJwb_yoWrtrWfp3
+	yYkayakr1UXryfZr18Aa1rKry3uan5ArW7Cr93W3sxu3Z8Gr45Z3sxZry2v3WUCrZrJryU
+	Wa4Iga4jgFsrC3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UBuWJUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rpvv2sn0lo74wAA37
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_050453_873248_A4E3A6EA 
+X-CRM114-Status: GOOD (  14.44  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,77 +72,123 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIG10ZDogcmF3bmFuZDog
-bWlzc2luZyBOVi1ERFIgMnggYnl0ZSBoYW5kbGluZyBpbiBCRU5BTkQgRUNDCiAgc3RhdHVzIHJl
-YWQKLSBbTG93XSBtdGQ6IHJhd25hbmQ6IEZpeGVzIHRyYWlsZXIgY2l0ZXMgY29tbWl0IHByZWRh
-dGluZyBOVi1ERFIKICBzdXBwb3J0Ci0tCgpjb21taXQgMDliMWI3YWJiODc1MThmNjVlZTExNDA2
-OTZmYjRmM2QyNTdmMmVhMQpBdXRob3I6IFppaGVuZyBXZWkgPHppaGVuZ3cwM0AxNjMuY29tPgoK
-PiBtdGQ6IHJhd25hbmQ6IHRvc2hpYmE6IHVzZSBOQU5EX0NPTU1PTl9USU1JTkdfTlMoKSBmb3Ig
-QkVOQU5EIEVDQyBzdGF0dXMKPgo+IHRvc2hpYmFfbmFuZF9iZW5hbmRfcmVhZF9lY2NzdGF0dXNf
-b3AoKSBwYXNzZXMKPiBQU0VDX1RPX05TRUMoc2RyLT50QURMX21pbikgd2l0aG91dCBjaGVja2lu
-ZyB0aGUgcmV0dXJuIHZhbHVlIG9mCj4gbmFuZF9nZXRfc2RyX3RpbWluZ3MoKS4gVGhhdCBoZWxw
-ZXIgcmV0dXJucyBFUlJfUFRSKC1FSU5WQUwpIHdoZW4gdGhlCj4gY29uZmlndXJlZCBpbnRlcmZh
-Y2UgaXMgbm90IFNEUi4gQmVjYXVzZSBuYW5kX2Nob29zZV9iZXN0X252ZGRyX3RpbWluZ3MoKQo+
-IGFsc28gdHJpZXMgTlYtRERSIG1vZGUgMCBmb3Igbm9uLU9ORkkgZGV2aWNlcyBvbiBjb250cm9s
-bGVycyB0aGF0IGFjY2VwdAo+IGl0LCBhIEJFTkFORCBFQ0Mgc3RhdHVzIHJlYWQgb24gYW4gTlYt
-RERSIGludGVyZmFjZSBkZXJlZmVyZW5jZXMgYW4KPiBFUlJfUFRSLgo+Cj4gVXNlIE5BTkRfQ09N
-TU9OX1RJTUlOR19OUyhjb25mLCB0QURMX21pbikgaW5zdGVhZCwgbWF0Y2hpbmcgbmFuZF9iYXNl
-LmMsCj4gc28gYm90aCBTRFIgYW5kIE5WLUREUiBpbnRlcmZhY2UgY29uZmlndXJhdGlvbnMgc3Vw
-cGx5IHRBRExfbWluIHNhZmVseQo+IHdpdGhvdXQgZmFsbGluZyBiYWNrIHRvIGEgcmVndWxhciBz
-dGF0dXMgcmVhZC4KPgo+IEZpeGVzOiBmY2E4ODkyNWQ3NjkgKCJtdGQ6IHJhd25hbmQ6IHRvc2hp
-YmE6IFN1cHBvcnQgcmVhZGluZyB0aGUgbnVtYmVyIG9mIGJpdGZsaXBzIGZvciBCRU5BTkQgKEJ1
-aWx0LWluIEVDQyBOQU5EKSIpCj4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKPiBTaWduZWQt
-b2ZmLWJ5OiBaaWhlbmcgV2VpIDx6aWhlbmd3MDNAMTYzLmNvbT4KCltTZXZlcml0eTogTG93XQpT
-aG91bGQgdGhlIEZpeGVzOiB0YWcgcG9pbnQgdG8gYTllY2M4YzgxNGU5ICgibXRkOiByYXduYW5k
-OiBDaG9vc2UgdGhlCmJlc3QgdGltaW5ncywgTlYtRERSIGluY2x1ZGVkIikgaW5zdGVhZD8KCkF0
-IGZjYTg4OTI1ZDc2OSAoIm10ZDogcmF3bmFuZDogdG9zaGliYTogU3VwcG9ydCByZWFkaW5nIHRo
-ZSBudW1iZXIgb2YKYml0ZmxpcHMgZm9yIEJFTkFORCAoQnVpbHQtaW4gRUNDIE5BTkQpIiksIG9u
-bHkgU0RSIGludGVyZmFjZXMgZXhpc3RlZCwKc28gbmFuZF9nZXRfc2RyX3RpbWluZ3MoKSBjb3Vs
-ZCBub3QgZmFpbC4KCldpdGggQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcsIGNpdGluZyBmY2E4
-ODkyNWQ3NjkgdGFyZ2V0cyBvbGRlciBzdGFibGUKdHJlZXMgdGhhdCBsYWNrIE5BTkRfQ09NTU9O
-X1RJTUlOR19OUygpIGZyb20gZDdhNzczZTg4MTJiICgibXRkOiByYXduYW5kOgpBY2Nlc3MgU0RS
-IGFuZCBOVi1ERFIgdGltaW5ncyB0aHJvdWdoIGEgY29tbW9uIG1hY3JvIikuCgo+IGRpZmYgLS1n
-aXQgYS9kcml2ZXJzL210ZC9uYW5kL3Jhdy9uYW5kX3Rvc2hpYmEuYyBiL2RyaXZlcnMvbXRkL25h
-bmQvcmF3L25hbmRfdG9zaGliYS5jCj4gaW5kZXggMzIwNjJiMjZhMWY2Yy4uMGE0NzAyMThjZWVk
-MyAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL210ZC9uYW5kL3Jhdy9uYW5kX3Rvc2hpYmEuYwo+ICsr
-KyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L25hbmRfdG9zaGliYS5jCj4gQEAgLTMyLDExICszMiwx
-MSBAQCBzdGF0aWMgaW50IHRvc2hpYmFfbmFuZF9iZW5hbmRfcmVhZF9lY2NzdGF0dXNfb3Aoc3Ry
-dWN0IG5hbmRfY2hpcCAqY2hpcCwKPiAgCXU4ICplY2Nfc3RhdHVzID0gYnVmOwo+ICAKPiAgCWlm
-IChuYW5kX2hhc19leGVjX29wKGNoaXApKSB7Cj4gLQkJY29uc3Qgc3RydWN0IG5hbmRfc2RyX3Rp
-bWluZ3MgKnNkciA9Cj4gLQkJCW5hbmRfZ2V0X3Nkcl90aW1pbmdzKG5hbmRfZ2V0X2ludGVyZmFj
-ZV9jb25maWcoY2hpcCkpOwo+ICsJCWNvbnN0IHN0cnVjdCBuYW5kX2ludGVyZmFjZV9jb25maWcg
-KmNvbmYgPQo+ICsJCQluYW5kX2dldF9pbnRlcmZhY2VfY29uZmlnKGNoaXApOwo+ICAJCXN0cnVj
-dCBuYW5kX29wX2luc3RyIGluc3Ryc1tdID0gewo+ICAJCQlOQU5EX09QX0NNRChUT1NISUJBX05B
-TkRfQ01EX0VDQ19TVEFUVVNfUkVBRCwKPiAtCQkJCSAgICBQU0VDX1RPX05TRUMoc2RyLT50QURM
-X21pbikpLAo+ICsJCQkJICAgIE5BTkRfQ09NTU9OX1RJTUlOR19OUyhjb25mLCB0QURMX21pbikp
-LAo+ICAJCQlOQU5EX09QXzhCSVRfREFUQV9JTihjaGlwLT5lY2Muc3RlcHMsIGVjY19zdGF0dXMs
-IDApLAo+ICAJCX07Cj4gIAkJc3RydWN0IG5hbmRfb3BlcmF0aW9uIG9wID0gTkFORF9PUEVSQVRJ
-T04oY2hpcC0+Y3VyX2NzLCBpbnN0cnMpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgTkFORF9P
-UF84QklUX0RBVEFfSU4oKSBjb3JydXB0IGVjY19zdGF0dXNbXSB3aGVuIHRoaXMgcnVucyBvbiBh
-bgpOVi1ERFIgaW50ZXJmYWNlPwoKSW4gTlYtRERSIG1vZGUsIDgtYml0IHN0YXR1cyByZWFkcyB3
-aXRoIGZvcmNlXzhiaXQgcmVjZWl2ZSBldmVyeSBieXRlCnR3aWNlLCBvbmNlIHBlciBjbG9jayBl
-ZGdlLiAgSGVscGVycyBpbiBuYW5kX2Jhc2UuYyBzdWNoIGFzCm5hbmRfc3RhdHVzX29wKCkgY2hl
-Y2sgbmFuZF9pbnRlcmZhY2VfaXNfbnZkZHIoY29uZiksIHJlYWQgMnggdGhlIGxlbmd0aAppbnRv
-IGEgdGVtcG9yYXJ5IGJ1ZmZlciwgYW5kIGNvcHkgZXZlcnkgZXZlbiBieXRlIGJhY2suCgpXaXRo
-b3V0IHRoYXQgaGFuZGxpbmcsIGVjY19zdGF0dXNbXSBvbmx5IGNhcHR1cmVzIHRoZSBmaXJzdCBo
-YWxmIG9mIHRoZQpzZWN0b3JzIGR1cGxpY2F0ZWQuICB0b3NoaWJhX25hbmRfYmVuYW5kX2VjY3N0
-YXR1cygpIHRoZW4gZG91YmxlLWNvdW50cwpiaXRmbGlwcyBmb3IgdGhlIGZpcnN0IGhhbGYgb2Yg
-dGhlIHBhZ2UgYW5kIHNpbGVudGx5IG1pc3NlcyBFQ0Mgc3RhdHVzLAppbmNsdWRpbmcgdW5jb3Jy
-ZWN0YWJsZSBlcnJvcnMsIGZvciB0aGUgc2Vjb25kIGhhbGYuCgotLSAKU2FzaGlrbyBBSSByZXZp
-ZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjIwMDkzMzI0LjE4MzIz
-Mi0xLXppaGVuZ3cwM0AxNjMuY29tP3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcg
-bGlzdApodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10
-ZC8K
+toshiba_nand_benand_read_eccstatus_op() passes
+PSEC_TO_NSEC(sdr->tADL_min) without checking the return value of
+nand_get_sdr_timings(). That helper returns ERR_PTR(-EINVAL) when the
+configured interface is not SDR. Because nand_choose_best_nvddr_timings()
+also tries NV-DDR mode 0 for non-ONFI devices on controllers that accept
+it, a BENAND ECC status read on an NV-DDR interface dereferences an
+ERR_PTR.
+
+In addition, 8-bit status reads with force_8bit receive every byte
+twice in NV-DDR mode (once per clock edge). Without doubling the read
+length into a temporary buffer and keeping every even byte,
+ecc_status[] only captures the first half of the sectors duplicated,
+so toshiba_nand_benand_eccstatus() double-counts bitflips for the first
+half of the page and silently misses ECC status (including uncorrectable
+errors) for the second half.
+
+Use NAND_COMMON_TIMING_NS(conf, tADL_min) so both SDR and NV-DDR
+interface configurations supply tADL_min. Guard chip->ecc.steps against
+TOSHIBA_NAND_MAX_ECC_STEPS (returning -EOPNOTSUPP), and when
+nand_interface_is_nvddr(conf) is true, read 2 * chip->ecc.steps bytes
+into a temporary buffer and copy every even byte back into ecc_status[]
+on success, matching nand_status_op(), nand_get_features_op(), and
+nand_readid_op() in nand_base.c.
+
+Fixes: a9ecc8c814e9 ("mtd: rawnand: Choose the best timings, NV-DDR included")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v2:
+- Point Fixes: to a9ecc8c814e9 ("mtd: rawnand: Choose the best timings,
+  NV-DDR included") instead of fca88925d769, because only SDR existed
+  at fca88925d769 and older stable trees lack NAND_COMMON_TIMING_NS()
+  from d7a773e8812b.
+- Handle NV-DDR double-byte 8-bit status reads in
+  toshiba_nand_benand_read_eccstatus_op() using a temporary 2x buffer
+  and copying even bytes back into ecc_status[], and guard
+  chip->ecc.steps against TOSHIBA_NAND_MAX_ECC_STEPS.
+- v1: https://lore.kernel.org/r/20261220093324.183232-1-zihengw03@163.com
+
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
+Not tested on real BENAND hardware; runtime-tested in QEMU (x86_64,
+KASAN + lockdep) with a temporary in-module selftest calling
+toshiba_nand_benand_eccstatus() against a mock ->exec_op() that models
+NV-DDR double-clock-edge byte duplication (each status byte emitted
+twice):
+- v1 on NV-DDR 4-sector [1, 2, 3, 0x0F]: read len=4, returned
+  max_bitflips=2, corrected=6, failed=0 (silently missed 0x0F).
+- v2 passed all 5 cases with zero KASAN or lockdep reports:
+  NV-DDR 4-sector (len=8, max=3, corrected=6, failed=1, delay_ns=400),
+  NV-DDR 8-sector (len=16, max=6, corrected=21, failed=1),
+  SDR 4-sector (len=4, max=3, corrected=6, failed=1, delay_ns=400),
+  NV-DDR -EIO fallback to nand_status_op(), and
+  ecc.steps=9 (-EOPNOTSUPP) fallback to nand_status_op().
+
+ drivers/mtd/nand/raw/nand_toshiba.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nand_toshiba.c b/drivers/mtd/nand/raw/nand_toshiba.c
+index 32062b26a1f6..8519003032be 100644
+--- a/drivers/mtd/nand/raw/nand_toshiba.c
++++ b/drivers/mtd/nand/raw/nand_toshiba.c
+@@ -32,16 +32,34 @@ static int toshiba_nand_benand_read_eccstatus_op(struct nand_chip *chip,
+ 	u8 *ecc_status = buf;
+ 
+ 	if (nand_has_exec_op(chip)) {
+-		const struct nand_sdr_timings *sdr =
+-			nand_get_sdr_timings(nand_get_interface_config(chip));
++		const struct nand_interface_config *conf =
++			nand_get_interface_config(chip);
++		u8 ddrbuf[TOSHIBA_NAND_MAX_ECC_STEPS * 2];
+ 		struct nand_op_instr instrs[] = {
+ 			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
+-				    PSEC_TO_NSEC(sdr->tADL_min)),
++				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
+ 			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
+ 		};
+ 		struct nand_operation op = NAND_OPERATION(chip->cur_cs, instrs);
++		unsigned int i;
++		int ret;
++
++		if (chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
++			return -EOPNOTSUPP;
++
++		/* ECC status bytes are received twice in NV-DDR mode */
++		if (nand_interface_is_nvddr(conf)) {
++			instrs[1].ctx.data.len *= 2;
++			instrs[1].ctx.data.buf.in = ddrbuf;
++		}
++
++		ret = nand_exec_op(chip, &op);
++		if (!ret && nand_interface_is_nvddr(conf)) {
++			for (i = 0; i < chip->ecc.steps; i++)
++				ecc_status[i] = ddrbuf[i * 2];
++		}
+ 
+-		return nand_exec_op(chip, &op);
++		return ret;
+ 	}
+ 
+ 	return -ENOTSUPP;
+-- 
+2.43.0
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
