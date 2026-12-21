@@ -2,62 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970AB606A31A
-	for <linux-mtd@archiver.kernel.org>; Mon, 21 Dec 2026 12:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDD7606A31A
+	for <linux-mtd@archiver.kernel.org>; Mon, 21 Dec 2026 12:15:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GLhOyivF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYH4TkQe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W4Z+LdgW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	Cc:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=q2gywdwDr5eIod6U5lgk9cWMTgtiCFMDicV+Jj7IdYo=; b=GLhOyivFpxoFcrssimz2YGvK3U
-	eviJV3r35MloMiI6HMsODgLRFBrU1hT3J5+o9Ylz7rmeL/2r4I0KL1Hv09xrZIczeOV+yq80KAtLu
-	Nt/9TfOZZnv0k+HmyPAItst8Jty9e7ScXFmStNzETMuRjCyy/HTgXK2QQAEgXOZqN0jQTRKojYq0O
-	uRYa0nf87zcYvgLQ+D8E/NrsSOIzsqapbIaLa+k5jShRUNBgRBK2ObxH1EZ1tKgziTxdfzKQ3B60s
-	Op46dbBPhi/ibCTEXVbyd1WB9IqzVcYukua7Xrsino755Tsw8oAgjv+fril734BIEqs+eI5Zs8MVj
-	mdB0X9Gg==;
+	bh=gNG7vU25IlES9XarijtAnaZYpqWYf/mqho8yJKh4Lzk=; b=W4Z+LdgW5lrtXlNYpQaGmxQA1j
+	NAIKcdNMnvaK6B2zY0jcE1GhRsyUkgnUjhbVJJPFydOa0dEWzYDyFX6V2zQOnqAtFXUelp8vY1fhv
+	hVigsoNxn008K6pQ+S3JCfp7fhTrpvwdFPsL01A53qkeozKLf5yhZnKp49kQI9cLSGnePGRnr/wWA
+	PQprTiORlOM/b7w0/JlyXpGxnXF5EhY2DXNFQS6ic0sSOoA9GiN/iOl3FjtnZ3mz6bHjzdt7GPOC4
+	ZZkb96HcMDA1ONyfElZoZ8GDSkKt+row2c92S38ybvGQJO0RNLtdXWSLsx82I/eIQzhUVmlaHp7KA
+	TK7Vtr6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc4J-00000007vaN-3IOd;
-	Mon, 21 Dec 2026 12:00:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfcIV-00000007ycv-0h18;
+	Mon, 21 Dec 2026 12:15:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc4H-00000007vZv-1VgS
+	id 1xfcIK-00000007yVY-1KWN
 	for linux-mtd@lists.infradead.org;
-	Mon, 21 Dec 2026 12:00:41 +0000
+	Mon, 21 Dec 2026 12:15:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 016A7406F8;
-	Mon, 21 Dec 2026 12:00:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612E81F000D9;
-	Mon, 21 Dec 2026 12:00:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1691B4035A;
+	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
+	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797854440;
-	bh=3jrRapt30l0O1Q/cXXKWmBmH03IwP4Vyf5zwgpqSQ5o=;
-	h=From:To:Cc:Subject:Date;
-	b=ZYH4TkQeykJfE0UGVn0g4zhxEBk0TLiqGaiNMMn0kmjWhQqikb7uJW/OUmh4TNh4Y
-	 pYSw400phsgMZBwM5KIdNchP19MC/htm0C88FrDVJ55VVWubqGFwTnJZ8IuYjNXyJI
-	 YRLLcyD4WQwsUBEcKv5FVzqXY9lC1ZDPs/8YJrx5xO8NTPwuI8yIEXOe/MrHvHQsPO
-	 wXOv4FDQGc9FGbzbWVjCzFrDv0k5NLK9lIekn2fF70kQhxq54rUcKMvkoA6i3VBUcP
-	 7oYsCg1Rc7Kdd9YZauF0CL44DW8cN6ARL/jfjqIM2kxWap8gj3f4LqnR7ZYNyeONCu
-	 HIahiLZbWD9dA==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>,
-	linux-mtd@lists.infradead.org
-Subject: [PATCH] MAINTAINERS: remove myself from SPI NOR maintainers
-Date: Mon, 21 Dec 2026 12:00:26 +0000
-Message-ID: <20261221120030.1046262-1-pratyush@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	s=k20260515; t=1797855312;
+	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
+	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
+	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
+	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
+	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
+	 eQm6iZozqaxRQ==
+Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
+Date: Mon, 21 Dec 2026 20:15:07 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+ linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
+ permitted context check
+To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+References: <20261218120533.2866891-3-chao@kernel.org>
+ <20261218120533.2866891-4-chao@kernel.org>
+ <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,58 +72,126 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I have not been able to dedicate pretty much any time to SPI NOR over
-the past year due to my focus on other subsystems. Remove myself from
-the maintainer list and add a CREDITS entry.
-
-Signed-off-by: Pratyush Yadav <pratyush@kernel.org>
-
----
- CREDITS     | 4 ++++
- MAINTAINERS | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/CREDITS b/CREDITS
-index 226a71e45edc..c8d4507f3244 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -4545,6 +4545,10 @@ S: 542 West 112th Street, 5N
- S: New York, New York 10025
- S: USA
- 
-+N: Pratyush Yadav
-+E: pratyush@kernel.org
-+D: SPI NOR subsystem development and maintenance
-+
- N: Masahiro Yamada
- E: masahiroy@kernel.org
- D: Kbuild Maintainer 2017-2025
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 108f16c465a4..a0c152b4fade 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26521,7 +26521,6 @@ F:	drivers/clk/spear/
- F:	drivers/pinctrl/spear/
- 
- SPI NOR SUBSYSTEM
--M:	Pratyush Yadav <pratyush@kernel.org>
- M:	Michael Walle <mwalle@kernel.org>
- R:	Takahiro Kuwano <takahiro.kuwano@infineon.com>
- L:	linux-mtd@lists.infradead.org
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+WGl1Ym8sCgpUaGFua3MgZm9yIHRoZSByZXZpZXcuCgpPbiAxMi8xOS8yNiAxNDo0MSwgWGl1Ym8g
+TGkgd3JvdGU6Cj4gT24gRnJpLCBEZWMgMTgsIDIwMjYgYXQgMTI6MDU6MzVQTSArMDAwMCwgQ2hh
+byBZdSB3cm90ZToKPj4gTGV0J3MgaW50cm9kdWNlIGZzY3J5cHRfY2hlY2tfcGVybWl0dGVkX2Nv
+bnRleHQoKSB3aGljaCByZXR1cm5zIDAgaWYKPj4gcGVybWl0dGVkLCAtRVBFUk0gaWYgZm9yYmlk
+ZGVuLCBvciBhbm90aGVyIC1lcnJubyBjb2RlIG9uIGVycm9yLCBhbmQKPj4gY29udmVydCBhbGwg
+Y2FsbGVycyB0byBpdCwgc28gdGhhdCB0aGV5IG9ubHkgd2FybiBvbiBhbmQgcmVwb3J0IGEgcmVh
+bAo+PiBwb2xpY3kgdmlvbGF0aW9uLCBhbmQgcHJvcGFnYXRlIHRoZSByZWFsIGVycm9yIG90aGVy
+d2lzZS4KPiAKPiBJIHRlc3RlZCB0aGlzIG9uIGNlcGgtY2xpZW50IHRlc3RpbmcgKDUyMTE3ZDE3
+NmUzOSwgNy40LjAtcmMyLCBLQVNBTiksCj4gd2l0aCBhIGZ1bGwga2VybmVsIGJ1aWx0IHdpdGgg
+YW5kIHdpdGhvdXQgdGhlIHNlcmllcy7CoCBUaGUgdGVzdAo+IGluamVjdGVkIC1FTk9NRU0gd2l0
+aCBmYWlsc2xhYiwgbGltaXRlZCB0byBzdGFja3MgdGhyb3VnaAo+IGZzY3J5cHRfZ2V0X2VuY3J5
+cHRpb25faW5mbygpOgo+IAo+IMKgIGNlcGggb3BlbiwgdW5jYWNoZWQgY2hpbGQ6wqAgYmVmb3Jl
+IDEvMjogRUlPICsgV0FSTklORwo+IMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKg
+IMKgIMKgIMKgIDEvMiBvbmx5OsKgIMKgRVBFUk0KPiDCoCDCoCDCoCDCoCDCoCDCoCDCoCDCoCDC
+oCDCoCDCoCDCoCDCoCDCoCDCoCAxLzIgKyAyLzI6wqAgRU5PTUVNCj4gwqAgY2VwaCByZW5hbWUg
+aW50byBzdWJkaXI6wqAgwqAgRVhERVYgLT4gRU5PTUVNCj4gwqAgZXh0NC9mMmZzIGxvb2t1cCBv
+ZiBzdWJkaXI6IEVQRVJNICsgIkluY29uc2lzdGVudCBlbmNyeXB0aW9uCj4gwqAgwqAgwqAgwqAg
+wqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgY29udGV4dHMiIC0+IEVOT01FTSwgbm8g
+d2FybmluZwo+IMKgIGV4dDQvZjJmcyByZW5hbWUgYW5kIGxpbms6wqAgRVhERVYgLT4gRU5PTUVN
+Cj4gCj4gQSByZWFsIHBvbGljeSBtaXNtYXRjaCAoYW5vdGhlciBrZXksIG9yIGFuIHVuZW5jcnlw
+dGVkIGNoaWxkKSBzdGlsbAo+IGdpdmVzIEVQRVJNIG9uIG9wZW4gYW5kIEVYREVWIG9uIGxpbmsv
+cmVuYW1lLCBvbiBjZXBoLsKgIFRoZXJlIHdhcyBubwo+IEtBU0FOIHJlcG9ydCBpbiBhbnkgcnVu
+LsKgIGZzL3tjcnlwdG8sY2VwaCxleHQ0LGYyZnMsdWJpZnN9IGFsc28gYnVpbGQKPiB3aXRoIFc9
+MSBhbmQgbm8gbmV3IHdhcm5pbmdzLCB3aXRoIFVCSUZTIGVuYWJsZWQgYW5kIHdpdGgKPiBDT05G
+SUdfRlNfRU5DUllQVElPTj1uLgo+IAo+IFR3byBvdGhlciBjaGFuZ2VzIGFyZSBub3QgaW4gdGhl
+IHRhYmxlIGluIHRoZSBjb21taXQgbWVzc2FnZToKPiAKPiAxKSBjZXBoOiBpZiB0aGUgTURTIHNl
+bmRzIGFuIGZzY3J5cHRfYXV0aCB0aGF0IGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQoKQo+IMKgIMKg
+Y2Fubm90IHBhcnNlLCBpdCByZXR1cm5zIC1FTk9CVUZTLsKgIEkgc2V0IHN1Y2ggYSB2YWx1ZSBm
+cm9tIGxpYmNlcGhmczoKPiDCoCDCoDEgYnl0ZSBsb25nIGluIG9uZSB0ZXN0LCBhbiB1bmtub3du
+IGNmYV92ZXJzaW9uIGluIHRoZSBvdGhlci7CoCBPbiB0aGUKPiDCoCDCoGZpcnN0IG9wZW4oKSwg
+bGluaygpIGFuZCByZW5hbWUoKSwgdGhlIGVycm9yIGNoYW5nZXM6Cj4gCj4gwqAgwqAgwqBvcGVu
+OsKgIMKgIMKgIMKgIMKgRVBFUk0gLT4gRU5PQlVGUwo+IMKgIMKgIMKgbGluay9yZW5hbWU6wqAg
+RVhERVYgLT4gRU5PQlVGUwo+IAo+IMKgIMKgVGhlICJJbmNvbnNpc3RlbnQgZW5jcnlwdGlvbiBj
+b250ZXh0IiBtZXNzYWdlIGlzIGdvbmU7IG9ubHkKPiDCoCDCoCJmc2NyeXB0IChjZXBoLCBpbm9k
+ZSAuLi4pOiBFcnJvciAtMTA1IGdldHRpbmcgZW5jcnlwdGlvbiBjb250ZXh0Igo+IMKgIMKgaXMg
+bGVmdC7CoCBUbyBiZSBmYWlyLCBhIHNlY29uZCBvcGVuKCkgb2YgdGhlIHNhbWUgZmlsZSBhbHJl
+YWR5Cj4gwqAgwqBmYWlsZWQgd2l0aCBFTk9CVUZTIGJlZm9yZSB0aGlzIHBhdGNoLCB0aHJvdWdo
+Cj4gwqAgwqBmc2NyeXB0X2ZpbGVfb3BlbigpIC0+IGZzY3J5cHRfcmVxdWlyZV9rZXkoKS7CoCBJ
+cyBFTk9CVUZTIHdoYXQgd2UKPiDCoCDCoHdhbnQgdG8gcmV0dXJuIHRvIHVzZXJzcGFjZSBmb3Ig
+YSBicm9rZW4gY29udGV4dD8KClNlZW1zIGV2ZW4gdy9vIHBhdGNoIDIvMiwgcHJldmlvdXNseSwg
+b3BlbigpIG1heSByZXR1cm4gRU5PQlVGUyB3aGVuIGRlbnRyeQpjYWNoZSBleGlzdHMsIHRoZW4g
+YWZ0ZXIgcGF0Y2ggMi8yLCBpdCBiZWNvbWVzIG1vcmUgY29uc2lzdGVudCBmb3IgYWxsIGVycm9y
+CnBhdGhzIG5vdy4KCm9wZW5hdCgpCiAgLT4gcGF0aF9vcGVuYXQoKQogICAgLT4gdmZzX29wZW4o
+KQogICAgICAtPiBjZXBoX29wZW4oKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFtmcy9j
+ZXBoL2ZpbGUuYzozODZdCiAgICAgICAgLT4gZnNjcnlwdF9maWxlX29wZW4oKSAgICAgICAgICAg
+ICAgICAgICAgW2ZzL2NyeXB0by9ob29rcy5jOjQ3XQogICAgICAgICAgLT4gZnNjcnlwdF9yZXF1
+aXJlX2tleSgpICAgICAgICAgICAgICAgIFtmcy9jcnlwdG8va2V5c2V0dXAuY10KICAgICAgICAg
+ICAgLT4gZnNjcnlwdF9nZXRfZW5jcnlwdGlvbl9pbmZvKGlub2RlLCBmYWxzZSkKICAgICAgICAg
+ICAgICAtPiBjZXBoX2NyeXB0X2dldF9jb250ZXh0KCkgICAgICAgICBbZnMvY2VwaC9jcnlwdG8u
+Y10gPT4gLUVOT0JVRlMKCkFuZCBFTk9CVUZTIGNvbWVzIGRpcmVjdGx5IGZyb20gY2VwaF9jcnlw
+dF9nZXRfY29udGV4dCgpLCBmc2NyeXB0X3JlcXVpcmVfa2V5KCkKYW5kIGZzY3J5cHRfZ2V0X2Vu
+Y3J5cHRpb25faW5mbygpIGp1c3QgcHJvcGFnYXRlIGl0IHRvIGNhbGxlciwgSSBndWVzcyBpZiBp
+dCdzCm5vdCBhcHByb3ByaWF0ZSB0byBpbmRpY2F0ZSB0aGUgZXJyb3IgY2VwaCBzdWZmZXJzIGlu
+IGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQoKSwKeWVhaCwgd2UgY2FuIGNoYW5nZSBpdC4KCkZvciB0
+aGUgbG9nLCB3ZSBjYW4gcmV0dXJuIC1FUEVSTSBmcm9tIGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQo
+KSB0byBrZWVwIGNhbGxlcgp0byBwcmludCAiSW5jb25zaXN0ZW50IGVuY3J5cHRpb24gY29udGV4
+dCIgbWVzc2FnZSwgb3IgbWF5YmUgd2UgY2FuIHByaW50IG1vcmUKZGV0YWlscyBpbiBiZWxvdyBl
+cnJvciBwYXRoIGluc2lkZSBjZXBoX2NyeXB0X2dldF9jb250ZXh0KCk/IERvIHlvdSBoYXZlIGFu
+eQpzdWdnZXN0aW9uIG9uIHRoaXM/IDopCgpzdGF0aWMgaW50IGNlcGhfY3J5cHRfZ2V0X2NvbnRl
+eHQoc3RydWN0IGlub2RlICppbm9kZSwgdm9pZCAqY3R4LCBzaXplX3QgbGVuKQp7CglzdHJ1Y3Qg
+Y2VwaF9pbm9kZV9pbmZvICpjaSA9IGNlcGhfaW5vZGUoaW5vZGUpOwoJc3RydWN0IGNlcGhfZnNj
+cnlwdF9hdXRoICpjZmEgPSAoc3RydWN0IGNlcGhfZnNjcnlwdF9hdXRoICopY2ktPmZzY3J5cHRf
+YXV0aDsKCXUzMiBjdHhsZW47CgoJLyogTm9uIGV4aXN0ZW50IG9yIHRvbyBzaG9ydD8gKi8KCWlm
+ICghY2ZhIHx8IChjaS0+ZnNjcnlwdF9hdXRoX2xlbiA8IChvZmZzZXRvZihzdHJ1Y3QgY2VwaF9m
+c2NyeXB0X2F1dGgsIGNmYV9ibG9iKSArIDEpKSkKCQlyZXR1cm4gLUVOT0JVRlM7CgoJLyogU29t
+ZSBmb3JtYXQgd2UgZG9uJ3QgcmVjb2duaXplPyAqLwoJaWYgKGxlMzJfdG9fY3B1KGNmYS0+Y2Zh
+X3ZlcnNpb24pICE9IENFUEhfRlNDUllQVF9BVVRIX1ZFUlNJT04pCgkJcmV0dXJuIC1FTk9CVUZT
+OwoKCWN0eGxlbiA9IGxlMzJfdG9fY3B1KGNmYS0+Y2ZhX2Jsb2JfbGVuKTsKCWlmIChjdHhsZW4g
+PiBjaS0+ZnNjcnlwdF9hdXRoX2xlbiAtCgkJICAgICBvZmZzZXRvZihzdHJ1Y3QgY2VwaF9mc2Ny
+eXB0X2F1dGgsIGNmYV9ibG9iKSkKCQlyZXR1cm4gLUVOT0JVRlM7Cgo+IAo+IDIpIGV4dDQ6IEkg
+cmVtb3ZlZCB0aGUgZW5jcnlwdGlvbiB4YXR0ciBvZiBhIHN1YmRpcmVjdG9yeSBvZmZsaW5lIHdp
+dGgKPiDCoCDCoCJkZWJ1Z2ZzIC13IC1SICdlYV9ybSA8aW5vPiBjJyIgYW5kIGtlcHQgdGhlIGVu
+Y3J5cHQgZmxhZy4gTG9va3VwCj4gwqAgwqBub3cgZmFpbHMgd2l0aCBFTk9EQVRBIGluc3RlYWQg
+b2YgRVBFUk0sIGFuZCB0aGUgIkluY29uc2lzdGVudAo+IMKgIMKgZW5jcnlwdGlvbiBjb250ZXh0
+cyIgd2FybmluZyBpcyBnb25lOyBvbmx5ICJFcnJvciAtNjEgZ2V0dGluZwo+IMKgIMKgZW5jcnlw
+dGlvbiBjb250ZXh0IiBpcyBsZWZ0LsKgIFRoZSBrZXJuZWwtZG9jIHNheXMgdGhlIGxvb2t1cC9v
+cGVuCj4gwqAgwqBjaGVjayBpcyB0aGVyZSBmb3IgIm1hbGljaW91cyBvZmZsaW5lIHZpb2xhdGlv
+bnMiLsKgIEVyaWMsIHNob3VsZCBhCj4gwqAgwqBtaXNzaW5nIGNvbnRleHQgb24gYW4gaW5vZGUg
+dGhhdCBoYXMgdGhlIGVuY3J5cHQgZmxhZyBzdGlsbCBiZQo+IMKgIMKgdHJlYXRlZCBhcyBhIHZp
+b2xhdGlvbj/CoCBFaXRoZXIgd2F5LCB0aGUgcm93ICJlcnJvciBnZXR0aW5nCj4gwqAgwqBjb250
+ZXh0L3BvbGljeSwgZS5nLiAtRU5PTUVNIiByZWFkcyBhcyBpZiBvbmx5IHRyYW5zaWVudCBlcnJv
+cnMKPiDCoCDCoGNoYW5nZS4KCkluIGFuIGVhcmxpZXIgdmVyc2lvbiBJIG1hcHBlZCAtRU5PREFU
+QSB0byAtRVBFUk0sIGFuZCBFcmljIHN1Z2dlc3RlZApyZXR1cm5pbmcgZXJyIGRpcmVjdGx5IHNp
+bmNlIElTX0VOQ1JZUFRFRCgpIGlzIGFscmVhZHkgdHJ1ZSBmb3IgYm90aAppbm9kZXMsIG1ha2lu
+ZyAtRU5PREFUQSBhbiB1bmV4cGVjdGVkIGVycm9yLCBsZXQncyBzZWUgd2hhdCBFcmljIHRoaW5r
+cy4KCkVpdGhlciB3YXksIEknbGwgdXBkYXRlIHRoZSBjb21taXQgbWVzc2FnZSB0YWJsZSB0byBu
+b3QgaW1wbHkgb25seQp0cmFuc2llbnQgZXJyb3JzIHdpbGwgYmUgcHJvcGFnYXRlZC4KCj4gCj4+
+IC1FWFBPUlRfU1lNQk9MKGZzY3J5cHRfaGFzX3Blcm1pdHRlZF9jb250ZXh0KTsKPj4gK0VYUE9S
+VF9TWU1CT0xfR1BMKGZzY3J5cHRfY2hlY2tfcGVybWl0dGVkX2NvbnRleHQpOwo+IAo+IFRoZSBl
+eHBvcnQgY2hhbmdlIGlzIG5vdCBtZW50aW9uZWQgaW4gdGhlIGNvbW1pdCBtZXNzYWdlLgo+IAo+
+PiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IAo+IFRoaXMgZG9lcyBub3QgYXBwbHkgdG8g
+djYuMTIgb3IgdjYuMTg6IGZzL2NyeXB0by9ob29rcy5jIGFuZAo+IGZzL2V4dDQvbmFtZWkuYyBj
+b25mbGljdCB0aGVyZSwgZXZlbiB3aXRoIDEvMiBhcHBsaWVkLsKgIFRvZ2V0aGVyIHdpdGgKPiB0
+aGUgZXJybm8gY2hhbmdlcyBhYm92ZSwgbWF5YmUgaXQgaXMgYmV0dGVyIHdpdGhvdXQgQ2M6IHN0
+YWJsZS7CoCAxLzIKPiBhbG9uZSBhbHJlYWR5IGZpeGVzIHRoZSBjZXBoIFdBUk5JTkcvRUlPLCBh
+bmQgaXQgYXBwbGllcyB0byB2Ni4xMiBhbmQKPiB2Ni4xOCBhcyBpcy4KPiAKPiBOaXQ6IGNoZWNr
+cGF0Y2ggLS1zdHJpY3QgcmVwb3J0cyA2ICJBbGlnbm1lbnQgc2hvdWxkIG1hdGNoIG9wZW4KPiBw
+YXJlbnRoZXNpcyIgY2hlY2tzOiBmcy9jZXBoL2ZpbGUuYzo5OTQsOTk4LCBmcy9jcnlwdG8vaG9v
+a3MuYzoxMTgsMTI1LAo+IGZzL2V4dDQvbmFtZWkuYzoxODAxIGFuZCBmcy9mMmZzL25hbWVpLmM6
+NTQ2Lgo+IAo+IE5vdCBjYXVzZWQgYnkgdGhpcyBzZXJpZXMsIGJ1dCBJIG5vdGljZWQgaXQgd2hp
+bGUgdGVzdGluZzoKPiBjZXBoX2F0b21pY19vcGVuKCkgaXMgdGhlIG9ubHkgcGxhY2Ugd2hlcmUg
+Y2VwaCBkb2VzIHRoaXMgY2hlY2suCj4gY2VwaF9sb29rdXAoKSBkb2VzIG5vdCBkbyBpdCAoZXh0
+NCwgZjJmcyBhbmQgdWJpZnMgZG8gaXQgaW4gbG9va3VwKS4KPiBTbyBmb3IgYSBkaXJlY3Rvcnkg
+d2l0aCBhIG1pc21hdGNoZWQgb3IgbWlzc2luZyBjb250ZXh0LCBvbmx5IHRoZQo+IGZpcnN0IHVu
+Y2FjaGVkIG9wZW4oKSBmYWlscy7CoCBUaGUgc2Vjb25kIG9wZW4oKSBvZiB0aGUgc2FtZSBkaXJl
+Y3RvcnkKPiBzdWNjZWVkcywgYW5kIHNvIGRvZXMgc3RhdCgpIGZvbGxvd2VkIGJ5IG9wZW4oKS7C
+oCBUaGlzIGhhcHBlbnMgd2l0aG91dAo+IHRoZSBzZXJpZXMsIHdpdGggMS8yIGFsb25lLCBhbmQg
+d2l0aCBib3RoLsKgIFJlZ3VsYXIgZmlsZXMgYXJlIHN0aWxsCj4gcmVmdXNlZCBieSBmc2NyeXB0
+X2ZpbGVfb3BlbigpLsKgIFRoYXQgaXMgYSBzZXBhcmF0ZSBjZXBoIGlzc3VlLgoKVGhhbmtzIGZv
+ciBjYXRjaGluZyB0aGF0LCBJIHdpbGwgdXBkYXRlIHRoZW0gaW4gdjIuCgpUaGFua3MsCgo+IAo+
+IFRoYW5rcywKPiAtIFhpdWJvCj4gCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApo
+dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
