@@ -2,67 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDD7606A31A
-	for <linux-mtd@archiver.kernel.org>; Mon, 21 Dec 2026 12:15:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085FB606A31A
+	for <linux-mtd@archiver.kernel.org>; Mon, 21 Dec 2026 13:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W4Z+LdgW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dkKFx3kt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RvEZrT0/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
-	Cc:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gNG7vU25IlES9XarijtAnaZYpqWYf/mqho8yJKh4Lzk=; b=W4Z+LdgW5lrtXlNYpQaGmxQA1j
-	NAIKcdNMnvaK6B2zY0jcE1GhRsyUkgnUjhbVJJPFydOa0dEWzYDyFX6V2zQOnqAtFXUelp8vY1fhv
-	hVigsoNxn008K6pQ+S3JCfp7fhTrpvwdFPsL01A53qkeozKLf5yhZnKp49kQI9cLSGnePGRnr/wWA
-	PQprTiORlOM/b7w0/JlyXpGxnXF5EhY2DXNFQS6ic0sSOoA9GiN/iOl3FjtnZ3mz6bHjzdt7GPOC4
-	ZZkb96HcMDA1ONyfElZoZ8GDSkKt+row2c92S38ybvGQJO0RNLtdXWSLsx82I/eIQzhUVmlaHp7KA
-	TK7Vtr6w==;
+	bh=a5h9bR4jwJaXrm5ipz+sbzFBM76ECqW2y1SfbDUMYts=; b=dkKFx3ktCyZWJmky8MgDsOR1cG
+	RdB03uvqv3/K/j+7AdvyTJ4LtLoxQKyRaRwkMRVczuLksB3kMmlg0dTK/RMf0KmjB+ffAyLiyzyWS
+	OtsqugPHBQuynPaSBRvO20flDEMv+7KS9r7+z/uup043GdgLPGPRILJJCnmcSxovgio8ObeDGQT7G
+	xukSLF8XlC1G5axKoDlvJXPAgB8vSrAuvXDBdp7Sfzd0HFERgtyyEoCtW+mWFNUXr5/NPpYrWGs/L
+	cClYJ9Cn59cUSKBalNvV4XifzgLyv2AYCP+kccE9+YIWmZ3ADWTaNMmSZknSz+3ovtoT/Ju3r4o1r
+	ANYcczkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcIV-00000007ycv-0h18;
-	Mon, 21 Dec 2026 12:15:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfd89-000000083gN-0gKf;
+	Mon, 21 Dec 2026 13:08:45 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcIK-00000007yVY-1KWN
+	id 1xfd86-000000083fa-31f8
 	for linux-mtd@lists.infradead.org;
-	Mon, 21 Dec 2026 12:15:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1691B4035A;
-	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
-	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855312;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
-	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
-	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
-	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
-	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
-	 eQm6iZozqaxRQ==
-Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Date: Mon, 21 Dec 2026 20:15:07 +0800
+	Mon, 21 Dec 2026 13:08:44 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso26588145e9.2
+        for <linux-mtd@lists.infradead.org>; Mon, 21 Dec 2026 05:08:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797858520; x=1798463320; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+        b=RvEZrT0/8ovARVFzQ7N2z2J/L+0X4KOIgS0kKmletTu+s5VFp3xDs/J4Wtz+mc6Mrj
+         dCGuSqVuRGzaXsS+TfiUstX2+TE5i2FaRghg/SlDaojz7dfabWy+FQf+vvE42wKhGzR5
+         VTRcwpI+ttuVfHDJiX4M7H+fj17LlCs96jzgsbVdKB868EgEoR1lMmSTtJ5vh0abXe3k
+         se2FYUxyDaR1Ab6yEd9Mj1zsOQMLf/6ADFER8juRyxF84VMBWlekrQdcni79GYuJ8o4j
+         XN8U6LlFxg7YKYkBfRXl0IdSwWWM1NSSsQmasCYsMAl0siWjZGBHsKgd6ZAjwtMt938U
+         468A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858520; x=1798463320;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+        b=CzkBOsTjqUPGtXEYOv9G/6vH44mmuI4WDM5rHdizmPOOI0aTNUp+fyMw7h0471TAx2
+         xI3YBvDn1vu40pcuCls4PcbbYac+GOY72wjatPnSaaeo86k1yK6yaHyvRmxyKTfeS2Fg
+         k9rHz80v6A1DRCX7o4DOQMgdbGKXwAqku2YkPfHmTlBagHiQwcdlClkXzBo2oWciTZj8
+         1GcYFpqP4jJuWg34g59Kb6lZ7gzTIIfjC2Yhsf51yQ4OvGrdJSjUb3wSF6tG/QKYAyNk
+         JDWHtcb4n5n542sRdNwMfCRIgxQPIZ5lIlqlsnqhtWfUrO7Kxvpg15Igy7Yaq7ZgM7K7
+         hZVg==
+X-Forwarded-Encrypted: i=1; AL+hErFetQS2FNDEeSSHGzqeNtupcsyuct0Qk8SsPEAi7crZ8S955Ug3WSn7VpB33hY9oVKY6Lb+i4nhKZA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGDqWKIZjjsg7en3ZYcin2mfhhE8oy4AsMMcbXrMG4I6c5JLOz3
+	iRIW6J1q/OSq/yERELGnDI1I6KPXE+fPGWh2+l/5ukTliPlZJ7RBqvyKX+5GRcucJhM=
+X-Gm-Gg: AZFdTZcsEXY9iUnI7uubiseOmo9GylEKcVbT6n6yUMOfjQBam6RnQSH0+A3jL9qpk3P
+	s0j2BGIE4GHhkphKJzyTIxT++TSIJeByD0YXA40XtsZ2hFJo88YhT7xTdWGTrTh+YEMO4mf2Tb1
+	ueevnas7WTeE1Pw1ZKLmsIthUWQFxPzo/ARieaK8IhTYZFfnrcjDdRQx3sFJCS4BilooHT0by2X
+	Ek5r7dP7/aSIWHFarhfmDY8KRBvb1aTIacOtbOFXDvp3VHYMUcEXOmFH3DeloJI7Mkq9uCHjZRS
+	cbMkmnPY650jh8frjUwxMCS36giAvaKWibqaa+ahyrECbvHJN9fRoXHm7d0FSPpR3nynNP4BXMc
+	2wNMdIcNiNtGBTix3TI9tZ9X57PXJouyVCePf+Xfykr1Fm5MqRWIMlbkSW9rQrRGVoK/Vyq1pF/
+	6DpsF8gDge1l1c3HV0vBDdikcbn3PD5bOXILxYGsxo2NN2/OkaLT6XimL227zkEp06K0hgM+41m
+	SkMAUfxE2vYEPu5ENq1SRYeWeKKtSXUFuYa9hoeIRZ1jEtg0vPe5rmJM+2Tot1PRq5qEaB1I7mw
+	j6Ige26j/8wBCEQEgXA4jIV6nQMKc+VSyFVvLl7vpKEOvbJFRcAPAbgW070I8NfCOfD5wH76b2B
+	jeY3gQHHcjWQOlmgItJfw5SShFnSRkjHJFfSL0db7EDyKkpwwPWxk/ui24JnBLfSpeV1YyT9WbC
+	pDtv2hU3w=
+X-Received: by 2002:a05:600c:c088:b0:4bd:b54d:318e with SMTP id 5b1f17b1804b1-4bdb54d367amr88297365e9.21.1797858520054;
+        Mon, 21 Dec 2026 05:08:40 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm46191985ad.32.2026.12.21.05.08.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:08:37 -0800 (PST)
+Message-ID: <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
+Date: Mon, 21 Dec 2026 14:08:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
  permitted context check
-To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
+To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
  Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 References: <20261218120533.2866891-3-chao@kernel.org>
  <20261218120533.2866891-4-chao@kernel.org>
  <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+ <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
 Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_050842_958361_B7000D83 
+X-CRM114-Status: GOOD (  20.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,8 +110,8 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -82,116 +120,81 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-WGl1Ym8sCgpUaGFua3MgZm9yIHRoZSByZXZpZXcuCgpPbiAxMi8xOS8yNiAxNDo0MSwgWGl1Ym8g
-TGkgd3JvdGU6Cj4gT24gRnJpLCBEZWMgMTgsIDIwMjYgYXQgMTI6MDU6MzVQTSArMDAwMCwgQ2hh
-byBZdSB3cm90ZToKPj4gTGV0J3MgaW50cm9kdWNlIGZzY3J5cHRfY2hlY2tfcGVybWl0dGVkX2Nv
-bnRleHQoKSB3aGljaCByZXR1cm5zIDAgaWYKPj4gcGVybWl0dGVkLCAtRVBFUk0gaWYgZm9yYmlk
-ZGVuLCBvciBhbm90aGVyIC1lcnJubyBjb2RlIG9uIGVycm9yLCBhbmQKPj4gY29udmVydCBhbGwg
-Y2FsbGVycyB0byBpdCwgc28gdGhhdCB0aGV5IG9ubHkgd2FybiBvbiBhbmQgcmVwb3J0IGEgcmVh
-bAo+PiBwb2xpY3kgdmlvbGF0aW9uLCBhbmQgcHJvcGFnYXRlIHRoZSByZWFsIGVycm9yIG90aGVy
-d2lzZS4KPiAKPiBJIHRlc3RlZCB0aGlzIG9uIGNlcGgtY2xpZW50IHRlc3RpbmcgKDUyMTE3ZDE3
-NmUzOSwgNy40LjAtcmMyLCBLQVNBTiksCj4gd2l0aCBhIGZ1bGwga2VybmVsIGJ1aWx0IHdpdGgg
-YW5kIHdpdGhvdXQgdGhlIHNlcmllcy7CoCBUaGUgdGVzdAo+IGluamVjdGVkIC1FTk9NRU0gd2l0
-aCBmYWlsc2xhYiwgbGltaXRlZCB0byBzdGFja3MgdGhyb3VnaAo+IGZzY3J5cHRfZ2V0X2VuY3J5
-cHRpb25faW5mbygpOgo+IAo+IMKgIGNlcGggb3BlbiwgdW5jYWNoZWQgY2hpbGQ6wqAgYmVmb3Jl
-IDEvMjogRUlPICsgV0FSTklORwo+IMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKg
-IMKgIMKgIMKgIDEvMiBvbmx5OsKgIMKgRVBFUk0KPiDCoCDCoCDCoCDCoCDCoCDCoCDCoCDCoCDC
-oCDCoCDCoCDCoCDCoCDCoCDCoCAxLzIgKyAyLzI6wqAgRU5PTUVNCj4gwqAgY2VwaCByZW5hbWUg
-aW50byBzdWJkaXI6wqAgwqAgRVhERVYgLT4gRU5PTUVNCj4gwqAgZXh0NC9mMmZzIGxvb2t1cCBv
-ZiBzdWJkaXI6IEVQRVJNICsgIkluY29uc2lzdGVudCBlbmNyeXB0aW9uCj4gwqAgwqAgwqAgwqAg
-wqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgwqAgY29udGV4dHMiIC0+IEVOT01FTSwgbm8g
-d2FybmluZwo+IMKgIGV4dDQvZjJmcyByZW5hbWUgYW5kIGxpbms6wqAgRVhERVYgLT4gRU5PTUVN
-Cj4gCj4gQSByZWFsIHBvbGljeSBtaXNtYXRjaCAoYW5vdGhlciBrZXksIG9yIGFuIHVuZW5jcnlw
-dGVkIGNoaWxkKSBzdGlsbAo+IGdpdmVzIEVQRVJNIG9uIG9wZW4gYW5kIEVYREVWIG9uIGxpbmsv
-cmVuYW1lLCBvbiBjZXBoLsKgIFRoZXJlIHdhcyBubwo+IEtBU0FOIHJlcG9ydCBpbiBhbnkgcnVu
-LsKgIGZzL3tjcnlwdG8sY2VwaCxleHQ0LGYyZnMsdWJpZnN9IGFsc28gYnVpbGQKPiB3aXRoIFc9
-MSBhbmQgbm8gbmV3IHdhcm5pbmdzLCB3aXRoIFVCSUZTIGVuYWJsZWQgYW5kIHdpdGgKPiBDT05G
-SUdfRlNfRU5DUllQVElPTj1uLgo+IAo+IFR3byBvdGhlciBjaGFuZ2VzIGFyZSBub3QgaW4gdGhl
-IHRhYmxlIGluIHRoZSBjb21taXQgbWVzc2FnZToKPiAKPiAxKSBjZXBoOiBpZiB0aGUgTURTIHNl
-bmRzIGFuIGZzY3J5cHRfYXV0aCB0aGF0IGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQoKQo+IMKgIMKg
-Y2Fubm90IHBhcnNlLCBpdCByZXR1cm5zIC1FTk9CVUZTLsKgIEkgc2V0IHN1Y2ggYSB2YWx1ZSBm
-cm9tIGxpYmNlcGhmczoKPiDCoCDCoDEgYnl0ZSBsb25nIGluIG9uZSB0ZXN0LCBhbiB1bmtub3du
-IGNmYV92ZXJzaW9uIGluIHRoZSBvdGhlci7CoCBPbiB0aGUKPiDCoCDCoGZpcnN0IG9wZW4oKSwg
-bGluaygpIGFuZCByZW5hbWUoKSwgdGhlIGVycm9yIGNoYW5nZXM6Cj4gCj4gwqAgwqAgwqBvcGVu
-OsKgIMKgIMKgIMKgIMKgRVBFUk0gLT4gRU5PQlVGUwo+IMKgIMKgIMKgbGluay9yZW5hbWU6wqAg
-RVhERVYgLT4gRU5PQlVGUwo+IAo+IMKgIMKgVGhlICJJbmNvbnNpc3RlbnQgZW5jcnlwdGlvbiBj
-b250ZXh0IiBtZXNzYWdlIGlzIGdvbmU7IG9ubHkKPiDCoCDCoCJmc2NyeXB0IChjZXBoLCBpbm9k
-ZSAuLi4pOiBFcnJvciAtMTA1IGdldHRpbmcgZW5jcnlwdGlvbiBjb250ZXh0Igo+IMKgIMKgaXMg
-bGVmdC7CoCBUbyBiZSBmYWlyLCBhIHNlY29uZCBvcGVuKCkgb2YgdGhlIHNhbWUgZmlsZSBhbHJl
-YWR5Cj4gwqAgwqBmYWlsZWQgd2l0aCBFTk9CVUZTIGJlZm9yZSB0aGlzIHBhdGNoLCB0aHJvdWdo
-Cj4gwqAgwqBmc2NyeXB0X2ZpbGVfb3BlbigpIC0+IGZzY3J5cHRfcmVxdWlyZV9rZXkoKS7CoCBJ
-cyBFTk9CVUZTIHdoYXQgd2UKPiDCoCDCoHdhbnQgdG8gcmV0dXJuIHRvIHVzZXJzcGFjZSBmb3Ig
-YSBicm9rZW4gY29udGV4dD8KClNlZW1zIGV2ZW4gdy9vIHBhdGNoIDIvMiwgcHJldmlvdXNseSwg
-b3BlbigpIG1heSByZXR1cm4gRU5PQlVGUyB3aGVuIGRlbnRyeQpjYWNoZSBleGlzdHMsIHRoZW4g
-YWZ0ZXIgcGF0Y2ggMi8yLCBpdCBiZWNvbWVzIG1vcmUgY29uc2lzdGVudCBmb3IgYWxsIGVycm9y
-CnBhdGhzIG5vdy4KCm9wZW5hdCgpCiAgLT4gcGF0aF9vcGVuYXQoKQogICAgLT4gdmZzX29wZW4o
-KQogICAgICAtPiBjZXBoX29wZW4oKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFtmcy9j
-ZXBoL2ZpbGUuYzozODZdCiAgICAgICAgLT4gZnNjcnlwdF9maWxlX29wZW4oKSAgICAgICAgICAg
-ICAgICAgICAgW2ZzL2NyeXB0by9ob29rcy5jOjQ3XQogICAgICAgICAgLT4gZnNjcnlwdF9yZXF1
-aXJlX2tleSgpICAgICAgICAgICAgICAgIFtmcy9jcnlwdG8va2V5c2V0dXAuY10KICAgICAgICAg
-ICAgLT4gZnNjcnlwdF9nZXRfZW5jcnlwdGlvbl9pbmZvKGlub2RlLCBmYWxzZSkKICAgICAgICAg
-ICAgICAtPiBjZXBoX2NyeXB0X2dldF9jb250ZXh0KCkgICAgICAgICBbZnMvY2VwaC9jcnlwdG8u
-Y10gPT4gLUVOT0JVRlMKCkFuZCBFTk9CVUZTIGNvbWVzIGRpcmVjdGx5IGZyb20gY2VwaF9jcnlw
-dF9nZXRfY29udGV4dCgpLCBmc2NyeXB0X3JlcXVpcmVfa2V5KCkKYW5kIGZzY3J5cHRfZ2V0X2Vu
-Y3J5cHRpb25faW5mbygpIGp1c3QgcHJvcGFnYXRlIGl0IHRvIGNhbGxlciwgSSBndWVzcyBpZiBp
-dCdzCm5vdCBhcHByb3ByaWF0ZSB0byBpbmRpY2F0ZSB0aGUgZXJyb3IgY2VwaCBzdWZmZXJzIGlu
-IGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQoKSwKeWVhaCwgd2UgY2FuIGNoYW5nZSBpdC4KCkZvciB0
-aGUgbG9nLCB3ZSBjYW4gcmV0dXJuIC1FUEVSTSBmcm9tIGNlcGhfY3J5cHRfZ2V0X2NvbnRleHQo
-KSB0byBrZWVwIGNhbGxlcgp0byBwcmludCAiSW5jb25zaXN0ZW50IGVuY3J5cHRpb24gY29udGV4
-dCIgbWVzc2FnZSwgb3IgbWF5YmUgd2UgY2FuIHByaW50IG1vcmUKZGV0YWlscyBpbiBiZWxvdyBl
-cnJvciBwYXRoIGluc2lkZSBjZXBoX2NyeXB0X2dldF9jb250ZXh0KCk/IERvIHlvdSBoYXZlIGFu
-eQpzdWdnZXN0aW9uIG9uIHRoaXM/IDopCgpzdGF0aWMgaW50IGNlcGhfY3J5cHRfZ2V0X2NvbnRl
-eHQoc3RydWN0IGlub2RlICppbm9kZSwgdm9pZCAqY3R4LCBzaXplX3QgbGVuKQp7CglzdHJ1Y3Qg
-Y2VwaF9pbm9kZV9pbmZvICpjaSA9IGNlcGhfaW5vZGUoaW5vZGUpOwoJc3RydWN0IGNlcGhfZnNj
-cnlwdF9hdXRoICpjZmEgPSAoc3RydWN0IGNlcGhfZnNjcnlwdF9hdXRoICopY2ktPmZzY3J5cHRf
-YXV0aDsKCXUzMiBjdHhsZW47CgoJLyogTm9uIGV4aXN0ZW50IG9yIHRvbyBzaG9ydD8gKi8KCWlm
-ICghY2ZhIHx8IChjaS0+ZnNjcnlwdF9hdXRoX2xlbiA8IChvZmZzZXRvZihzdHJ1Y3QgY2VwaF9m
-c2NyeXB0X2F1dGgsIGNmYV9ibG9iKSArIDEpKSkKCQlyZXR1cm4gLUVOT0JVRlM7CgoJLyogU29t
-ZSBmb3JtYXQgd2UgZG9uJ3QgcmVjb2duaXplPyAqLwoJaWYgKGxlMzJfdG9fY3B1KGNmYS0+Y2Zh
-X3ZlcnNpb24pICE9IENFUEhfRlNDUllQVF9BVVRIX1ZFUlNJT04pCgkJcmV0dXJuIC1FTk9CVUZT
-OwoKCWN0eGxlbiA9IGxlMzJfdG9fY3B1KGNmYS0+Y2ZhX2Jsb2JfbGVuKTsKCWlmIChjdHhsZW4g
-PiBjaS0+ZnNjcnlwdF9hdXRoX2xlbiAtCgkJICAgICBvZmZzZXRvZihzdHJ1Y3QgY2VwaF9mc2Ny
-eXB0X2F1dGgsIGNmYV9ibG9iKSkKCQlyZXR1cm4gLUVOT0JVRlM7Cgo+IAo+IDIpIGV4dDQ6IEkg
-cmVtb3ZlZCB0aGUgZW5jcnlwdGlvbiB4YXR0ciBvZiBhIHN1YmRpcmVjdG9yeSBvZmZsaW5lIHdp
-dGgKPiDCoCDCoCJkZWJ1Z2ZzIC13IC1SICdlYV9ybSA8aW5vPiBjJyIgYW5kIGtlcHQgdGhlIGVu
-Y3J5cHQgZmxhZy4gTG9va3VwCj4gwqAgwqBub3cgZmFpbHMgd2l0aCBFTk9EQVRBIGluc3RlYWQg
-b2YgRVBFUk0sIGFuZCB0aGUgIkluY29uc2lzdGVudAo+IMKgIMKgZW5jcnlwdGlvbiBjb250ZXh0
-cyIgd2FybmluZyBpcyBnb25lOyBvbmx5ICJFcnJvciAtNjEgZ2V0dGluZwo+IMKgIMKgZW5jcnlw
-dGlvbiBjb250ZXh0IiBpcyBsZWZ0LsKgIFRoZSBrZXJuZWwtZG9jIHNheXMgdGhlIGxvb2t1cC9v
-cGVuCj4gwqAgwqBjaGVjayBpcyB0aGVyZSBmb3IgIm1hbGljaW91cyBvZmZsaW5lIHZpb2xhdGlv
-bnMiLsKgIEVyaWMsIHNob3VsZCBhCj4gwqAgwqBtaXNzaW5nIGNvbnRleHQgb24gYW4gaW5vZGUg
-dGhhdCBoYXMgdGhlIGVuY3J5cHQgZmxhZyBzdGlsbCBiZQo+IMKgIMKgdHJlYXRlZCBhcyBhIHZp
-b2xhdGlvbj/CoCBFaXRoZXIgd2F5LCB0aGUgcm93ICJlcnJvciBnZXR0aW5nCj4gwqAgwqBjb250
-ZXh0L3BvbGljeSwgZS5nLiAtRU5PTUVNIiByZWFkcyBhcyBpZiBvbmx5IHRyYW5zaWVudCBlcnJv
-cnMKPiDCoCDCoGNoYW5nZS4KCkluIGFuIGVhcmxpZXIgdmVyc2lvbiBJIG1hcHBlZCAtRU5PREFU
-QSB0byAtRVBFUk0sIGFuZCBFcmljIHN1Z2dlc3RlZApyZXR1cm5pbmcgZXJyIGRpcmVjdGx5IHNp
-bmNlIElTX0VOQ1JZUFRFRCgpIGlzIGFscmVhZHkgdHJ1ZSBmb3IgYm90aAppbm9kZXMsIG1ha2lu
-ZyAtRU5PREFUQSBhbiB1bmV4cGVjdGVkIGVycm9yLCBsZXQncyBzZWUgd2hhdCBFcmljIHRoaW5r
-cy4KCkVpdGhlciB3YXksIEknbGwgdXBkYXRlIHRoZSBjb21taXQgbWVzc2FnZSB0YWJsZSB0byBu
-b3QgaW1wbHkgb25seQp0cmFuc2llbnQgZXJyb3JzIHdpbGwgYmUgcHJvcGFnYXRlZC4KCj4gCj4+
-IC1FWFBPUlRfU1lNQk9MKGZzY3J5cHRfaGFzX3Blcm1pdHRlZF9jb250ZXh0KTsKPj4gK0VYUE9S
-VF9TWU1CT0xfR1BMKGZzY3J5cHRfY2hlY2tfcGVybWl0dGVkX2NvbnRleHQpOwo+IAo+IFRoZSBl
-eHBvcnQgY2hhbmdlIGlzIG5vdCBtZW50aW9uZWQgaW4gdGhlIGNvbW1pdCBtZXNzYWdlLgo+IAo+
-PiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IAo+IFRoaXMgZG9lcyBub3QgYXBwbHkgdG8g
-djYuMTIgb3IgdjYuMTg6IGZzL2NyeXB0by9ob29rcy5jIGFuZAo+IGZzL2V4dDQvbmFtZWkuYyBj
-b25mbGljdCB0aGVyZSwgZXZlbiB3aXRoIDEvMiBhcHBsaWVkLsKgIFRvZ2V0aGVyIHdpdGgKPiB0
-aGUgZXJybm8gY2hhbmdlcyBhYm92ZSwgbWF5YmUgaXQgaXMgYmV0dGVyIHdpdGhvdXQgQ2M6IHN0
-YWJsZS7CoCAxLzIKPiBhbG9uZSBhbHJlYWR5IGZpeGVzIHRoZSBjZXBoIFdBUk5JTkcvRUlPLCBh
-bmQgaXQgYXBwbGllcyB0byB2Ni4xMiBhbmQKPiB2Ni4xOCBhcyBpcy4KPiAKPiBOaXQ6IGNoZWNr
-cGF0Y2ggLS1zdHJpY3QgcmVwb3J0cyA2ICJBbGlnbm1lbnQgc2hvdWxkIG1hdGNoIG9wZW4KPiBw
-YXJlbnRoZXNpcyIgY2hlY2tzOiBmcy9jZXBoL2ZpbGUuYzo5OTQsOTk4LCBmcy9jcnlwdG8vaG9v
-a3MuYzoxMTgsMTI1LAo+IGZzL2V4dDQvbmFtZWkuYzoxODAxIGFuZCBmcy9mMmZzL25hbWVpLmM6
-NTQ2Lgo+IAo+IE5vdCBjYXVzZWQgYnkgdGhpcyBzZXJpZXMsIGJ1dCBJIG5vdGljZWQgaXQgd2hp
-bGUgdGVzdGluZzoKPiBjZXBoX2F0b21pY19vcGVuKCkgaXMgdGhlIG9ubHkgcGxhY2Ugd2hlcmUg
-Y2VwaCBkb2VzIHRoaXMgY2hlY2suCj4gY2VwaF9sb29rdXAoKSBkb2VzIG5vdCBkbyBpdCAoZXh0
-NCwgZjJmcyBhbmQgdWJpZnMgZG8gaXQgaW4gbG9va3VwKS4KPiBTbyBmb3IgYSBkaXJlY3Rvcnkg
-d2l0aCBhIG1pc21hdGNoZWQgb3IgbWlzc2luZyBjb250ZXh0LCBvbmx5IHRoZQo+IGZpcnN0IHVu
-Y2FjaGVkIG9wZW4oKSBmYWlscy7CoCBUaGUgc2Vjb25kIG9wZW4oKSBvZiB0aGUgc2FtZSBkaXJl
-Y3RvcnkKPiBzdWNjZWVkcywgYW5kIHNvIGRvZXMgc3RhdCgpIGZvbGxvd2VkIGJ5IG9wZW4oKS7C
-oCBUaGlzIGhhcHBlbnMgd2l0aG91dAo+IHRoZSBzZXJpZXMsIHdpdGggMS8yIGFsb25lLCBhbmQg
-d2l0aCBib3RoLsKgIFJlZ3VsYXIgZmlsZXMgYXJlIHN0aWxsCj4gcmVmdXNlZCBieSBmc2NyeXB0
-X2ZpbGVfb3BlbigpLsKgIFRoYXQgaXMgYSBzZXBhcmF0ZSBjZXBoIGlzc3VlLgoKVGhhbmtzIGZv
-ciBjYXRjaGluZyB0aGF0LCBJIHdpbGwgdXBkYXRlIHRoZW0gaW4gdjIuCgpUaGFua3MsCgo+IAo+
-IFRoYW5rcywKPiAtIFhpdWJvCj4gCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApo
-dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+On Mon, Dec 21, 2026 at 08:15:07PM +0800, Chao Yu wrote:
+ > Seems even w/o patch 2/2, previously, open() may return ENOBUFS when 
+dentry
+ > cache exists, then after patch 2/2, it becomes more consistent for 
+all error
+ > paths now.
+
+Yes.  -ENOBUFS has been there since 2d332d5bc424 ("ceph: fscrypt_auth
+handling for ceph"), it is not something this series adds.  2/2 only
+lets it reach the first open(), link() and rename() too.
+
+One small note: the cached open() gives -ENOBUFS for regular files
+only.  ceph_open() calls fscrypt_file_open() only for S_ISREG, so a
+cached open() of a directory with a broken context still succeeds.
+That is the separate ceph issue from the end of my last mail.
+
+ > For the log, we can return -EPERM from ceph_crypt_get_context() to 
+keep caller
+ > to print "Inconsistent encryption context" message, or maybe we can 
+print more
+ > details in below error path inside ceph_crypt_get_context()? Do you 
+have any
+ > suggestion on this? :)
+
+I would do neither, and leave ceph_crypt_get_context() alone in this
+series.
+
+-EPERM from ->get_context() does not look right to me:
+
+- ->get_context() is not only called for the permitted context check.
+   Every fscrypt_get_encryption_info() caller gets its return value, so
+   open() and truncate (through fscrypt_require_key()), readdir() and
+   so on would fail with -EPERM, with no "Inconsistent encryption
+   context" message there.
+
+- After 2/2, -EPERM from fscrypt_check_permitted_context() means "the
+   two policies differ".  If a filesystem returns -EPERM for a context
+   it cannot read, the two cases are mixed again, only one level down,
+   and link/rename map it back to -EXDEV.
+
+The ceph case is the same question as the ext4 one in 2): the inode is
+marked encrypted, but there is no context that can be read.  ext4
+reports it as -ENODATA, ceph as -ENOBUFS.  The MDS stores fscrypt_auth
+as an opaque blob and does not check it, so for ceph this is the
+"somebody else wrote a bad context" case as well.  I think both should
+get the same answer.  If Eric wants them to stay a policy violation,
+the place for that is fscrypt_check_permitted_context(), which can map
+the ->get_context() error for every filesystem, not ceph's
+->get_context().  If the error is returned as is, as Eric suggested to
+you before, that is fine for ceph too.
+
+For the log, I don't think ceph needs more. 
+fscrypt_get_encryption_info() already prints
+
+   fscrypt (ceph, inode ...): Error -105 getting encryption context
+
+which has the inode and the reason, and it is rate limited.  Losing the
+"Inconsistent encryption context" line for this case is OK, since that
+message is now for a real policy mismatch only.
+
+-ENOBUFS itself is an odd errno to return to userspace, I agree, but
+that is for ceph to sort out and not for a fix that goes to fs/crypto.
+If we change it, I will send it as a separate ceph patch.
+
+
+ > Either way, I'll update the commit message table to not imply only
+ > transient errors will be propagated.
+
+Thanks.  Maybe name the two cases there, a missing context (-ENODATA,
+seen on ext4) and a context that ceph cannot parse (-ENOBUFS), so the
+errno change is easy to find later.
+
+Thanks,
+- Xiubo
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
