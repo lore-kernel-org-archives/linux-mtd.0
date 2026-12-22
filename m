@@ -2,100 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A220606A334
-	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 08:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29180606A336
+	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 10:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SgL2qLhh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OqWvG+1B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fn1yG7br;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r+QrKBHw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fp5O2zIt5rIPSWxGfGSyUKnNpc24dCIHlgGkSchBgq8=; b=SgL2qLhhQ5z8IgaQwv/i3YH0f3
-	Cu8W396im8AJmTtcon9OxCyhpGs8hCyaELFxsuG2eOngJ94c70Uor+cP9FMvC8zb/EblfINkGH0Nd
-	lggSGXuVirdfRc5BqlFtvQhnxAuUY9YWtD9lh7gnilaezlhyOTPdVv1qP+a85rS32FxTa/l5DnFlo
-	jtcsJFPy4l/qn75t7iQ136mna6wg5FT+xUCULt/IahwxbcNXB5bDegJbfdS3VXb6Dmxe1cdwMkrIW
-	lRxLQUe0IJUXJpAmYlo/ivgoDLpRrTWG1qujK5Fx0ykmm5Ua8lLiify/UpCXNyj/qKFqHqL2kU68s
-	hSPKKbHQ==;
+	bh=CS2Q2rh9RkycIAaQhakCpqn01O+WaVZNRO0j6k6FoDI=; b=Fn1yG7brCkbpG4R+RlzbvYkgSk
+	XQTj5Y/ztbymBu4iTbVgIGRzw64GLI0MsMaIIE1QDROLBTiWcgwkKs2cV2wZQQen+SqiOpgDWq3K5
+	CCrkhCRFKrCfoPOjBhtBEPUb+YZJA9/eVzLAKwYqXIpt+c4HY141GUYLFwmJrFnTQi7cVUprPWj8g
+	qaShIbduBciIGnAtAP1zF/+kUA+0WF8K/WpP2jqp1B106Xz+4037gkI8EpoZopF8AmoH9XJzL3pus
+	VDcstiozCqGZrNpyLdw+ilp3knhK+N3lNN1oyy+3RG+dLaKKV+wrmahAceolEd9iXhZp2hfBjBJWW
+	VAY5bYLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvRR-0000000A7sl-2bLV;
-	Tue, 22 Dec 2026 08:41:53 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xfwgV-0000000AKnP-2sKO;
+	Tue, 22 Dec 2026 10:01:31 +0000
+Received: from out28-123.mail.aliyun.com ([115.124.28.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvRM-0000000A7pR-2rJQ;
-	Tue, 22 Dec 2026 08:41:51 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 33D1CC07282;
-	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A5C5F602E5;
-	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D3BD103C1A6A;
-	Tue, 22 Dec 2026 09:41:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797928901; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=;
-	b=OqWvG+1B3IrehoVjj4vXhpz0VFImxyRyiStyGyhxsLOE/iUPe5Mo/zTe/JUfyB9R15Od4C
-	sfaN9JFkQBsVBb8IO/egNf5/GKBeLvQtDUej73jotZFn8bSE4TpTUCLYp4m3dwouAtvzuB
-	JvONYh6o1AqcRLmvyYnJgmjty0FIKhD/bbC9/GBVv2ZGdBvfkrDPYpH/f2/bj5XffSi1+0
-	BNm6Yp9Jb0mt0akI5iSEiBUDLuUuDd8n7gQbgIxVT7wouKbhRzVJ2ARyUk8Ph65lYyk5dU
-	iIyCI/HwNLrwy6CSrM3qlW/nlcl9sKn2ZguNWm0Ri2nuojWv9YLyoc3uwk0yBQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk> (Mark
-	Brown's message of "Mon, 21 Dec 2026 16:47:01 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-	<878q1nddxf.fsf@bootlin.com>
-	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-	<878q1iaakj.fsf@bootlin.com>
-	<7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 22 Dec 2026 09:41:22 +0100
-Message-ID: <87wlp1907h.fsf@bootlin.com>
+	id 1xfwgQ-0000000AKig-2mXJ
+	for linux-mtd@lists.infradead.org;
+	Tue, 22 Dec 2026 10:01:29 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797933679; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=VeeXCmTczco91YSPvTG2DBNMkZgh0y619n2S7H0ksaQ=;
+	b=r+QrKBHwC4YHfylIGBV6bN9yt8jitFlnfU/y/5ypBmdCrKeiy0VlBzEvgaITY2QCdfNMGqjq0yLackB25Nr94TLUvIkb4/JJflY4oJ7nNVeVpk11TgrBW4r6goFNmaSaNai+cjnabQ1tlJdmC36w7B8jK4pyufmXLnniKP3WxBQ=
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04436263|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.002428-0.000156568-0.997415;FP=13693030280377926887|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kTWGPUP_1797933678;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kTWGPUP_1797933678 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 18:01:19 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH 1/2] mtd: rawnand: nuvoton: reject invalid BCH error counts
+Date: Tue, 22 Dec 2026 18:01:15 +0800
+Message-ID: <20261222100116.76262-2-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261222100116.76262-1-fangxy@xiaopeng.com>
+References: <20261222100116.76262-1-fangxy@xiaopeng.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_004148_861953_7E38372B 
-X-CRM114-Status: UNSURE (   6.16  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_020127_063555_51D0DE5E 
+X-CRM114-Status: GOOD (  13.33  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,22 +70,99 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+ma35_nfi_ecc_check() takes the error count from the controller status
+register, masks it with ECC_ERR_CNT_MASK (GENMASK(4, 0), so it reaches
+31) and passes it to ma35_nfi_correct() unchecked:
 
->> So I guess I'll anyway try sending this massive 70-patch conversion
->> series (still working on it), you'll tell me if you want it to be
->> handled differently.
->
-> Sure, that sounds good - base it off -rc1 when that is released or
-> something.
+	cnt = (status >> 2) & ECC_ERR_CNT_MASK;
+	ma35_nfi_correct(chip, j * 4 + i, cnt, addr);
+	maxbitflips = max_t(u32, maxbitflips, cnt);
+	mtd->ecc_stats.corrected += cnt;
 
-Yes
+ma35_nfi_correct() fills temp_data[] and temp_addr[], 24 entries each,
+from that count and then walks err_cnt of them, so a count above 24
+reads both arrays past the end and uses uninitialized stack words as
+correction offsets and values; the count is also recorded as corrected
+bitflips, although the driver only supports BCH strengths of 8, 12 and
+24.
+
+Make ma35_nfi_correct() return -EBADMSG when err_cnt exceeds
+chip->ecc.strength, and in ma35_nfi_ecc_check() count the page as
+failed and return -EBADMSG instead of recording the bits as corrected.
+The largest supported strength is 24, the size of the correction
+tables, so an accepted count stays within the entries filled by the
+register parsing.
+
+Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
+Cc: stable@vger.kernel.org
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+ .../nand/raw/nuvoton-ma35d1-nand-controller.c   | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+index 1a285cd8fad6..5a4952a494e5 100644
+--- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
++++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+@@ -280,8 +280,8 @@ static int ma35_nand_hwecc_init(struct nand_chip *chip, struct ma35_nand_info *n
+ }
+ 
+ /* Correct data by BCH alrogithm */
+-static void ma35_nfi_correct(struct nand_chip *chip, u8 index,
+-			     u8 err_cnt, u8 *addr)
++static int ma35_nfi_correct(struct nand_chip *chip, u8 index,
++			    u8 err_cnt, u8 *addr)
+ {
+ 	struct ma35_nand_info *nand = nand_get_controller_data(chip);
+ 	u32 temp_data[24], temp_addr[24];
+@@ -303,9 +303,12 @@ static void ma35_nfi_correct(struct nand_chip *chip, u8 index,
+ 	} else {
+ 		dev_err(nand->dev, "Invalid BCH_TSEL = 0x%lx\n",
+ 			readl(nand->regs + MA35_NFI_REG_NANDCTL) & BCH_MASK);
+-		return;
++		return -EINVAL;
+ 	}
+ 
++	if (err_cnt > chip->ecc.strength)
++		return -EBADMSG;
++
+ 	/*
+ 	 * got valid BCH_ECC_DATAx and parse them to temp_data[]
+ 	 * got the valid register number of BCH_ECC_DATAx since
+@@ -382,6 +385,8 @@ static void ma35_nfi_correct(struct nand_chip *chip, u8 index,
+ 			writel(value, nand->regs + MA35_NFI_REG_NANDRA0 + offset - remain);
+ 		}
+ 	}
++
++	return 0;
+ }
+ 
+ static int ma35_nfi_ecc_check(struct nand_chip *chip, u8 *addr)
+@@ -403,7 +408,11 @@ static int ma35_nfi_ecc_check(struct nand_chip *chip, u8 *addr)
+ 			if ((status & ECC_STATUS_MASK) == 0x01) {
+ 				/* Correctable error */
+ 				cnt = (status >> 2) & ECC_ERR_CNT_MASK;
+-				ma35_nfi_correct(chip, j * 4 + i, cnt, addr);
++				if (ma35_nfi_correct(chip, j * 4 + i,
++						     cnt, addr)) {
++					mtd->ecc_stats.failed++;
++					return -EBADMSG;
++				}
+ 				maxbitflips = max_t(u32, maxbitflips, cnt);
+ 				mtd->ecc_stats.corrected += cnt;
+ 			} else {
+-- 
+2.50.1
+
 
 ______________________________________________________
 Linux MTD discussion mailing list
