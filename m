@@ -2,13 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149DF606A33B
-	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 20:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A15F606A334
+	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 20:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A5VifyQ1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=KZlo7JUW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=my3ySTks;
-	dkim=neutral header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=CaarGp+b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jlGdEKsm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=LRpPd5eB;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=GTgta7Wo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -16,60 +15,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ArPTfxxDXFy/KVBxO6CiKfiXnNkY+73pcT/LopEm+9c=; b=A5VifyQ15mSmXboHfBIWObL+do
-	27RrjG1tNeryM3xv8IemxHY/H/28jGr4HqsWMcS1YR6Pg50Mwu5nrKP+jH1xYxRP7kw0b+aVWiDvf
-	IBiaS0OwdyJeJBjfHo9pJAcytW7ab/hW7c83Wz6CDMBeawJPR1YEURa3hncjVMG85kYzWRFofYHXi
-	NRik2uxAGNJ8W7aaT+SQFqJQIOzj2sk6btDFwl+PCpWXkHjkNTI2GYsMMSGTVHfcwYpVJY5Bj+H1i
-	kjbWDQEEWwKIymWMH2b7duoUlyjFFxVjy3KPE4i+sRhFw+Xb6Q65/PCCOzBAM8zpWq8PjZU4RAq+j
-	tZXnFmtw==;
+	bh=OCSfRsJYZig/se3rHv4W7Z0SHyw5uUThaNt7gr3L1zA=; b=jlGdEKsmjs8nlNbM6BXdowzLL7
+	ZEbm6rhF4kP1aT3AM0g0TmJB1r4JiXgfOc3kO7d24sgVl+cvgITplIPb4IpuWpmvvg3lWzxuSiQcM
+	BiZFX/gxG2iy8+CVWUs7qwixnM+avuOXDhDRS+WYa84y0vEvPBLNtnSgxX7e9KdiWkDjLbGCF+a4X
+	KEH5noKOBBqdW/gg+qkikSG0udrcg0io1MFK7OaZIWY0xBky5WdHISdOMRArPZb0A1RdwzpwIrEz0
+	6k85/QbBjqmQZx/sqtEkCEZF9IuiWskJrfJF8jgEuhAPic2rIrnEn4thgnfDeqzDJwocZz9kbPl+T
+	c4d6fw+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6Z4-0000000BV31-2LQm;
-	Tue, 22 Dec 2026 20:34:30 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6Z2-0000000BV0E-1NYa
-	for linux-mtd@bombadil.infradead.org;
-	Tue, 22 Dec 2026 20:34:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=CB2T6b290YDHbZNrAusLC6KhD8hcVkuSSt2A1etqmxs=; b=KZlo7JUWOUykcWj0oKExcGMQdg
-	vfSDxMFSmFpPj6PkTTdN200T63nKhM2n/k9DoaCHMetEY1BUlNm4ZmiIPHNyETsBzoe4NHuPDNqVd
-	SyY3f216KyB6Mr0Eg9KTvSLnKjKuJoDrqx7dywNPCI9XsTksv7lPrSF1Ed+uPrnjKVt6DrqjB54Il
-	Dd8PjqkTPAc5HYRR9o5envYdp+LuHIY45G3T9i6M/yeRSTq4gs/eCKNIHUeKIVrmOMD7FMpAvs7qv
-	OVURBC6xgrvTIo8yAU2DQwlkqXtSrlH3Hjfrh9v50bMDCm11liicewuNWXrEyafy+CPgRGUIikuMN
-	X245VLQw==;
+	id 1xg6ZA-0000000BVAv-3imT;
+	Tue, 22 Dec 2026 20:34:36 +0000
 Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6Yv-00000005eRz-3AWP
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg6Z7-0000000BV7d-3l5S
 	for linux-mtd@lists.infradead.org;
-	Tue, 22 Dec 2026 20:34:27 +0000
+	Tue, 22 Dec 2026 20:34:35 +0000
 Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BMJjvdx2354323;
-	Tue, 22 Dec 2026 14:34:08 -0600
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BMJk5sQ2354535;
+	Tue, 22 Dec 2026 14:34:18 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=CB2T6b290YDHbZNrAusLC6KhD8hcVkuSSt2A1etqm
-	xs=; b=my3ySTksBoBvy0vISTd1gJDSr8lGew2rN9lIWKdSrawEXIozs45OCixQ4
-	wFOrWLTvQEpmo3/vTL/KHfKs1ELIQZl0weXOlHlN4sK1pR+PNbIwXHsBWRlViDdy
-	1sIJrAmkbsFcQ4gDUe2RDocFnEHCHdmMzfT/25bft+f7tGpsVomHnroEzKQiDISd
-	YCm6Zrpi/+dP8d8MrF7C7HaA0za/EUbGGMKwRy5GUJ+/H/36C8nDjUFSGtx0e8V+
-	RatpM1uQCbWeBF0Sb4r8Bxq4T48B8C3XR2T4cod8B4M62OaqN/+TsN7uJlrMVfRT
-	m/GGwFa8A/wRbtcOxsknp9SFZcR5A==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012007.outbound.protection.outlook.com [52.101.53.7])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jq4wd8q2f-1
+	proofpoint-05-2026; bh=xzCpjjtlqmphAH0SC0bO9Z1RhjN6D1tKItEjrOnWf
+	8s=; b=LRpPd5eBImIl0jemi7OmW6uqIQ4+cLus/jkQPHrG5FZ4Nmom1w42az+xQ
+	YozUTsjtCFegB1rakaQRiM0BcOJb0Hp7noKbfUlWA3tSd4xGpah5ozHc97BEFpTc
+	Lzevm1gbzGU400+odp0FNYVOUSS4hPSZ82R4mOMdoo2nO+u0wFvhFk2/0mpOCMQx
+	G8Q6ldPHpomhhHPAkaGghjcvr/qhieVf7/PIRh6sqA56BlwLNmEHGvcaaeWkMmoE
+	p4SqBIfp3E7QiRIPMsAi/5gAz09Mr0pZXz/8LDFR5KxlFsSmyCoWpC67NZ5DoZH1
+	CqqTP+yuCcWky5YsXjI2oNW/itsdw==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013008.outbound.protection.outlook.com [40.93.201.8])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jq4wd8q31-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 14:34:08 -0600 (CST)
+	Tue, 22 Dec 2026 14:34:18 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tIJV1PvoSKo1byezWrFlj9+Nf58EVrUA4zTXn0Bwok8Jq7Ih9buPhRVXdfmbpc9ymjMoHJytVGrizSwABWLjynOITL7u63t+E2i2YoDELXXqTQiJQq78bEbNWE2sehq2WnOAZnyiB1gpK92hQ8jBuM+fr1o8vjUN71buOenPmvCXQg2B3ZrDUKqTwIiaKIsIb6GrocFhYPyLml52Q9ZZMvYPyPqBkQm0Dlqxc2sOAJOU06wCDFty3ImYAPM2mZhm49YsDztbdgICh+o/n8jm/4vVe3ZdPeBcoPlmxkmZQjTLP58sADvpZ8SxJCoUlPatu11tF8a486DGM++JIqJwNQ==
+ b=a9s4jZqxAgLNPg0bx89wEIgYnb4wVaOXpIN+soxLd7ArbtElhO4ic+Qly8LrIuW7hDJGbA3zZUXmh1wuic3E2+eERpFaSBRwaefy8BAdifET44L5rAJw6xnhlSAPb5CYLB8zuqNhXLEyWribl3Ex54IyTnvAjJjwrzXppYa3JvUjOVqinqswj6ehuSGWHMLOAWKeDV47TQrMj2MS4Bj/6YkAdh2QzHJLeVlxgH3HNuqJvKJy1n4dLOjI+R7JZttPJQ4skZCuwYBBims272a5FcBdX0fn50OtTFvPCsqCEPeK+iHKGSvPS2ESrLmHEZewZNp1cJHqBXIOP/0QWJIgqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CB2T6b290YDHbZNrAusLC6KhD8hcVkuSSt2A1etqmxs=;
- b=Jw6k/KDtDRop9zhyg+Maop0cloPrHvn3N1uyd45BuUn0n3+FOgN5aFdHItojdrkEcMraC4tZ03WXlbIUm2TR/NlT/BufCk1xtlfNYhiYEu7j3pWc249+3+7TEfvItKrfMqM9SrTzGJN6u5zfr8VNe+HH5U2Mp5MUxiWEABQTjKGvra/mSE7QHULrUgbBVthpycry4c3FwdG2dzxVpsRl2iI/ROkVmWjNu53PEzz8PXq8wF+H028H6D5w28l83FVebRy5hXhixx/YTgK/g/T+OLcHAeOGUbKcEXNw85MZUr3MLkelTLdYWMDSTt14Egz9K472rMCik8mdQz/lPhVu6g==
+ bh=xzCpjjtlqmphAH0SC0bO9Z1RhjN6D1tKItEjrOnWf8s=;
+ b=UOEUC/Dey3S8EXkHN6TVQ8YLy9Cpb7zVa86KMj0wtDJsgLrf9TyJ9/bRKHZg3+h5ib2gYct3sQRS8JQ25MpGC3NmBgwDEO71Ap6XYAh2svt4QUDFKc6HCITzWiWMS0uI+t+PIFWO1/PHzdf8arOZ7PRKjD/79JsYiV56pGF6YiSduMGN6TKwSsbLKUYb8SE/o7JVQrfLhWC3bfSFVqefJzO9mBdAfqz4wkFl4nHzGQOAy3Wt1WGn5CyJ4T1qIO5ubHSYME0fIcaFpAOAi2kP4lm5Ys0F9Ts9UfcT4qVCrkW3+OulkqyhRTetPwQXEp+vkU7IHq6W8h0bQnGhy4ahcg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.195) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
@@ -77,18 +61,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CB2T6b290YDHbZNrAusLC6KhD8hcVkuSSt2A1etqmxs=;
- b=CaarGp+b7gjDe54S2N5awTyxbFWcpNB3+DO0+rHX7pH6XN3SCpX4EWPBU2RR2X0gj61Pqn2FDjx6JWyFGZwiLP8w2X/7rvAd2YOc9Bp8lttA4LRwwZ1pQqNaESKAVOXUWnYt568lNskkU6iIgC2weVuzcVY+FUYP+ymHIr11+eU=
-Received: from BN9PR03CA0110.namprd03.prod.outlook.com (2603:10b6:408:fd::25)
- by PH7PR10MB6354.namprd10.prod.outlook.com (2603:10b6:510:1b5::8) with
+ bh=xzCpjjtlqmphAH0SC0bO9Z1RhjN6D1tKItEjrOnWf8s=;
+ b=GTgta7WoOgkAq0uZlCSkVO+d+3QFjIgwHGbRjylEtGGNwlOCcmod5vM/YSGJ5OBfWIFP14kA51aFVwr+eCgfb0JqrzHAgiY/mIwCqzhMjPyh+By1n+fFkTvO5ZQvHyvfhCTyz8cAIqchUYXV6hW5/MZcYeELXceIg7BQt382emQ=
+Received: from BN9PR03CA0112.namprd03.prod.outlook.com (2603:10b6:408:fd::27)
+ by SN4PR10MB998062.namprd10.prod.outlook.com (2603:10b6:806:1ec::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 20:33:54 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Tue, 22 Dec
+ 2026 20:34:12 +0000
 Received: from BN7PEPF000000AA.namprd05.prod.outlook.com
- (2603:10b6:408:fd:cafe::69) by BN9PR03CA0110.outlook.office365.com
- (2603:10b6:408:fd::25) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:408:fd:cafe::86) by BN9PR03CA0112.outlook.office365.com
+ (2603:10b6:408:fd::27) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
- 22 Dec 2026 20:33:54 +0000
+ 22 Dec 2026 20:34:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -98,22 +82,22 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
 Received: from flwvzet201.ext.ti.com (198.47.21.195) by
  BN7PEPF000000AA.mail.protection.outlook.com (10.167.245.234) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 20:33:53 +0000
-Received: from DFLE204.ent.ti.com (10.64.6.62) by flwvzet201.ext.ti.com
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 20:34:11 +0000
+Received: from DFLE205.ent.ti.com (10.64.6.63) by flwvzet201.ext.ti.com
  (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:32:56 -0600
-Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE204.ent.ti.com
- (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 14:33:15 -0600
+Received: from DFLE203.ent.ti.com (10.64.6.61) by DFLE205.ent.ti.com
+ (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 22 Dec
- 2026 14:32:56 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 14:33:15 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 22 Dec 2026 14:32:56 -0600
+ Transport; Tue, 22 Dec 2026 14:33:15 -0600
 Received: from santhoshkumark.dhcp.ti.com (santhoshkumark.dhcp.ti.com [10.24.50.21])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BMKVXAK3774297;
-	Tue, 22 Dec 2026 14:32:50 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BMKVXAN3774297;
+	Tue, 22 Dec 2026 14:33:09 -0600
 From: Santhosh Kumar K <s-k6@ti.com>
 To: <broonie@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
         <conor+dt@kernel.org>, <miquel.raynal@bootlin.com>, <richard@nod.at>,
@@ -124,9 +108,9 @@ CC: <linux-spi@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
         <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
         <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
-Subject: [PATCH v12 12/19] spi: cadence-quadspi: enable PHY for direct reads
-Date: Wed, 23 Dec 2026 02:01:19 +0530
-Message-ID: <20261222203126.648930-13-s-k6@ti.com>
+Subject: [PATCH v12 15/19] mtd: spinand: extract variant ranking logic into spinand_op_find_best_variant()
+Date: Wed, 23 Dec 2026 02:01:22 +0530
+Message-ID: <20261222203126.648930-16-s-k6@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222203126.648930-1-s-k6@ti.com>
 References: <20261222203126.648930-1-s-k6@ti.com>
@@ -134,44 +118,45 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000AA:EE_|PH7PR10MB6354:EE_
-X-MS-Office365-Filtering-Correlation-Id: e8ef4a94-622b-43c1-506c-08df606ae4ec
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000AA:EE_|SN4PR10MB998062:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27b90fc8-b9c0-489b-c105-08df606aefa5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|7416014|82310400026|376014|22082099003|18002099003|921020|261102123227099003|10067099003|261021133027099003|261021121427099003|261022115727099003|261026121527099003|261009221227099003|261009223027099003|261026130827099003|261022113327099003|261021135927099003|261026135527099003|261026140227099003|261021123027099003|261028144727099003|261021130227099003|261022075727099003|261022105027099003|6133799003|56012099006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: 818h0AoeOgJ5NksaMXLYBEF7SvmCeXg5RIJFqcYZzSZZfsPqxTJmjet6/B1EAg09na1DBK2ceopD25I9B5Qny+U3fGy6qRSNsueEOxSNC48N3Zdg3IkpV2iCC/9s4r1/bHEGvKKi2Al3RFXC6UQ0UBWCtVMMkA08ZW4w0PacfLGBvXypUZ8+lFWz80rB5/jsG5WY5u8RLr6iASIPDfFazvubQueMTewuxUyeJ2PHvMXWldkeRS7xGM4nCt84oDpk3DIfcwQlpZ9Dr43qO9RTd3Ixo7tBe4sLs8JveGl+NY3lhwdCZDKa0CHX1gpVgda7u7dQQDLvrdDO/vU//wkvNE7GSg85t1/U6et7C2gg9RwkcxNN9qduvgUs6Y23nvW23G3AmWY+No9VuBVltZarDee+bK0j+0dXtZBxMITQ9hZVLw2OkPfHLgwgOq+jLriEuopscAmPCCXPo92mvP2ewj+BWvP0PfNX73zWVfcJpAjdmaQD+pAMWYUCPzmbQbDSDjzhaQOzO3MD853q7RVgbr0EFNOPEvCzQhZtxCG0Q5cj7ll2xFJ2lTmWuyiFrb88xEHFFBeAltz0wne8biVFTvarS4bdZ2rAMzyyMQhhF/eJ2mn3J/VJXT2kdu4Cl7mN3MEYWuOn3eyO4pvN3i03GgqtzNQY2nOb20syghDWSCuyh8Rm6uKR9fmEB11wT9bT
-X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(7416014)(82310400026)(376014)(22082099003)(18002099003)(921020)(261102123227099003)(10067099003)(261021133027099003)(261021121427099003)(261022115727099003)(261026121527099003)(261009221227099003)(261009223027099003)(261026130827099003)(261022113327099003)(261021135927099003)(261026135527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021130227099003)(261022075727099003)(261022105027099003)(6133799003)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|82310400026|23010399003|7416014|376014|56012099006|3023799007|921020|18002099003|22082099003|261021121427099003|261021123027099003|261026140227099003|261009223027099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: qLtMzQCpuLZaDv2DKXhQ0D8YPdmXw1g6RGTjUODvhiDKIK9HjuUxYh3BLkDi47kHE6y15rZXdRcPWJQDZHDcq4deP57Ea/z7Xy6jgDWiCv4q3ScY/U46dUOAkhYDAzVKP3/lABBHsHRSVNQ/QDf9ot6tKjWdC2hd4NLemth/rvit/uwbP+xkeeMGYDU1dEjhYhEpuGJHP6HJGttKTVyEeHrI/x4E2Ba8oewEFT4avAgs0xCiMwOZyLS2hoev1ybQBBEWnH928A+OmTkJQ5Nf7nYDLINhgXcaqYbfySfenpR82LgJOZYz/PhIgIiTnuLW3POCrXI4RJvBiGOTO/0xxRJolCTlKiKA5dn9nfiq/h8bwhAMeRqySdRUjcsbsqG3YO5HmUiAvYpzCBk+toC8VTrcs+DOfHTFZ6NvcGXyFi+PDzmFoFzhwpDoluEWlZgKWp+W4d3B+BLeAWje6WzdEdrgEfSIjdxuKgRjGEyClpwM3kEaBhzR8dAPG7/NhEAuQiiyE7KwO510wJVJg9rvhJuHIOschI2JDzKYCPjSg4TQj7pj5gQ55bSKBO73ttuHcNRnK0NUvbkWHd9RzQXV3Cmdfe4ov/aF59E7dyVNsZROGhAriRHZ2EazZJp3tD2D6oOzgER78m9yET1tYWEdTMAXGhpF9VGoaaxZAg8WwGp7pB0/PTLCGzb+uRMYzJ/CUmlQ/ud6Dtu3Yrd88fe2SX60oukzTHPZAPlua1mX9FHMPUP/zrVyfwL3KBClYmg2
+X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(23010399003)(7416014)(376014)(56012099006)(3023799007)(921020)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 2iCopu/3GVlRik9/YgyuhE/IELrqaOI2N5DmsZtYicFzlPjE7b8aeCjJDJVmEBbBqtCTGlEo5kwFr4IAA0ob7X7xS6ljNZ8QgEvzmxvMWcGVC4TyZV7IIQLodl9U2flYNVl6kJbC6nFv3uOYAjegmcGwny+YcVPAGWczI45Bo4u2tLWB0X5ZRyGbXypzqVnwsSmQtl48u4T8o7pHNAhn0fHpDh2n6XN9W2uwULOFs5YZmBcPg4fpSDeymnRqihg8zoagir+40c9c76fPT4yW7+tpBuKZZEsCM1LA2sGumj7UBxb21VNiSJiB8QGIH+9A/uD+x/T6+MdogNiUhG/wFq8JxYoP6GaPidTIHILCcJi/NHP6BMu3Ef3OV+h6r8bauMjU1j70f1YVC6H7PHixAggBp6BVk2nIm1XA7Ox1AETelJr+ywExwMwl4YAYBa6/
-X-Exchange-RoutingPolicyChecked: V6Bn5FalRSR8Wovpyv16OxnfkNaD0hx38lGfUYLU10Ts+xzaCqNqJNiE0UZPxdlYBIeeU5vaPtQQmIWH/TnRQvqv4VgLCg/A8lK0JULRMtywXo9KRBRJCMgH7kN/ud9BkirF30pKIROBKYW6faYLXJvewudDgeFx4o7JPTbyhq6Fyb2vmj49lFgMd0QExcnywfCNydiKhojJRKcWRMCfNDLnzv/9C7eJJFQsRoFby4DK3ynHowhz03d8u3+BN+L0/aEaJdE0znHbsftpnabAYvgTR/nXXlt+wsjPPDQoKI/ofJZ58EUOBKj0N7lNO/9m668WIlqBa3iFeBMYw0aCRQ==
+X-MS-Exchange-AntiSpam-MessageData-0: 1eK8kuZ1jBxSE+g+mhLKmJgDRNf665RPVVj378Q3eBhOM90xjBCGGBG2Dzgr24fSYkxPylbWBQuT16dRkq8X2bInAJfuJRwxRV7ZUAXgC36FKA8dr4ufKtLaoQJtkcrzCvMo+25oyY1bfdDuG8XT3FaW933PTy3oXrGMjNlS+yNDALPiFYKyS8CTgmQ2M6xEcdRRYf4DLM9+jvLqMx+kBpb6mCBr0f/ORT9O5RLUF+pdY/j86WBPoOlLrg2YxsaTt6AAk/L4IF1iDLRIGcboTKTRRBUHOfwVHpIdWza07E0AdpCE2q/sasJel9YS+9A+n6me/cZamQo5fYvFzP0/kv9kf4PgLGB3nPu/CrslqwylKYY3OawenMhAMoIXLcPxq0wrhsfZIa24b1fGrSGy0qcknfvqJt5FLix0XTyd0KRtf+jF+hUB4vf4nlIWtFQV
+X-Exchange-RoutingPolicyChecked: Zp6wbpBMop/LGV43W0b8m929oOMTwYoVoXE7V0ydIprFQjH27Fth5kGp0dbRqtuVw0ZBIIQayNNaQPLPQIoH60XTCHexr0lxK6Z3NVbzt2OpV4yOjYcskf9L6t40SGxzCRD+IPpclhehxT7oCKUK0Mcua1K7Rd0/L4WELaK+RkgsNs+xdfLy3SdU2Rw61DnOnu6LSLaiC/2bvx/mepSy0PFT1EvnaNDT8hYth4mu5fWKNJr0YRan0W0vwwlK34Lrl5QOIde7V+Qf111VrggY0uA8FLkFT5dt7v/pR7BtMx8zFSxuhmZocXH19GkJpfZAOgKt4InyEIDSI1gJ5XkTww==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 20:33:53.2151
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 20:34:11.2180
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e8ef4a94-622b-43c1-506c-08df606ae4ec
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27b90fc8-b9c0-489b-c105-08df606aefa5
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000AA.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6354
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX3iNjIouT1Sj9
- KcItBb0kCTisZfU6ajU/AR/PhuZC+o21wcSE2e6x3zK+yN/pDpVz9j+P/LbfG1mF+fQx9u1go2T
- ns9CFoiWrFSQl63qTpLDCSd9L11Zw0nHesFX6q2Inh1qSZYdGT/8BZnzIY/FE8qyQ55rnkxWut0
- rpd7bEHeusk1t39Mu15KFwezniARYpIpqGnmwc6v1udTcOgv8Z7kKUTmxATcAwXZ/ESZXGb43Wl
- 2PPFxo1mWnjAiQQI4HmLmFSyEQDKj+KyzIt7xOvAcBc7GcvSawrbL5JovIuh1qry3IZ0KytkHWW
- 8JK/rJsClNpkfB7t6XsvIbTLdXEyyuwSPaO3fKakx4XnTVxzm//Z4MroAfvz1H5JumVHfGP5CFo
- 0J2fczCt6OIgZOXdh6VsmCdBCqcGmavhvg5xSiuz2PTamTFWoYjQzQOacIOrdvqp7hMciX1f/ft
- AYvXnbarHWwDR50D5Hw==
-X-Proofpoint-ORIG-GUID: -q9QipA1eV7xKbzjKojpgApnG3H7bcwg
-X-Proofpoint-GUID: -q9QipA1eV7xKbzjKojpgApnG3H7bcwg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX+SYUHteOkJJY
- WXRioLfcpNCS3ZAj1H3vJ2mOWsJIQ+BK5C4XBNOULMfQ1Yx/FaUhkIvR2lSZm/9UgUO9t02yfNs
- ohP4ysKsviwIxlPO5JFHET/wqbRo6bc=
-X-Authority-Analysis: v=2.4 cv=E9FYNqdl c=1 sm=1 tr=0 ts=6b2adec0 cx=c_pps
- a=OViojaO3c1oaidwcGWKC2A==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR10MB998062
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX3e/J5lLG8Clc
+ OPaFURpPRKbAKhXclqeCB/dJ8iyLO9OXILH2kMT1jzWDG7fLDxmOgRwcVr5a1SzY5OYA2+xS/gS
+ cM75KgYoKUuZRfManthVsXDoPUuCwXfNZk/UbZkvO6FLW4LIVyN95NJ+DeNM0gDL8Cyf1atipl8
+ Q1ZIU7kIF/9CLnstVgGd0wiVl/mfUqpr/P7qnAdvoFyxAWdApWrme/RoUs3p5XloWxAJ9lSKRT/
+ KDIl1/E8B7OLJyoQZPZ0GWuou/c5Z/WUrroGF9mKxHAQbJrx3rEE/LlOksA6Uu6cUHnU6/VdPCC
+ dmVbe/biIJ+xGC3ONpeTkLMLt5CjEMy3q8vV1HW3k5HKT7KgN8KIIIFpnyryGBdJC0r54yt0FcF
+ wNUrA2oEat8+DVpRCRGV9zkpqPZBWH6hZZj+WQNAY7Z6gNgsn9QH//yJFj+v2kT4Kuu3okk0F3X
+ VVSyvfZPsQgrq7NlsbA==
+X-Proofpoint-ORIG-GUID: 32fXIJsibFPY_JqWWCxEHrf6CVPVBr4T
+X-Proofpoint-GUID: 32fXIJsibFPY_JqWWCxEHrf6CVPVBr4T
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NSBTYWx0ZWRfX0R6CiYIkYNM2
+ VK+cn83u+0PyxRCTrsCm/31HCb3FShYIFJ5Nb4Gkl44Dy6edkOSzX6T+xGkP3josNe6mdKHGW4r
+ Hi+J3izkdZx+nRSm4wvA2Dtw93MkgG4=
+X-Authority-Analysis: v=2.4 cv=E9FYNqdl c=1 sm=1 tr=0 ts=6b2adeca cx=c_pps
+ a=2E9rO6gqkamS8B1JEYjvvA==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
- a=sozttTNsAAAA:8 a=SQoRtECW2l3UJ-A4sxQA:9
+ a=P-IC7800AAAA:8 a=sozttTNsAAAA:8 a=mFCyQ4P7OL-0BhijAlUA:9
+ a=d3PnA9EDa4IxuAV0gXij:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_06,2026-12-22_02,2025-10-01_01
@@ -182,9 +167,9 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612220065
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_203422_102262_DD75D757 
-X-CRM114-Status: GOOD (  16.48  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261222_123433_938275_13E6DFEE 
+X-CRM114-Status: GOOD (  15.68  )
+X-Spam-Score: -3.2 (---)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -204,376 +189,85 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add cqspi_tune_phy_read() to toggle PHY mode around a direct-mode DMA
-read. On enable: reprogram the DLL from the per-CS calibration result
-when the hardware values differ (handles alternating PHY reads across
-chip selects with different calibration), configure read-capture for
-the tuned delay, assert PHY_EN and PHY_PIPELINE in CONFIG, and reduce
-the dummy cycle count by one since the PHY data-capture pipeline
-absorbs that latency. The controller is confirmed idle before CONFIG
-or RD_INSTR is touched in either direction -- including on disable,
-since the preceding read may still be draining.
+Refactor spinand_select_op_variant() to extract the inner loop into a
+shared helper spinand_op_find_best_variant(). The helper takes a
+skip_mask bitmask of already-tried variant indices, enabling callers to
+iterate variants in ranked performance order while skipping those
+already attempted. spinand_select_op_variant() becomes a one-liner
+wrapper. No functional change.
 
-Add cqspi_use_tuned_phy() to gate PHY use on a successful prior
-calibration and on the op requesting the post-config rate.
-
-A read that cannot use the tuned PHY -- untuned, not aligned to 16
-bytes, shorter than CQSPI_PHY_MIN_DIRECT_READ_LEN, or lacking a DMA
-channel -- must not run at the post-config clock rate: the controller
-has no way to sample data correctly at that speed without PHY
-compensation. Add cqspi_direct_read_fallback() to drop the clock to the
-base rate for the duration of such a transfer; it keeps the existing
-choice between DMA and memcpy_fromio(). Apply the same rule to the
-indirect-mode path in cqspi_read(), and run STIG ops, which have no
-PHY handling, at the base rate in cqspi_mem_process().
-
-A DLL resync failure outside calibration disables the tuned PHY for
-that CS and the read is served untuned. Tuning is refused when the
-pattern read itself cannot use the PHY path, since its untuned fallback
-would match at every calibration point; a calibration read reaching the
-fallback anyway is rejected with a warning.
-
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Reviewed-by: Moteen Shah <m-shah@ti.com>
 Signed-off-by: Santhosh Kumar K <s-k6@ti.com>
 ---
- drivers/spi/spi-cadence-quadspi.c | 245 ++++++++++++++++++++++++++++--
- 1 file changed, 229 insertions(+), 16 deletions(-)
+ drivers/mtd/nand/spi/core.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
-index 0e2f8203422c..3befc0ff7576 100644
---- a/drivers/spi/spi-cadence-quadspi.c
-+++ b/drivers/spi/spi-cadence-quadspi.c
-@@ -6,6 +6,7 @@
- // Copyright Intel Corporation (C) 2019-2020. All rights reserved.
- // Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/completion.h>
- #include <linux/delay.h>
-@@ -135,6 +136,7 @@ struct cqspi_st {
- 	bool			is_rzn1; /* Flag for Renesas RZ/N1 SoC */
- 	bool			disable_stig_mode;
- 	bool			phy_tuning_active;
-+	u8			phy_saved_dummy;
- 	refcount_t		refcount;
- 	refcount_t		inflight_ops;
- 
-@@ -156,6 +158,8 @@ struct cqspi_driver_platdata {
- #define CQSPI_READ_TIMEOUT_MS			10
- #define CQSPI_BUSYWAIT_TIMEOUT_US		500
- #define CQSPI_DLL_TIMEOUT_US			300
-+/* Minimum length of a direct read that may use the PHY */
-+#define CQSPI_PHY_MIN_DIRECT_READ_LEN		17
- 
- /* Runtime_pm autosuspend delay */
- #define CQSPI_AUTOSUSPEND_TIMEOUT		2000
-@@ -1079,6 +1083,123 @@ static int cqspi_resync_dll(struct cqspi_st *cqspi)
- 	return ret;
+diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+index 649fbe277fda..ebd34903f7f8 100644
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -1569,9 +1569,23 @@ static int spinand_init_odtr_instruction_set(struct spinand_device *spinand)
+ 	return 0;
  }
  
-+static int cqspi_phy_reprogram_dll(struct cqspi_flash_pdata *f_pdata)
-+{
-+	struct cqspi_st *cqspi = f_pdata->cqspi;
-+	void __iomem *reg_base = cqspi->iobase;
-+	unsigned int reg;
-+	int ret;
-+
-+	/* CQSPI_REG_PHY_CONFIG is global; resync if it doesn't match this CS. */
-+	reg = readl(reg_base + CQSPI_REG_PHY_CONFIG);
-+	if (!f_pdata->dll_locked ||
-+	    ((reg >> CQSPI_REG_PHY_CONFIG_RX_DEL_LSB) &
-+	     CQSPI_REG_PHY_CONFIG_RX_DEL_MASK) != f_pdata->phy_setting.rx ||
-+	    ((reg >> CQSPI_REG_PHY_CONFIG_TX_DEL_LSB) &
-+	     CQSPI_REG_PHY_CONFIG_TX_DEL_MASK) != f_pdata->phy_setting.tx) {
-+		cqspi_set_dll(reg_base, f_pdata->phy_setting.rx,
-+			      f_pdata->phy_setting.tx);
-+		ret = cqspi_resync_dll(cqspi);
-+		if (ret) {
-+			f_pdata->dll_locked = false;
-+			/* Calibration fails the point instead; otherwise stop using PHY */
-+			if (!cqspi->phy_tuning_active) {
-+				dev_warn(&cqspi->pdev->dev,
-+					 "PHY DLL resync failed: %d, disabling PHY\n",
-+					 ret);
-+				f_pdata->use_tuned_phy = false;
-+			}
-+			return ret;
-+		}
-+		f_pdata->dll_locked = true;
-+	}
-+	return 0;
-+}
-+
-+static void cqspi_phy_restore_read_config(struct cqspi_flash_pdata *f_pdata)
-+{
-+	struct cqspi_st *cqspi = f_pdata->cqspi;
-+	void __iomem *reg_base = cqspi->iobase;
-+	unsigned int reg;
-+
-+	/* Shared by the disable path and the failed-enable rollback. */
-+	cqspi_readdata_capture(cqspi, !cqspi->rclk_en, false,
-+			       f_pdata->read_delay);
-+
-+	reg = readl(reg_base + CQSPI_REG_READCAPTURE);
-+	reg &= ~BIT(CQSPI_REG_READCAPTURE_EDGE_LSB);
-+	writel(reg, reg_base + CQSPI_REG_READCAPTURE);
-+
-+	reg = readl(reg_base + CQSPI_REG_CONFIG);
-+	reg &= ~(CQSPI_REG_CONFIG_PHY_EN | CQSPI_REG_CONFIG_PHY_PIPELINE);
-+	writel(reg, reg_base + CQSPI_REG_CONFIG);
-+
-+	reg = readl(reg_base + CQSPI_REG_RD_INSTR);
-+	reg &= ~(CQSPI_REG_RD_INSTR_DUMMY_MASK << CQSPI_REG_RD_INSTR_DUMMY_LSB);
-+	reg |= FIELD_PREP(CQSPI_REG_RD_INSTR_DUMMY_MASK
-+				  << CQSPI_REG_RD_INSTR_DUMMY_LSB,
-+			  cqspi->phy_saved_dummy);
-+	writel(reg, reg_base + CQSPI_REG_RD_INSTR);
-+}
-+
-+static int cqspi_tune_phy_read(struct cqspi_flash_pdata *f_pdata, bool enable)
-+{
-+	struct cqspi_st *cqspi = f_pdata->cqspi;
-+	void __iomem *reg_base = cqspi->iobase;
-+	u32 reg;
-+	u8 dummy;
-+	int ret;
-+
-+	/* Wait for idle before touching CONFIG/RD_INSTR either direction. */
-+	ret = cqspi_wait_idle(cqspi);
-+
-+	if (!enable) {
-+		/* Restore even on timeout so untuned ops don't inherit PHY state */
-+		cqspi_phy_restore_read_config(f_pdata);
-+		return ret;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	ret = cqspi_phy_reprogram_dll(f_pdata);
-+	if (ret)
-+		return ret;
-+
-+	cqspi_readdata_capture(cqspi, !f_pdata->use_dqs, f_pdata->use_dqs,
-+			       f_pdata->phy_setting.read_delay);
-+
-+	/* Match the capture edge used during calibration */
-+	reg = readl(reg_base + CQSPI_REG_READCAPTURE);
-+	reg |= BIT(CQSPI_REG_READCAPTURE_EDGE_LSB);
-+	writel(reg, reg_base + CQSPI_REG_READCAPTURE);
-+
-+	reg = readl(reg_base + CQSPI_REG_CONFIG);
-+	reg |= CQSPI_REG_CONFIG_PHY_EN | CQSPI_REG_CONFIG_PHY_PIPELINE;
-+	writel(reg, reg_base + CQSPI_REG_CONFIG);
-+
-+	/* PHY pipeline adds one cycle of latency; save count, then reduce it. */
-+	reg = readl(reg_base + CQSPI_REG_RD_INSTR);
-+	dummy = FIELD_GET(CQSPI_REG_RD_INSTR_DUMMY_MASK
-+				  << CQSPI_REG_RD_INSTR_DUMMY_LSB,
-+			  reg);
-+	cqspi->phy_saved_dummy = dummy;
-+	if (dummy)
-+		dummy--;
-+	reg &= ~(CQSPI_REG_RD_INSTR_DUMMY_MASK
-+		 << CQSPI_REG_RD_INSTR_DUMMY_LSB);
-+	reg |= FIELD_PREP(CQSPI_REG_RD_INSTR_DUMMY_MASK
-+				  << CQSPI_REG_RD_INSTR_DUMMY_LSB,
-+			  dummy);
-+	writel(reg, reg_base + CQSPI_REG_RD_INSTR);
-+
-+	ret = cqspi_wait_idle(cqspi);
-+	if (ret)
-+		cqspi_phy_restore_read_config(f_pdata);
-+
-+	return ret;
-+}
-+
- static int cqspi_versal_indirect_read_dma(struct cqspi_flash_pdata *f_pdata,
- 					  u_char *rxbuf, loff_t from_addr,
- 					  size_t n_rx)
-@@ -1507,6 +1628,14 @@ static void cqspi_configure(struct cqspi_flash_pdata *f_pdata,
- 		cqspi_controller_enable(cqspi, 1);
++/**
++ * spinand_op_find_best_variant() - Find the fastest eligible op variant.
++ * @spinand:    SPI NAND device
++ * @variants:   full variant list to search
++ * @iface:      bus interface to consider (ODTR or SSDR)
++ * @skip_mask:  bitmask of variant indices to skip (already tried)
++ *
++ * Iterates @variants, evaluates transfer duration for each eligible op, and
++ * picks the fastest one not in @skip_mask.  Used by both variant selection at
++ * init time (skip_mask == 0) and ranked PHY tuning iteration.
++ *
++ * Return: the fastest eligible variant, or NULL when none remains.
++ */
+ static const struct spi_mem_op *
+-spinand_select_op_variant(struct spinand_device *spinand, enum spinand_bus_interface iface,
+-			  const struct spinand_op_variants *variants)
++spinand_op_find_best_variant(struct spinand_device *spinand,
++			     const struct spinand_op_variants *variants,
++			     enum spinand_bus_interface iface, u32 skip_mask)
+ {
+ 	struct nand_device *nand = spinand_to_nand(spinand);
+ 	const struct spi_mem_op *best_variant = NULL;
+@@ -1579,15 +1593,16 @@ spinand_select_op_variant(struct spinand_device *spinand, enum spinand_bus_inter
+ 	unsigned int i;
+ 
+ 	for (i = 0; i < variants->nops; i++) {
+-		struct spi_mem_op op = variants->ops[i];
++		struct spi_mem_op op;
+ 		u64 op_duration_ns = 0;
+ 		unsigned int nbytes;
+ 		int ret;
+ 
+-		if ((iface == SSDR && spinand_op_is_odtr(&op)) ||
+-		    (iface == ODTR && !spinand_op_is_odtr(&op)))
++		if ((skip_mask & BIT(i)) ||
++		    spinand_op_is_odtr(&variants->ops[i]) != (iface == ODTR))
+ 			continue;
+ 
++		op = variants->ops[i];
+ 		nbytes = nanddev_per_page_oobsize(nand) +
+ 			 nanddev_page_size(nand);
+ 
+@@ -1616,6 +1631,14 @@ spinand_select_op_variant(struct spinand_device *spinand, enum spinand_bus_inter
+ 	return best_variant;
  }
  
-+static bool cqspi_use_tuned_phy(struct cqspi_flash_pdata *f_pdata,
-+				const struct spi_mem_op *op,
-+				u32 post_config_max_speed_hz)
++static const struct spi_mem_op *
++spinand_select_op_variant(struct spinand_device *spinand,
++			  enum spinand_bus_interface iface,
++			  const struct spinand_op_variants *variants)
 +{
-+	return f_pdata->use_tuned_phy &&
-+	       op->max_freq == post_config_max_speed_hz;
++	return spinand_op_find_best_variant(spinand, variants, iface, 0);
 +}
 +
- static ssize_t cqspi_write(struct cqspi_flash_pdata *f_pdata,
- 			   const struct spi_mem_op *op)
- {
-@@ -1598,25 +1727,88 @@ static int cqspi_direct_read_dma(struct cqspi_flash_pdata *f_pdata, u_char *buf,
- 	return ret;
- }
- 
-+static bool cqspi_use_direct_read(const struct cqspi_st *cqspi, loff_t from,
-+				  size_t len)
-+{
-+	return (cqspi->use_direct_mode && ((from + len) <= cqspi->ahb_size)) ||
-+	       (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE);
-+}
-+
-+/* PHY reads need a direct-mode DMA transfer with 16-byte aligned bounds */
-+static bool cqspi_phy_read_possible(const struct cqspi_st *cqspi, loff_t from,
-+				    size_t len)
-+{
-+	return cqspi_use_direct_read(cqspi, from, len) && cqspi->rx_chan &&
-+	       len >= CQSPI_PHY_MIN_DIRECT_READ_LEN &&
-+	       IS_ALIGNED(from, 16) && IS_ALIGNED(from + len, 16);
-+}
-+
-+static int cqspi_direct_read_fallback(struct cqspi_flash_pdata *f_pdata,
-+				      const struct spi_mem_op *op,
-+				      unsigned long max_speed_hz,
-+				      u32 post_config_max_speed_hz)
-+{
-+	struct cqspi_st *cqspi = f_pdata->cqspi;
-+	loff_t from = op->addr.val;
-+	size_t len = op->data.nbytes;
-+	u_char *buf = op->data.buf.in;
-+	unsigned long configured_sclk = cqspi->sclk;
-+	bool reclock = op->max_freq == post_config_max_speed_hz &&
-+		       configured_sclk != max_speed_hz;
-+	int ret = 0;
-+
-+	/* Drop to the safe rate for this untuned transfer; PHY isn't used. */
-+	if (reclock)
-+		cqspi_configure(f_pdata, max_speed_hz);
-+
-+	if (!cqspi->rx_chan || !virt_addr_valid(buf))
-+		memcpy_fromio(buf, cqspi->ahb_base + from, len);
-+	else
-+		ret = cqspi_direct_read_dma(f_pdata, buf, from, len);
-+
-+	if (reclock)
-+		cqspi_configure(f_pdata, configured_sclk);
-+
-+	return ret;
-+}
-+
- static int cqspi_direct_read_execute(struct cqspi_flash_pdata *f_pdata,
- 				     const struct spi_mem_op *op,
-+				     unsigned long max_speed_hz,
- 				     u32 post_config_max_speed_hz)
- {
- 	struct cqspi_st *cqspi = f_pdata->cqspi;
- 	loff_t from = op->addr.val;
- 	size_t len = op->data.nbytes;
- 	u_char *buf = op->data.buf.in;
-+	int ret;
- 
--	if (!cqspi->rx_chan || !virt_addr_valid(buf)) {
--		memcpy_fromio(buf, cqspi->ahb_base + from, len);
--		return 0;
-+	if (!cqspi_use_tuned_phy(f_pdata, op, post_config_max_speed_hz) ||
-+	    !virt_addr_valid(buf) || !cqspi_phy_read_possible(cqspi, from, len)) {
-+		if (WARN_ON_ONCE(cqspi->phy_tuning_active))
-+			return -EINVAL;
-+		return cqspi_direct_read_fallback(f_pdata, op, max_speed_hz,
-+						  post_config_max_speed_hz);
-+	}
-+
-+	ret = cqspi_tune_phy_read(f_pdata, true);
-+	if (ret) {
-+		/* PHY disabled by a DLL lock failure; serve this read untuned */
-+		if (!f_pdata->use_tuned_phy)
-+			return cqspi_direct_read_fallback(f_pdata, op,
-+							  max_speed_hz,
-+							  post_config_max_speed_hz);
-+		return ret;
- 	}
-+	ret = cqspi_direct_read_dma(f_pdata, buf, from, len);
-+	ret = cqspi_tune_phy_read(f_pdata, false) ?: ret;
- 
--	return cqspi_direct_read_dma(f_pdata, buf, from, len);
-+	return ret;
- }
- 
- static ssize_t cqspi_read(struct cqspi_flash_pdata *f_pdata,
- 			  const struct spi_mem_op *op,
-+			  unsigned long max_speed_hz,
- 			  u32 post_config_max_speed_hz)
- {
- 	struct cqspi_st *cqspi = f_pdata->cqspi;
-@@ -1631,11 +1823,15 @@ static ssize_t cqspi_read(struct cqspi_flash_pdata *f_pdata,
- 	if (ret)
- 		return ret;
- 
--	if ((cqspi->use_direct_mode && ((from + len) <= cqspi->ahb_size)) ||
--	    (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE))
--		return cqspi_direct_read_execute(f_pdata, op,
-+	if (cqspi_use_direct_read(cqspi, from, len))
-+		return cqspi_direct_read_execute(f_pdata, op, max_speed_hz,
- 						 post_config_max_speed_hz);
- 
-+	/* Indirect mode has no PHY support; never run it at the tuned rate. */
-+	if (op->max_freq == post_config_max_speed_hz &&
-+	    cqspi->sclk != max_speed_hz)
-+		cqspi_configure(f_pdata, max_speed_hz);
-+
- 	if (cqspi->use_dma_read && ddata && ddata->indirect_read_dma &&
- 	    virt_addr_valid(buf) && ((dma_align & CQSPI_DMA_UNALIGN) == 0))
- 		return ddata->indirect_read_dma(f_pdata, buf, from, len);
-@@ -1647,22 +1843,32 @@ static int cqspi_mem_process(struct spi_mem *mem, const struct spi_mem_op *op)
- {
- 	struct cqspi_st *cqspi = spi_controller_get_devdata(mem->spi->controller);
- 	struct cqspi_flash_pdata *f_pdata;
--
--	f_pdata = &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
--	cqspi_configure(f_pdata, op->max_freq);
--
--	if (op->data.dir == SPI_MEM_DATA_IN && op->data.buf.in) {
-+	unsigned long sclk = op->max_freq;
-+	bool is_read = op->data.dir == SPI_MEM_DATA_IN && op->data.buf.in;
- 	/*
- 	 * Performing reads in DAC mode forces to read minimum 4 bytes
- 	 * which is unsupported on some flash devices during register
- 	 * reads, prefer STIG mode for such small reads.
- 	 */
--		if (!op->addr.nbytes ||
--		    (op->data.nbytes <= CQSPI_STIG_DATA_LEN_MAX &&
--		     !cqspi->disable_stig_mode))
-+	bool use_stig = is_read &&
-+			(!op->addr.nbytes ||
-+			 (op->data.nbytes <= CQSPI_STIG_DATA_LEN_MAX &&
-+			  !cqspi->disable_stig_mode));
-+
-+	f_pdata = &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
-+
-+	/* Tuning inactive, or STIG (no PHY handling of its own): use safe rate. */
-+	if (sclk == mem->spi->post_config_max_speed_hz &&
-+	    (!f_pdata->use_tuned_phy || use_stig))
-+		sclk = mem->spi->max_speed_hz;
-+
-+	cqspi_configure(f_pdata, sclk);
-+
-+	if (is_read) {
-+		if (use_stig)
- 			return cqspi_command_read(f_pdata, op);
- 
--		return cqspi_read(f_pdata, op,
-+		return cqspi_read(f_pdata, op, mem->spi->max_speed_hz,
- 				  mem->spi->post_config_max_speed_hz);
- 	}
- 
-@@ -3231,6 +3437,13 @@ static int cqspi_am654_ospi_execute_tuning(struct spi_mem *mem,
- 		f_pdata->phy_read_op.addr.val =
- 			f_pdata->phy_pattern_partition_offset;
- 
-+	/* Otherwise pattern reads fall back to the base rate and always match */
-+	if (!cqspi_phy_read_possible(cqspi, f_pdata->phy_read_op.addr.val,
-+				     sizeof(phy_tuning_pattern))) {
-+		dev_warn(dev, "pattern read cannot use PHY, skipping tuning\n");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	f_pdata->phy_read_op.max_freq = mem->spi->max_speed_hz;
- 
- 	/* One DMA-safe buffer for every pattern read of this run */
+ /**
+  * spinand_match_and_init() - Try to find a match between a device ID and an
+  *			      entry in a spinand_info table
 -- 
 2.34.1
 
