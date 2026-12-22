@@ -2,56 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4BD606A680
-	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 10:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840AC606A31A
+	for <linux-mtd@archiver.kernel.org>; Tue, 22 Dec 2026 10:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tSKcFTl5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iDtMoUug
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Cc:
-	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:To:From:Cc:Message-Id:Date:Mime-Version
+	:Reply-To:Subject:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ua2C9BEUxGCMlqD1E2gngVajxuyQaIbWP+UnbUQszA8=; b=tSKcFTl5UpHDMKMUMP5NKXCR6m
-	gmOWANlmOvVXZ70ko9mIOlkoAdmIWO6GhRjFg2lPrNdZmCFbfcbitlo9xAvYO5tsMpoC3hBAfqZNu
-	hyoq4EowQKjN322iup1B9P6l6aZ3qJ5Af1NiVB7TeuxwvDDunkrXaE33imcoSRT8GkGyh9HLmaU2P
-	/sgMLRD5qKJCj1loFQFUjC6B/8Uwx37ozQBAP6WxaF9BMAH97yXVJ/VzbZ9B/gzbyeKqq3+ha9avz
-	gfxcZJF7X/4Z4U/H1xRsYZc1Ei9d8fvD81YYdeNn+hyHEo/O4H3f0sgX8H/O0Nwmorj69j/28jIXC
-	o/y49doA==;
+	bh=BoAZWg+5A5iIdSuZ/8YIzKuL34wzX0hiDrsw0q4Y0ng=; b=iDtMoUugSpNi9HwPqGR/JD674M
+	xUmQM8FMOgm6soYdgESkFie4qgEAcrY9lxdBvJ683TWws91zcVqKtwj8rlmuxC+DwDqxOj3ansXsH
+	rhflmTwTc146/v0FtNjVzzHjcMD4NzpjnH8mhrcNaEMXWDJTKFA/mY5/RhYci0vCi+3I7dV86PlKW
+	JXlhVXqf+onkQ+f93v2LdY0eQCLe9xKNvtmasarMIRLi5xdnA1vDCQVX1goLdPy4A6OcUcvpNakvs
+	lSO8HDa+AJDPrDYU4kncEZngiPA+4wiycgz8XQChrEen6K59Xtn/tRpETIZM5gFx1T2G6UO/om1Ii
+	ymeO0COg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfx8Q-0000000AP9X-3D49;
-	Tue, 22 Dec 2026 10:30:22 +0000
-Received: from 0001.3ffe.de ([159.69.201.130])
+	id 1xfxG5-0000000AQ5P-36tZ;
+	Tue, 22 Dec 2026 10:38:17 +0000
+Received: from 0001.3ffe.de ([2a01:4f8:c0c:9d57::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfx8N-0000000AP8x-3Ks6
+	id 1xfxG3-0000000AQ4l-1g60
 	for linux-mtd@lists.infradead.org;
-	Tue, 22 Dec 2026 10:30:20 +0000
+	Tue, 22 Dec 2026 10:38:16 +0000
 Received: from localhost (unknown [IPv6:2a02:810b:4320:1000:4685:ff:fe12:5967])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.3ffe.de (Postfix) with ESMTPSA id E61DB6EC;
-	Tue, 22 Dec 2026 11:30:17 +0100 (CET)
+	by mail.3ffe.de (Postfix) with ESMTPSA id 33C8E519;
+	Tue, 22 Dec 2026 11:28:03 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Date: Tue, 22 Dec 2026 11:30:17 +0100
-Message-Id: <DNR6WWDCU67T.5SFMHBUW9IVX@kernel.org>
-Subject: [GIT PULL] mtd: spi-nor: Changes for 7.5
+Date: Tue, 22 Dec 2026 11:28:02 +0100
+Message-Id: <DNR6V6G1360F.YQPMXSQVIOF@kernel.org>
 Cc: "Richard Weinberger" <richard@nod.at>, "Vignesh Raghavendra"
  <vigneshr@ti.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Takahiro
  Kuwano" <takahiro.kuwano@infineon.com>, <linux-mtd@lists.infradead.org>
 From: "Michael Walle" <mwalle@kernel.org>
 To: "Miquel Raynal" <miquel.raynal@bootlin.com>
 X-Mailer: aerc 0.20.0
-References: <DNR6V6G1360F.YQPMXSQVIOF@kernel.org>
-In-Reply-To: <DNR6V6G1360F.YQPMXSQVIOF@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_023019_981201_8B0CB002 
-X-CRM114-Status: UNSURE (   8.08  )
+X-CRM114-CacheID: sfid-20261222_023815_599741_3D358A32 
+X-CRM114-Status: UNSURE (   7.37  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.7 (/)
+X-Spam-Score: 1.1 (+)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,15 +61,13 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,MISSING_SUBJECT,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-
-[I'm sorry, I forgot the subject..]
 
 The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
@@ -127,7 +122,6 @@ Paul Cercueil (1):
  drivers/mtd/spi-nor/sfdp.h     |   1 +
  drivers/mtd/spi-nor/spansion.c |   5 -
  6 files changed, 181 insertions(+), 88 deletions(-)
-
 
 ______________________________________________________
 Linux MTD discussion mailing list
