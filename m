@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DEC606A31A
-	for <linux-mtd@archiver.kernel.org>; Wed, 23 Dec 2026 06:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB12606A31A
+	for <linux-mtd@archiver.kernel.org>; Wed, 23 Dec 2026 07:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k0sQgDAq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XPOrtfg0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4Hsvxg8;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pJohlItY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,48 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fTIMLXNilSBuPHwPO0VLYEXRuez584sgW6uUGpZjMSQ=; b=k0sQgDAqhBKmf+NgGKsBt5PCrR
-	l1payvY+v/rYYJrtW6yyKRjRwTyurDqA/+rCzZ28valCpVDw3TK9SsuqJVuwbwBp/SkU1kldW19ok
-	1sOFIoTFjGA1gvz10q9xGUxtrvyYHKG3tOoDvUcsfczIYqtmvRMBacnmerTM/2BaxrPhItjMEqyg7
-	Sb7DyuEOw+iAgO0bvvCtarxCfED02CC+Prs41JlKyfFaDuaVeB5S4kI5I6M7gMvV4F96kEheJyS4p
-	EsdiIP65gHkyGTtnHIf0EULW7eM/Uxj+UYMaDDS5oNYAHX8yUXra67wCp4scwM6ArSR6bRlVmOtoV
-	kuplgo0Q==;
+	bh=x0UvSH/pk+IDjnM3+Q5z2EcWaWdWQHpkohIafPiFRcI=; b=g4Hsvxg875SOsn8IDt2zXwEO3v
+	y1Z9nADqLOshOkfA3YFcIZ/VIt3nTIZJATUvV9Bj61FCKzKeZbFI2kuuVeo0IZRkhb4nc22+NvGhE
+	OZgzhaOswsK0/5MqRhesFHZz3DV8DetnPQL/539BS0KkJH1Ful3lS/oZwTjOZA4BopokE6zpqnCJK
+	oICidqK/eKGRxXUCj3wfB3QRDAsHjjbNrR2WDLmzWHct+hYlVt0MDvFoE5wN5T6g6RDlG4NNjus5e
+	zbnHBDsbdDp12cZO0aJTRATCVMCmyxbA1HdngM8/g0S48CeKQ6eoViDh4Jv9hKnKajdf9Al/7XowN
+	9KguRnRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFXk-0000000CXjV-2p9K;
-	Wed, 23 Dec 2026 06:09:44 +0000
-Received: from out28-221.mail.aliyun.com ([115.124.28.221])
+	id 1xgGSH-0000000Cfrz-3AdM;
+	Wed, 23 Dec 2026 07:08:09 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFXe-0000000CXiw-1iy9
+	id 1xgGSE-0000000CfrU-1BpZ
 	for linux-mtd@lists.infradead.org;
-	Wed, 23 Dec 2026 06:09:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798006175; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8x80d9HgMxy2QNMoXlJcon+/cTIa0jkLzIi4hf6/X78=;
-	b=XPOrtfg022nMCjfSnZ+plQPqKg54RI3OdNl8j8a80MhMhBChNwdm25Ptek9WCHPHeZBvmDtM2HRT0brh/s1hl5Dtw8FhRWDrt+4pBxUr7shFSJemxWdxsamvdMRQhlpT/kSBfTB1lwaGzY59B38MwGeZda/2L0pXJ14cWK3veoE=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.05487569|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00350752-0.00266493-0.993828;FP=12429929459316452551|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kUGrhgG_1798006173;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kUGrhgG_1798006173 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:09:34 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
+	Wed, 23 Dec 2026 07:08:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7b
+	GhO671JRW/NNScPCTRl94+0MdFvmc1WJ7npJQvgHg=; b=pJohlItYPSoNGuJdvI
+	Z72/46REfUPXPcHs3ZNjAm/Pudm0dPifJi1oAPSZGdNx1LzNG6rFoV9JvaMl7jvb
+	1kd3GruU8lCOCKPW8gsODQRS0qw1+5MkRsfZTZ+yzRuOx+RaZj/OgPjJwB31nwJg
+	J0pWCxb9MtLU7SANwjSJ2irMY=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXn44ycytrKClFRA--.20055S2;
+	Wed, 23 Dec 2026 15:07:31 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH v3] mtd: rawnand: nuvoton: skip error-free and unconfigured BCH status fields
-Date: Wed, 23 Dec 2026 14:09:32 +0800
-Message-ID: <20261223060932.31883-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC status read
+Date: Wed, 23 Dec 2026 15:07:29 +0800
+Message-ID: <20261223070729.105593-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: _____wDXn44ycytrKClFRA--.20055S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jw4DKr17tF18uFyUKw4Uurg_yoWfur18pF
+	WUKa13Cr1UGF4SvF1UAa1rCr1Yy3Z5JrW5Gr95Z345u3Z8KryY9r10yw1IvF1UCrZxAry3
+	ZayUKasIgF1DC3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQXoxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RaP32srczaTFwAA3q
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_220939_961690_BF9B6350 
-X-CRM114-Status: GOOD (  10.92  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_230806_863008_8AE1D3BA 
+X-CRM114-Status: GOOD (  20.23  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,70 +73,243 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ma35_nfi_ecc_check() only skips a NANDECCESx register when all of its
-status fields are zero.  Within a non-zero register, every field that
-is not 0x01 is treated as an uncorrectable error, including 0x00.
-A field of 0x00 means that the corresponding ECC step is error-free.
-As a result, a correctable error in one configured step is reported as
-uncorrectable as soon as any other field examined in the same register
-is 0x00: another error-free configured step, or an unused field when
-the register holds fewer than four steps.
+toshiba_nand_benand_read_eccstatus_op() passes
+PSEC_TO_NSEC(sdr->tADL_min) without checking the return value of
+nand_get_sdr_timings(). That helper returns ERR_PTR(-EINVAL) when the
+configured interface is not SDR. Because nand_choose_best_nvddr_timings()
+also tries NV-DDR mode 0 for non-ONFI devices on controllers that accept
+it, a BENAND ECC status read on an NV-DDR interface dereferences an
+ERR_PTR.
 
-The inner loop always iterates over all four fields of a register,
-regardless of chip->ecc.steps.  For a 2 KiB page with 1024-byte ECC
-steps, chip->ecc.steps is 2 and only one register is used; the remaining
-two fields do not belong to a configured step.
+In addition, 8-bit status reads with force_8bit receive every byte
+twice in NV-DDR mode (once per clock edge). Without doubling the read
+length into a temporary buffer and keeping every even byte,
+ecc_status[] only captures the first half of the sectors duplicated,
+so toshiba_nand_benand_eccstatus() double-counts bitflips for the first
+half of the page and silently misses ECC status (including uncorrectable
+errors) for the second half.
 
-Skip 0x00 status fields, and stop the loop once j * 4 + i reaches
-chip->ecc.steps.  Correctable errors on configured steps are then
-handled without the zero fields aborting the read, while genuine
-uncorrectable errors are still reported.
+Use NAND_COMMON_TIMING_NS(conf, tADL_min) so both SDR and NV-DDR
+interface configurations supply tADL_min. Reject a missing status buffer
+or out-of-range chip->ecc.steps (<= 0 or > TOSHIBA_NAND_MAX_ECC_STEPS)
+with -EOPNOTSUPP. Pre-allocate a 2 * TOSHIBA_NAND_MAX_ECC_STEPS
+(16-byte) DMA-safe heap buffer via kcalloc() in
+toshiba_nand_benand_init(), store it in manufacturer private data, and
+free it in a new toshiba_nand_cleanup() callback. Reuse that buffer
+(serialized by chip->lock via nand_get_device()) for both SDR and
+NV-DDR status reads instead of passing a stack buffer or allocating on
+the page-read I/O path, where GFP_KERNEL direct reclaim could deadlock
+under chip->lock, chip->controller->lock, or filesystem locks such as
+JFFS2 f->sem.
 
-Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+runtime-tested in QEMU (KASAN + lockdep) with a mock ->exec_op()
+selftest; not tested on real BENAND hardware.
+
+Fixes: a9ecc8c814e9 ("mtd: rawnand: Choose the best timings, NV-DDR included")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Changes in v4:
+- Remove the per-read kcalloc(..., GFP_KERNEL) / kfree() from
+  toshiba_nand_benand_read_eccstatus_op() to avoid direct-reclaim
+  deadlocks under chip->lock, chip->controller->lock, and filesystem
+  locks (e.g., JFFS2 f->sem) as well as per-page slab churn and
+  -ENOMEM fallbacks, as requested by Miquel Raynal and Sashiko AI
+  review.
+- Pre-allocate a 2 * TOSHIBA_NAND_MAX_ECC_STEPS (16-byte) heap buffer
+  once in toshiba_nand_benand_init() via nand_set_manufacturer_data(),
+  free it in toshiba_nand_cleanup(), and reuse it for both SDR and
+  NV-DDR reads.
+- Propagate -ENOMEM from toshiba_nand_benand_init() through
+  toshiba_nand_init(), and check for a non-NULL buffer before use.
+- v3: https://lore.kernel.org/r/20261221074024.318639-1-zihengw03@163.com
 
-diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-index 1a285cd8fad6..504a7381ad9e 100644
---- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-+++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-@@ -399,7 +399,13 @@ static int ma35_nfi_ecc_check(struct nand_chip *chip, u8 *addr)
- 		if (!status)
- 			continue;
+Changes in v3:
+- Avoid placing the NV-DDR bounce buffer on the stack because
+  cadence-nand-controller checks virt_addr_valid() without
+  !object_is_on_stack() and can DMA-map an 8-byte status read on
+  kernels without CONFIG_VMAP_STACK.
+- Reject non-positive chip->ecc.steps (<= 0) alongside
+  > TOSHIBA_NAND_MAX_ECC_STEPS (avoiding zero-length transfers and
+  ZERO_SIZE_PTR).
+- v2: https://lore.kernel.org/r/20261220130422.209542-1-zihengw03@163.com
+
+Changes in v2:
+- Point Fixes: to a9ecc8c814e9 ("mtd: rawnand: Choose the best timings,
+  NV-DDR included") instead of fca88925d769, because only SDR existed
+  at fca88925d769 and older stable trees lack NAND_COMMON_TIMING_NS()
+  from d7a773e8812b.
+- Handle NV-DDR double-byte 8-bit status reads in
+  toshiba_nand_benand_read_eccstatus_op() using a temporary 2x buffer
+  and copying even bytes back into ecc_status[], and guard
+  chip->ecc.steps against TOSHIBA_NAND_MAX_ECC_STEPS.
+- v1: https://lore.kernel.org/r/20261220093324.183232-1-zihengw03@163.com
+
+QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
+in-module selftest calling toshiba_nand_benand_init(),
+toshiba_nand_benand_eccstatus(), and toshiba_nand_cleanup() against a
+mock ->exec_op() modeling NV-DDR double-clock-edge byte duplication and
+verifying !ZERO_OR_NULL_PTR(out) && !object_is_on_stack(out) &&
+virt_addr_valid(out) on 0x7A ECC status-read transfers; fallback
+nand_status_op() 0x70 transfers are not covered by that assertion).
+After setup via toshiba_nand_benand_init() (ret=0, priv=1), all 9
+read/fallback cases passed with zero KASAN or lockdep reports:
+- NV-DDR 4-sector [1, 2, 3, 0x0F] (len=8, dma_safe=1, max=3,
+  corrected=6, failed=1, delay_ns=400)
+- NV-DDR 8-sector [0..6, 0x0F] (len=16, dma_safe=1, max=6,
+  corrected=21, failed=1)
+- SDR 4-sector [1, 2, 3, 0x0F] (len=4, dma_safe=1, max=3,
+  corrected=6, failed=1, delay_ns=400)
+- SDR 8-sector [0..6, 0x0F] (len=8, dma_safe=1, max=6,
+  corrected=21, failed=1)
+- NV-DDR -EIO error path (fallback to nand_status_op(), ret=0, fb=1)
+- ecc.steps=9 (-EOPNOTSUPP fallback to nand_status_op(), ret=0, fb=1)
+- ecc.steps=-1 (-EOPNOTSUPP fallback to nand_status_op(), ret=0, fb=1)
+- ecc.steps=0 on NV-DDR (-EOPNOTSUPP fallback to nand_status_op(),
+  len=99, ret=0, fb=1)
+- Post-cleanup read (priv_null=1, fallback to nand_status_op(),
+  ret=0, fb=1)
+
+ drivers/mtd/nand/raw/nand_toshiba.c | 62 +++++++++++++++++++++++++++++++------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nand_toshiba.c b/drivers/mtd/nand/raw/nand_toshiba.c
+index 32062b26a1f6..e546801f9b64 100644
+--- a/drivers/mtd/nand/raw/nand_toshiba.c
++++ b/drivers/mtd/nand/raw/nand_toshiba.c
+@@ -6,6 +6,8 @@
+  * Author: Boris Brezillon <boris.brezillon@free-electrons.com>
+  */
  
--		for (i = 0; i < 4; i++) {
-+		for (i = 0; i < 4; i++, status >>= 8) {
-+			if (j * 4 + i >= chip->ecc.steps)
-+				break;
++#include <linux/slab.h>
 +
-+			if ((status & ECC_STATUS_MASK) == 0x00)
-+				continue;
+ #include "internals.h"
+ 
+ /* Bit for detecting BENAND */
+@@ -29,19 +31,40 @@
+ static int toshiba_nand_benand_read_eccstatus_op(struct nand_chip *chip,
+ 						 u8 *buf)
+ {
+-	u8 *ecc_status = buf;
++	u8 *status_buf = nand_get_manufacturer_data(chip);
+ 
+ 	if (nand_has_exec_op(chip)) {
+-		const struct nand_sdr_timings *sdr =
+-			nand_get_sdr_timings(nand_get_interface_config(chip));
++		const struct nand_interface_config *conf =
++			nand_get_interface_config(chip);
++		bool nvddr = nand_interface_is_nvddr(conf);
+ 		struct nand_op_instr instrs[] = {
+ 			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
+-				    PSEC_TO_NSEC(sdr->tADL_min)),
+-			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
++				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
++			NAND_OP_8BIT_DATA_IN(0, status_buf, 0),
+ 		};
+ 		struct nand_operation op = NAND_OPERATION(chip->cur_cs, instrs);
++		int i, ret;
 +
- 			if ((status & ECC_STATUS_MASK) == 0x01) {
- 				/* Correctable error */
- 				cnt = (status >> 2) & ECC_ERR_CNT_MASK;
-@@ -412,7 +418,6 @@ static int ma35_nfi_ecc_check(struct nand_chip *chip, u8 *addr)
- 				dev_err(nand->dev, "uncorrectable error! 0x%4x\n", status);
- 				return -EBADMSG;
- 			}
--			status >>= 8;
- 		}
++		if (!status_buf || chip->ecc.steps <= 0 ||
++		    chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
++			return -EOPNOTSUPP;
++
++		/* ECC status bytes are received twice in NV-DDR mode */
++		instrs[1].ctx.data.len = nvddr ? chip->ecc.steps * 2 :
++						 chip->ecc.steps;
++
++		ret = nand_exec_op(chip, &op);
++		if (ret)
++			return ret;
+ 
+-		return nand_exec_op(chip, &op);
++		if (nvddr) {
++			for (i = 0; i < chip->ecc.steps; i++)
++				buf[i] = status_buf[i * 2];
++		} else {
++			memcpy(buf, status_buf, chip->ecc.steps);
++		}
++
++		return 0;
  	}
- 	return maxbitflips;
+ 
+ 	return -ENOTSUPP;
+@@ -119,9 +142,16 @@ toshiba_nand_read_subpage_benand(struct nand_chip *chip, uint32_t data_offs,
+ 	return toshiba_nand_benand_eccstatus(chip);
+ }
+ 
+-static void toshiba_nand_benand_init(struct nand_chip *chip)
++static int toshiba_nand_benand_init(struct nand_chip *chip)
+ {
+ 	struct mtd_info *mtd = nand_to_mtd(chip);
++	u8 *ecc_status_buf;
++
++	ecc_status_buf = kcalloc(2, TOSHIBA_NAND_MAX_ECC_STEPS, GFP_KERNEL);
++	if (!ecc_status_buf)
++		return -ENOMEM;
++
++	nand_set_manufacturer_data(chip, ecc_status_buf);
+ 
+ 	/*
+ 	 * On BENAND, the entire OOB region can be used by the MTD user.
+@@ -141,6 +171,8 @@ static void toshiba_nand_benand_init(struct nand_chip *chip)
+ 	chip->options |= NAND_SUBPAGE_READ;
+ 
+ 	mtd_set_ooblayout(mtd, nand_get_large_page_ooblayout());
++
++	return 0;
+ }
+ 
+ static void toshiba_nand_decode_id(struct nand_chip *chip)
+@@ -273,14 +305,19 @@ static int th58nvg2s3hbai4_init(struct nand_chip *chip)
+ 
+ static int toshiba_nand_init(struct nand_chip *chip)
+ {
++	int ret;
++
+ 	if (nand_is_slc(chip))
+ 		chip->options |= NAND_BBM_FIRSTPAGE | NAND_BBM_SECONDPAGE;
+ 
+ 	/* Check that chip is BENAND and ECC mode is on-die */
+ 	if (nand_is_slc(chip) &&
+ 	    chip->ecc.engine_type == NAND_ECC_ENGINE_TYPE_ON_DIE &&
+-	    chip->id.data[4] & TOSHIBA_NAND_ID4_IS_BENAND)
+-		toshiba_nand_benand_init(chip);
++	    chip->id.data[4] & TOSHIBA_NAND_ID4_IS_BENAND) {
++		ret = toshiba_nand_benand_init(chip);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (!strcmp("TC58TEG5DCLTA00", chip->parameters.model))
+ 		tc58teg5dclta00_init(chip);
+@@ -298,7 +335,14 @@ static int toshiba_nand_init(struct nand_chip *chip)
+ 	return 0;
+ }
+ 
++static void toshiba_nand_cleanup(struct nand_chip *chip)
++{
++	kfree(nand_get_manufacturer_data(chip));
++	nand_set_manufacturer_data(chip, NULL);
++}
++
+ const struct nand_manufacturer_ops toshiba_nand_manuf_ops = {
+ 	.detect = toshiba_nand_decode_id,
+ 	.init = toshiba_nand_init,
++	.cleanup = toshiba_nand_cleanup,
+ };
 -- 
-2.50.1
+2.43.0
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
 
 ______________________________________________________
