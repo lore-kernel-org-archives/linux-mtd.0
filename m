@@ -2,185 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC34606A32A
-	for <linux-mtd@archiver.kernel.org>; Thu, 24 Dec 2026 09:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92839606A31A
+	for <linux-mtd@archiver.kernel.org>; Thu, 24 Dec 2026 09:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZsRCrxvB;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=hqETFOjH;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=VZm3UBrQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z8DvB63a;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rfdsnlah
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=j7y1mLeR6NJykoWuD0QKlAIxGdjcvwhbkvyY4bPl5bk=; b=ZsRCrxvBrURlJ3vBR6VUHaGPFU
-	LQ+ZbRgc6NrqB1ij8+5ltahCsYsHGWvawabYYYXez/Ir4mvV25LtDTAu1xZzI5aXJjBxapBhnpbSj
-	OXsWol40nW6pmt/axQCDp6hVLuhYBYxi9x7V8TDchV/lWIUjfDHgWh63YjoqTyG3R7ob8oUHzZuhR
-	yJtbw7VXe2+5bFLkMs1jZcTuIIQKvVfmT5slOg61jf8M85aZG5x+WaFjQqqNp0Z0osnPkTbOI0ga5
-	dttFn2dSqdo2WcvdZLMvDV5XndkCQSgOBHdo+AMbRhHqIA9n4ASekVlJ3p+PMKUtukb8vsgE5FSGV
-	O+1Jvdhg==;
+	bh=vq4zZKqb8YKU1R6v9HV2YcT5zD0IvDwbJM2+I2sL8Ms=; b=z8DvB63aur48YO+7E6S2nrT+5P
+	kcKy8MflHor5nusVp6ScvhT1/SQBfZ/5oDn0cWzYbQEpMobSb6eARz9lOT7Fy+QrV8KIDk6XzHda0
+	GyXykxe0kZjUVt0FZz9z77SNUzL1k3f1K6O0Zn+uuAXTrplY8y57ev6o+o6ramsBH9ho4YpUpXYq7
+	AWxZtOJW95InYcueUElhNHuSmfRT9ESztzoH8oW6+qKvtZONJYgy20eezRXeD7lZnDqhseNiG6NSP
+	wujGeeKMOjgdfWAOkIDR407o7kJwq5gRoYte58NRMBKNvPK57uaDqINgU3kOljnyakeowAYhmoznI
+	9RUdw2vA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgexO-0000000Ek8K-2C72;
-	Thu, 24 Dec 2026 09:17:54 +0000
-Received: from smtp14.infineon.com ([2a00:18f0:1e00:4::6])
+	id 1xgfYy-0000000Eq7W-2fqZ;
+	Thu, 24 Dec 2026 09:56:44 +0000
+Received: from m16.mail.163.com ([220.197.31.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgexL-0000000Ek7M-1gaG;
-	Thu, 24 Dec 2026 09:17:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
-  t=1798103871; x=1829639871;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
-  b=hqETFOjH2DNvdokomTzeuzxYU6sDe/MtNaTguNq9aOI1BhLbtuwyjik8
-   FBJp+JoOJZFpTpP57Pes+DQth3UW2/PmKI91RE1NLqbNckc7xZZ/P8b8t
-   AJ2JNIpb7KOTBVd4kcAeRiMWYOsfPkRJvCaHhAL22u6OHG1GqBmLcIsJ5
-   s=;
-X-CSE-ConnectionGUID: I8Tpy8PXRiabeyokO5bCdA==
-X-CSE-MsgGUID: vibvjbEOS0adgtsqV3Oj/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="161951854"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794870000"; 
-   d="scan'208";a="161951854"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO MUCSE814.infineon.com) ([172.23.29.40])
-  by smtp14.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 10:17:45 +0100
-Received: from MUCSE817.infineon.com (172.23.29.43) by MUCSE814.infineon.com
- (172.23.29.40) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 24 Dec
- 2026 10:17:45 +0100
-Received: from DMUCS0011.ifxdmz.net (10.32.24.69) by MUCSE817.infineon.com
- (172.23.29.43) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Thu, 24 Dec 2026 10:17:45 +0100
-Received: from AM0PR07CU002.outbound.protection.outlook.com (40.93.65.66) by
- ifxsmtp-edge.infineon.com (10.32.8.117) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 10:17:45 +0100
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=explbLaPp0tUXdko/q+PuWacZApOeAbMqpFfDd/VBowKQVRq+R5X+JudhIf4R3jw6CO8mCNhy4FZHvpD6oT8iql6hkb21pnZ/0Gu1LfMKDsNH/zOq50DcvkJh6oE2hqsnW7NPw4Luy0PoUQWW2G5+bUs73kfuC5PzlePqx/5rZlqv9sTLz/boL+JlUsW4014ww4/HyP1/tsVmxI1qYzmarx3ngY0YopAuKo4aQo3jjPkLUQ2IJsODypltvYRJbnLddmROgvqUr+1iBt4JzrrWPLYtaBp2a5ixSCCwJScsmpMR1VDGQV7TmPMrnBUHQGRVqQnBYMJpv1kWeq2P2RqaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
- b=qZydqZNb4Kb9A68+MgxLpGBCfkFh53L5pofbmTXfPoSDL+oxCXlA98jDZzbsTalkogAptD86i1DmEBVugRLc3ZdVWeiZWxKpa/k04Xt4Dn+sonrf3byvT2UUE2XMfUNSkVJ//Sx1NatgTGupSkbHwhkHeyYL3w2fdhxusyfM6It0HRZ2qY1QFf8Jt/JwrL1dpyVQ/PTLhWfzzggr7d/klykw7NCoZvu8t3I5oX5B1BmCh5oSWVQBQLevWDYkHLjgno/3/bkmPg5912EkaPc9/oUPWZ20E0oHxAjNn4N+UAd3U6f40AA+0Bu0+lnq2NkzkqgTMBuuRFBD6OGOS9JmAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=infineon.com; dmarc=pass action=none header.from=infineon.com;
- dkim=pass header.d=infineon.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=infineon.onmicrosoft.com; s=selector2-infineon-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
- b=VZm3UBrQLvhUNHzr906XGq7muxeb6LUsqsn8lLy58LMDcmNVaDLFQRdk55yVnybTXONKVjqHLADc5lmWeYGC2si2px2GVwIlzGOA4/Q35Hp6degiW0AIXDxXJFdL65Qjae/MjdRoIcW/4t6MDOJU0NMJa3pSeEfEwI+EZ44sHsk=
-Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
- (2603:10a6:250:101::14) by GV2PR03MB8850.eurprd03.prod.outlook.com with HTTP
- via P2P; Thu, 24 Dec 2026 09:17:41 +0000
-Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
- ([fe80::bc79:b6b8:9e94:bb18]) by MA9PR03MB672438.eurprd03.prod.outlook.com
- ([fe80::bc79:b6b8:9e94:bb18%3]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 09:17:37 +0000
-From: <Takahiro.Kuwano@infineon.com>
-To: <miquel.raynal@bootlin.com>, <mwalle@kernel.org>
-CC: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
-	<xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
-	<valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
-	<haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
-	<mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
-	<pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
-	<tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
-	<alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
-	<matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
-	<yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
-	<j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
-	<thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
-	<chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
-	<imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
-	<linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<openbmc@lists.ozlabs.org>
-Subject: RE: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
- cycles when relevant
-Thread-Topic: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
- cycles when relevant
-Thread-Index: AQHdfnrlM0uKM20Ahku/G1LADhE8A7dipAAAgAAC+lCAAAhHgIAAA/NFgABSDACAABpgo4AI7YEw
-Date: Thu, 24 Dec 2026 09:17:37 +0000
-Message-ID: <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=infineon.com;
-x-ms-traffictypediagnostic: MA9PR03MB672438:EE_|GV2PR03MB8850:EE_
-x-ms-publictraffictype: Email
-client-request-id: 3b8515dd-cfe4-4cb4-9ece-597bee022234
-request-id: 0bb522fd-451a-4755-734f-08df619ec0e0
-x-ms-office365-filtering-correlation-id: 0bb522fd-451a-4755-734f-08df619ec0e0
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|7416014|1800799024|376014|23010399003|366016|22082099003|18002099003|261028144727099003|261021121427099003|10067099003|261026140227099003|38070700021|261022105027099003|261022075727099003|261026121527099003|261022115727099003|261102123227099003|261009223027099003|5023799004|56012099006|11063799006|4143699003|3023799007;
-x-microsoft-antispam-message-info: lUA73sWsFGkTl3Vsfobl8wNUO9lhamlO9NMcH3YA67JCr1nVBuvznsRzd6FjaCvWyLMiw94yB+lhg4gOO4akuNVVQ2NTswlstikECTw1/zUsiZyYV5EcXezjG89XkbnM6XuSfoq/LFyYOpJzw2+RplDTxlMSD4XZXmeshd4wiNg2PIKWjw0maqKVN2AQQiSUpRU4mbjTqGd4VulDf4W6sMJfz+6+jxFhctagkaNcIE25KvZ5kOoemE1u3ap2NmFh5Mvohkf+JmV98U4ZXeztr1lmC2hrp8A+KgXEFdDOB7Q6NxoYtCdM25OrruZlgYH1LDuUXiChOz3CIMhaOZSl2UZmwJarFR+BFIHq1ma5grZisgPzAYAWph+w/NyhENjmSINuIO9lMoCSsu/b+/aH4AWeURMly/mWa+Dpw/CbcxER9fImX88fjyPGyKZNCrEgxjOv1FxVFByc3Ea73OJcsbctDA4y1XXBODRVgQx/4ZfQRk2e46UaNkXDzpttNeihWjFWcaIVSc6aRfJduWhTi5DpxC2Vrr0l9LfudF+UmS37KeHYw+134uUQATr9v9BJG0ySi6LgYh2D41FloPd+I8Wau1+xmcJYnRaDoYfrWrgYlfKRvKVZYwbFdOaMgQc9659ww5Jws2BD29ZPyZL+7vMCSSO7Zj8NDYZf/cJ1VjM=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(10067099003)(261026140227099003)(38070700021)(261022105027099003)(261022075727099003)(261026121527099003)(261022115727099003)(261102123227099003)(261009223027099003)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?I/+lKh6nbMRPqkYsq8AOxOfBbV4ak6B10pPnGSUUrwaPcmcvKpVq8y2zsc?=
- =?iso-8859-1?Q?mxmt/XZlkoq+ujbBSM0aReolwTTxcPaNxZJi/rEg57dx587Fa11i3nbvZW?=
- =?iso-8859-1?Q?X4W3L7duOmr/9YMn/3y7ZgQokY3rNT5paaXA0s3If9H+3x3t7MUT87dsuj?=
- =?iso-8859-1?Q?NzECefW5K47kOSukXGQEKsTqGNgV/xzFKIMRG8H57lgVznIUEy0OhT7RU3?=
- =?iso-8859-1?Q?K3NxyZ6UjTKo14nZnj2wNiGlhr/PDIpoYgYwSNnFu6aRmZbn1KkgboXtbh?=
- =?iso-8859-1?Q?WsoQRBUW6XdMeLUqtG+JvGSRHXGNGOLOxQpp2rMdrLfbkjjQ6JvQRwVwhL?=
- =?iso-8859-1?Q?da0KcMZzoRkGo1yVTWTb5H5yaLssToQnMmK6anJkk8u7X/HvToR7dV6RK2?=
- =?iso-8859-1?Q?RW2LT2cC4ARkVicIyMaTOAgpaLLPVpGoAdMjFh5LBC1y64c/U8szNdMJMj?=
- =?iso-8859-1?Q?0lM9TkZuRJQ/44L2xp/OmNqhOwTToUcPZeVyqPC5eAIFovYedBmQt+Az38?=
- =?iso-8859-1?Q?zqh+j56bMw8fe6nNaK1YPifHNRA9+wU0suq5bkA2sgU0oQx5P3eub31WeD?=
- =?iso-8859-1?Q?nr1hTmPVwL+mHWtmEAvqtfTEGngpWda4SkqUHuXxAJlW2RfBqfklVhGKd0?=
- =?iso-8859-1?Q?mdGVQu8cX2PckHEzd+LE/GmIlLelNynsVXGY8YEBiaLGT+xql1xoL4boQv?=
- =?iso-8859-1?Q?ys2ScQiZ99EeKIElH1m9ybxYlFW3sfHhhpWpdbffbX8kN0pib1Z8/0H8z5?=
- =?iso-8859-1?Q?kKRffowbszNuPc/L0pspG/yPjdEKexNDr6dO8IugooIhDe7I6TQfWyRhW2?=
- =?iso-8859-1?Q?fDrSyQAu/XDNxFjhhxQbAwyfbeLJ48MkvoeriO+z/OAIbvwMGWKBjx+G9z?=
- =?iso-8859-1?Q?Eg5qMP2c2ywm9RkWhRYy0IroQ1v/Qn7ghOiSWeb/sIoAY5/Yp6RpZ9W14t?=
- =?iso-8859-1?Q?Fjy9Y8H56hGueIIov3GL6IajlKKwjuVojz+fgGxe1ci5HM0Cx5yNC/4md3?=
- =?iso-8859-1?Q?ZCfhMCVo0YcqQ1T28vl0OOxx3DdnPvruK9qtoCQa7vsajK1QPqVAsAJoOx?=
- =?iso-8859-1?Q?cEJzKtQSVT4z/HvaiA5S/ODxDSFlE3e/4S0lWRqGsEbHXB2DDhcfX1q2hj?=
- =?iso-8859-1?Q?nCjeS4DAVkt2CTeOrjH2NZJEzCGVjgRlHCkitVDTGkaFz7LW4tSGtopkCi?=
- =?iso-8859-1?Q?iW8xKfvkgyMlbHy8PoEoeqVRGVfHZ+n1S5sWlTYWXMXANv6JWDyw7ZkZf7?=
- =?iso-8859-1?Q?DvenSu/ab3X2JT0xGHJkx2ygr8fxSNVMJKE7iL7m22mdwV7uPNZW0SPKGk?=
- =?iso-8859-1?Q?sFJ+arwC6AAsXgGbq/9izH+LxfgCDVGm/lmGtqdDzlgQGPBB/Ivg6nSkr9?=
- =?iso-8859-1?Q?dd8pqe8wXRu5bOBd0dOTfv/0quk5o0qV+fTlHbySfRQm1HVR4xLfYumrBU?=
- =?iso-8859-1?Q?sHnJlKXpCZHVSAOWVjr2NMQWCIZQsxoSr5MQJP+c5wunVaHfUjc9HGKSmH?=
- =?iso-8859-1?Q?N/3vmbBecp7UqSaxBwomZHBA1C8/g5Tzc/JtQYZR+4qcg5JjdYk9BhulWj?=
- =?iso-8859-1?Q?n1AKZq5WOwmip/0FKNq0QoyE93PspNvS/ELkNzxPkPzTkkI1sbwAkOwHjd?=
- =?iso-8859-1?Q?FeTRPN9NBgX7TuUns2rBbuCf/e2huiOhpGhstfBUkyeidAf3WXp1A7CyWe?=
- =?iso-8859-1?Q?3tzcMTRM3C/ZWbFrFQAf9tAIAAM8fszGgdQNF4xg/aBPB1pBqEijrWVarP?=
- =?iso-8859-1?Q?3++8tAD4vw52oADD09emT/K4GDxU7sCkT0/MDvd6+n1+2HofI47BEsZKMC?=
- =?iso-8859-1?Q?q/boifRyEmHwjh8YaO0CZb+xapee3kU=3D?=
+	id 1xgfYv-0000000Eq7B-0Mog
+	for linux-mtd@lists.infradead.org;
+	Thu, 24 Dec 2026 09:56:43 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=B0
+	/tiIxbS1kX3AaKHohRy+t0IK2+sX4d1C/8/mDicb4=; b=RfdsnlahTWZeck3zfw
+	K41aNHliDL4/2INabALSoR0nUGDvtCeNl97XaSLJvAnZgsl6bscbGAZRAdhXxPhB
+	Z2pb0AG3AnwtZRQteVFg2BSZqFwv31/ZlobhzMnCrWZ6PhZ0k8uPHAOn0uqwcmUK
+	yBiKsK2n5/RUzN+idfcdN/Bxg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD31xVG7CxrYwT_RA--.53611S2;
+	Thu, 24 Dec 2026 17:56:23 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC status read
+Date: Thu, 24 Dec 2026 17:56:19 +0800
+Message-ID: <20261224095619.262635-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: gVfjWArdjFdteAqf+cIpKq6Al661/RCE/H+iN5aycqQralAn0e7+5KU1O/3Oz3GvZthA3DFXcUMfqBzoYZFINoJonUPvz003ZBsmTBdiS6PzPGKcLOv/bDxAKXtmJTArPOWgsMoqzx3+Qrn01HWG9XN4vIoUGxQzXAIuDPnPOBH7L8juEZCtGAWj72eKD8SWImdZ2k7g7i7NUHQD8kLn4OW8GwRxN5gHIAPIzcZN9K4Xfm12XI2CaYiU5CKo/kYa0wgjHETIITZ3pPXYwOmJmH8BRPkhJoANPDN/AK4L1st/Yjm2mGbEzjVV3fOIrMUN7Wv5MvWXGv67smEI4Ko/8g==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MA9PR03MB672438.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0bb522fd-451a-4755-734f-08df619ec0e0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 09:17:37.7587
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: eeb8d0e8-3544-41d3-aac6-934c309faf5a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: jECIQKRdIhL8rVlkVi4kqWQhglYr9Ewiq2zpa/kDXVWBzlpZmD6wUKDApoiXuGu4GwudIHmPOUSbuy9K49aMVPyF2YI9RHRxhsDtf6A141E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR03MB8850
-X-OriginatorOrg: infineon.com
+X-CM-TRANSID: _____wD31xVG7CxrYwT_RA--.53611S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jw4DKr17tF18uF18uw4DArb_yoWfWr1fpF
+	WUKa13Cr1UGF4SvF1DAay3Cry3J3Z5JrW5Wr95u34Uu3ZxGryj9r10y34IvF1YkrZxAr15
+	XFWjga4YqF1DA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQL0OUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qgzg2ss7EjCBAAA3w
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_011751_914647_8DDA87F0 
-X-CRM114-Status: GOOD (  40.19  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_015641_615125_0A31D1C0 
+X-CRM114-Status: GOOD (  18.66  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -193,80 +73,233 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> On 18/12/2026 at 16:04:40 +01, "Michael Walle" <mwalle@kernel.org> wrote:
-> 
-> > On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
-> >> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
-> >>
-> >>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
-> >>>>> That being said, there is another angle to this: mode bits. At the
-> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
-> >>>>> assuming they are only used for xip, which we don't support or ever
-> >>>>> intent to support. *But* the jedec standard says the controller
-> >>>>> shall tristate their output during dummy cycles, so they are not
-> >>>>> just wait states but also a turnaround time for bidirectional signal
-> >>>>> lines (so you don't have two drivers on one signal line). So if a
-> >>>>> controller will tristate it's output the (conflated) mode bits might
-> >>>>> sample as random values. Thus I think we must not conflate the mode
-> >>>>> cycles and the dummy cycles. During mode cycles the controller has
-> >>>>> to drive a known value on the bus; that is also what the standard
+toshiba_nand_benand_read_eccstatus_op() passes
+PSEC_TO_NSEC(sdr->tADL_min) without checking the return value of
+nand_get_sdr_timings(). That helper returns ERR_PTR(-EINVAL) when the
+configured interface is not SDR. Because nand_choose_best_nvddr_timings()
+also tries NV-DDR mode 0 for non-ONFI devices on controllers that accept
+it, a BENAND ECC status read on an NV-DDR interface dereferences an
+ERR_PTR.
 
-Yes, this is a known issue. During 1-4-4 read, if the last 4 address
-bits match with the pattern, the device enters continuous mode [1].
+In addition, 8-bit status reads with force_8bit receive every byte
+twice in NV-DDR mode (once per clock edge). Without doubling the read
+length into a temporary buffer and keeping every even byte,
+ecc_status[] only captures the first half of the sectors duplicated,
+so toshiba_nand_benand_eccstatus() double-counts bitflips for the first
+half of the page and silently misses ECC status (including uncorrectable
+errors) for the second half.
 
-> >>>>> says. If you prepare such a large series, I think it makes sense to
-> >>>>> then have both a ncycles for dummy and ncycles for the mode. For
-> >>>>> both, buswidth and dtr should be ignored. If I read the standard
-> >>>>> correct, it assumes the mode bit width follows the bit width of the
-> >>>>> address phase.
-> >>>>
-> >>>> There are no users of those mode bits, so I didn't plan to describe use
-> >>>> them. But if we ever have such a need, the conversion will be much
-> >>>> easier than today. I am also not aware of any mode bits in SPI NAND at
-> >>>> this stage.
-> >>>
-> >>> Even if there are no users of the mode bits, they actively has to be
-> >>> driven as either 0 or 1. While during the dummy cycles the IO lines
-> >>> has to be tristate. Yes, we probably don't do this today either -
-> >>> maybe some controllers do some magic - but that doesn't mean it is
-> >>> correct. Thus we need do distinguish between the dummy cycles and
-> >>> the mode cycles.
-> >>
-> >> Yes, but maybe not now? I honestly don't think controllers today make
-> >> any use of it, because it is too easy to just turn the lines tristate
-> >> sometimes during the dummy phase. If we ever need this, we can add a
-> >> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
-> >> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
-> >> SFDP data.
-> >>
-> >> But at this stage I would like to spare myself the need to think about
-> >> those other possible use cases. It's already quite complex to stop using
-> >> bytes, bus width and DTR information everywhere without breaking all
-> >> those controller drivers. Let's not extend this 70-patch series with a
-> >> feature nobody uses today?
-> >
-> > If I look at the NXP fspi driver (just because I know that driver),
-> > I see that it's actually wrong and it uses the dummy bits for
-> > everything. Honestly, not surprising as there are no mode cycles
-> > available. I don't expect you to fix all the drivers, but at least
-> > lay the ground work so that drivers can be fixed. I.e. split the
-> > dummy cycles into dummy cycles and mode cycles. The spi-nor already
-> > reads that from SFDP.
-> 
-> Can you show me how to use those mode bits in the fspi driver? If you
-> can give me a diff that can be applied and writes nmodes and ndummy cycles
-> to the correct fields, I'll have a look. Don't bother about the external
-> details, just assume you get those two u8 variables as part of the
-> op->dummy structure, show me how you would use them.
+Use NAND_COMMON_TIMING_NS(conf, tADL_min) so both SDR and NV-DDR
+interface configurations supply tADL_min. Pre-allocate a
+2 * TOSHIBA_NAND_MAX_ECC_STEPS (16-byte) DMA-safe heap buffer via
+kcalloc() in toshiba_nand_benand_init(), store it in manufacturer
+private data, and free it in a new toshiba_nand_cleanup() callback.
+Reuse that buffer (serialized by chip->lock via nand_get_device()) for
+both SDR and NV-DDR status reads instead of passing a stack buffer or
+allocating on the page-read I/O path, where GFP_KERNEL direct reclaim
+could deadlock under chip->lock, chip->controller->lock, or filesystem
+locks such as JFFS2 f->sem.
 
-[1] https://community.infineon.com/t5/Knowledge-Base-Articles/QSPI-NOR-Flash-Special-Considerations-for-Mode-Bits-Usage/ta-p/349775
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+runtime-tested in QEMU (KASAN + lockdep) with a mock ->exec_op()
+selftest; not tested on real BENAND hardware.
+
+Fixes: a9ecc8c814e9 ("mtd: rawnand: Choose the best timings, NV-DDR included")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v5:
+- Remove the redundant !status_buf and chip->ecc.steps range checks in
+  toshiba_nand_benand_read_eccstatus_op(), as requested by Miquel
+  Raynal, and initialize len directly for NAND_OP_8BIT_DATA_IN().
+- v4: https://lore.kernel.org/r/20261223070729.105593-1-zihengw03@163.com
+
+Changes in v4:
+- Remove the per-read kcalloc(..., GFP_KERNEL) / kfree() from
+  toshiba_nand_benand_read_eccstatus_op() to avoid direct-reclaim
+  deadlocks under chip->lock, chip->controller->lock, and filesystem
+  locks (e.g., JFFS2 f->sem) as well as per-page slab churn and
+  -ENOMEM fallbacks, as requested by Miquel Raynal and Sashiko AI
+  review.
+- Pre-allocate a 2 * TOSHIBA_NAND_MAX_ECC_STEPS (16-byte) heap buffer
+  once in toshiba_nand_benand_init() via nand_set_manufacturer_data(),
+  free it in toshiba_nand_cleanup(), and reuse it for both SDR and
+  NV-DDR reads.
+- Propagate -ENOMEM from toshiba_nand_benand_init() through
+  toshiba_nand_init().
+- v3: https://lore.kernel.org/r/20261221074024.318639-1-zihengw03@163.com
+
+Changes in v3:
+- Avoid placing the NV-DDR bounce buffer on the stack because
+  cadence-nand-controller checks virt_addr_valid() without
+  !object_is_on_stack() and can DMA-map an 8-byte status read on
+  kernels without CONFIG_VMAP_STACK.
+- v2: https://lore.kernel.org/r/20261220130422.209542-1-zihengw03@163.com
+
+Changes in v2:
+- Point Fixes: to a9ecc8c814e9 ("mtd: rawnand: Choose the best timings,
+  NV-DDR included") instead of fca88925d769, because only SDR existed
+  at fca88925d769 and older stable trees lack NAND_COMMON_TIMING_NS()
+  from d7a773e8812b.
+- Handle NV-DDR double-byte 8-bit status reads in
+  toshiba_nand_benand_read_eccstatus_op() using a temporary 2x buffer
+  and copying even bytes back into ecc_status[].
+- v1: https://lore.kernel.org/r/20261220093324.183232-1-zihengw03@163.com
+
+QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
+built-in late_initcall selftest calling toshiba_nand_benand_init(),
+toshiba_nand_benand_eccstatus(), and toshiba_nand_cleanup() against a
+mock ->exec_op() modeling NV-DDR double-clock-edge byte duplication and
+verifying !ZERO_OR_NULL_PTR(out) && !object_is_on_stack(out) &&
+virt_addr_valid(out) on 0x7A ECC status-read transfers; fallback
+nand_status_op() 0x70 transfers are not covered by that assertion).
+After setup via toshiba_nand_benand_init() (ret=0, priv=1), all 6
+cases passed with zero KASAN or lockdep reports:
+- NV-DDR 4-sector [1, 2, 3, 0x0F] (len=8, dma_safe=1, max=3,
+  corrected=6, failed=1, delay_ns=400)
+- NV-DDR 8-sector [0..6, 0x0F] (len=16, dma_safe=1, max=6,
+  corrected=21, failed=1)
+- SDR 4-sector [1, 2, 3, 0x0F] (len=4, dma_safe=1, max=3,
+  corrected=6, failed=1, delay_ns=400)
+- SDR 8-sector [0..6, 0x0F] (len=8, dma_safe=1, max=6,
+  corrected=21, failed=1)
+- NV-DDR -EIO error path (fallback to nand_status_op(), ret=0, fb=1)
+- Cleanup clears priv and second cleanup is idempotent (priv_null=1)
+
+ drivers/mtd/nand/raw/nand_toshiba.c | 57 ++++++++++++++++++++++++-----
+ 1 file changed, 48 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nand_toshiba.c b/drivers/mtd/nand/raw/nand_toshiba.c
+index 32062b26a..e82b140cc 100644
+--- a/drivers/mtd/nand/raw/nand_toshiba.c
++++ b/drivers/mtd/nand/raw/nand_toshiba.c
+@@ -6,6 +6,8 @@
+  * Author: Boris Brezillon <boris.brezillon@free-electrons.com>
+  */
+ 
++#include <linux/slab.h>
++
+ #include "internals.h"
+ 
+ /* Bit for detecting BENAND */
+@@ -29,19 +31,35 @@
+ static int toshiba_nand_benand_read_eccstatus_op(struct nand_chip *chip,
+ 						 u8 *buf)
+ {
+-	u8 *ecc_status = buf;
++	u8 *status_buf = nand_get_manufacturer_data(chip);
+ 
+ 	if (nand_has_exec_op(chip)) {
+-		const struct nand_sdr_timings *sdr =
+-			nand_get_sdr_timings(nand_get_interface_config(chip));
++		const struct nand_interface_config *conf =
++			nand_get_interface_config(chip);
++		bool nvddr = nand_interface_is_nvddr(conf);
++		/* ECC status bytes are received twice in NV-DDR mode */
++		unsigned int len = nvddr ? chip->ecc.steps * 2 :
++					   chip->ecc.steps;
+ 		struct nand_op_instr instrs[] = {
+ 			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
+-				    PSEC_TO_NSEC(sdr->tADL_min)),
+-			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
++				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
++			NAND_OP_8BIT_DATA_IN(len, status_buf, 0),
+ 		};
+ 		struct nand_operation op = NAND_OPERATION(chip->cur_cs, instrs);
++		int i, ret;
++
++		ret = nand_exec_op(chip, &op);
++		if (ret)
++			return ret;
++
++		if (nvddr) {
++			for (i = 0; i < chip->ecc.steps; i++)
++				buf[i] = status_buf[i * 2];
++		} else {
++			memcpy(buf, status_buf, chip->ecc.steps);
++		}
+ 
+-		return nand_exec_op(chip, &op);
++		return 0;
+ 	}
+ 
+ 	return -ENOTSUPP;
+@@ -119,9 +137,16 @@ toshiba_nand_read_subpage_benand(struct nand_chip *chip, uint32_t data_offs,
+ 	return toshiba_nand_benand_eccstatus(chip);
+ }
+ 
+-static void toshiba_nand_benand_init(struct nand_chip *chip)
++static int toshiba_nand_benand_init(struct nand_chip *chip)
+ {
+ 	struct mtd_info *mtd = nand_to_mtd(chip);
++	u8 *ecc_status_buf;
++
++	ecc_status_buf = kcalloc(2, TOSHIBA_NAND_MAX_ECC_STEPS, GFP_KERNEL);
++	if (!ecc_status_buf)
++		return -ENOMEM;
++
++	nand_set_manufacturer_data(chip, ecc_status_buf);
+ 
+ 	/*
+ 	 * On BENAND, the entire OOB region can be used by the MTD user.
+@@ -141,6 +166,8 @@ static void toshiba_nand_benand_init(struct nand_chip *chip)
+ 	chip->options |= NAND_SUBPAGE_READ;
+ 
+ 	mtd_set_ooblayout(mtd, nand_get_large_page_ooblayout());
++
++	return 0;
+ }
+ 
+ static void toshiba_nand_decode_id(struct nand_chip *chip)
+@@ -273,14 +300,19 @@ static int th58nvg2s3hbai4_init(struct nand_chip *chip)
+ 
+ static int toshiba_nand_init(struct nand_chip *chip)
+ {
++	int ret;
++
+ 	if (nand_is_slc(chip))
+ 		chip->options |= NAND_BBM_FIRSTPAGE | NAND_BBM_SECONDPAGE;
+ 
+ 	/* Check that chip is BENAND and ECC mode is on-die */
+ 	if (nand_is_slc(chip) &&
+ 	    chip->ecc.engine_type == NAND_ECC_ENGINE_TYPE_ON_DIE &&
+-	    chip->id.data[4] & TOSHIBA_NAND_ID4_IS_BENAND)
+-		toshiba_nand_benand_init(chip);
++	    chip->id.data[4] & TOSHIBA_NAND_ID4_IS_BENAND) {
++		ret = toshiba_nand_benand_init(chip);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (!strcmp("TC58TEG5DCLTA00", chip->parameters.model))
+ 		tc58teg5dclta00_init(chip);
+@@ -298,7 +330,14 @@ static int toshiba_nand_init(struct nand_chip *chip)
+ 	return 0;
+ }
+ 
++static void toshiba_nand_cleanup(struct nand_chip *chip)
++{
++	kfree(nand_get_manufacturer_data(chip));
++	nand_set_manufacturer_data(chip, NULL);
++}
++
+ const struct nand_manufacturer_ops toshiba_nand_manuf_ops = {
+ 	.detect = toshiba_nand_decode_id,
+ 	.init = toshiba_nand_init,
++	.cleanup = toshiba_nand_cleanup,
+ };
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
 
 ______________________________________________________
