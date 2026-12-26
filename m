@@ -2,65 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DBF606A31F
-	for <linux-mtd@archiver.kernel.org>; Fri, 25 Dec 2026 10:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8345606A322
+	for <linux-mtd@archiver.kernel.org>; Sat, 26 Dec 2026 07:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+JIAlDz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=sPlxAV7d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iuiIhXqs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqO/H9Uv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RtiJLawF0ZFRKk8JqEJUUKRDc65yDw6se6oESusRLdg=; b=G+JIAlDzvzeFmqvgy/gMI+ZASU
-	29t1Mz/AE9SRIQAVMHmClnkvRFiZPeH+K34pZbDmCen+hXiA4x6N1tRNtc64BEAt4ByzTorJ3dxmH
-	Xw3O1nIsPmuL38q9zSLJ8a6uY3u3fj+ks6uxyguBpSjxzXRVv+JdF1MYkR1IhksOBhfROHQ1pjcgq
-	xzvPrqMHN14X6swXTnqvqIN+jUV9NgzDjMpdJ7MzWQO4W9Ja0nKxWkkrkXBMyPfFiLwYVUlQhz64w
-	+USA1mgKCzzMSkA9xtE/ScS5pJmcUyRv7C9YYm4UR3aK04q+OsOPsn5T6maEM8fgCFu4Uyp9HkE6i
-	+VKjZODw==;
+	bh=MYEmY+MEIzerndt9qkik6qtxdNazHovKK44K/PPsno4=; b=iuiIhXqs3+UxDtPtQaUMEeKtJj
+	lpuGv8L4ZEGF5px6zoiKxSU6cG5vFJxS2+oObuNWqYgDc/UKGYRA4guRgAwpvs5raxl3V5xne25eK
+	vuYMPw0wnLGIhzc3D5NQkwZaMG96yhSU0AGgPifOcD88FAqnP2r7UH2tDYTCAaDh09F5eRKRHGDK4
+	u0h1pfekErFFqg32xD5HKzUqhufA/VoFgtc5qSmnnq2qtIV9tSNRXUcDzHDLqYTmQqRSRE/hPOEui
+	BJupMCZCSIAlmHwWF1iSQ52M6tCuSeK1IzpW1rLp7M74g0FS8uMu/GNMz2QkRV9i0lqrEUPZ+8gMP
+	3fS34hkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh2nK-0000000GFia-1yMj;
-	Fri, 25 Dec 2026 10:45:06 +0000
-Received: from out28-101.mail.aliyun.com ([115.124.28.101])
+	id 1xhLzi-0000000H5q2-3owy;
+	Sat, 26 Dec 2026 07:15:10 +0000
+Received: from mail-oo1-xc2b.google.com ([2607:f8b0:4864:20::c2b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh2nD-0000000GFgk-0zYg;
-	Fri, 25 Dec 2026 10:45:00 +0000
+	id 1xhLzf-0000000H5pb-4BN7
+	for linux-mtd@lists.infradead.org;
+	Sat, 26 Dec 2026 07:15:09 +0000
+Received: by mail-oo1-xc2b.google.com with SMTP id 006d021491bc7-71dfc4c7511so3450971eaf.0
+        for <linux-mtd@lists.infradead.org>; Fri, 25 Dec 2026 23:15:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798269306; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R3ZXLpS2sKEXgeEo9kJRc5YgWBoGnh2NDFBGdlIoGpFJ/lXbZUZVdPADzCixsy6wJs
+         zfRyK/Fm+UpvFYjC4yb+cZamSq9gb41/PsF/65aivqLPSwHPfDf/3stPMW+L1eFK2gcR
+         Z1Dw/25UiFAzqLitXjGWha7l5mOePJ2kSt3VeYn4Y7Xm+K7Gr+GZy9entf7mW5KVGl83
+         ugZny/tYQzF3AFAK21cLlFonOvrwFIooZFWAwbLQWuZBfaIvOBItgP3aF6FP5eOAVVSG
+         9mQVyi62/IHUd/ZPPpsC8axlNZTUfn04TASKkZjvTnkgOF2IqHfToUZBuleP+BvUnhlu
+         ierQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        fh=GUbodnYTNWYOFo0PySMc6t9+iSbDzwf9k1h9OFT/NfE=;
+        b=G+nAoLQM6U2MI15Qa6VmFNxXm+PI2U2nQQf2V4FJakp1S3CcoMQJWYlT1W8YoJk8Y0
+         6Oir12Jd/dkggjly6HiJGMBOBTyGNiER2kAfkL3a1eCL1bwN4yJT+QRsWL3RRokdn3AE
+         PhaH+YKB+P37kTFMqLMhGu5dNn9NpKCpUqFid9I4iAufAV7BsPszLT5EBbT7V3GJs+IB
+         LhTUH/WmI1A6L6GLdouq0+uyf0v/qkpCvYvUTf/OQeQvQQADhxE+i2Vb08tkyJHLjulc
+         6U5Dgl+H82Gnv4pKXyJQcJyYQat3KKNMRlocYm4+ofEnxDTWtpgd1fJrGS+01PuVjRLu
+         rNCw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798195489; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=cA8Pe4zZZgP7OyVzmepBcIUVofcmbQN9QTkAyoQWAVE=;
-	b=sPlxAV7dVOGUFrM0C4FABgINs/RQ0rGTJeQV5pQWzqFJzOO5/QfTRYWYfvDFEeXZ3NbTaBsZWfqkdy4EmVNQJgD+d2lzhnBWpAR7ZwFP54jF3JEBO/tMQxHVdhLepXjUkO5UrTVziMkkUOGQa8AjYdSo5Oa56uvb0FKUQamlCVY=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04890548|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00290493-0.000969069-0.996126;FP=2373821544761632398|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVsKLgV_1798195487;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kVsKLgV_1798195487 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 18:44:48 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Liang Yang <liang.yang@amlogic.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mtd: rawnand: meson: reject out of range CE index from device tree
-Date: Fri, 25 Dec 2026 18:44:43 +0800
-Message-ID: <20261225104443.91350-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+        d=gmail.com; s=20260707; t=1798269306; x=1798874106; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        b=nqO/H9Uvp97GqzDa0zLPlN3sZRYSNOvsEJQu4Cq82W9/CMfFi3lHnMh6/+36xBXkjY
+         sdltA5oA/ZmKVYXiU4xU+mc72CpAnWEwrFSDu4i9ROOqBcDJgB6mynYmCQblkHyPuEdl
+         zZyveSblqdvg0rztm9ILnHrvBtVhZjVS1mH9DRnKAz2QXnb3Jm+qUX4bnJWnu0oOJ3Ad
+         dhotxq2BjD2r7oSVG0CAXAYijnd+cBA1Ui+sZCSguBiUMYpOMzEs7Ouo4tWIhAO0IVpB
+         LljjC3NubcDubZBc2yrHPMwJtunLcSPGhEDyRM8cLk+zfq2IpUvOECaBD8i/cA+EeHvb
+         B2tQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798269306; x=1798874106;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        b=Hpa/zXvc7/DppADv06TVerJT9ylsYvx1QpmDyvgr23hEcajw66CE9zdNnnb0qYsqt9
+         OdI9EAuMxp2m9bjt8ynNcYDHZQOD4Y6Dn71pPtmbQnJ201240iqtaIU+DpDpgsxXm68P
+         iEJNEgczpxTX2cXZ5fX5LYo0bWp7dip8n9LTVWpu2ET7rRpb4AdfXZFj57sw9RfBv9zV
+         lkEMlNxIM7NLpxfEHgaQT4Olw9FuivotFQEO9x4o6otG+29lk5yrZaybQXZC1oaO8eTt
+         YtEgOlywAzRXW6iy8X05kks+VvYozJZFpVzThdLKcEjca3BponUqSL/VZv0Vzg5pB7e1
+         3FLA==
+X-Forwarded-Encrypted: i=1; AL+hErFV/iqTqcv8LLh7Pe+iSEO78sFldelUuRdbqSbFjeIPWVHu6XGdYkmnfZF+W9TrP2ZX7d8DJ+eEGik=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtLQujYUdMokrd2e+bjPYBjye8/l31V5mL+7Epwg3pVqoDY+Gt
+	nAs7L07tjdiahGqbVkXo30FL9PHuIa6f3qs3G3TI/ps4DTBoSnlio9nWbrBkdnur5uZsqAEvtUG
+	+jr4HEHGJmSdHS1WAaAbCidH8WkYBrGP3izbkBXo=
+X-Gm-Gg: AZFdTZcVQvIDH8PBkmzNYUgBvdyBH2dqljzVuVa/ZEk4PQyUxkI0IB9bcQR8SVPIyAJ
+	v42JlNVkv4vplDL8U8TBC38tbz9eAHYuMkzTrOJD2kMgTEu6mq3zkortWYiRLPSjuTNxv2pCHwi
+	eMG894Ok8pCTD4zzkgldqn82wCl1IWMvg0ieogvj0FZlV9ZlsWp7DcoKBSYwMOPE8VbTvb02RPL
+	UeSilYguLVELIXVsSk5ttp5Zm5AhptQEip3fMmVvj9P5OQU7eA4Y68HO7x5kmlJ/vrSFOYU58uG
+	kq544LYh/1eDY64/jHTkesMsbRzuISDBTVVgPQcYWqldQMDDrqi69UsUFUf5KNMCqBxj5assID7
+	Pro2J67LzG/vlhFl/fuR+6PV3PuqlFlQlbmV/oo36PaVs3sUottQtpHyyuwM=
+X-Received: by 2002:a05:6820:6ae5:b0:71a:d8d7:91aa with SMTP id
+ 006d021491bc7-73ac40fa2b6mr7784926eaf.17.1798269306475; Fri, 25 Dec 2026
+ 23:15:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+From: Carlos Caiza <ccelc7@gmail.com>
+Date: Sat, 26 Dec 2026 02:14:55 -0500
+X-Gm-Features: Aa3M54pcCDB6EaJq3t-maCXFg128x8vm9ApLYXi9cBkiBShcMPHZSPOBYoiO9Pw
+Message-ID: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
+Subject: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume since v7.2
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Michael Walle <mwalle@kernel.org>
+Cc: Pratyush Yadav <pratyush@kernel.org>, Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+	Mika Westerberg <westeri@kernel.org>, linux-mtd@lists.infradead.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_024459_483178_2D4CB0D2 
-X-CRM114-Status: UNSURE (   8.77  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261225_231508_079822_99A4D0E4 
+X-CRM114-Status: GOOD (  11.26  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,62 +114,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-meson_nfc_nand_chip_init() reads each chip-select index from the "reg"
-property of a child node and passes it directly to test_and_set_bit() on
-nfc->assigned_cs. Only the number of entries is checked, not the values.
-assigned_cs is a single unsigned long, so an index past its width makes
-test_and_set_bit() access memory past the field and corrupt adjacent
-members of struct meson_nfc.
+Hi,
 
-The binding allows indices 0 and 1 (MAX_CE_NUM is 2). Reject any index
->= MAX_CE_NUM with -EINVAL before test_and_set_bit().
+Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
 
-Fixes: 8fae856c5350 ("mtd: rawnand: meson: add support for Amlogic NAND flash controller")
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-Base: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
-Boundary analysis: MAX_CE_NUM is 2 and the DT binding allows 0 and 1.
-assigned_cs is one unsigned long followed by bool no_rb_pin; an index of
-64 or more accesses past the field. Rejecting tmp >= MAX_CE_NUM also
-covers the smaller invalid indices. The log format uses %u for the u32
-tmp variable.
-The device tree is trusted configuration, so this is robustness against
-a malformed DT rather than a low-privilege attack surface.
-Testing: compiled meson_nand.o for arm64 with GCC 9.4 from baseline B
-plus this patch; forward and reverse apply passed on B and C; a pure
-boundary model (not driver or hardware execution) accepted tmp 0 and 1
-and rejected 2, 64, 128 and UINT_MAX before bit operations. C was not
-compiled; no hardware run.
+The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
+reads the status register in spi_nor_init(), which also runs on resume.
+By then the driver can't reach the Intel SPI controller: soon after boot,
+the firmware moves BAR 0 back to its own address (0xfe010000), while the
+driver keeps using the one the kernel assigned (0x4f800000). The driver
+reads all ones, takes that for a cycle in progress, and waits for the 5 s
+INTEL_SPI_TIMEOUT.
 
- drivers/mtd/nand/raw/meson_nand.c | 5 +++++
- 1 file changed, 5 insertions(+)
+BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
+move itself looks like a firmware bug, so that would be a separate report
+for the firmware provider. Also, I could only test this laptop, so I
+don't know how many other machines are affected.
 
-diff --git a/drivers/mtd/nand/raw/meson_nand.c b/drivers/mtd/nand/raw/meson_nand.c
-index b8834aa96e81..13f7b99ed51f 100644
---- a/drivers/mtd/nand/raw/meson_nand.c
-+++ b/drivers/mtd/nand/raw/meson_nand.c
-@@ -1413,6 +1413,11 @@ meson_nfc_nand_chip_init(struct device *dev,
- 			return ret;
- 		}
- 
-+		if (tmp >= MAX_CE_NUM) {
-+			dev_err(dev, "invalid CS %u\n", tmp);
-+			return -EINVAL;
-+		}
-+
- 		if (test_and_set_bit(tmp, &nfc->assigned_cs)) {
- 			dev_err(dev, "CS %d already assigned\n", tmp);
- 			return -EINVAL;
--- 
-2.50.1
+#regzbot introduced: b7b63475903c
+
+Tested on mainline kernels.
+
+    Stalls:
+      7.4
+      7.2-rc7
+      7.1 with spi-nor as of b7b63475903c
+
+    Doesn't stall:
+      7.1
+      7.1 with spi-nor as of the commit just before b7b63475903c
+      7.4 with the read moved to spi_nor_scan()
+
+A plain revert isn't possible on v7.4, because later code uses the cache.
+
+The read move could be a fix, if the cache doesn't need a refresh on
+resume.
+
+Hardware: HP 250 G8 (board 881D, BIOS F.71), Core i5-1135G7, SPI
+controller 8086:a0a4, XM25QH128A flash. Running Arch Linux.
+
+As a disclaimer, claude helped with the diagnosis and report.
+
+I can send dmesg, .config, traces or the change I tested, and I'm happy
+to test patches.
+
+Best Regards,
+Carlos
 
 ______________________________________________________
 Linux MTD discussion mailing list
