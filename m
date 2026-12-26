@@ -2,60 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2257A606A321
-	for <linux-mtd@archiver.kernel.org>; Sat, 26 Dec 2026 15:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DEA606A31A
+	for <linux-mtd@archiver.kernel.org>; Sat, 26 Dec 2026 16:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L6CCzE5H;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtlMJVmr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X1p872ql;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=aRrpGGGw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9eVbM9dk6d1iXL2aZ/84JGgRfdzlGBb9zNX8WLwYNGs=; b=L6CCzE5HjOsLXciIcRyQ05Hq52
-	bzerBSBjboJlPBTyRP/dBWy/AZvJ3q4RYYrVjjbhUagmur6jxVM3w/k8ZUA0KEtU6JWQYYkd1iSOl
-	NCtYGHBFhDOXheqoc7XiAfib/9gbhh+ZBptDrXcA2FGNeKzbSDVGV9cgT0Wxl4hX9Cc4FkW6LMA0p
-	PtL6YYe7qZVIex02wNfAfF/9uTAmDCttu/IDtNlkxBpLCEuiLcHBMOWUmfadZchRoW5yLhMeOap1n
-	Sx3HSFc7mHlzkDRRVX81EoQeHuuyEhjLpJOGp/P3Tmd94e8W50zjfQnDIRTJGJWJNYE2sZ9CU9aKf
-	6VUNDsfQ==;
+	bh=YMFi8rqHuxs2p6j3qeHIiAhc0dKS8LTI3+Z/a8EClVU=; b=X1p872ql9hSYyw1oA7iEZ9ZwQL
+	rY7G1QGjag8wGPzJCciIlybn2aj53a54CHRxnOyuji24InCRzbNIFMac4z9O2ZK4zB/oUhI8h7jUA
+	IncqAoZnXRfHrRakhez0vgYvXAy3DPYGx5g/xlxZuAEMuXrJ5jwmyJBIU2DqSppRHfFjZywnEFzfY
+	cRbDco2B0thp1Qtlyzq4Qf8I8C+nx3Yt2nqer+jB2xoCE3RFMCUKKjxgDy2CA38e5HxTX+bhFh9I+
+	SRMlcwQ6oYGfyd4FrV9ut9EzgMxKJTI9CLw3rIzc9IqO+UFs1G0UUKF5XtUhdQSZxI982cvAFV7O1
+	RkJQnbVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhTjg-0000000HY3I-34am;
-	Sat, 26 Dec 2026 15:31:08 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xhUkD-0000000HazH-2M30;
+	Sat, 26 Dec 2026 16:35:45 +0000
+Received: from out203-205-221-247.mail.qq.com ([203.205.221.247])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhTjf-0000000HY3C-0Lhm
+	id 1xhUkA-0000000Hayg-32i2
 	for linux-mtd@lists.infradead.org;
-	Sat, 26 Dec 2026 15:31:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 06D7D6014D;
-	Sat, 26 Dec 2026 15:31:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7D01F000D9;
-	Sat, 26 Dec 2026 15:31:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798299065;
-	bh=XdLniKmkF7onX9lpgOWxx91L+Geowumz/JH4o9CzAJc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZtlMJVmrvhRgAOdPeBUFh6led4jTlRurkvkFgIlNZNkuCqeI0HF6NS1i9bIrYUrYC
-	 6pw24xK7rz1Sw2hmWa2Va1MYwvzwshADAbtUsxhuB85qd4DX0oWPREcklvlI0uXvGP
-	 h+tPqvVBGW4nVw3uAtO34Osnxv0i7VJqu4RYAN//2bfxNCsE6/YUDOkBhAK/pYXP5z
-	 Ug1raJJeha7H+yEFwVC7Hj2xNIt0KEW5ongpP92Qhy9+p7hLik1QblieaoFqjm1AZ1
-	 NFlSBxPyEgsRubgpx1zVIKfR2qnABspprg/7LfDhTwjHZwOz5y5B4B4RBZOKoSJfiq
-	 /+jkRiMYDeQoA==
-Message-ID: <sashiko-outbox-289064@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mtd: rawnand: micron: Enable scrambling for
- MT29F64G08CBABA
-To: conleylee@foxmail.com, linux-mtd@lists.infradead.org, miquel.raynal@bootlin.com, vigneshr@ti.com
-Cc: richard@nod.at, linux-sunxi@lists.linux.dev
-In-Reply-To: <tencent_8C44BE37164C95F26EA935E915E0B1217A0A@qq.com>
-References: <20261226144549.74490-1-conleylee@foxmail.com>
- <tencent_8C44BE37164C95F26EA935E915E0B1217A0A@qq.com>
+	Sat, 26 Dec 2026 16:35:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798302938;
+	bh=aYQO7yKyIfc7j9bs8qtqz25Iz40YBo8GYKvE5r3zccM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aRrpGGGwrKmXZhhCEE2yuO+EZdC5jdZmGUYXHar170pr+ZayhZI6x9xYyvNju6Uzf
+	 3ZwyAay0scpK5f0mbXecRZRzsfSGnotVCGujSgRORW4vs6iKGwz3MLf0F/q9/Z9HMu
+	 bBdVe4kmciA3zyQx+0bLC3Po+D8poBbKoLkVbbz0=
+Received: from BROOKSLI-MC5.tencent.com ([2409:8a55:4e3a:fa20:b1d7:5f93:3cf3:418c])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 8E406E3B; Sun, 27 Dec 2026 00:35:36 +0800
+X-QQ-mid: xmsmtpt1798302936tcodsrz97
+Message-ID: <tencent_5D0314F494C66D99360D1554B1F97AC4BE0A@qq.com>
+X-QQ-XMAILINFO: MhK4DKsBP06iMZnzDHcTuFrc8WeVo6Q8ZhF3wWspbJgG10/gnd7Ca8X0R44pdZ
+	 RnB1C41WwazrvpxRAUcI0pUXyrlgnlD+ClYhfluNLDCpHCMt2i79fDwx1AI3epzdEtMo5Gy7Hv0g
+	 epfTWqP0r+2F5PZi7iw8P8oPjXe/oeH0dVX7ABx0+1QnQQrlYXVGUyevqrRkfGxvw+s/gxAIssxj
+	 Gu2Y/6a1VdI0SMrvQvcZf4qGBLZSorfTjvYQu9lD5Jo8A8mx70Z4kHaXRMqVdSIO3U/yjhkLLT8b
+	 EzOksRU0L7EsPPnvs55jhH80VN1r8DkuiYOikODF3d7S89W4LmeRFbwpDzG8dljvFDnTevaEESSc
+	 FO9hRuA8/FmsU6eplUuVM8XRtuVLe259VJCqvVWDUmibBT/ueiliQ60/fKgFFO1fqoxr3jNYKPvG
+	 hCehmrFahclIF7EE2+WV0/vcMNf1svHmFzXa7ptLiZTG7w6B/FtHedmqKnONuH7TEm7gwRFMMOMi
+	 8yfI0NftIzwXsyJ1VMIfzMRD4zBO+2AkDLzVjU1UBr58oqdaMsjgxAWNqL+IieHXDJJVCm3CwrTu
+	 Bm7h8JGQDffDCc7MNGvehvnAk7NNPpl2zBC6zb0I4OrpKO2CGzBvhRW/J7CDuygzBoctQbfxktd7
+	 CV9HsGVdWWBes+5M6WbfW/1r6UPNQYnXSgNKT4f39U7yiDKtIh3zZynez0qy0Ry0kQiGPYdhWjBz
+	 bSavw0eoo298DKVRJRvNrwHwRAN0KsGqmpEByciKYanTvDeAX1Mf08rEWqCPtBKJuh9xvgoCTmq2
+	 mnHSa1qcTieLNN6xkPUJqr9h8gMzSL2l4weV/ml6t1ofDMM3f994duX325bk3SGDjgix1oZZDndV
+	 bArocM1aRyLLHW4a0idQ+kyh8pF5kGQTjY0skPiP5kV58UOzZj6e4Hl66Ljw9Tm+JMAHCq5triMU
+	 n8rWJn/uxqU3u+TdTCzg2QJEmzFRs9VZjbMa8bUImEkya4k9V1r6qu9Y8Jz0bvcezVUQQsRyH6My
+	 zEJEj30ZGUZq2eoD6U+5XQB0uu5iTW52Jz40co+9dFueTaVwwUxDaqiFh8OVw6R4OKQTRoslLhKo
+	 tA8exhklVXhwZXntRbksmNAJvW5w==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-USESPAMBG: true
+From: conleylee@foxmail.com
+To: linux-mtd@lists.infradead.org,
+	miquel.raynal@bootlin.com,
+	vigneshr@ti.com
+Cc: richard@nod.at,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Conley Lee <conleylee@foxmail.com>
+Subject: Re: [PATCH v2] mtd: rawnand: micron: Enable scrambling for MT29F64G08CBABA
+Date: Sun, 27 Dec 2026 00:35:35 +0800
+X-OQ-MSGID: <20261226163535.17289-1-conleylee@foxmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261226152142.90562-1-conleylee@foxmail.com>
+References: <20261226152142.90562-1-conleylee@foxmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 15:31:05 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_083543_157735_0AEA9899 
+X-CRM114-Status: UNSURE (   5.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,56 +89,49 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIG10ZDogcmF3bmFuZDogdW5j
-b25kaXRpb25hbCBzY3JhbWJsaW5nIGluIG1pY3Jvbl9uYW5kX2luaXQoKQogIGJyZWFrcyBmbGFz
-aCBBQkkKLS0KCmNvbW1pdCA0ZmI4YWY3M2ZhOTQ2ODY1YjBiY2Y3MWM2OWFlOTA2NzNiMWMwM2Zh
-CkF1dGhvcjogQ29ubGV5IExlZSA8Y29ubGV5bGVlQGZveG1haWwuY29tPgoKbXRkOiByYXduYW5k
-OiBtaWNyb246IEVuYWJsZSBzY3JhbWJsaW5nIGZvciBNVDI5RjY0RzA4Q0JBQkEKClRoaXMgY29t
-bWl0IHNldHMgTkFORF9ORUVEX1NDUkFNQkxJTkcgaW4gbWljcm9uX25hbmRfaW5pdCgpIHdoZW4g
-dGhlIE9ORkkKbW9kZWwgc3RyaW5nIG1hdGNoZXMgIk1UMjlGNjRHMDhDQkFCQSIuCgo+IGRpZmYg
-LS1naXQgYS9kcml2ZXJzL210ZC9uYW5kL3Jhdy9uYW5kX21pY3Jvbi5jIGIvZHJpdmVycy9tdGQv
-bmFuZC9yYXcvbmFuZF9taWNyb24uYwo+IGluZGV4IDg4MDdiOGFhZGU0MWMuLjQ3NmZjYzBhNWM2
-YTUgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9tdGQvbmFuZC9yYXcvbmFuZF9taWNyb24uYwo+ICsr
-KyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L25hbmRfbWljcm9uLmMKPiBAQCAtNDk5LDYgKzQ5OSwx
-MSBAQCBzdGF0aWMgaW50IG1pY3Jvbl9uYW5kX2luaXQoc3RydWN0IG5hbmRfY2hpcCAqY2hpcCkK
-PiAgCWlmIChtdGQtPndyaXRlc2l6ZSA9PSAyMDQ4KQo+ICAJCWNoaXAtPm9wdGlvbnMgfD0gTkFO
-RF9CQk1fU0VDT05EUEFHRTsKPiAgCj4gKwlpZiAoY2hpcC0+cGFyYW1ldGVycy5tb2RlbCAmJgo+
-ICsJICAgICFzdHJuY21wKGNoaXAtPnBhcmFtZXRlcnMubW9kZWwsICJNVDI5RjY0RzA4Q0JBQkEi
-LAo+ICsJCSAgICAgc2l6ZW9mKCJNVDI5RjY0RzA4Q0JBQkEiKSAtIDEpKQo+ICsJCWNoaXAtPm9w
-dGlvbnMgfD0gTkFORF9ORUVEX1NDUkFNQkxJTkc7Cj4gKwo+ICAJb25kaWUgPSBtaWNyb25fc3Vw
-cG9ydHNfb25fZGllX2VjYyhjaGlwKTsKPiAgCj4gIAlpZiAob25kaWUgPT0gTUlDUk9OX09OX0RJ
-RV9NQU5EQVRPUlkgJiYKCltTZXZlcml0eTogSGlnaF0KQ2FuIHVuY29uZGl0aW9uYWxseSBzZXR0
-aW5nIE5BTkRfTkVFRF9TQ1JBTUJMSU5HIGluIG1pY3Jvbl9uYW5kX2luaXQoKQpicmVhayBvbi1m
-bGFzaCBiYWNrd2FyZHMgY29tcGF0aWJpbGl0eSBmb3IgZXhpc3RpbmcgYm9hcmRzIHVzaW5nCk1U
-MjlGNjRHMDhDQkFCQT8KCk1UMjlGNjRHMDhDQkFCQSBpcyBhbHJlYWR5IHByb2JlZCB2aWEgT05G
-SSB3aXRob3V0IHNjcmFtYmxpbmcuICBFbmFibGluZwpOQU5EX05FRURfU0NSQU1CTElORyBpbiBz
-dW54aV9uYW5kIHR1cm5zIG9uIGhhcmR3YXJlIExGU1Igc2NyYW1ibGluZyBpbgpzdW54aV9uZmNf
-cmFuZG9taXplcl9lbmFibGUoKSBhbmQgYmFkLWJsb2NrIG1hcmtlciBkZS1zY3JhbWJsaW5nIGlu
-CnN1bnhpX25mY19od19lY2NfZ2V0X3Byb3Rfb29iX2J5dGVzKCkuCgpBbnkgZXhpc3RpbmcgYm9h
-cmQgd2l0aCB1bnNjcmFtYmxlZCBmbGFzaCBjb250ZW50cywgYW4gb24tZmxhc2ggQkJULCBvciBh
-CmJvb3Rsb2FkZXItc2hhcmVkIHBhcnRpdGlvbiB3aWxsIHRoZW4gaGl0IHVuY29ycmVjdGFibGUg
-RUNDIGVycm9ycyBhbmQKY29ycnVwdGVkIGJhZC1ibG9jayBtYXJrZXIgcmVhZHMuCgpCZWNhdXNl
-IG1pY3Jvbl9uYW5kX2luaXQoKSBpcyBjb250cm9sbGVyLWFnbm9zdGljLCB0aGlzIGFsc28gYWZm
-ZWN0cwpub24tc3VueGkgZHJpdmVycyB0aGF0IGhvbm9yIE5BTkRfTkVFRF9TQ1JBTUJMSU5HLCBz
-dWNoIGFzIG1lc29uX25hbmQgaW4KbWVzb25fbmZjX2NtZF9hY2Nlc3MoKSBhbmQgbWVzb25fbmZj
-X3JlYWRfcGFnZV9od2VjYygpLgoKU2luY2Ugc2NyYW1ibGluZyBpcyBub3QgcmVxdWlyZWQgYnkg
-dGhlIE1pY3JvbiBkYXRhc2hlZXQgb3IgT05GSQpwYXJhbWV0ZXIgcGFnZSwgc2hvdWxkIHRoaXMg
-YmUgZW5hYmxlZCBwZXIgYm9hcmQgdmlhIHRoZSBuYW5kLXJhbmRvbWl6ZXIKZGV2aWNldHJlZSBw
-cm9wZXJ0eSBpbiBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvbXRkL25hbmQtY2hp
-cC55YW1sCmluc3RlYWQ/CgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtv
-LmRldi8jL3BhdGNoc2V0L3RlbmNlbnRfOEM0NEJFMzcxNjRDOTVGMjZFQTkzNUU5MTVFMEIxMjE3
-QTBBQHFxLmNvbT9wYXJ0PTEKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXwpMaW51eCBNVEQgZGlzY3Vzc2lvbiBtYWlsaW5nIGxpc3QKaHR0cDov
-L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1tdGQvCg==
+From: Conley Lee <conleylee@foxmail.com>
+
+Please ignore v1 and v2 of this patch. The test results reported there were
+misleading: the "0xFF programming fails without scrambling" observation came
+from a contaminated NAND state (residual scrambling/LFSR data and an
+incomplete erase), not from a genuine program-disturb failure.
+
+I re-ran the experiments on a clean, freshly erased NAND region
+(0xC0000000..0xC1000000, 16MiB, 8 eraseblocks) using mtd_debug write/read
+(which does not skip all-0xFF pages), comparing scrambling disabled vs enabled
+with identical kernels except the NAND_NEED_SCRAMBLING flag:
+
+  Pattern / test                   scrambling OFF        scrambling ON
+  ---------------------------------------------------------------------
+  alternating 0x00/0xFF pages,     MATCH, ~4000 bit      MATCH, ~4000 bit
+  read x3 (per 8KB page)           corrected per read    corrected per read
+                                   0 ECC failures        0 ECC failures
+  all-0xFF pages, read x3          MATCH, ~658 bit       MATCH, ~3900 bit
+                                   corrected per block   corrected per read
+                                   0 ECC failures        0 ECC failures
+
+With controlled conditions, scrambling OFF does not cause uncorrectable ECC
+failures on uniform 0xFF or alternating 0x00/0xFF pages. The Micron datasheet
+does not specify a scrambling requirement, and ONFI does not advertise one.
+
+Therefore there is currently no evidence that MT29F64G08CBABA needs
+NAND_NEED_SCRAMBLING on the Allwinner sunxi NFC, and this patch should not be
+applied. I am re-evaluating whether any scrambling-related quirk is needed at
+all.
+
+Sorry for the noise.
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
