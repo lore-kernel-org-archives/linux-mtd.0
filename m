@@ -2,59 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE89E606A31A
-	for <linux-mtd@archiver.kernel.org>; Sun, 27 Dec 2026 10:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4807606A31A
+	for <linux-mtd@archiver.kernel.org>; Sun, 27 Dec 2026 14:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LiiN8Km1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkCYRwY3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dts7s4MH;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OjkOkim3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XMFHh2d0xGEwYK7nNdP+zgqr1VzcEFZglEjgTNIirQg=; b=LiiN8Km1PuLHVfgSQMttGcqPEY
-	SCco2uZ2O09ovRRN8PT0m24nFqiJ8AevAdaN4ccYmfQCQO53h5NFD9COC8+dUJTBRGw/YajZfRWpm
-	6UxUoumHNTtzJ1zKbFMliM/VBhTGvXKtwfgMsC9TpGK2OO8jyj+LLNKT4yrSwhP85ShoLaeL1Hf+k
-	NOYT0h2R/qPjsfWcoURKH1h8VdBe5nlyGIAZSiOC5XWGGUz/sDfthVw1gtCnPP4LL/XiT6bBxkG/6
-	qnljou5FtQsA+LEalQ/9mMGvJ8eIxiJaorae4hSXqTcOQA56C/4TLNz5YJvqwLhWVMweD3BIRWPad
-	C7WguOiw==;
+	bh=vU6VR8PKVfAbF1JTGa6WJTOE6wP3S+42gWEAvVdXVso=; b=Dts7s4MHeyVEsfO1psT9Q1ZsBP
+	9St7IcJwKMxMkeEc3BvWx+0MFgjtHLAAvMv53Sgp4E8+kkQxFfv2mXRScrWbCGH6uQFX1fTLw7hqT
+	ZqAGCLsU2RAT/LAqASgWq01mRZh6U/YT0xYN/9fDALtt6p/p90wrxpeDZWXd4DoxP87PMMs/rIpb9
+	yoHHw/h1tOndxPYZWTOV8Uz6inIexRmKqdgKS+UCOQ/uAOJfC2p1sZQg3SZUxyff6kS1Z60ngXQzc
+	+yfHLGGG9AEHfoGJzVJ8anSL+DITuYVkeWtJ6upDYGG74m6uySoTNp5lKRJoHgSIvseFI/fM3QwhQ
+	60rOeGLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhl3m-00000000aIG-0MQd;
-	Sun, 27 Dec 2026 10:01:02 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xhpVA-00000000pkP-3ch5;
+	Sun, 27 Dec 2026 14:45:36 +0000
+Received: from m16.mail.163.com ([220.197.31.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhl3k-00000000aHb-2KKf
+	id 1xhpV3-00000000pgx-3mVg
 	for linux-mtd@lists.infradead.org;
-	Sun, 27 Dec 2026 10:01:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 98AEA605EA;
-	Sun, 27 Dec 2026 10:00:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6162C1F000D9;
-	Sun, 27 Dec 2026 10:00:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798365659;
-	bh=I8gtYmBdFzbJZdUgEU9XMz4fpbexoQJa0zG62wJWE9c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PkCYRwY3vq7fyaZF7pxrNRM7XzE8Evc0trPn96C6zQ12K1xs+wkhIBTlaRWrFAlKL
-	 WsLNtyB4ojd31CccWhilT2YFYq50Nlvsd+y04nerK81V9RE75w5gAojRVjSNNxby5Z
-	 qNJWbz5GvInOL54hJIgRz8AYDLd/avJn2TnmgsWpmtl3RBLr2xqc8qWLVMsXxQtAVX
-	 482NHYe7hPnJKYD6Tp5nR80cGqOxGTnDxQQti8H0n9LiyXqV5C+KY/Ul17YVLJlhSA
-	 P7lP6C8J0NeMAAwspbBCaZMXawPTSLYx3YXjHs34Z44dfNn/PfRtkBAGQPuqv+qinX
-	 WYcghtcOETV3w==
-Message-ID: <sashiko-outbox-289515@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ubi: fix out-of-range pread()/pwrite() in volume cdev
-To: "Ziheng Wei" <zihengw03@163.com>, "Richard Weinberger" <richard@nod.at>, "Miquel
- Raynal" <miquel.raynal@bootlin.com>, "Vignesh Raghavendra" <vigneshr@ti.com>
-Cc: "Zhihao Cheng" <chengzhihao1@huawei.com>, linux-mtd@lists.infradead.org
-In-Reply-To: <20261227095120.1925434-1-zihengw03@163.com>
-References: <20261227095120.1925434-1-zihengw03@163.com>
+	Sun, 27 Dec 2026 14:45:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bp
+	kzR08ytvknv4SsJZiYQPlizSaZUhmjwwBcpwpqjJc=; b=OjkOkim32PM1baDSN7
+	CWokXyeYiEUILMI366bnvxkHxOb5qRhx/1xrf9Kq9fptwNXwB7o/G/0zIAYIVtx7
+	hbNwSS8T9v78p+93+4q2NmSCC5n1hvfPJ61/C7EqZS+v6LG5wxJyIYfPA4oaG/Tn
+	qf8kufUyaAnImZdNBt7G0zWyk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P+FxJDFrLCGdRg--.38900S2;
+	Sun, 27 Dec 2026 22:45:06 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ubi: fix out-of-range pread()/pwrite() in volume cdev
+Date: Sun, 27 Dec 2026 22:45:04 +0800
+Message-ID: <20261227144504.2042860-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 10:00:55 +0000
+X-CM-TRANSID: _____wD3P+FxJDFrLCGdRg--.38900S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAw1DJr1ktw4ftF4UWF4fuFg_yoW5AF1fp3
+	ykJFySyr18tF47ArnrGanxZw17Ww4qy3WftFWkJ3ZxZFnF9r4Y9a45KFy5tFy8Kas3Ar4U
+	XFWqgF4fuF4UZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UXYFZUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hNMnGsxJHOTSgAA35
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_064531_358985_C3A7B34E 
+X-CRM114-Status: GOOD (  12.65  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,44 +71,99 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gdWJpOiB2b2xfY2Rldl9k
-aXJlY3Rfd3JpdGUoKSByZXR1cm5zIDAgaW5zdGVhZCBvZiAtRU5PU1BDIGF0CiAgb3IgcGFzdCBF
-T0YKLS0KCmNvbW1pdCA3YmNlNTY0YWQxMTZiOGNjNzQ3ZGRiNmE1MjEzMjg0MzU1YmJlYmI4CkF1
-dGhvcjogWmloZW5nIFdlaSA8emloZW5ndzAzQDE2My5jb20+Cgp1Ymk6IGZpeCBvdXQtb2YtcmFu
-Z2UgcHJlYWQoKS9wd3JpdGUoKSBpbiB2b2x1bWUgY2RldgoKVGhpcyBjb21taXQgY2hlY2tzICpv
-ZmZwID49IHZvbC0+dXNlZF9ieXRlcyBhbmQgcmV3cml0ZXMgdGhlIGxlbmd0aApjbGFtcGluZyBp
-biB2b2xfY2Rldl9yZWFkKCkgYW5kIHZvbF9jZGV2X2RpcmVjdF93cml0ZSgpIHRvIGF2b2lkIHNp
-emVfdAp1bmRlcmZsb3cgb24gb3V0LW9mLXJhbmdlIHByZWFkKCkvcHdyaXRlKCkgY2FsbHMuCgo+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL210ZC91YmkvY2Rldi5jIGIvZHJpdmVycy9tdGQvdWJpL2Nk
-ZXYuYwo+IGluZGV4IDhkZDAwNWVmMzc2YmYuLjY5Y2RhMjljODY5NDkgMTAwNjQ0Cj4gLS0tIGEv
-ZHJpdmVycy9tdGQvdWJpL2NkZXYuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL3ViaS9jZGV2LmMKClsg
-Li4uIF0KCj4gQEAgLTI2NCwxMyArMjY0LDE2IEBAIHN0YXRpYyBzc2l6ZV90IHZvbF9jZGV2X2Rp
-cmVjdF93cml0ZShzdHJ1Y3QgZmlsZSAqZmlsZSwgY29uc3QgY2hhciBfX3VzZXIgKmJ1ZiwKPiAg
-CWlmICh2b2wtPnZvbF90eXBlID09IFVCSV9TVEFUSUNfVk9MVU1FKQo+ICAJCXJldHVybiAtRVJP
-RlM7Cj4gIAo+ICsJaWYgKCpvZmZwID49IHZvbC0+dXNlZF9ieXRlcyB8fCBjb3VudCA9PSAwKQo+
-ICsJCXJldHVybiAwOwoKW1NldmVyaXR5OiBNZWRpdW1dClNob3VsZCB2b2xfY2Rldl9kaXJlY3Rf
-d3JpdGUoKSByZXR1cm4gLUVOT1NQQyBpbnN0ZWFkIG9mIDAgZm9yIG5vbi16ZXJvCndyaXRlcyB3
-aGVuICpvZmZwID49IHZvbC0+dXNlZF9ieXRlcz8KCkZpeGVkLXNpemUgc3RvcmFnZSB3cml0ZSBw
-YXRocyBzdWNoIGFzIG10ZGNoYXJfd3JpdGUoKSBhbmQKYmxrZGV2X3dyaXRlX2l0ZXIoKSByZXR1
-cm4gMCBvbmx5IGZvciBjb3VudCA9PSAwLCBhbmQgLUVOT1NQQyBhdCBvciBwYXN0CnRoZSBlbmQg
-b2YgdGhlIGRldmljZS4gIFJldHVybmluZyAwIGZvciBhIG5vbi16ZXJvIHdyaXRlIGNhbiBjYXVz
-ZQp1c2Vyc3BhY2Ugd3JpdGUgbG9vcHMgY2hlY2tpbmcgcmV0IDwgMCB0byBzcGluIHdpdGhvdXQg
-bWFraW5nIHByb2dyZXNzLgoKUmV0dXJuaW5nIDAgd2hlbiBjb3VudCA9PSAwIGFuZCAtRU5PU1BD
-IHdoZW4gKm9mZnAgPj0gdm9sLT51c2VkX2J5dGVzCndvdWxkIG1hdGNoIHN0YW5kYXJkIHdyaXRl
-IHNlbWFudGljcy4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2
-LyMvcGF0Y2hzZXQvMjAyNjEyMjcwOTUxMjAuMTkyNTQzNC0xLXppaGVuZ3cwM0AxNjMuY29tP3Bh
-cnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5mcmFk
-ZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
+vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
+vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
+can pass *offp > vol->used_bytes. The following clamp then underflows
+count because count is size_t:
+
+	if (*offp + count > vol->used_bytes)
+		count = vol->used_bytes - *offp;
+
+The oversized read or write walks past the volume, and
+ubi_eba_read_leb()/ubi_eba_write_leb() index
+vol->eba_tbl->entries[lnum] with an out-of-range lnum.
+
+Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
+In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
+non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
+and blkdev_write_iter(). Clamp with count > vol->used_bytes - *offp so
+the subtraction cannot underflow.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN and
+lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE; not tested on real
+hardware.
+
+Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
+  non-zero writes at or past vol->used_bytes, while keeping return 0
+  for count == 0 (reported by Sashiko AI review).
+- v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
+
+ drivers/mtd/ubi/cdev.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+index 8dd005ef376b..0be308e6d8df 100644
+--- a/drivers/mtd/ubi/cdev.c
++++ b/drivers/mtd/ubi/cdev.c
+@@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
+ 		ubi_err(vol->ubi, "damaged volume, update marker is set");
+ 		return -EBADF;
+ 	}
+-	if (*offp == vol->used_bytes || count == 0)
++	if (*offp >= vol->used_bytes || count == 0)
+ 		return 0;
+ 
+ 	if (vol->corrupted)
+ 		dbg_gen("read from corrupted volume %d", vol->vol_id);
+ 
+-	if (*offp + count > vol->used_bytes)
++	if (count > vol->used_bytes - *offp)
+ 		count_save = count = vol->used_bytes - *offp;
+ 
+ 	tbuf_size = vol->usable_leb_size;
+@@ -264,13 +264,18 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
+ 	if (vol->vol_type == UBI_STATIC_VOLUME)
+ 		return -EROFS;
+ 
++	if (count == 0)
++		return 0;
++	if (*offp >= vol->used_bytes)
++		return -ENOSPC;
++
+ 	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
+ 	if (off & (ubi->min_io_size - 1)) {
+ 		ubi_err(ubi, "unaligned position");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (*offp + count > vol->used_bytes)
++	if (count > vol->used_bytes - *offp)
+ 		count_save = count = vol->used_bytes - *offp;
+ 
+ 	/* We can write only in fractions of the minimum I/O unit */
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
