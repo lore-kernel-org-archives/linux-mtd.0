@@ -2,92 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6484606A68B
-	for <linux-mtd@archiver.kernel.org>; Mon, 28 Dec 2026 05:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859D0606A31F
+	for <linux-mtd@archiver.kernel.org>; Mon, 28 Dec 2026 06:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yc1fThC3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=YM1YF9QA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H3lYZw6S;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=intbyoMn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wdeaqiDhJZ4PlwjGIzjUa67sRsnFwpvZQRtBaYGx/mU=; b=Yc1fThC3M07w41tW8orNg9UDBP
-	M8709UY/9rpZ/tqn+fjF0ugTr4Lc0Vv3CTH5RRwp+90JIb1fNnrSn/7aVbWTGEoKaDNQfN0+avPDp
-	/Ghfvw/AJsMvWlrNqgFNXn+Wuy2fQwSnVylivpDUsM0wgQuIyWNb1EvaZ2/O4uxFotAWm5FDmqda0
-	qqrQZeoXac1Ga7IeGXF8iXwtAjj1yMup/xHE/Uv6ibf2pMAZaEt3c/dkyKYqULk0bs6J0r7E1lyNN
-	9AlXzPa1mEL71kh0j4ZSA25yZw7WsUwa+tJ94yQKX6Tmf9MnCuh80If5yCYrjiKa2uK8XTTmDLzCT
-	BmFkMLzQ==;
+	bh=ryoIzL0VOjxE0MgX8KE3+emOtR5XLyE5VTcF5tih58M=; b=H3lYZw6SmCBuzryuXNpmQiAzEA
+	7++N44EpEwphkiar4iCdFQRtAQ36+0j53vns/9gAL57qHY2LalfgZDvjIltSztZK2XEIKZ9PCkHEQ
+	T2Nhz/GzrH0kRIyrG/0UWI+IAwWbgTAzevqqFnb4/YOxx2JA6mnDUR1NKuhT+0ZwKcScSTgiZZfwA
+	/A/TP15rIxy+WiANNEwGtHM6XFJmdeGqlj74EjjzYncU3dODaKH7cl46ZWt4/iYEPIs+ZK+Rh94Jb
+	cEzrzlbnV7IT4yKePRKlcaxyv97gpV3JGg+cjLPozC6thS6rhoTEV0Y0ZrJledkyTXMxTVLTqR395
+	qB2dZP6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3QV-00000001dXN-4B25;
-	Mon, 28 Dec 2026 05:37:44 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xi40G-00000001gKA-3VTw;
+	Mon, 28 Dec 2026 06:14:40 +0000
+Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3QS-00000001dW6-1vab
+	id 1xi40C-00000001gIN-09BS
 	for linux-mtd@lists.infradead.org;
-	Mon, 28 Dec 2026 05:37:42 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c598afac7ebso625352466b.1
-        for <linux-mtd@lists.infradead.org>; Sun, 27 Dec 2026 21:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1798436258; x=1799041058; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wroDWw8kNJLi1+jnPORTMjnBI6je+go7HsQuAMGV0Js=;
-        b=YM1YF9QA3wh098J2NOlp48zInktCfbmbQDvPkmRS5t1Br6ZI+H/CehR81b1q01845T
-         rTl/tl0zoguoxSNv97eJmwdyE6n0PXQq/N2nL496wpAx/FLFLLPPAP07HkL+uaDrVDTv
-         aRRsuTyqGWt+KAVNZWxO+fgYQh5Id7J0G7QIcveGb56KpPC+787fRgvc7hkUE7rcg40p
-         8SFSHf0ro95NtgMywbifPNdeAP1g1nx/f06fNw7wpoNLq5iGyv4iMNIW6mJlyvS230C0
-         IqY4+QyFrAVufU83hHa2ZtNYyuQhWr32zxovKEYkepIvUVbXAzjxoMmavyqPCxgS25DQ
-         hYHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436258; x=1799041058;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wroDWw8kNJLi1+jnPORTMjnBI6je+go7HsQuAMGV0Js=;
-        b=AtyUD+VNh97R3+YpC2ko7yzFAM2rW7pRxTg44a6S4t8q44H8eMerKJSe6+OIYVvWz+
-         MizNidX/rQWfIp4+jISJ9vn2OOxoqwsvcWXLxrVt+qMLm9iwWMRF8/AqAsjPNalOtuXW
-         /HHxs+8xl/FUQDnVvUIraKlIAYXIAnpalOU2OWVLL2gPSoKHJIcYheQbz11qrTE2BCrE
-         vmWrEq4ZZ1sc0VCHho6v3T+DsVfE0VYmUVIjv8+u7YY6qvAKfuqjx5CXPv9DIIhnu4EP
-         w5IHO8Ye1Htv7zsWV/v0A5b8c1olhuuH3j0FqNhEhrogT+oOkHZbjCLq/JsN9DcYI6Se
-         pGGQ==
-X-Gm-Message-State: AB4q+uGQXG43kJb8x3r2sJsj3DpXGnn+fJihppf+u1fb2pCce1Gu7uqI
-	cxVBl7vWYWkY4DGvPi8Vu8m1hSCv/NJy36ifDKdmwHGJYwm3So870s5OcW87fA==
-X-Gm-Gg: AZFdTZdUgMw2skidKOlishnALpSI9Mkwp2jJoTyv79+ehCBwbIbQuFndFzim9MWr32u
-	LPowK+e+DUpgY90RHveInc/sZ1klry3EDrqf9zWbq9ECgXtIWRBypyQLzKs8/tu5W3LHvO8rZ8b
-	vuaudW5rE2Nv7UlyLtQjQN32GIT9WKrywlj9Hq8eg7iYvMoWkeM+FBRLKXOH0fSqt+XUufcwmDo
-	ckI9Xjj0sPxre/WXH4NTOKosrY/a6SDdKB2zzvtqQewe6Lg4LprQoVr7+6tm04Up3kmpEbWbdy8
-	w94sF4p6jbXyOSaHvFXTDihVBaI8nEL7Frpf+OBgQt8MdHu+AzJtl1f8/ZjKiaBA+lNR72YMdyd
-	HQYCKgPRZWGZMd7GxFeJK/GUFsxwD+esClM+ksTe0pJ8MTxY2ndu2r0S795S03cU1/oGb/DA6z0
-	1l8F9jQKsjKFzxZ5r5E9qTm5/xKMY6vHLUWQPO8VFIRoF1UiM9etzjBTtwO4d3H7Igg3ZwYLEEv
-	7K30npPbjisXMLPGLDanr3VlWwY8iR2kH8AF6a0lLho9xwFuBcx27XX1nMDVSkb9PLFMTjksnQw
-	F44Gh2uoa8Bhe/TPh+gRc5t1BWjdvqiXAgfxWCRV63XQkubHbgtlRdueHgssrLVtssjpbDqXuhK
-	eZOBBZlxo2n6USO90dBTTLhnbqP52gg==
-X-Received: by 2002:a17:907:3f8d:b0:c43:ae92:9ad with SMTP id a640c23a62f3a-c59ea7fdd94mr942127166b.17.1798436257484;
-        Sun, 27 Dec 2026 21:37:37 -0800 (PST)
-Received: from development2.visionsystems.local (mail.visionsystems.de. [213.209.99.202])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de39sm757338066b.73.2026.12.27.21.37.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:37:36 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
-To: linux-mtd@lists.infradead.org,
-	David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Yegor Yefremov <yegorslists@googlemail.com>
-Subject: [PATCH mtd-utils v3] ubifs-utils: rename __unused to ubifs_unused
-Date: Mon, 28 Dec 2026 06:37:36 +0100
-Message-Id: <20261228053736.2750476-1-yegorslists@googlemail.com>
-X-Mailer: git-send-email 2.34.1
+	Mon, 28 Dec 2026 06:14:39 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=AVR2KKfBgOEcq+e6omVyx9xKnEgJ5C3NlDkdsc18zCc=;
+	b=intbyoMnUBHkStjN/4U38zqKWyHlrAN3bAjcAJTCHFFoN2WWiyL2R67iG9eGdjQ2Z+iIkm8vw
+	Q/e0vxksDwFVpicX6kgOlZ7xQDSXlKwqj9HSU6Rd/uGsht53wsi1pdnfXVJ2VDwjXKvDNG/UUdX
+	FQcdqUCxO0o7dFFelIvbZHI=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jyQxR3ds2z12LDL;
+	Mon, 28 Dec 2026 14:12:59 +0800 (CST)
+Received: from dggpemr100001.china.huawei.com (unknown [7.185.36.34])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2BAA640603;
+	Mon, 28 Dec 2026 14:14:30 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr100001.china.huawei.com (7.185.36.34) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 14:14:29 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 14:14:28 +0800
+Message-ID: <163e06d9-cb6d-43a8-ad8b-e9965f7e0354@huawei.com>
+Date: Mon, 28 Dec 2026 14:14:28 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH mtd-utils v3] ubifs-utils: rename __unused to ubifs_unused
+To: Yegor Yefremov <yegorslists@googlemail.com>,
+	<linux-mtd@lists.infradead.org>, David Oberhollenzer
+	<david.oberhollenzer@sigma-star.at>
+CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+References: <20261228053736.2750476-1-yegorslists@googlemail.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261228053736.2750476-1-yegorslists@googlemail.com>
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_213740_729278_4206860E 
-X-CRM114-Status: GOOD (  20.08  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261227_221436_761227_22FAD74B 
+X-CRM114-Status: GOOD (  26.38  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,868 +78,688 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__unused is not a reserved name for the application: C libraries and
-kernel headers use it as a struct member name, e.g. uClibc-ng's FILE
-structure in <bits/uClibc_stdio.h>, or struct __sysctl_args in
-<linux/sysctl.h>. As compiler_attributes.h defines __unused as a macro
-before the system headers are included, the build of mkfs.ubifs and
-fsck.ubifs fails with uClibc-ng:
-
-  In file included from .../usr/include/stdio.h:71,
-                   from ubifs-utils/common/defs.h:10,
-                   from ubifs-utils/common/kmem.c:9:
-  .../usr/include/bits/uClibc_stdio.h:149:23: error: expected identifier or '(' before ';' token
-    149 |         void *__unused;                         /* Placeholder for codeset binding. */
-
-Rename it to ubifs_unused, which is outside the namespace reserved for
-the implementation, as ubi-utils did for the same reason in commit
-e87f5a127d86 ("ubi-utils: do not interfer with system namespace").
-
-Fixes: 50f9259befe1 ("ubifs-utils: Add compiler attributes implementations")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
----
-Changes v2 -> v3:
-- rebase onto master: v2 was wrongly made on top of v1, which is not
-  applied (reported by Zhihao Cheng)
-
-Changes v1 -> v2:
-- use ubifs_unused instead of __always_unused, as names starting with
-  a double underscore are reserved too (suggested by Thomas Petazzoni)
-- drop Zhihao's Reviewed-by, as the name changed
-
- ubifs-utils/common/compiler_attributes.h |  2 +-
- ubifs-utils/common/kmem.c                |  2 +-
- ubifs-utils/common/sign.c                |  2 +-
- ubifs-utils/fsck.ubifs/check_files.c     |  2 +-
- ubifs-utils/fsck.ubifs/fsck.ubifs.c      |  2 +-
- ubifs-utils/fsck.ubifs/rebuild_fs.c      |  2 +-
- ubifs-utils/libubifs/auth.c              | 10 +--
- ubifs-utils/libubifs/budget.c            |  2 +-
- ubifs-utils/libubifs/commit.c            |  2 +-
- ubifs-utils/libubifs/debug.c             |  4 +-
- ubifs-utils/libubifs/debug.h             | 78 +++++++++++-----------
- ubifs-utils/libubifs/io.c                |  2 +-
- ubifs-utils/libubifs/key.h               | 42 ++++++------
- ubifs-utils/libubifs/log.c               |  2 +-
- ubifs-utils/libubifs/lprops.c            |  4 +-
- ubifs-utils/libubifs/lpt_commit.c        |  4 +-
- ubifs-utils/libubifs/master.c            |  8 +--
- ubifs-utils/libubifs/misc.h              |  2 +-
- ubifs-utils/libubifs/orphan.c            |  2 +-
- ubifs-utils/libubifs/recovery.c          |  2 +-
- ubifs-utils/libubifs/replay.c            |  4 +-
- ubifs-utils/libubifs/sb.c                |  2 +-
- ubifs-utils/libubifs/ubifs.h             | 84 ++++++++++++------------
- 23 files changed, 133 insertions(+), 133 deletions(-)
-
-diff --git a/ubifs-utils/common/compiler_attributes.h b/ubifs-utils/common/compiler_attributes.h
-index bb65d3a..3941fdb 100644
---- a/ubifs-utils/common/compiler_attributes.h
-+++ b/ubifs-utils/common/compiler_attributes.h
-@@ -8,7 +8,7 @@
- #endif
- 
- #define __packed	__attribute__((__packed__))
--#define __unused	__attribute__((__unused__))
-+#define ubifs_unused	__attribute__((__unused__))
- #define __const		__attribute__((__const__))
- #define __must_check    __attribute__((__warn_unused_result__))
- #ifndef __force
-diff --git a/ubifs-utils/common/kmem.c b/ubifs-utils/common/kmem.c
-index e926a13..4fbeb0e 100644
---- a/ubifs-utils/common/kmem.c
-+++ b/ubifs-utils/common/kmem.c
-@@ -35,7 +35,7 @@ void *kmalloc(size_t size, gfp_t flags)
- 	return kmem_alloc(size);
- }
- 
--void *krealloc(void *ptr, size_t new_size, __unused gfp_t flags)
-+void *krealloc(void *ptr, size_t new_size, ubifs_unused gfp_t flags)
- {
- 	ptr = realloc(ptr, new_size);
- 	if (ptr == NULL)
-diff --git a/ubifs-utils/common/sign.c b/ubifs-utils/common/sign.c
-index 032a6ac..e0bfaa8 100644
---- a/ubifs-utils/common/sign.c
-+++ b/ubifs-utils/common/sign.c
-@@ -112,7 +112,7 @@ static void drain_openssl_errors(void)
- 
- static const char *key_pass;
- 
--static int pem_pw_cb(char *buf, int len, __unused int w, __unused void *v)
-+static int pem_pw_cb(char *buf, int len, ubifs_unused int w, ubifs_unused void *v)
- {
- 	int pwlen;
- 
-diff --git a/ubifs-utils/fsck.ubifs/check_files.c b/ubifs-utils/fsck.ubifs/check_files.c
-index 615f6bc..6833899 100644
---- a/ubifs-utils/fsck.ubifs/check_files.c
-+++ b/ubifs-utils/fsck.ubifs/check_files.c
-@@ -208,7 +208,7 @@ out:
- }
- 
- static int check_znode(struct ubifs_info *c, struct ubifs_znode *znode,
--		       __unused void *priv)
-+		       ubifs_unused void *priv)
- {
- 	int err;
- 	const struct ubifs_zbranch *zbr;
-diff --git a/ubifs-utils/fsck.ubifs/fsck.ubifs.c b/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-index 6ca0b57..d61aa8c 100644
---- a/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-+++ b/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-@@ -163,7 +163,7 @@ static void exit_callback(void)
- 		log_out(c, "FSCK success!");
- }
- 
--static void fsck_assert_failed(__unused const struct ubifs_info *c)
-+static void fsck_assert_failed(ubifs_unused const struct ubifs_info *c)
- {
- 	exit_code |= FSCK_ERROR;
- 	exit(exit_code);
-diff --git a/ubifs-utils/fsck.ubifs/rebuild_fs.c b/ubifs-utils/fsck.ubifs/rebuild_fs.c
-index b399b3e..28caeb2 100644
---- a/ubifs-utils/fsck.ubifs/rebuild_fs.c
-+++ b/ubifs-utils/fsck.ubifs/rebuild_fs.c
-@@ -1223,7 +1223,7 @@ out_idx_list:
- }
- 
- static int calculate_lp(struct ubifs_info *c, int index, int *free, int *dirty,
--			__unused int *is_idx)
-+			ubifs_unused int *is_idx)
- {
- 	if (!test_bit(index, FSCK(c)->used_lebs) ||
- 	    c->gc_lnum == index + c->main_first) {
-diff --git a/ubifs-utils/libubifs/auth.c b/ubifs-utils/libubifs/auth.c
-index fab1dba..aaf8c45 100644
---- a/ubifs-utils/libubifs/auth.c
-+++ b/ubifs-utils/libubifs/auth.c
-@@ -15,7 +15,7 @@
- #include "defs.h"
- 
- int ubifs_shash_init(const struct ubifs_info *c,
--		     __unused struct shash_desc *desc)
-+		     ubifs_unused struct shash_desc *desc)
- {
- 	if (ubifs_authenticated(c))
- 		return hash_digest_init();
-@@ -24,7 +24,7 @@ int ubifs_shash_init(const struct ubifs_info *c,
- }
- 
- int ubifs_shash_update(const struct ubifs_info *c,
--		       __unused struct shash_desc *desc,
-+		       ubifs_unused struct shash_desc *desc,
- 		       const void *buf, unsigned int len)
- {
- 	int err = 0;
-@@ -39,7 +39,7 @@ int ubifs_shash_update(const struct ubifs_info *c,
- }
- 
- int ubifs_shash_final(const struct ubifs_info *c,
--		      __unused struct shash_desc *desc, u8 *out)
-+		      ubifs_unused struct shash_desc *desc, u8 *out)
- {
- 	return ubifs_authenticated(c) ? hash_digest_final(out) : 0;
- }
-@@ -63,7 +63,7 @@ struct shash_desc *ubifs_hash_get_desc(const struct ubifs_info *c)
-  *
-  * Returns 0 for success or a negative error code otherwise.
-  */
--int __ubifs_node_calc_hash(__unused const struct ubifs_info *c,
-+int __ubifs_node_calc_hash(ubifs_unused const struct ubifs_info *c,
- 			   const void *node, u8 *hash)
- {
- 	const struct ubifs_ch *ch = node;
-@@ -169,7 +169,7 @@ int ubifs_init_authentication(struct ubifs_info *c)
- 	return 0;
- }
- 
--void __ubifs_exit_authentication(__unused struct ubifs_info *c)
-+void __ubifs_exit_authentication(ubifs_unused struct ubifs_info *c)
- {
- 	exit_authentication();
- }
-diff --git a/ubifs-utils/libubifs/budget.c b/ubifs-utils/libubifs/budget.c
-index 5550c9a..56f503a 100644
---- a/ubifs-utils/libubifs/budget.c
-+++ b/ubifs-utils/libubifs/budget.c
-@@ -198,7 +198,7 @@ long long ubifs_calc_available(const struct ubifs_info *c, int min_idx_lebs)
-  * This function checks whether current user is allowed to use reserved pool.
-  * Returns %1  current user is allowed to use reserved pool and %0 otherwise.
-  */
--static int can_use_rp(__unused struct ubifs_info *c)
-+static int can_use_rp(ubifs_unused struct ubifs_info *c)
- {
- 	/* Fsck can always use reserved pool. */
- 	return c->program_type == FSCK_PROGRAM_TYPE;
-diff --git a/ubifs-utils/libubifs/commit.c b/ubifs-utils/libubifs/commit.c
-index f3b6113..16b5ca3 100644
---- a/ubifs-utils/libubifs/commit.c
-+++ b/ubifs-utils/libubifs/commit.c
-@@ -271,7 +271,7 @@ void ubifs_commit_required(struct ubifs_info *c)
-  * This function is called if the journal is full enough to make a commit
-  * worthwhile, so background thread is kicked to start it.
-  */
--void ubifs_request_bg_commit(__unused struct ubifs_info *c)
-+void ubifs_request_bg_commit(ubifs_unused struct ubifs_info *c)
- {
- }
- 
-diff --git a/ubifs-utils/libubifs/debug.c b/ubifs-utils/libubifs/debug.c
-index 836cbc7..c2b86d6 100644
---- a/ubifs-utils/libubifs/debug.c
-+++ b/ubifs-utils/libubifs/debug.c
-@@ -824,7 +824,7 @@ void ubifs_dump_znode(const struct ubifs_info *c,
- 	spin_unlock(&dbg_lock);
- }
- 
--void ubifs_dump_heap(__unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
-+void ubifs_dump_heap(ubifs_unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
- 		     int cat)
- {
- 	int i;
-@@ -841,7 +841,7 @@ void ubifs_dump_heap(__unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
- 	pr_err("(pid %d) finish dumping heap\n", getpid());
- }
- 
--void ubifs_dump_pnode(__unused struct ubifs_info *c, struct ubifs_pnode *pnode,
-+void ubifs_dump_pnode(ubifs_unused struct ubifs_info *c, struct ubifs_pnode *pnode,
- 		      struct ubifs_nnode *parent, int iip)
- {
- 	int i;
-diff --git a/ubifs-utils/libubifs/debug.h b/ubifs-utils/libubifs/debug.h
-index c4aa59d..f7bca7f 100644
---- a/ubifs-utils/libubifs/debug.h
-+++ b/ubifs-utils/libubifs/debug.h
-@@ -80,7 +80,7 @@ void ubifs_assert_failed(struct ubifs_info *c, const char *expr,
- /* Additional fsck messages */
- #define dbg_fsck(fmt, ...) ubifs_dbg_msg("fsck", fmt, ##__VA_ARGS__)
- 
--static inline int dbg_is_chk_index(__unused const struct ubifs_info *c)
-+static inline int dbg_is_chk_index(ubifs_unused const struct ubifs_info *c)
- { return 0; }
- 
- /* Dump functions */
-@@ -116,53 +116,53 @@ int dbg_walk_index(struct ubifs_info *c, dbg_leaf_callback leaf_cb,
- int add_size(struct ubifs_info *c, struct ubifs_znode *znode, void *priv);
- 
- /* Checking functions */
--static inline void dbg_save_space_info(__unused struct ubifs_info *c) {}
--static inline int dbg_check_space_info(__unused struct ubifs_info *c)
-+static inline void dbg_save_space_info(ubifs_unused struct ubifs_info *c) {}
-+static inline int dbg_check_space_info(ubifs_unused struct ubifs_info *c)
- { return 0; }
--static inline int dbg_check_lprops(__unused struct ubifs_info *c) { return 0; }
--static inline int dbg_old_index_check_init(__unused struct ubifs_info *c,
--					   __unused struct ubifs_zbranch *zroot)
-+static inline int dbg_check_lprops(ubifs_unused struct ubifs_info *c) { return 0; }
-+static inline int dbg_old_index_check_init(ubifs_unused struct ubifs_info *c,
-+					   ubifs_unused struct ubifs_zbranch *zroot)
- { return 0; }
--static inline int dbg_check_old_index(__unused struct ubifs_info *c,
--				      __unused struct ubifs_zbranch *zroot)
-+static inline int dbg_check_old_index(ubifs_unused struct ubifs_info *c,
-+				      ubifs_unused struct ubifs_zbranch *zroot)
- { return 0; }
--static inline int dbg_check_cats(__unused struct ubifs_info *c) { return 0; }
--static inline int dbg_check_ltab(__unused struct ubifs_info *c) { return 0; }
--static inline int dbg_chk_lpt_free_spc(__unused struct ubifs_info *c)
-+static inline int dbg_check_cats(ubifs_unused struct ubifs_info *c) { return 0; }
-+static inline int dbg_check_ltab(ubifs_unused struct ubifs_info *c) { return 0; }
-+static inline int dbg_chk_lpt_free_spc(ubifs_unused struct ubifs_info *c)
- { return 0; }
--static inline int dbg_chk_lpt_sz(__unused struct ubifs_info *c,
--				 __unused int action, __unused int len)
-+static inline int dbg_chk_lpt_sz(ubifs_unused struct ubifs_info *c,
-+				 ubifs_unused int action, ubifs_unused int len)
- { return 0; }
--static inline int dbg_check_tnc(__unused struct ubifs_info *c,
--				__unused int extra) { return 0; }
--static inline int dbg_check_idx_size(__unused struct ubifs_info *c,
--				     __unused long long idx_size) { return 0; }
--static inline int dbg_check_filesystem(__unused struct ubifs_info *c)
-+static inline int dbg_check_tnc(ubifs_unused struct ubifs_info *c,
-+				ubifs_unused int extra) { return 0; }
-+static inline int dbg_check_idx_size(ubifs_unused struct ubifs_info *c,
-+				     ubifs_unused long long idx_size) { return 0; }
-+static inline int dbg_check_filesystem(ubifs_unused struct ubifs_info *c)
- { return 0; }
--static inline void dbg_check_heap(__unused struct ubifs_info *c,
--				  __unused struct ubifs_lpt_heap *heap,
--				  __unused int cat,
--				  __unused int add_pos) {}
--static inline int dbg_check_lpt_nodes(__unused struct ubifs_info *c,
--				      __unused struct ubifs_cnode *cnode,
--				      __unused int row,
--				      __unused int col) { return 0; }
--static inline int dbg_check_data_nodes_order(__unused struct ubifs_info *c,
--					     __unused struct list_head *head)
-+static inline void dbg_check_heap(ubifs_unused struct ubifs_info *c,
-+				  ubifs_unused struct ubifs_lpt_heap *heap,
-+				  ubifs_unused int cat,
-+				  ubifs_unused int add_pos) {}
-+static inline int dbg_check_lpt_nodes(ubifs_unused struct ubifs_info *c,
-+				      ubifs_unused struct ubifs_cnode *cnode,
-+				      ubifs_unused int row,
-+				      ubifs_unused int col) { return 0; }
-+static inline int dbg_check_data_nodes_order(ubifs_unused struct ubifs_info *c,
-+					     ubifs_unused struct list_head *head)
- { return 0; }
--static inline int dbg_check_nondata_nodes_order(__unused struct ubifs_info *c,
--						__unused struct list_head *head)
-+static inline int dbg_check_nondata_nodes_order(ubifs_unused struct ubifs_info *c,
-+						ubifs_unused struct list_head *head)
- { return 0; }
--static inline int dbg_leb_write(__unused struct ubifs_info *c,
--				__unused int lnum, __unused const void *buf,
--				__unused int offs, __unused int len)
-+static inline int dbg_leb_write(ubifs_unused struct ubifs_info *c,
-+				ubifs_unused int lnum, ubifs_unused const void *buf,
-+				ubifs_unused int offs, ubifs_unused int len)
- { return 0; }
--static inline int dbg_leb_change(__unused struct ubifs_info *c,
--				 __unused int lnum, __unused const void *buf,
--				 __unused int len) { return 0; }
--static inline int dbg_leb_unmap(__unused struct ubifs_info *c,
--				__unused int lnum) { return 0; }
--static inline int dbg_leb_map(__unused struct ubifs_info *c, __unused int lnum)
-+static inline int dbg_leb_change(ubifs_unused struct ubifs_info *c,
-+				 ubifs_unused int lnum, ubifs_unused const void *buf,
-+				 ubifs_unused int len) { return 0; }
-+static inline int dbg_leb_unmap(ubifs_unused struct ubifs_info *c,
-+				ubifs_unused int lnum) { return 0; }
-+static inline int dbg_leb_map(ubifs_unused struct ubifs_info *c, ubifs_unused int lnum)
- { return 0; }
- 
- extern void print_hex_dump(const char *prefix_str,
-diff --git a/ubifs-utils/libubifs/io.c b/ubifs-utils/libubifs/io.c
-index b6fb331..4ff92d7 100644
---- a/ubifs-utils/libubifs/io.c
-+++ b/ubifs-utils/libubifs/io.c
-@@ -423,7 +423,7 @@ void ubifs_init_node(struct ubifs_info *c, void *node, int len, int pad)
- 	}
- }
- 
--void ubifs_crc_node(__unused struct ubifs_info *c, void *node, int len)
-+void ubifs_crc_node(ubifs_unused struct ubifs_info *c, void *node, int len)
- {
- 	struct ubifs_ch *ch = node;
- 	uint32_t crc;
-diff --git a/ubifs-utils/libubifs/key.h b/ubifs-utils/libubifs/key.h
-index 0a35c6b..da4c0dd 100644
---- a/ubifs-utils/libubifs/key.h
-+++ b/ubifs-utils/libubifs/key.h
-@@ -87,7 +87,7 @@ static inline uint32_t key_test_hash(const char *str, int len)
-  * @key: key to initialize
-  * @inum: inode number
-  */
--static inline void ino_key_init(__unused const struct ubifs_info *c,
-+static inline void ino_key_init(ubifs_unused const struct ubifs_info *c,
- 				union ubifs_key *key, ino_t inum)
- {
- 	key->u32[0] = inum;
-@@ -100,7 +100,7 @@ static inline void ino_key_init(__unused const struct ubifs_info *c,
-  * @k: key to initialize
-  * @inum: inode number
-  */
--static inline void ino_key_init_flash(__unused const struct ubifs_info *c,
-+static inline void ino_key_init_flash(ubifs_unused const struct ubifs_info *c,
- 				      void *k, ino_t inum)
- {
- 	union ubifs_key *key = k;
-@@ -116,7 +116,7 @@ static inline void ino_key_init_flash(__unused const struct ubifs_info *c,
-  * @key: key to initialize
-  * @inum: inode number
-  */
--static inline void lowest_ino_key(__unused const struct ubifs_info *c,
-+static inline void lowest_ino_key(ubifs_unused const struct ubifs_info *c,
- 				  union ubifs_key *key, ino_t inum)
- {
- 	key->u32[0] = inum;
-@@ -129,7 +129,7 @@ static inline void lowest_ino_key(__unused const struct ubifs_info *c,
-  * @key: key to initialize
-  * @inum: inode number
-  */
--static inline void highest_ino_key(__unused const struct ubifs_info *c,
-+static inline void highest_ino_key(ubifs_unused const struct ubifs_info *c,
- 				   union ubifs_key *key, ino_t inum)
- {
- 	key->u32[0] = inum;
-@@ -195,7 +195,7 @@ static inline void xent_key_init(const struct ubifs_info *c,
-  * @key: where to store the lowest key
-  * @inum: host inode number
-  */
--static inline void lowest_xent_key(__unused const struct ubifs_info *c,
-+static inline void lowest_xent_key(ubifs_unused const struct ubifs_info *c,
- 				   union ubifs_key *key, ino_t inum)
- {
- 	key->u32[0] = inum;
-@@ -239,7 +239,7 @@ static inline void highest_data_key(const struct ubifs_info *c,
-  * Note, UBIFS does not have truncation keys on the media and this function is
-  * only used for purposes of replay.
-  */
--static inline void trun_key_init(__unused const struct ubifs_info *c,
-+static inline void trun_key_init(ubifs_unused const struct ubifs_info *c,
- 				 union ubifs_key *key, ino_t inum)
- {
- 	key->u32[0] = inum;
-@@ -253,7 +253,7 @@ static inline void trun_key_init(__unused const struct ubifs_info *c,
-  *
-  * This is a helper function which marks a @key object as invalid.
-  */
--static inline void invalid_key_init(__unused const struct ubifs_info *c,
-+static inline void invalid_key_init(ubifs_unused const struct ubifs_info *c,
- 				    union ubifs_key *key)
- {
- 	key->u32[0] = 0xDEADBEAF;
-@@ -265,7 +265,7 @@ static inline void invalid_key_init(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @key: key to get type of
-  */
--static inline int key_type(__unused const struct ubifs_info *c,
-+static inline int key_type(ubifs_unused const struct ubifs_info *c,
- 			   const union ubifs_key *key)
- {
- 	return key->u32[1] >> UBIFS_S_KEY_BLOCK_BITS;
-@@ -276,7 +276,7 @@ static inline int key_type(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @k: key to get type of
-  */
--static inline int key_type_flash(__unused const struct ubifs_info *c,
-+static inline int key_type_flash(ubifs_unused const struct ubifs_info *c,
- 				 const void *k)
- {
- 	const union ubifs_key *key = k;
-@@ -289,7 +289,7 @@ static inline int key_type_flash(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @k: key to fetch inode number from
-  */
--static inline ino_t key_inum(__unused const struct ubifs_info *c, const void *k)
-+static inline ino_t key_inum(ubifs_unused const struct ubifs_info *c, const void *k)
- {
- 	const union ubifs_key *key = k;
- 
-@@ -301,7 +301,7 @@ static inline ino_t key_inum(__unused const struct ubifs_info *c, const void *k)
-  * @c: UBIFS file-system description object
-  * @k: key to fetch inode number from
-  */
--static inline ino_t key_inum_flash(__unused const struct ubifs_info *c,
-+static inline ino_t key_inum_flash(ubifs_unused const struct ubifs_info *c,
- 				   const void *k)
- {
- 	const union ubifs_key *key = k;
-@@ -314,7 +314,7 @@ static inline ino_t key_inum_flash(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @key: the key to get hash from
-  */
--static inline uint32_t key_hash(__unused const struct ubifs_info *c,
-+static inline uint32_t key_hash(ubifs_unused const struct ubifs_info *c,
- 				const union ubifs_key *key)
- {
- 	return key->u32[1] & UBIFS_S_KEY_HASH_MASK;
-@@ -325,7 +325,7 @@ static inline uint32_t key_hash(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @k: the key to get hash from
-  */
--static inline uint32_t key_hash_flash(__unused const struct ubifs_info *c,
-+static inline uint32_t key_hash_flash(ubifs_unused const struct ubifs_info *c,
- 				      const void *k)
- {
- 	const union ubifs_key *key = k;
-@@ -338,7 +338,7 @@ static inline uint32_t key_hash_flash(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @key: the key to get the block number from
-  */
--static inline unsigned int key_block(__unused const struct ubifs_info *c,
-+static inline unsigned int key_block(ubifs_unused const struct ubifs_info *c,
- 				     const union ubifs_key *key)
- {
- 	return key->u32[1] & UBIFS_S_KEY_BLOCK_MASK;
-@@ -349,7 +349,7 @@ static inline unsigned int key_block(__unused const struct ubifs_info *c,
-  * @c: UBIFS file-system description object
-  * @k: the key to get the block number from
-  */
--static inline unsigned int key_block_flash(__unused const struct ubifs_info *c,
-+static inline unsigned int key_block_flash(ubifs_unused const struct ubifs_info *c,
- 					   const void *k)
- {
- 	const union ubifs_key *key = k;
-@@ -363,7 +363,7 @@ static inline unsigned int key_block_flash(__unused const struct ubifs_info *c,
-  * @from: the key to transform
-  * @to: the key to store the result
-  */
--static inline void key_read(__unused const struct ubifs_info *c,
-+static inline void key_read(ubifs_unused const struct ubifs_info *c,
- 			    const void *from, union ubifs_key *to)
- {
- 	const union ubifs_key *f = from;
-@@ -378,7 +378,7 @@ static inline void key_read(__unused const struct ubifs_info *c,
-  * @from: the key to transform
-  * @to: the key to store the result
-  */
--static inline void key_write(__unused const struct ubifs_info *c,
-+static inline void key_write(ubifs_unused const struct ubifs_info *c,
- 			     const union ubifs_key *from, void *to)
- {
- 	union ubifs_key *t = to;
-@@ -394,7 +394,7 @@ static inline void key_write(__unused const struct ubifs_info *c,
-  * @from: the key to transform
-  * @to: the key to store the result
-  */
--static inline void key_write_idx(__unused const struct ubifs_info *c,
-+static inline void key_write_idx(ubifs_unused const struct ubifs_info *c,
- 				 const union ubifs_key *from, void *to)
- {
- 	union ubifs_key *t = to;
-@@ -409,7 +409,7 @@ static inline void key_write_idx(__unused const struct ubifs_info *c,
-  * @from: the key to copy from
-  * @to: the key to copy to
-  */
--static inline void key_copy(__unused const struct ubifs_info *c,
-+static inline void key_copy(ubifs_unused const struct ubifs_info *c,
- 			    const union ubifs_key *from, union ubifs_key *to)
- {
- 	to->u64[0] = from->u64[0];
-@@ -424,7 +424,7 @@ static inline void key_copy(__unused const struct ubifs_info *c,
-  * This function compares 2 keys and returns %-1 if @key1 is less than
-  * @key2, %0 if the keys are equivalent and %1 if @key1 is greater than @key2.
-  */
--static inline int keys_cmp(__unused const struct ubifs_info *c,
-+static inline int keys_cmp(ubifs_unused const struct ubifs_info *c,
- 			   const union ubifs_key *key1,
- 			   const union ubifs_key *key2)
- {
-@@ -449,7 +449,7 @@ static inline int keys_cmp(__unused const struct ubifs_info *c,
-  * This function compares 2 keys and returns %1 if @key1 is equal to @key2 and
-  * %0 if not.
-  */
--static inline int keys_eq(__unused const struct ubifs_info *c,
-+static inline int keys_eq(ubifs_unused const struct ubifs_info *c,
- 			  const union ubifs_key *key1,
- 			  const union ubifs_key *key2)
- {
-diff --git a/ubifs-utils/libubifs/log.c b/ubifs-utils/libubifs/log.c
-index c3dfd98..3d8c264 100644
---- a/ubifs-utils/libubifs/log.c
-+++ b/ubifs-utils/libubifs/log.c
-@@ -744,7 +744,7 @@ out_free:
-  * ('c->bud_bytes' is correct). Returns zero in case of success and %-EINVAL in
-  * case of failure.
-  */
--static int dbg_check_bud_bytes(__unused struct ubifs_info *c)
-+static int dbg_check_bud_bytes(ubifs_unused struct ubifs_info *c)
- {
- 	return 0;
- }
-diff --git a/ubifs-utils/libubifs/lprops.c b/ubifs-utils/libubifs/lprops.c
-index a7a2305..adcd823 100644
---- a/ubifs-utils/libubifs/lprops.c
-+++ b/ubifs-utils/libubifs/lprops.c
-@@ -53,7 +53,7 @@ static int get_heap_comp_val(struct ubifs_lprops *lprops, int cat)
-  * is either the amount of free space or the amount of dirty space, depending
-  * on the category.
-  */
--static void move_up_lpt_heap(__unused struct ubifs_info *c,
-+static void move_up_lpt_heap(ubifs_unused struct ubifs_info *c,
- 			     struct ubifs_lpt_heap *heap,
- 			     struct ubifs_lprops *lprops, int cat)
- {
-@@ -91,7 +91,7 @@ static void move_up_lpt_heap(__unused struct ubifs_info *c,
-  * greater.  In the case of LPT's category heaps, the value is either the amount
-  * of free space or the amount of dirty space, depending on the category.
-  */
--static void adjust_lpt_heap(__unused struct ubifs_info *c,
-+static void adjust_lpt_heap(ubifs_unused struct ubifs_info *c,
- 			    struct ubifs_lpt_heap *heap,
- 			    struct ubifs_lprops *lprops, int hpos, int cat)
- {
-diff --git a/ubifs-utils/libubifs/lpt_commit.c b/ubifs-utils/libubifs/lpt_commit.c
-index 79f7b14..f2fb0a0 100644
---- a/ubifs-utils/libubifs/lpt_commit.c
-+++ b/ubifs-utils/libubifs/lpt_commit.c
-@@ -1027,7 +1027,7 @@ static int get_lpt_node_len(const struct ubifs_info *c, int node_type)
-  * @buf: buffer
-  * @len: length of buffer
-  */
--static int get_pad_len(const struct ubifs_info *c, __unused uint8_t *buf,
-+static int get_pad_len(const struct ubifs_info *c, ubifs_unused uint8_t *buf,
- 		       int len)
- {
- 	int offs, pad_len;
-@@ -1806,7 +1806,7 @@ void ubifs_dump_lpt_lebs(const struct ubifs_info *c)
-  * Returns zero if lsave has not been populated (this debugging feature is
-  * disabled) an non-zero if lsave has been populated.
-  */
--static int dbg_populate_lsave(__unused struct ubifs_info *c)
-+static int dbg_populate_lsave(ubifs_unused struct ubifs_info *c)
- {
- 	return 0;
- }
-diff --git a/ubifs-utils/libubifs/master.c b/ubifs-utils/libubifs/master.c
-index 54d2a78..ee75b7b 100644
---- a/ubifs-utils/libubifs/master.c
-+++ b/ubifs-utils/libubifs/master.c
-@@ -25,7 +25,7 @@
-  * This function compares two UBIFS master nodes. Returns 0 if they are equal
-  * and nonzero if not.
-  */
--int ubifs_compare_master_node(__unused struct ubifs_info *c, void *m1, void *m2)
-+int ubifs_compare_master_node(ubifs_unused struct ubifs_info *c, void *m1, void *m2)
- {
- 	int ret;
- 	int behind;
-@@ -65,9 +65,9 @@ int ubifs_compare_master_node(__unused struct ubifs_info *c, void *m1, void *m2)
-  *
-  * Returns 0 if the hashes are equal, a negative error code otherwise.
-  */
--static int mst_node_check_hash(__unused const struct ubifs_info *c,
--			       __unused const struct ubifs_mst_node *mst,
--			       __unused const u8 *expected)
-+static int mst_node_check_hash(ubifs_unused const struct ubifs_info *c,
-+			       ubifs_unused const struct ubifs_mst_node *mst,
-+			       ubifs_unused const u8 *expected)
- {
- 	// To be implemented
- 	return 0;
-diff --git a/ubifs-utils/libubifs/misc.h b/ubifs-utils/libubifs/misc.h
-index 1b4404f..a0529f7 100644
---- a/ubifs-utils/libubifs/misc.h
-+++ b/ubifs-utils/libubifs/misc.h
-@@ -155,7 +155,7 @@ struct ubifs_branch *ubifs_idx_branch(const struct ubifs_info *c,
-  * @c: the UBIFS file-system description object
-  * @idx: index node
-  */
--static inline void *ubifs_idx_key(__unused const struct ubifs_info *c,
-+static inline void *ubifs_idx_key(ubifs_unused const struct ubifs_info *c,
- 				  const struct ubifs_idx_node *idx)
- {
- 	return (void *)((struct ubifs_branch *)idx->branches)->key;
-diff --git a/ubifs-utils/libubifs/orphan.c b/ubifs-utils/libubifs/orphan.c
-index baa4db7..2e0f686 100644
---- a/ubifs-utils/libubifs/orphan.c
-+++ b/ubifs-utils/libubifs/orphan.c
-@@ -638,7 +638,7 @@ int ubifs_mount_orphans(struct ubifs_info *c, int unclean, int read_only)
- 	return err;
- }
- 
--static int dbg_check_orphans(__unused struct ubifs_info *c)
-+static int dbg_check_orphans(ubifs_unused struct ubifs_info *c)
- {
- 	return 0;
- }
-diff --git a/ubifs-utils/libubifs/recovery.c b/ubifs-utils/libubifs/recovery.c
-index 905e164..dd08473 100644
---- a/ubifs-utils/libubifs/recovery.c
-+++ b/ubifs-utils/libubifs/recovery.c
-@@ -1312,7 +1312,7 @@ out:
-  * @c: UBIFS file-system description object
-  * @e: inode size information for recovery
-  */
--static int inode_fix_size(struct ubifs_info *c, __unused struct size_entry *e)
-+static int inode_fix_size(struct ubifs_info *c, ubifs_unused struct size_entry *e)
- {
- 	/* Don't remove entry, keep it in the size tree. */
- 	/* Remove this assertion after supporting authentication. */
-diff --git a/ubifs-utils/libubifs/replay.c b/ubifs-utils/libubifs/replay.c
-index 9d61133..bbb5974 100644
---- a/ubifs-utils/libubifs/replay.c
-+++ b/ubifs-utils/libubifs/replay.c
-@@ -593,8 +593,8 @@ static int is_last_bud(struct ubifs_info *c, struct ubifs_bud *bud)
-  * that could be authenticated or a negative error code.
-  */
- static int authenticate_sleb(struct ubifs_info *c, struct ubifs_scan_leb *sleb,
--			     __unused struct shash_desc *log_hash,
--			     __unused int is_last)
-+			     ubifs_unused struct shash_desc *log_hash,
-+			     ubifs_unused int is_last)
- {
- 	if (!ubifs_authenticated(c))
- 		return sleb->nodes_cnt;
-diff --git a/ubifs-utils/libubifs/sb.c b/ubifs-utils/libubifs/sb.c
-index 2147280..d9663fd 100644
---- a/ubifs-utils/libubifs/sb.c
-+++ b/ubifs-utils/libubifs/sb.c
-@@ -197,7 +197,7 @@ static struct ubifs_sb_node *ubifs_read_sb_node(struct ubifs_info *c)
- 	return sup;
- }
- 
--static int authenticate_sb_node(__unused struct ubifs_info *c,
-+static int authenticate_sb_node(ubifs_unused struct ubifs_info *c,
- 				const struct ubifs_sb_node *sup)
- {
- 	unsigned int sup_flags = le32_to_cpu(sup->flags);
-diff --git a/ubifs-utils/libubifs/ubifs.h b/ubifs-utils/libubifs/ubifs.h
-index 1c7bc7b..e8035f6 100644
---- a/ubifs-utils/libubifs/ubifs.h
-+++ b/ubifs-utils/libubifs/ubifs.h
-@@ -1361,40 +1361,40 @@ void ubifs_bad_hash(const struct ubifs_info *c, const void *node,
- 		    const u8 *hash, int lnum, int offs);
- void __ubifs_exit_authentication(struct ubifs_info *c);
- #else
--static inline int ubifs_init_authentication(__unused struct ubifs_info *c)
-+static inline int ubifs_init_authentication(ubifs_unused struct ubifs_info *c)
- { return 0; }
--static inline int ubifs_shash_init(__unused const struct ubifs_info *c,
--				   __unused struct shash_desc *desc)
-+static inline int ubifs_shash_init(ubifs_unused const struct ubifs_info *c,
-+				   ubifs_unused struct shash_desc *desc)
- { return 0; }
--static inline int ubifs_shash_update(__unused const struct ubifs_info *c,
--				     __unused struct shash_desc *desc,
--				     __unused const void *buf,
--				     __unused unsigned int len) { return 0; }
--static inline int ubifs_shash_final(__unused const struct ubifs_info *c,
--				    __unused struct shash_desc *desc,
--				    __unused u8 *out) { return 0; }
-+static inline int ubifs_shash_update(ubifs_unused const struct ubifs_info *c,
-+				     ubifs_unused struct shash_desc *desc,
-+				     ubifs_unused const void *buf,
-+				     ubifs_unused unsigned int len) { return 0; }
-+static inline int ubifs_shash_final(ubifs_unused const struct ubifs_info *c,
-+				    ubifs_unused struct shash_desc *desc,
-+				    ubifs_unused u8 *out) { return 0; }
- static inline struct shash_desc *
--ubifs_hash_get_desc(__unused const struct ubifs_info *c) { return NULL; }
--static inline int __ubifs_node_calc_hash(__unused const struct ubifs_info *c,
--					 __unused const void *buf,
--					 __unused u8 *hash) { return 0; }
-+ubifs_hash_get_desc(ubifs_unused const struct ubifs_info *c) { return NULL; }
-+static inline int __ubifs_node_calc_hash(ubifs_unused const struct ubifs_info *c,
-+					 ubifs_unused const void *buf,
-+					 ubifs_unused u8 *hash) { return 0; }
- static inline int
--ubifs_master_node_calc_hash(__unused const struct ubifs_info *c,
--			    __unused const void *node, __unused uint8_t *hash)
-+ubifs_master_node_calc_hash(ubifs_unused const struct ubifs_info *c,
-+			    ubifs_unused const void *node, ubifs_unused uint8_t *hash)
- { return 0; }
--static inline int ubifs_sign_superblock_node(__unused struct ubifs_info *c,
--					     __unused void *node)
-+static inline int ubifs_sign_superblock_node(ubifs_unused struct ubifs_info *c,
-+					     ubifs_unused void *node)
- { return 0; }
--static inline void ubifs_bad_hash(__unused const struct ubifs_info *c,
--				  __unused const void *node,
--				  __unused const u8 *hash, __unused int lnum,
--				  __unused int offs) {}
--static inline void __ubifs_exit_authentication(__unused struct ubifs_info *c) {}
-+static inline void ubifs_bad_hash(ubifs_unused const struct ubifs_info *c,
-+				  ubifs_unused const void *node,
-+				  ubifs_unused const u8 *hash, ubifs_unused int lnum,
-+				  ubifs_unused int offs) {}
-+static inline void __ubifs_exit_authentication(ubifs_unused struct ubifs_info *c) {}
- #endif
- 
--static inline int ubifs_prepare_auth_node(__unused struct ubifs_info *c,
--					  __unused void *node,
--					  __unused struct shash_desc *inhash)
-+static inline int ubifs_prepare_auth_node(ubifs_unused struct ubifs_info *c,
-+					  ubifs_unused void *node,
-+					  ubifs_unused struct shash_desc *inhash)
- {
- 	// To be implemented
- 	return 0;
-@@ -1410,8 +1410,8 @@ ubifs_node_calc_hash(const struct ubifs_info *c, const void *buf, u8 *hash)
- }
- 
- static inline int
--ubifs_node_check_hash(__unused const struct ubifs_info *c,
--		      __unused const void *buf, __unused const u8 *expected)
-+ubifs_node_check_hash(ubifs_unused const struct ubifs_info *c,
-+		      ubifs_unused const void *buf, ubifs_unused const u8 *expected)
- {
- 	// To be implemented
- 	return 0;
-@@ -1427,8 +1427,8 @@ ubifs_node_check_hash(__unused const struct ubifs_info *c,
-  * negative error code otherwise.
-  */
- static inline int
--ubifs_check_hash(__unused const struct ubifs_info *c,
--		 __unused const u8 *expected, __unused const u8 *got)
-+ubifs_check_hash(ubifs_unused const struct ubifs_info *c,
-+		 ubifs_unused const u8 *expected, ubifs_unused const u8 *got)
- {
- 	// To be implemented
- 	return 0;
-@@ -1444,8 +1444,8 @@ ubifs_check_hash(__unused const struct ubifs_info *c,
-  * negative error code otherwise.
-  */
- static inline int
--ubifs_check_hmac(__unused const struct ubifs_info *c,
--		 __unused const u8 *expected, __unused const u8 *got)
-+ubifs_check_hmac(ubifs_unused const struct ubifs_info *c,
-+		 ubifs_unused const u8 *expected, ubifs_unused const u8 *got)
- {
- 	// To be implemented
- 	return 0;
-@@ -1481,17 +1481,17 @@ ubifs_copy_hash(const struct ubifs_info *c, const u8 *from, u8 *to)
- }
- 
- static inline int
--ubifs_node_insert_hmac(__unused const struct ubifs_info *c, __unused void *buf,
--		       __unused int len, __unused int ofs_hmac)
-+ubifs_node_insert_hmac(ubifs_unused const struct ubifs_info *c, ubifs_unused void *buf,
-+		       ubifs_unused int len, ubifs_unused int ofs_hmac)
- {
- 	// To be implemented
- 	return 0;
- }
- 
- static inline int
--ubifs_node_verify_hmac(__unused const struct ubifs_info *c,
--		       __unused const void *buf, __unused int len,
--		       __unused int ofs_hmac)
-+ubifs_node_verify_hmac(ubifs_unused const struct ubifs_info *c,
-+		       ubifs_unused const void *buf, ubifs_unused int len,
-+		       ubifs_unused int ofs_hmac)
- {
- 	// To be implemented
- 	return 0;
-@@ -1506,23 +1506,23 @@ ubifs_node_verify_hmac(__unused const struct ubifs_info *c,
-  * authentication is enabled.
-  */
- static inline int
--ubifs_auth_node_sz(__unused const struct ubifs_info *c)
-+ubifs_auth_node_sz(ubifs_unused const struct ubifs_info *c)
- {
- 	// To be implemented
- 	return 0;
- }
- 
- static inline bool
--ubifs_hmac_zero(__unused struct ubifs_info *c, __unused const u8 *hmac)
-+ubifs_hmac_zero(ubifs_unused struct ubifs_info *c, ubifs_unused const u8 *hmac)
- {
- 	// To be implemented
- 	return true;
- }
- 
- static inline int
--ubifs_shash_copy_state(__unused const struct ubifs_info *c,
--		       __unused struct shash_desc *src,
--		       __unused struct shash_desc *target)
-+ubifs_shash_copy_state(ubifs_unused const struct ubifs_info *c,
-+		       ubifs_unused struct shash_desc *src,
-+		       ubifs_unused struct shash_desc *target)
- {
- 	// To be implemented
- 	return 0;
--- 
-2.34.1
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+CgrlnKggMjAyNi8xMi8yOCAxMzozNywgWWVnb3IgWWVmcmVtb3Yg5YaZ6YGTOgo+IF9fdW51c2Vk
+IGlzIG5vdCBhIHJlc2VydmVkIG5hbWUgZm9yIHRoZSBhcHBsaWNhdGlvbjogQyBsaWJyYXJpZXMg
+YW5kCj4ga2VybmVsIGhlYWRlcnMgdXNlIGl0IGFzIGEgc3RydWN0IG1lbWJlciBuYW1lLCBlLmcu
+IHVDbGliYy1uZydzIEZJTEUKPiBzdHJ1Y3R1cmUgaW4gPGJpdHMvdUNsaWJjX3N0ZGlvLmg+LCBv
+ciBzdHJ1Y3QgX19zeXNjdGxfYXJncyBpbgo+IDxsaW51eC9zeXNjdGwuaD4uIEFzIGNvbXBpbGVy
+X2F0dHJpYnV0ZXMuaCBkZWZpbmVzIF9fdW51c2VkIGFzIGEgbWFjcm8KPiBiZWZvcmUgdGhlIHN5
+c3RlbSBoZWFkZXJzIGFyZSBpbmNsdWRlZCwgdGhlIGJ1aWxkIG9mIG1rZnMudWJpZnMgYW5kCj4g
+ZnNjay51YmlmcyBmYWlscyB3aXRoIHVDbGliYy1uZzoKPiAKPiAgICBJbiBmaWxlIGluY2x1ZGVk
+IGZyb20gLi4uL3Vzci9pbmNsdWRlL3N0ZGlvLmg6NzEsCj4gICAgICAgICAgICAgICAgICAgICBm
+cm9tIHViaWZzLXV0aWxzL2NvbW1vbi9kZWZzLmg6MTAsCj4gICAgICAgICAgICAgICAgICAgICBm
+cm9tIHViaWZzLXV0aWxzL2NvbW1vbi9rbWVtLmM6OToKPiAgICAuLi4vdXNyL2luY2x1ZGUvYml0
+cy91Q2xpYmNfc3RkaW8uaDoxNDk6MjM6IGVycm9yOiBleHBlY3RlZCBpZGVudGlmaWVyIG9yICco
+JyBiZWZvcmUgJzsnIHRva2VuCj4gICAgICAxNDkgfCAgICAgICAgIHZvaWQgKl9fdW51c2VkOyAg
+ICAgICAgICAgICAgICAgICAgICAgICAvKiBQbGFjZWhvbGRlciBmb3IgY29kZXNldCBiaW5kaW5n
+LiAqLwo+IAo+IFJlbmFtZSBpdCB0byB1Ymlmc191bnVzZWQsIHdoaWNoIGlzIG91dHNpZGUgdGhl
+IG5hbWVzcGFjZSByZXNlcnZlZCBmb3IKPiB0aGUgaW1wbGVtZW50YXRpb24sIGFzIHViaS11dGls
+cyBkaWQgZm9yIHRoZSBzYW1lIHJlYXNvbiBpbiBjb21taXQKPiBlODdmNWExMjdkODYgKCJ1Ymkt
+dXRpbHM6IGRvIG5vdCBpbnRlcmZlciB3aXRoIHN5c3RlbSBuYW1lc3BhY2UiKS4KPiAKPiBGaXhl
+czogNTBmOTI1OWJlZmUxICgidWJpZnMtdXRpbHM6IEFkZCBjb21waWxlciBhdHRyaWJ1dGVzIGlt
+cGxlbWVudGF0aW9ucyIpCj4gQXNzaXN0ZWQtYnk6IENsYXVkZTpjbGF1ZGUtb3B1cy01LTUKPiBT
+aWduZWQtb2ZmLWJ5OiBZZWdvciBZZWZyZW1vdiA8eWVnb3JzbGlzdHNAZ29vZ2xlbWFpbC5jb20+
+CgpSZXZpZXdlZC1ieTogWmhpaGFvIENoZW5nIDxjaGVuZ3poaWhhbzFAaHVhd2VpLmNvbT4KPiAt
+LS0KPiBDaGFuZ2VzIHYyIC0+IHYzOgo+IC0gcmViYXNlIG9udG8gbWFzdGVyOiB2MiB3YXMgd3Jv
+bmdseSBtYWRlIG9uIHRvcCBvZiB2MSwgd2hpY2ggaXMgbm90Cj4gICAgYXBwbGllZCAocmVwb3J0
+ZWQgYnkgWmhpaGFvIENoZW5nKQo+IAo+IENoYW5nZXMgdjEgLT4gdjI6Cj4gLSB1c2UgdWJpZnNf
+dW51c2VkIGluc3RlYWQgb2YgX19hbHdheXNfdW51c2VkLCBhcyBuYW1lcyBzdGFydGluZyB3aXRo
+Cj4gICAgYSBkb3VibGUgdW5kZXJzY29yZSBhcmUgcmVzZXJ2ZWQgdG9vIChzdWdnZXN0ZWQgYnkg
+VGhvbWFzIFBldGF6em9uaSkKPiAtIGRyb3AgWmhpaGFvJ3MgUmV2aWV3ZWQtYnksIGFzIHRoZSBu
+YW1lIGNoYW5nZWQKPiAKPiAgIHViaWZzLXV0aWxzL2NvbW1vbi9jb21waWxlcl9hdHRyaWJ1dGVz
+LmggfCAgMiArLQo+ICAgdWJpZnMtdXRpbHMvY29tbW9uL2ttZW0uYyAgICAgICAgICAgICAgICB8
+ICAyICstCj4gICB1Ymlmcy11dGlscy9jb21tb24vc2lnbi5jICAgICAgICAgICAgICAgIHwgIDIg
+Ky0KPiAgIHViaWZzLXV0aWxzL2ZzY2sudWJpZnMvY2hlY2tfZmlsZXMuYyAgICAgfCAgMiArLQo+
+ICAgdWJpZnMtdXRpbHMvZnNjay51Ymlmcy9mc2NrLnViaWZzLmMgICAgICB8ICAyICstCj4gICB1
+Ymlmcy11dGlscy9mc2NrLnViaWZzL3JlYnVpbGRfZnMuYyAgICAgIHwgIDIgKy0KPiAgIHViaWZz
+LXV0aWxzL2xpYnViaWZzL2F1dGguYyAgICAgICAgICAgICAgfCAxMCArLS0KPiAgIHViaWZzLXV0
+aWxzL2xpYnViaWZzL2J1ZGdldC5jICAgICAgICAgICAgfCAgMiArLQo+ICAgdWJpZnMtdXRpbHMv
+bGlidWJpZnMvY29tbWl0LmMgICAgICAgICAgICB8ICAyICstCj4gICB1Ymlmcy11dGlscy9saWJ1
+Ymlmcy9kZWJ1Zy5jICAgICAgICAgICAgIHwgIDQgKy0KPiAgIHViaWZzLXV0aWxzL2xpYnViaWZz
+L2RlYnVnLmggICAgICAgICAgICAgfCA3OCArKysrKysrKysrKy0tLS0tLS0tLS0tCj4gICB1Ymlm
+cy11dGlscy9saWJ1Ymlmcy9pby5jICAgICAgICAgICAgICAgIHwgIDIgKy0KPiAgIHViaWZzLXV0
+aWxzL2xpYnViaWZzL2tleS5oICAgICAgICAgICAgICAgfCA0MiArKysrKystLS0tLS0KPiAgIHVi
+aWZzLXV0aWxzL2xpYnViaWZzL2xvZy5jICAgICAgICAgICAgICAgfCAgMiArLQo+ICAgdWJpZnMt
+dXRpbHMvbGlidWJpZnMvbHByb3BzLmMgICAgICAgICAgICB8ICA0ICstCj4gICB1Ymlmcy11dGls
+cy9saWJ1Ymlmcy9scHRfY29tbWl0LmMgICAgICAgIHwgIDQgKy0KPiAgIHViaWZzLXV0aWxzL2xp
+YnViaWZzL21hc3Rlci5jICAgICAgICAgICAgfCAgOCArLS0KPiAgIHViaWZzLXV0aWxzL2xpYnVi
+aWZzL21pc2MuaCAgICAgICAgICAgICAgfCAgMiArLQo+ICAgdWJpZnMtdXRpbHMvbGlidWJpZnMv
+b3JwaGFuLmMgICAgICAgICAgICB8ICAyICstCj4gICB1Ymlmcy11dGlscy9saWJ1Ymlmcy9yZWNv
+dmVyeS5jICAgICAgICAgIHwgIDIgKy0KPiAgIHViaWZzLXV0aWxzL2xpYnViaWZzL3JlcGxheS5j
+ICAgICAgICAgICAgfCAgNCArLQo+ICAgdWJpZnMtdXRpbHMvbGlidWJpZnMvc2IuYyAgICAgICAg
+ICAgICAgICB8ICAyICstCj4gICB1Ymlmcy11dGlscy9saWJ1Ymlmcy91Ymlmcy5oICAgICAgICAg
+ICAgIHwgODQgKysrKysrKysrKysrLS0tLS0tLS0tLS0tCj4gICAyMyBmaWxlcyBjaGFuZ2VkLCAx
+MzMgaW5zZXJ0aW9ucygrKSwgMTMzIGRlbGV0aW9ucygtKQo+IAo+IGRpZmYgLS1naXQgYS91Ymlm
+cy11dGlscy9jb21tb24vY29tcGlsZXJfYXR0cmlidXRlcy5oIGIvdWJpZnMtdXRpbHMvY29tbW9u
+L2NvbXBpbGVyX2F0dHJpYnV0ZXMuaAo+IGluZGV4IGJiNjVkM2EuLjM5NDFmZGIgMTAwNjQ0Cj4g
+LS0tIGEvdWJpZnMtdXRpbHMvY29tbW9uL2NvbXBpbGVyX2F0dHJpYnV0ZXMuaAo+ICsrKyBiL3Vi
+aWZzLXV0aWxzL2NvbW1vbi9jb21waWxlcl9hdHRyaWJ1dGVzLmgKPiBAQCAtOCw3ICs4LDcgQEAK
+PiAgICNlbmRpZgo+ICAgCj4gICAjZGVmaW5lIF9fcGFja2VkCV9fYXR0cmlidXRlX18oKF9fcGFj
+a2VkX18pKQo+IC0jZGVmaW5lIF9fdW51c2VkCV9fYXR0cmlidXRlX18oKF9fdW51c2VkX18pKQo+
+ICsjZGVmaW5lIHViaWZzX3VudXNlZAlfX2F0dHJpYnV0ZV9fKChfX3VudXNlZF9fKSkKPiAgICNk
+ZWZpbmUgX19jb25zdAkJX19hdHRyaWJ1dGVfXygoX19jb25zdF9fKSkKPiAgICNkZWZpbmUgX19t
+dXN0X2NoZWNrICAgIF9fYXR0cmlidXRlX18oKF9fd2Fybl91bnVzZWRfcmVzdWx0X18pKQo+ICAg
+I2lmbmRlZiBfX2ZvcmNlCj4gZGlmZiAtLWdpdCBhL3ViaWZzLXV0aWxzL2NvbW1vbi9rbWVtLmMg
+Yi91Ymlmcy11dGlscy9jb21tb24va21lbS5jCj4gaW5kZXggZTkyNmExMy4uNGZiZWIwZSAxMDA2
+NDQKPiAtLS0gYS91Ymlmcy11dGlscy9jb21tb24va21lbS5jCj4gKysrIGIvdWJpZnMtdXRpbHMv
+Y29tbW9uL2ttZW0uYwo+IEBAIC0zNSw3ICszNSw3IEBAIHZvaWQgKmttYWxsb2Moc2l6ZV90IHNp
+emUsIGdmcF90IGZsYWdzKQo+ICAgCXJldHVybiBrbWVtX2FsbG9jKHNpemUpOwo+ICAgfQo+ICAg
+Cj4gLXZvaWQgKmtyZWFsbG9jKHZvaWQgKnB0ciwgc2l6ZV90IG5ld19zaXplLCBfX3VudXNlZCBn
+ZnBfdCBmbGFncykKPiArdm9pZCAqa3JlYWxsb2Modm9pZCAqcHRyLCBzaXplX3QgbmV3X3NpemUs
+IHViaWZzX3VudXNlZCBnZnBfdCBmbGFncykKPiAgIHsKPiAgIAlwdHIgPSByZWFsbG9jKHB0ciwg
+bmV3X3NpemUpOwo+ICAgCWlmIChwdHIgPT0gTlVMTCkKPiBkaWZmIC0tZ2l0IGEvdWJpZnMtdXRp
+bHMvY29tbW9uL3NpZ24uYyBiL3ViaWZzLXV0aWxzL2NvbW1vbi9zaWduLmMKPiBpbmRleCAwMzJh
+NmFjLi5lMGJmYWE4IDEwMDY0NAo+IC0tLSBhL3ViaWZzLXV0aWxzL2NvbW1vbi9zaWduLmMKPiAr
+KysgYi91Ymlmcy11dGlscy9jb21tb24vc2lnbi5jCj4gQEAgLTExMiw3ICsxMTIsNyBAQCBzdGF0
+aWMgdm9pZCBkcmFpbl9vcGVuc3NsX2Vycm9ycyh2b2lkKQo+ICAgCj4gICBzdGF0aWMgY29uc3Qg
+Y2hhciAqa2V5X3Bhc3M7Cj4gICAKPiAtc3RhdGljIGludCBwZW1fcHdfY2IoY2hhciAqYnVmLCBp
+bnQgbGVuLCBfX3VudXNlZCBpbnQgdywgX191bnVzZWQgdm9pZCAqdikKPiArc3RhdGljIGludCBw
+ZW1fcHdfY2IoY2hhciAqYnVmLCBpbnQgbGVuLCB1Ymlmc191bnVzZWQgaW50IHcsIHViaWZzX3Vu
+dXNlZCB2b2lkICp2KQo+ICAgewo+ICAgCWludCBwd2xlbjsKPiAgIAo+IGRpZmYgLS1naXQgYS91
+Ymlmcy11dGlscy9mc2NrLnViaWZzL2NoZWNrX2ZpbGVzLmMgYi91Ymlmcy11dGlscy9mc2NrLnVi
+aWZzL2NoZWNrX2ZpbGVzLmMKPiBpbmRleCA2MTVmNmJjLi42ODMzODk5IDEwMDY0NAo+IC0tLSBh
+L3ViaWZzLXV0aWxzL2ZzY2sudWJpZnMvY2hlY2tfZmlsZXMuYwo+ICsrKyBiL3ViaWZzLXV0aWxz
+L2ZzY2sudWJpZnMvY2hlY2tfZmlsZXMuYwo+IEBAIC0yMDgsNyArMjA4LDcgQEAgb3V0Ogo+ICAg
+fQo+ICAgCj4gICBzdGF0aWMgaW50IGNoZWNrX3pub2RlKHN0cnVjdCB1Ymlmc19pbmZvICpjLCBz
+dHJ1Y3QgdWJpZnNfem5vZGUgKnpub2RlLAo+IC0JCSAgICAgICBfX3VudXNlZCB2b2lkICpwcml2
+KQo+ICsJCSAgICAgICB1Ymlmc191bnVzZWQgdm9pZCAqcHJpdikKPiAgIHsKPiAgIAlpbnQgZXJy
+Owo+ICAgCWNvbnN0IHN0cnVjdCB1Ymlmc196YnJhbmNoICp6YnI7Cj4gZGlmZiAtLWdpdCBhL3Vi
+aWZzLXV0aWxzL2ZzY2sudWJpZnMvZnNjay51Ymlmcy5jIGIvdWJpZnMtdXRpbHMvZnNjay51Ymlm
+cy9mc2NrLnViaWZzLmMKPiBpbmRleCA2Y2EwYjU3Li5kNjFhYThjIDEwMDY0NAo+IC0tLSBhL3Vi
+aWZzLXV0aWxzL2ZzY2sudWJpZnMvZnNjay51Ymlmcy5jCj4gKysrIGIvdWJpZnMtdXRpbHMvZnNj
+ay51Ymlmcy9mc2NrLnViaWZzLmMKPiBAQCAtMTYzLDcgKzE2Myw3IEBAIHN0YXRpYyB2b2lkIGV4
+aXRfY2FsbGJhY2sodm9pZCkKPiAgIAkJbG9nX291dChjLCAiRlNDSyBzdWNjZXNzISIpOwo+ICAg
+fQo+ICAgCj4gLXN0YXRpYyB2b2lkIGZzY2tfYXNzZXJ0X2ZhaWxlZChfX3VudXNlZCBjb25zdCBz
+dHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiArc3RhdGljIHZvaWQgZnNja19hc3NlcnRfZmFpbGVkKHVi
+aWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAgIHsKPiAgIAlleGl0X2Nv
+ZGUgfD0gRlNDS19FUlJPUjsKPiAgIAlleGl0KGV4aXRfY29kZSk7Cj4gZGlmZiAtLWdpdCBhL3Vi
+aWZzLXV0aWxzL2ZzY2sudWJpZnMvcmVidWlsZF9mcy5jIGIvdWJpZnMtdXRpbHMvZnNjay51Ymlm
+cy9yZWJ1aWxkX2ZzLmMKPiBpbmRleCBiMzk5YjNlLi4yOGNhZWIyIDEwMDY0NAo+IC0tLSBhL3Vi
+aWZzLXV0aWxzL2ZzY2sudWJpZnMvcmVidWlsZF9mcy5jCj4gKysrIGIvdWJpZnMtdXRpbHMvZnNj
+ay51Ymlmcy9yZWJ1aWxkX2ZzLmMKPiBAQCAtMTIyMyw3ICsxMjIzLDcgQEAgb3V0X2lkeF9saXN0
+Ogo+ICAgfQo+ICAgCj4gICBzdGF0aWMgaW50IGNhbGN1bGF0ZV9scChzdHJ1Y3QgdWJpZnNfaW5m
+byAqYywgaW50IGluZGV4LCBpbnQgKmZyZWUsIGludCAqZGlydHksCj4gLQkJCV9fdW51c2VkIGlu
+dCAqaXNfaWR4KQo+ICsJCQl1Ymlmc191bnVzZWQgaW50ICppc19pZHgpCj4gICB7Cj4gICAJaWYg
+KCF0ZXN0X2JpdChpbmRleCwgRlNDSyhjKS0+dXNlZF9sZWJzKSB8fAo+ICAgCSAgICBjLT5nY19s
+bnVtID09IGluZGV4ICsgYy0+bWFpbl9maXJzdCkgewo+IGRpZmYgLS1naXQgYS91Ymlmcy11dGls
+cy9saWJ1Ymlmcy9hdXRoLmMgYi91Ymlmcy11dGlscy9saWJ1Ymlmcy9hdXRoLmMKPiBpbmRleCBm
+YWIxZGJhLi5hYWY4YzQ1IDEwMDY0NAo+IC0tLSBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL2F1dGgu
+Ywo+ICsrKyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2F1dGguYwo+IEBAIC0xNSw3ICsxNSw3IEBA
+Cj4gICAjaW5jbHVkZSAiZGVmcy5oIgo+ICAgCj4gICBpbnQgdWJpZnNfc2hhc2hfaW5pdChjb25z
+dCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAtCQkgICAgIF9fdW51c2VkIHN0cnVjdCBzaGFzaF9k
+ZXNjICpkZXNjKQo+ICsJCSAgICAgdWJpZnNfdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICpkZXNj
+KQo+ICAgewo+ICAgCWlmICh1Ymlmc19hdXRoZW50aWNhdGVkKGMpKQo+ICAgCQlyZXR1cm4gaGFz
+aF9kaWdlc3RfaW5pdCgpOwo+IEBAIC0yNCw3ICsyNCw3IEBAIGludCB1Ymlmc19zaGFzaF9pbml0
+KGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgfQo+ICAgCj4gICBpbnQgdWJpZnNfc2hh
+c2hfdXBkYXRlKGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+IC0JCSAgICAgICBfX3VudXNl
+ZCBzdHJ1Y3Qgc2hhc2hfZGVzYyAqZGVzYywKPiArCQkgICAgICAgdWJpZnNfdW51c2VkIHN0cnVj
+dCBzaGFzaF9kZXNjICpkZXNjLAo+ICAgCQkgICAgICAgY29uc3Qgdm9pZCAqYnVmLCB1bnNpZ25l
+ZCBpbnQgbGVuKQo+ICAgewo+ICAgCWludCBlcnIgPSAwOwo+IEBAIC0zOSw3ICszOSw3IEBAIGlu
+dCB1Ymlmc19zaGFzaF91cGRhdGUoY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICB9Cj4g
+ICAKPiAgIGludCB1Ymlmc19zaGFzaF9maW5hbChjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywK
+PiAtCQkgICAgICBfX3VudXNlZCBzdHJ1Y3Qgc2hhc2hfZGVzYyAqZGVzYywgdTggKm91dCkKPiAr
+CQkgICAgICB1Ymlmc191bnVzZWQgc3RydWN0IHNoYXNoX2Rlc2MgKmRlc2MsIHU4ICpvdXQpCj4g
+ICB7Cj4gICAJcmV0dXJuIHViaWZzX2F1dGhlbnRpY2F0ZWQoYykgPyBoYXNoX2RpZ2VzdF9maW5h
+bChvdXQpIDogMDsKPiAgIH0KPiBAQCAtNjMsNyArNjMsNyBAQCBzdHJ1Y3Qgc2hhc2hfZGVzYyAq
+dWJpZnNfaGFzaF9nZXRfZGVzYyhjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAgICAqCj4g
+ICAgKiBSZXR1cm5zIDAgZm9yIHN1Y2Nlc3Mgb3IgYSBuZWdhdGl2ZSBlcnJvciBjb2RlIG90aGVy
+d2lzZS4KPiAgICAqLwo+IC1pbnQgX191Ymlmc19ub2RlX2NhbGNfaGFzaChfX3VudXNlZCBjb25z
+dCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAraW50IF9fdWJpZnNfbm9kZV9jYWxjX2hhc2godWJp
+ZnNfdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgCQkJICAgY29uc3Qgdm9p
+ZCAqbm9kZSwgdTggKmhhc2gpCj4gICB7Cj4gICAJY29uc3Qgc3RydWN0IHViaWZzX2NoICpjaCA9
+IG5vZGU7Cj4gQEAgLTE2OSw3ICsxNjksNyBAQCBpbnQgdWJpZnNfaW5pdF9hdXRoZW50aWNhdGlv
+bihzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAgIAlyZXR1cm4gMDsKPiAgIH0KPiAgIAo+IC12b2lk
+IF9fdWJpZnNfZXhpdF9hdXRoZW50aWNhdGlvbihfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YykKPiArdm9pZCBfX3ViaWZzX2V4aXRfYXV0aGVudGljYXRpb24odWJpZnNfdW51c2VkIHN0cnVj
+dCB1Ymlmc19pbmZvICpjKQo+ICAgewo+ICAgCWV4aXRfYXV0aGVudGljYXRpb24oKTsKPiAgIH0K
+PiBkaWZmIC0tZ2l0IGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvYnVkZ2V0LmMgYi91Ymlmcy11dGls
+cy9saWJ1Ymlmcy9idWRnZXQuYwo+IGluZGV4IDU1NTBjOWEuLjU2ZjUwM2EgMTAwNjQ0Cj4gLS0t
+IGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvYnVkZ2V0LmMKPiArKysgYi91Ymlmcy11dGlscy9saWJ1
+Ymlmcy9idWRnZXQuYwo+IEBAIC0xOTgsNyArMTk4LDcgQEAgbG9uZyBsb25nIHViaWZzX2NhbGNf
+YXZhaWxhYmxlKGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLCBpbnQgbWluX2lkeF9sZWJzKQo+
+ICAgICogVGhpcyBmdW5jdGlvbiBjaGVja3Mgd2hldGhlciBjdXJyZW50IHVzZXIgaXMgYWxsb3dl
+ZCB0byB1c2UgcmVzZXJ2ZWQgcG9vbC4KPiAgICAqIFJldHVybnMgJTEgIGN1cnJlbnQgdXNlciBp
+cyBhbGxvd2VkIHRvIHVzZSByZXNlcnZlZCBwb29sIGFuZCAlMCBvdGhlcndpc2UuCj4gICAgKi8K
+PiAtc3RhdGljIGludCBjYW5fdXNlX3JwKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+
+ICtzdGF0aWMgaW50IGNhbl91c2VfcnAodWJpZnNfdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpj
+KQo+ICAgewo+ICAgCS8qIEZzY2sgY2FuIGFsd2F5cyB1c2UgcmVzZXJ2ZWQgcG9vbC4gKi8KPiAg
+IAlyZXR1cm4gYy0+cHJvZ3JhbV90eXBlID09IEZTQ0tfUFJPR1JBTV9UWVBFOwo+IGRpZmYgLS1n
+aXQgYS91Ymlmcy11dGlscy9saWJ1Ymlmcy9jb21taXQuYyBiL3ViaWZzLXV0aWxzL2xpYnViaWZz
+L2NvbW1pdC5jCj4gaW5kZXggZjNiNjExMy4uMTZiNWNhMyAxMDA2NDQKPiAtLS0gYS91Ymlmcy11
+dGlscy9saWJ1Ymlmcy9jb21taXQuYwo+ICsrKyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2NvbW1p
+dC5jCj4gQEAgLTI3MSw3ICsyNzEsNyBAQCB2b2lkIHViaWZzX2NvbW1pdF9yZXF1aXJlZChzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYykKPiAgICAqIFRoaXMgZnVuY3Rpb24gaXMgY2FsbGVkIGlmIHRoZSBq
+b3VybmFsIGlzIGZ1bGwgZW5vdWdoIHRvIG1ha2UgYSBjb21taXQKPiAgICAqIHdvcnRod2hpbGUs
+IHNvIGJhY2tncm91bmQgdGhyZWFkIGlzIGtpY2tlZCB0byBzdGFydCBpdC4KPiAgICAqLwo+IC12
+b2lkIHViaWZzX3JlcXVlc3RfYmdfY29tbWl0KF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpj
+KQo+ICt2b2lkIHViaWZzX3JlcXVlc3RfYmdfY29tbWl0KHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJp
+ZnNfaW5mbyAqYykKPiAgIHsKPiAgIH0KPiAgIAo+IGRpZmYgLS1naXQgYS91Ymlmcy11dGlscy9s
+aWJ1Ymlmcy9kZWJ1Zy5jIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvZGVidWcuYwo+IGluZGV4IDgz
+NmNiYzcuLmMyYjg2ZDYgMTAwNjQ0Cj4gLS0tIGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvZGVidWcu
+Ywo+ICsrKyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2RlYnVnLmMKPiBAQCAtODI0LDcgKzgyNCw3
+IEBAIHZvaWQgdWJpZnNfZHVtcF96bm9kZShjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAg
+IAlzcGluX3VubG9jaygmZGJnX2xvY2spOwo+ICAgfQo+ICAgCj4gLXZvaWQgdWJpZnNfZHVtcF9o
+ZWFwKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLCBzdHJ1Y3QgdWJpZnNfbHB0X2hlYXAg
+KmhlYXAsCj4gK3ZvaWQgdWJpZnNfZHVtcF9oZWFwKHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNf
+aW5mbyAqYywgc3RydWN0IHViaWZzX2xwdF9oZWFwICpoZWFwLAo+ICAgCQkgICAgIGludCBjYXQp
+Cj4gICB7Cj4gICAJaW50IGk7Cj4gQEAgLTg0MSw3ICs4NDEsNyBAQCB2b2lkIHViaWZzX2R1bXBf
+aGVhcChfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgc3RydWN0IHViaWZzX2xwdF9oZWFw
+ICpoZWFwLAo+ICAgCXByX2VycigiKHBpZCAlZCkgZmluaXNoIGR1bXBpbmcgaGVhcFxuIiwgZ2V0
+cGlkKCkpOwo+ICAgfQo+ICAgCj4gLXZvaWQgdWJpZnNfZHVtcF9wbm9kZShfX3VudXNlZCBzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYywgc3RydWN0IHViaWZzX3Bub2RlICpwbm9kZSwKPiArdm9pZCB1Ymlm
+c19kdW1wX3Bub2RlKHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgc3RydWN0IHVi
+aWZzX3Bub2RlICpwbm9kZSwKPiAgIAkJICAgICAgc3RydWN0IHViaWZzX25ub2RlICpwYXJlbnQs
+IGludCBpaXApCj4gICB7Cj4gICAJaW50IGk7Cj4gZGlmZiAtLWdpdCBhL3ViaWZzLXV0aWxzL2xp
+YnViaWZzL2RlYnVnLmggYi91Ymlmcy11dGlscy9saWJ1Ymlmcy9kZWJ1Zy5oCj4gaW5kZXggYzRh
+YTU5ZC4uZjdiY2E3ZiAxMDA2NDQKPiAtLS0gYS91Ymlmcy11dGlscy9saWJ1Ymlmcy9kZWJ1Zy5o
+Cj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvZGVidWcuaAo+IEBAIC04MCw3ICs4MCw3IEBA
+IHZvaWQgdWJpZnNfYXNzZXJ0X2ZhaWxlZChzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgY29uc3QgY2hh
+ciAqZXhwciwKPiAgIC8qIEFkZGl0aW9uYWwgZnNjayBtZXNzYWdlcyAqLwo+ICAgI2RlZmluZSBk
+YmdfZnNjayhmbXQsIC4uLikgdWJpZnNfZGJnX21zZygiZnNjayIsIGZtdCwgIyNfX1ZBX0FSR1Nf
+XykKPiAgIAo+IC1zdGF0aWMgaW5saW5lIGludCBkYmdfaXNfY2hrX2luZGV4KF9fdW51c2VkIGNv
+bnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+ICtzdGF0aWMgaW5saW5lIGludCBkYmdfaXNfY2hr
+X2luZGV4KHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAgIHsgcmV0
+dXJuIDA7IH0KPiAgIAo+ICAgLyogRHVtcCBmdW5jdGlvbnMgKi8KPiBAQCAtMTE2LDUzICsxMTYs
+NTMgQEAgaW50IGRiZ193YWxrX2luZGV4KHN0cnVjdCB1Ymlmc19pbmZvICpjLCBkYmdfbGVhZl9j
+YWxsYmFjayBsZWFmX2NiLAo+ICAgaW50IGFkZF9zaXplKHN0cnVjdCB1Ymlmc19pbmZvICpjLCBz
+dHJ1Y3QgdWJpZnNfem5vZGUgKnpub2RlLCB2b2lkICpwcml2KTsKPiAgIAo+ICAgLyogQ2hlY2tp
+bmcgZnVuY3Rpb25zICovCj4gLXN0YXRpYyBpbmxpbmUgdm9pZCBkYmdfc2F2ZV9zcGFjZV9pbmZv
+KF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKSB7fQo+IC1zdGF0aWMgaW5saW5lIGludCBk
+YmdfY2hlY2tfc3BhY2VfaW5mbyhfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiArc3Rh
+dGljIGlubGluZSB2b2lkIGRiZ19zYXZlX3NwYWNlX2luZm8odWJpZnNfdW51c2VkIHN0cnVjdCB1
+Ymlmc19pbmZvICpjKSB7fQo+ICtzdGF0aWMgaW5saW5lIGludCBkYmdfY2hlY2tfc3BhY2VfaW5m
+byh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMpCj4gICB7IHJldHVybiAwOyB9Cj4g
+LXN0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGVja19scHJvcHMoX191bnVzZWQgc3RydWN0IHViaWZz
+X2luZm8gKmMpIHsgcmV0dXJuIDA7IH0KPiAtc3RhdGljIGlubGluZSBpbnQgZGJnX29sZF9pbmRl
+eF9jaGVja19pbml0KF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+IC0JCQkJCSAgIF9f
+dW51c2VkIHN0cnVjdCB1Ymlmc196YnJhbmNoICp6cm9vdCkKPiArc3RhdGljIGlubGluZSBpbnQg
+ZGJnX2NoZWNrX2xwcm9wcyh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMpIHsgcmV0
+dXJuIDA7IH0KPiArc3RhdGljIGlubGluZSBpbnQgZGJnX29sZF9pbmRleF9jaGVja19pbml0KHVi
+aWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCQkgICB1Ymlmc191bnVzZWQg
+c3RydWN0IHViaWZzX3picmFuY2ggKnpyb290KQo+ICAgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMg
+aW5saW5lIGludCBkYmdfY2hlY2tfb2xkX2luZGV4KF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZv
+ICpjLAo+IC0JCQkJICAgICAgX191bnVzZWQgc3RydWN0IHViaWZzX3picmFuY2ggKnpyb290KQo+
+ICtzdGF0aWMgaW5saW5lIGludCBkYmdfY2hlY2tfb2xkX2luZGV4KHViaWZzX3VudXNlZCBzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCSAgICAgIHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNf
+emJyYW5jaCAqenJvb3QpCj4gICB7IHJldHVybiAwOyB9Cj4gLXN0YXRpYyBpbmxpbmUgaW50IGRi
+Z19jaGVja19jYXRzKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKSB7IHJldHVybiAwOyB9
+Cj4gLXN0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGVja19sdGFiKF9fdW51c2VkIHN0cnVjdCB1Ymlm
+c19pbmZvICpjKSB7IHJldHVybiAwOyB9Cj4gLXN0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGtfbHB0
+X2ZyZWVfc3BjKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+ICtzdGF0aWMgaW5saW5l
+IGludCBkYmdfY2hlY2tfY2F0cyh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMpIHsg
+cmV0dXJuIDA7IH0KPiArc3RhdGljIGlubGluZSBpbnQgZGJnX2NoZWNrX2x0YWIodWJpZnNfdW51
+c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKSB7IHJldHVybiAwOyB9Cj4gK3N0YXRpYyBpbmxpbmUg
+aW50IGRiZ19jaGtfbHB0X2ZyZWVfc3BjKHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YykKPiAgIHsgcmV0dXJuIDA7IH0KPiAtc3RhdGljIGlubGluZSBpbnQgZGJnX2Noa19scHRfc3oo
+X191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkgX191bnVzZWQgaW50IGFjdGlv
+biwgX191bnVzZWQgaW50IGxlbikKPiArc3RhdGljIGlubGluZSBpbnQgZGJnX2Noa19scHRfc3oo
+dWJpZnNfdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCQkJIHViaWZzX3VudXNlZCBp
+bnQgYWN0aW9uLCB1Ymlmc191bnVzZWQgaW50IGxlbikKPiAgIHsgcmV0dXJuIDA7IH0KPiAtc3Rh
+dGljIGlubGluZSBpbnQgZGJnX2NoZWNrX3RuYyhfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YywKPiAtCQkJCV9fdW51c2VkIGludCBleHRyYSkgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMgaW5s
+aW5lIGludCBkYmdfY2hlY2tfaWR4X3NpemUoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMs
+Cj4gLQkJCQkgICAgIF9fdW51c2VkIGxvbmcgbG9uZyBpZHhfc2l6ZSkgeyByZXR1cm4gMDsgfQo+
+IC1zdGF0aWMgaW5saW5lIGludCBkYmdfY2hlY2tfZmlsZXN5c3RlbShfX3VudXNlZCBzdHJ1Y3Qg
+dWJpZnNfaW5mbyAqYykKPiArc3RhdGljIGlubGluZSBpbnQgZGJnX2NoZWNrX3RuYyh1Ymlmc191
+bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQl1Ymlmc191bnVzZWQgaW50IGV4dHJh
+KSB7IHJldHVybiAwOyB9Cj4gK3N0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGVja19pZHhfc2l6ZSh1
+Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQkgICAgIHViaWZzX3VudXNl
+ZCBsb25nIGxvbmcgaWR4X3NpemUpIHsgcmV0dXJuIDA7IH0KPiArc3RhdGljIGlubGluZSBpbnQg
+ZGJnX2NoZWNrX2ZpbGVzeXN0ZW0odWJpZnNfdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+
+ICAgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMgaW5saW5lIHZvaWQgZGJnX2NoZWNrX2hlYXAoX191
+bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkgIF9fdW51c2VkIHN0cnVjdCB1Ymlm
+c19scHRfaGVhcCAqaGVhcCwKPiAtCQkJCSAgX191bnVzZWQgaW50IGNhdCwKPiAtCQkJCSAgX191
+bnVzZWQgaW50IGFkZF9wb3MpIHt9Cj4gLXN0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGVja19scHRf
+bm9kZXMoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkgICAgICBfX3VudXNl
+ZCBzdHJ1Y3QgdWJpZnNfY25vZGUgKmNub2RlLAo+IC0JCQkJICAgICAgX191bnVzZWQgaW50IHJv
+dywKPiAtCQkJCSAgICAgIF9fdW51c2VkIGludCBjb2wpIHsgcmV0dXJuIDA7IH0KPiAtc3RhdGlj
+IGlubGluZSBpbnQgZGJnX2NoZWNrX2RhdGFfbm9kZXNfb3JkZXIoX191bnVzZWQgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gLQkJCQkJICAgICBfX3VudXNlZCBzdHJ1Y3QgbGlzdF9oZWFkICpoZWFk
+KQo+ICtzdGF0aWMgaW5saW5lIHZvaWQgZGJnX2NoZWNrX2hlYXAodWJpZnNfdW51c2VkIHN0cnVj
+dCB1Ymlmc19pbmZvICpjLAo+ICsJCQkJICB1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2xwdF9o
+ZWFwICpoZWFwLAo+ICsJCQkJICB1Ymlmc191bnVzZWQgaW50IGNhdCwKPiArCQkJCSAgdWJpZnNf
+dW51c2VkIGludCBhZGRfcG9zKSB7fQo+ICtzdGF0aWMgaW5saW5lIGludCBkYmdfY2hlY2tfbHB0
+X25vZGVzKHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCSAgICAgIHVi
+aWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfY25vZGUgKmNub2RlLAo+ICsJCQkJICAgICAgdWJpZnNf
+dW51c2VkIGludCByb3csCj4gKwkJCQkgICAgICB1Ymlmc191bnVzZWQgaW50IGNvbCkgeyByZXR1
+cm4gMDsgfQo+ICtzdGF0aWMgaW5saW5lIGludCBkYmdfY2hlY2tfZGF0YV9ub2Rlc19vcmRlcih1
+Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQkJICAgICB1Ymlmc191bnVz
+ZWQgc3RydWN0IGxpc3RfaGVhZCAqaGVhZCkKPiAgIHsgcmV0dXJuIDA7IH0KPiAtc3RhdGljIGlu
+bGluZSBpbnQgZGJnX2NoZWNrX25vbmRhdGFfbm9kZXNfb3JkZXIoX191bnVzZWQgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gLQkJCQkJCV9fdW51c2VkIHN0cnVjdCBsaXN0X2hlYWQgKmhlYWQpCj4g
+K3N0YXRpYyBpbmxpbmUgaW50IGRiZ19jaGVja19ub25kYXRhX25vZGVzX29yZGVyKHViaWZzX3Vu
+dXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCQkJdWJpZnNfdW51c2VkIHN0cnVjdCBs
+aXN0X2hlYWQgKmhlYWQpCj4gICB7IHJldHVybiAwOyB9Cj4gLXN0YXRpYyBpbmxpbmUgaW50IGRi
+Z19sZWJfd3JpdGUoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQlfX3VudXNl
+ZCBpbnQgbG51bSwgX191bnVzZWQgY29uc3Qgdm9pZCAqYnVmLAo+IC0JCQkJX191bnVzZWQgaW50
+IG9mZnMsIF9fdW51c2VkIGludCBsZW4pCj4gK3N0YXRpYyBpbmxpbmUgaW50IGRiZ19sZWJfd3Jp
+dGUodWJpZnNfdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCQkJdWJpZnNfdW51c2Vk
+IGludCBsbnVtLCB1Ymlmc191bnVzZWQgY29uc3Qgdm9pZCAqYnVmLAo+ICsJCQkJdWJpZnNfdW51
+c2VkIGludCBvZmZzLCB1Ymlmc191bnVzZWQgaW50IGxlbikKPiAgIHsgcmV0dXJuIDA7IH0KPiAt
+c3RhdGljIGlubGluZSBpbnQgZGJnX2xlYl9jaGFuZ2UoX191bnVzZWQgc3RydWN0IHViaWZzX2lu
+Zm8gKmMsCj4gLQkJCQkgX191bnVzZWQgaW50IGxudW0sIF9fdW51c2VkIGNvbnN0IHZvaWQgKmJ1
+ZiwKPiAtCQkJCSBfX3VudXNlZCBpbnQgbGVuKSB7IHJldHVybiAwOyB9Cj4gLXN0YXRpYyBpbmxp
+bmUgaW50IGRiZ19sZWJfdW5tYXAoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJ
+CQlfX3VudXNlZCBpbnQgbG51bSkgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMgaW5saW5lIGludCBk
+YmdfbGViX21hcChfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgX191bnVzZWQgaW50IGxu
+dW0pCj4gK3N0YXRpYyBpbmxpbmUgaW50IGRiZ19sZWJfY2hhbmdlKHViaWZzX3VudXNlZCBzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCSB1Ymlmc191bnVzZWQgaW50IGxudW0sIHViaWZzX3Vu
+dXNlZCBjb25zdCB2b2lkICpidWYsCj4gKwkJCQkgdWJpZnNfdW51c2VkIGludCBsZW4pIHsgcmV0
+dXJuIDA7IH0KPiArc3RhdGljIGlubGluZSBpbnQgZGJnX2xlYl91bm1hcCh1Ymlmc191bnVzZWQg
+c3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQl1Ymlmc191bnVzZWQgaW50IGxudW0pIHsgcmV0
+dXJuIDA7IH0KPiArc3RhdGljIGlubGluZSBpbnQgZGJnX2xlYl9tYXAodWJpZnNfdW51c2VkIHN0
+cnVjdCB1Ymlmc19pbmZvICpjLCB1Ymlmc191bnVzZWQgaW50IGxudW0pCj4gICB7IHJldHVybiAw
+OyB9Cj4gICAKPiAgIGV4dGVybiB2b2lkIHByaW50X2hleF9kdW1wKGNvbnN0IGNoYXIgKnByZWZp
+eF9zdHIsCj4gZGlmZiAtLWdpdCBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL2lvLmMgYi91Ymlmcy11
+dGlscy9saWJ1Ymlmcy9pby5jCj4gaW5kZXggYjZmYjMzMS4uNGZmOTJkNyAxMDA2NDQKPiAtLS0g
+YS91Ymlmcy11dGlscy9saWJ1Ymlmcy9pby5jCj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMv
+aW8uYwo+IEBAIC00MjMsNyArNDIzLDcgQEAgdm9pZCB1Ymlmc19pbml0X25vZGUoc3RydWN0IHVi
+aWZzX2luZm8gKmMsIHZvaWQgKm5vZGUsIGludCBsZW4sIGludCBwYWQpCj4gICAJfQo+ICAgfQo+
+ICAgCj4gLXZvaWQgdWJpZnNfY3JjX25vZGUoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMs
+IHZvaWQgKm5vZGUsIGludCBsZW4pCj4gK3ZvaWQgdWJpZnNfY3JjX25vZGUodWJpZnNfdW51c2Vk
+IHN0cnVjdCB1Ymlmc19pbmZvICpjLCB2b2lkICpub2RlLCBpbnQgbGVuKQo+ICAgewo+ICAgCXN0
+cnVjdCB1Ymlmc19jaCAqY2ggPSBub2RlOwo+ICAgCXVpbnQzMl90IGNyYzsKPiBkaWZmIC0tZ2l0
+IGEvdWJpZnMtdXRpbHMvbGlidWJpZnMva2V5LmggYi91Ymlmcy11dGlscy9saWJ1Ymlmcy9rZXku
+aAo+IGluZGV4IDBhMzVjNmIuLmRhNGMwZGQgMTAwNjQ0Cj4gLS0tIGEvdWJpZnMtdXRpbHMvbGli
+dWJpZnMva2V5LmgKPiArKysgYi91Ymlmcy11dGlscy9saWJ1Ymlmcy9rZXkuaAo+IEBAIC04Nyw3
+ICs4Nyw3IEBAIHN0YXRpYyBpbmxpbmUgdWludDMyX3Qga2V5X3Rlc3RfaGFzaChjb25zdCBjaGFy
+ICpzdHIsIGludCBsZW4pCj4gICAgKiBAa2V5OiBrZXkgdG8gaW5pdGlhbGl6ZQo+ICAgICogQGlu
+dW06IGlub2RlIG51bWJlcgo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgdm9pZCBpbm9fa2V5X2lu
+aXQoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyBpbmxpbmUg
+dm9pZCBpbm9fa2V5X2luaXQodWJpZnNfdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpj
+LAo+ICAgCQkJCXVuaW9uIHViaWZzX2tleSAqa2V5LCBpbm9fdCBpbnVtKQo+ICAgewo+ICAgCWtl
+eS0+dTMyWzBdID0gaW51bTsKPiBAQCAtMTAwLDcgKzEwMCw3IEBAIHN0YXRpYyBpbmxpbmUgdm9p
+ZCBpbm9fa2V5X2luaXQoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAg
+KiBAazoga2V5IHRvIGluaXRpYWxpemUKPiAgICAqIEBpbnVtOiBpbm9kZSBudW1iZXIKPiAgICAq
+Lwo+IC1zdGF0aWMgaW5saW5lIHZvaWQgaW5vX2tleV9pbml0X2ZsYXNoKF9fdW51c2VkIGNvbnN0
+IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICtzdGF0aWMgaW5saW5lIHZvaWQgaW5vX2tleV9pbml0
+X2ZsYXNoKHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkg
+ICAgICB2b2lkICprLCBpbm9fdCBpbnVtKQo+ICAgewo+ICAgCXVuaW9uIHViaWZzX2tleSAqa2V5
+ID0gazsKPiBAQCAtMTE2LDcgKzExNiw3IEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBpbm9fa2V5X2lu
+aXRfZmxhc2goX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBAa2V5
+OiBrZXkgdG8gaW5pdGlhbGl6ZQo+ICAgICogQGludW06IGlub2RlIG51bWJlcgo+ICAgICovCj4g
+LXN0YXRpYyBpbmxpbmUgdm9pZCBsb3dlc3RfaW5vX2tleShfX3VudXNlZCBjb25zdCBzdHJ1Y3Qg
+dWJpZnNfaW5mbyAqYywKPiArc3RhdGljIGlubGluZSB2b2lkIGxvd2VzdF9pbm9fa2V5KHViaWZz
+X3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkgIHVuaW9uIHViaWZz
+X2tleSAqa2V5LCBpbm9fdCBpbnVtKQo+ICAgewo+ICAgCWtleS0+dTMyWzBdID0gaW51bTsKPiBA
+QCAtMTI5LDcgKzEyOSw3IEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBsb3dlc3RfaW5vX2tleShfX3Vu
+dXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgICAqIEBrZXk6IGtleSB0byBpbml0
+aWFsaXplCj4gICAgKiBAaW51bTogaW5vZGUgbnVtYmVyCj4gICAgKi8KPiAtc3RhdGljIGlubGlu
+ZSB2b2lkIGhpZ2hlc3RfaW5vX2tleShfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YywKPiArc3RhdGljIGlubGluZSB2b2lkIGhpZ2hlc3RfaW5vX2tleSh1Ymlmc191bnVzZWQgY29u
+c3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkJICAgdW5pb24gdWJpZnNfa2V5ICprZXks
+IGlub190IGludW0pCj4gICB7Cj4gICAJa2V5LT51MzJbMF0gPSBpbnVtOwo+IEBAIC0xOTUsNyAr
+MTk1LDcgQEAgc3RhdGljIGlubGluZSB2b2lkIHhlbnRfa2V5X2luaXQoY29uc3Qgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gICAgKiBAa2V5OiB3aGVyZSB0byBzdG9yZSB0aGUgbG93ZXN0IGtleQo+
+ICAgICogQGludW06IGhvc3QgaW5vZGUgbnVtYmVyCj4gICAgKi8KPiAtc3RhdGljIGlubGluZSB2
+b2lkIGxvd2VzdF94ZW50X2tleShfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywK
+PiArc3RhdGljIGlubGluZSB2b2lkIGxvd2VzdF94ZW50X2tleSh1Ymlmc191bnVzZWQgY29uc3Qg
+c3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkJICAgdW5pb24gdWJpZnNfa2V5ICprZXksIGlu
+b190IGludW0pCj4gICB7Cj4gICAJa2V5LT51MzJbMF0gPSBpbnVtOwo+IEBAIC0yMzksNyArMjM5
+LDcgQEAgc3RhdGljIGlubGluZSB2b2lkIGhpZ2hlc3RfZGF0YV9rZXkoY29uc3Qgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gICAgKiBOb3RlLCBVQklGUyBkb2VzIG5vdCBoYXZlIHRydW5jYXRpb24g
+a2V5cyBvbiB0aGUgbWVkaWEgYW5kIHRoaXMgZnVuY3Rpb24gaXMKPiAgICAqIG9ubHkgdXNlZCBm
+b3IgcHVycG9zZXMgb2YgcmVwbGF5Lgo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgdm9pZCB0cnVu
+X2tleV9pbml0KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICtzdGF0aWMg
+aW5saW5lIHZvaWQgdHJ1bl9rZXlfaW5pdCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZz
+X2luZm8gKmMsCj4gICAJCQkJIHVuaW9uIHViaWZzX2tleSAqa2V5LCBpbm9fdCBpbnVtKQo+ICAg
+ewo+ICAgCWtleS0+dTMyWzBdID0gaW51bTsKPiBAQCAtMjUzLDcgKzI1Myw3IEBAIHN0YXRpYyBp
+bmxpbmUgdm9pZCB0cnVuX2tleV9pbml0KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZv
+ICpjLAo+ICAgICoKPiAgICAqIFRoaXMgaXMgYSBoZWxwZXIgZnVuY3Rpb24gd2hpY2ggbWFya3Mg
+YSBAa2V5IG9iamVjdCBhcyBpbnZhbGlkLgo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgdm9pZCBp
+bnZhbGlkX2tleV9pbml0KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICtz
+dGF0aWMgaW5saW5lIHZvaWQgaW52YWxpZF9rZXlfaW5pdCh1Ymlmc191bnVzZWQgY29uc3Qgc3Ry
+dWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkJICAgIHVuaW9uIHViaWZzX2tleSAqa2V5KQo+ICAg
+ewo+ICAgCWtleS0+dTMyWzBdID0gMHhERUFEQkVBRjsKPiBAQCAtMjY1LDcgKzI2NSw3IEBAIHN0
+YXRpYyBpbmxpbmUgdm9pZCBpbnZhbGlkX2tleV9pbml0KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1
+Ymlmc19pbmZvICpjLAo+ICAgICogQGM6IFVCSUZTIGZpbGUtc3lzdGVtIGRlc2NyaXB0aW9uIG9i
+amVjdAo+ICAgICogQGtleToga2V5IHRvIGdldCB0eXBlIG9mCj4gICAgKi8KPiAtc3RhdGljIGlu
+bGluZSBpbnQga2V5X3R5cGUoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4g
+K3N0YXRpYyBpbmxpbmUgaW50IGtleV90eXBlKHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJp
+ZnNfaW5mbyAqYywKPiAgIAkJCSAgIGNvbnN0IHVuaW9uIHViaWZzX2tleSAqa2V5KQo+ICAgewo+
+ICAgCXJldHVybiBrZXktPnUzMlsxXSA+PiBVQklGU19TX0tFWV9CTE9DS19CSVRTOwo+IEBAIC0y
+NzYsNyArMjc2LDcgQEAgc3RhdGljIGlubGluZSBpbnQga2V5X3R5cGUoX191bnVzZWQgY29uc3Qg
+c3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBAYzogVUJJRlMgZmlsZS1zeXN0ZW0gZGVzY3Jp
+cHRpb24gb2JqZWN0Cj4gICAgKiBAazoga2V5IHRvIGdldCB0eXBlIG9mCj4gICAgKi8KPiAtc3Rh
+dGljIGlubGluZSBpbnQga2V5X3R5cGVfZmxhc2goX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZz
+X2luZm8gKmMsCj4gK3N0YXRpYyBpbmxpbmUgaW50IGtleV90eXBlX2ZsYXNoKHViaWZzX3VudXNl
+ZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkgY29uc3Qgdm9pZCAqaykKPiAg
+IHsKPiAgIAljb25zdCB1bmlvbiB1Ymlmc19rZXkgKmtleSA9IGs7Cj4gQEAgLTI4OSw3ICsyODks
+NyBAQCBzdGF0aWMgaW5saW5lIGludCBrZXlfdHlwZV9mbGFzaChfX3VudXNlZCBjb25zdCBzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYywKPiAgICAqIEBjOiBVQklGUyBmaWxlLXN5c3RlbSBkZXNjcmlwdGlv
+biBvYmplY3QKPiAgICAqIEBrOiBrZXkgdG8gZmV0Y2ggaW5vZGUgbnVtYmVyIGZyb20KPiAgICAq
+Lwo+IC1zdGF0aWMgaW5saW5lIGlub190IGtleV9pbnVtKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1
+Ymlmc19pbmZvICpjLCBjb25zdCB2b2lkICprKQo+ICtzdGF0aWMgaW5saW5lIGlub190IGtleV9p
+bnVtKHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgY29uc3Qgdm9pZCAq
+aykKPiAgIHsKPiAgIAljb25zdCB1bmlvbiB1Ymlmc19rZXkgKmtleSA9IGs7Cj4gICAKPiBAQCAt
+MzAxLDcgKzMwMSw3IEBAIHN0YXRpYyBpbmxpbmUgaW5vX3Qga2V5X2ludW0oX191bnVzZWQgY29u
+c3Qgc3RydWN0IHViaWZzX2luZm8gKmMsIGNvbnN0IHZvaWQgKmspCj4gICAgKiBAYzogVUJJRlMg
+ZmlsZS1zeXN0ZW0gZGVzY3JpcHRpb24gb2JqZWN0Cj4gICAgKiBAazoga2V5IHRvIGZldGNoIGlu
+b2RlIG51bWJlciBmcm9tCj4gICAgKi8KPiAtc3RhdGljIGlubGluZSBpbm9fdCBrZXlfaW51bV9m
+bGFzaChfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArc3RhdGljIGlubGlu
+ZSBpbm9fdCBrZXlfaW51bV9mbGFzaCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2lu
+Zm8gKmMsCj4gICAJCQkJICAgY29uc3Qgdm9pZCAqaykKPiAgIHsKPiAgIAljb25zdCB1bmlvbiB1
+Ymlmc19rZXkgKmtleSA9IGs7Cj4gQEAgLTMxNCw3ICszMTQsNyBAQCBzdGF0aWMgaW5saW5lIGlu
+b190IGtleV9pbnVtX2ZsYXNoKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+
+ICAgICogQGM6IFVCSUZTIGZpbGUtc3lzdGVtIGRlc2NyaXB0aW9uIG9iamVjdAo+ICAgICogQGtl
+eTogdGhlIGtleSB0byBnZXQgaGFzaCBmcm9tCj4gICAgKi8KPiAtc3RhdGljIGlubGluZSB1aW50
+MzJfdCBrZXlfaGFzaChfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArc3Rh
+dGljIGlubGluZSB1aW50MzJfdCBrZXlfaGFzaCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gICAJCQkJY29uc3QgdW5pb24gdWJpZnNfa2V5ICprZXkpCj4gICB7Cj4g
+ICAJcmV0dXJuIGtleS0+dTMyWzFdICYgVUJJRlNfU19LRVlfSEFTSF9NQVNLOwo+IEBAIC0zMjUs
+NyArMzI1LDcgQEAgc3RhdGljIGlubGluZSB1aW50MzJfdCBrZXlfaGFzaChfX3VudXNlZCBjb25z
+dCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgICAqIEBjOiBVQklGUyBmaWxlLXN5c3RlbSBkZXNj
+cmlwdGlvbiBvYmplY3QKPiAgICAqIEBrOiB0aGUga2V5IHRvIGdldCBoYXNoIGZyb20KPiAgICAq
+Lwo+IC1zdGF0aWMgaW5saW5lIHVpbnQzMl90IGtleV9oYXNoX2ZsYXNoKF9fdW51c2VkIGNvbnN0
+IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICtzdGF0aWMgaW5saW5lIHVpbnQzMl90IGtleV9oYXNo
+X2ZsYXNoKHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkg
+ICAgICBjb25zdCB2b2lkICprKQo+ICAgewo+ICAgCWNvbnN0IHVuaW9uIHViaWZzX2tleSAqa2V5
+ID0gazsKPiBAQCAtMzM4LDcgKzMzOCw3IEBAIHN0YXRpYyBpbmxpbmUgdWludDMyX3Qga2V5X2hh
+c2hfZmxhc2goX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBAYzog
+VUJJRlMgZmlsZS1zeXN0ZW0gZGVzY3JpcHRpb24gb2JqZWN0Cj4gICAgKiBAa2V5OiB0aGUga2V5
+IHRvIGdldCB0aGUgYmxvY2sgbnVtYmVyIGZyb20KPiAgICAqLwo+IC1zdGF0aWMgaW5saW5lIHVu
+c2lnbmVkIGludCBrZXlfYmxvY2soX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMs
+Cj4gK3N0YXRpYyBpbmxpbmUgdW5zaWduZWQgaW50IGtleV9ibG9jayh1Ymlmc191bnVzZWQgY29u
+c3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkJICAgICBjb25zdCB1bmlvbiB1Ymlmc19r
+ZXkgKmtleSkKPiAgIHsKPiAgIAlyZXR1cm4ga2V5LT51MzJbMV0gJiBVQklGU19TX0tFWV9CTE9D
+S19NQVNLOwo+IEBAIC0zNDksNyArMzQ5LDcgQEAgc3RhdGljIGlubGluZSB1bnNpZ25lZCBpbnQg
+a2V5X2Jsb2NrKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgICogQGM6
+IFVCSUZTIGZpbGUtc3lzdGVtIGRlc2NyaXB0aW9uIG9iamVjdAo+ICAgICogQGs6IHRoZSBrZXkg
+dG8gZ2V0IHRoZSBibG9jayBudW1iZXIgZnJvbQo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgdW5z
+aWduZWQgaW50IGtleV9ibG9ja19mbGFzaChfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5m
+byAqYywKPiArc3RhdGljIGlubGluZSB1bnNpZ25lZCBpbnQga2V5X2Jsb2NrX2ZsYXNoKHViaWZz
+X3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkJICAgY29uc3Qgdm9p
+ZCAqaykKPiAgIHsKPiAgIAljb25zdCB1bmlvbiB1Ymlmc19rZXkgKmtleSA9IGs7Cj4gQEAgLTM2
+Myw3ICszNjMsNyBAQCBzdGF0aWMgaW5saW5lIHVuc2lnbmVkIGludCBrZXlfYmxvY2tfZmxhc2go
+X191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBAZnJvbTogdGhlIGtl
+eSB0byB0cmFuc2Zvcm0KPiAgICAqIEB0bzogdGhlIGtleSB0byBzdG9yZSB0aGUgcmVzdWx0Cj4g
+ICAgKi8KPiAtc3RhdGljIGlubGluZSB2b2lkIGtleV9yZWFkKF9fdW51c2VkIGNvbnN0IHN0cnVj
+dCB1Ymlmc19pbmZvICpjLAo+ICtzdGF0aWMgaW5saW5lIHZvaWQga2V5X3JlYWQodWJpZnNfdW51
+c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgCQkJICAgIGNvbnN0IHZvaWQgKmZy
+b20sIHVuaW9uIHViaWZzX2tleSAqdG8pCj4gICB7Cj4gICAJY29uc3QgdW5pb24gdWJpZnNfa2V5
+ICpmID0gZnJvbTsKPiBAQCAtMzc4LDcgKzM3OCw3IEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBrZXlf
+cmVhZChfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgICAqIEBmcm9tOiB0
+aGUga2V5IHRvIHRyYW5zZm9ybQo+ICAgICogQHRvOiB0aGUga2V5IHRvIHN0b3JlIHRoZSByZXN1
+bHQKPiAgICAqLwo+IC1zdGF0aWMgaW5saW5lIHZvaWQga2V5X3dyaXRlKF9fdW51c2VkIGNvbnN0
+IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICtzdGF0aWMgaW5saW5lIHZvaWQga2V5X3dyaXRlKHVi
+aWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCSAgICAgY29uc3Qg
+dW5pb24gdWJpZnNfa2V5ICpmcm9tLCB2b2lkICp0bykKPiAgIHsKPiAgIAl1bmlvbiB1Ymlmc19r
+ZXkgKnQgPSB0bzsKPiBAQCAtMzk0LDcgKzM5NCw3IEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBrZXlf
+d3JpdGUoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBAZnJvbTog
+dGhlIGtleSB0byB0cmFuc2Zvcm0KPiAgICAqIEB0bzogdGhlIGtleSB0byBzdG9yZSB0aGUgcmVz
+dWx0Cj4gICAgKi8KPiAtc3RhdGljIGlubGluZSB2b2lkIGtleV93cml0ZV9pZHgoX191bnVzZWQg
+Y29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyBpbmxpbmUgdm9pZCBrZXlfd3Jp
+dGVfaWR4KHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCQkg
+Y29uc3QgdW5pb24gdWJpZnNfa2V5ICpmcm9tLCB2b2lkICp0bykKPiAgIHsKPiAgIAl1bmlvbiB1
+Ymlmc19rZXkgKnQgPSB0bzsKPiBAQCAtNDA5LDcgKzQwOSw3IEBAIHN0YXRpYyBpbmxpbmUgdm9p
+ZCBrZXlfd3JpdGVfaWR4KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAg
+ICogQGZyb206IHRoZSBrZXkgdG8gY29weSBmcm9tCj4gICAgKiBAdG86IHRoZSBrZXkgdG8gY29w
+eSB0bwo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgdm9pZCBrZXlfY29weShfX3VudXNlZCBjb25z
+dCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArc3RhdGljIGlubGluZSB2b2lkIGtleV9jb3B5KHVi
+aWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAgIAkJCSAgICBjb25zdCB1
+bmlvbiB1Ymlmc19rZXkgKmZyb20sIHVuaW9uIHViaWZzX2tleSAqdG8pCj4gICB7Cj4gICAJdG8t
+PnU2NFswXSA9IGZyb20tPnU2NFswXTsKPiBAQCAtNDI0LDcgKzQyNCw3IEBAIHN0YXRpYyBpbmxp
+bmUgdm9pZCBrZXlfY29weShfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAg
+ICAqIFRoaXMgZnVuY3Rpb24gY29tcGFyZXMgMiBrZXlzIGFuZCByZXR1cm5zICUtMSBpZiBAa2V5
+MSBpcyBsZXNzIHRoYW4KPiAgICAqIEBrZXkyLCAlMCBpZiB0aGUga2V5cyBhcmUgZXF1aXZhbGVu
+dCBhbmQgJTEgaWYgQGtleTEgaXMgZ3JlYXRlciB0aGFuIEBrZXkyLgo+ICAgICovCj4gLXN0YXRp
+YyBpbmxpbmUgaW50IGtleXNfY21wKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpj
+LAo+ICtzdGF0aWMgaW5saW5lIGludCBrZXlzX2NtcCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0
+IHViaWZzX2luZm8gKmMsCj4gICAJCQkgICBjb25zdCB1bmlvbiB1Ymlmc19rZXkgKmtleTEsCj4g
+ICAJCQkgICBjb25zdCB1bmlvbiB1Ymlmc19rZXkgKmtleTIpCj4gICB7Cj4gQEAgLTQ0OSw3ICs0
+NDksNyBAQCBzdGF0aWMgaW5saW5lIGludCBrZXlzX2NtcChfX3VudXNlZCBjb25zdCBzdHJ1Y3Qg
+dWJpZnNfaW5mbyAqYywKPiAgICAqIFRoaXMgZnVuY3Rpb24gY29tcGFyZXMgMiBrZXlzIGFuZCBy
+ZXR1cm5zICUxIGlmIEBrZXkxIGlzIGVxdWFsIHRvIEBrZXkyIGFuZAo+ICAgICogJTAgaWYgbm90
+Lgo+ICAgICovCj4gLXN0YXRpYyBpbmxpbmUgaW50IGtleXNfZXEoX191bnVzZWQgY29uc3Qgc3Ry
+dWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyBpbmxpbmUgaW50IGtleXNfZXEodWJpZnNfdW51
+c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgCQkJICBjb25zdCB1bmlvbiB1Ymlm
+c19rZXkgKmtleTEsCj4gICAJCQkgIGNvbnN0IHVuaW9uIHViaWZzX2tleSAqa2V5MikKPiAgIHsK
+PiBkaWZmIC0tZ2l0IGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvbG9nLmMgYi91Ymlmcy11dGlscy9s
+aWJ1Ymlmcy9sb2cuYwo+IGluZGV4IGMzZGZkOTguLjNkOGMyNjQgMTAwNjQ0Cj4gLS0tIGEvdWJp
+ZnMtdXRpbHMvbGlidWJpZnMvbG9nLmMKPiArKysgYi91Ymlmcy11dGlscy9saWJ1Ymlmcy9sb2cu
+Ywo+IEBAIC03NDQsNyArNzQ0LDcgQEAgb3V0X2ZyZWU6Cj4gICAgKiAoJ2MtPmJ1ZF9ieXRlcycg
+aXMgY29ycmVjdCkuIFJldHVybnMgemVybyBpbiBjYXNlIG9mIHN1Y2Nlc3MgYW5kICUtRUlOVkFM
+IGluCj4gICAgKiBjYXNlIG9mIGZhaWx1cmUuCj4gICAgKi8KPiAtc3RhdGljIGludCBkYmdfY2hl
+Y2tfYnVkX2J5dGVzKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+ICtzdGF0aWMgaW50
+IGRiZ19jaGVja19idWRfYnl0ZXModWJpZnNfdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+
+ICAgewo+ICAgCXJldHVybiAwOwo+ICAgfQo+IGRpZmYgLS1naXQgYS91Ymlmcy11dGlscy9saWJ1
+Ymlmcy9scHJvcHMuYyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2xwcm9wcy5jCj4gaW5kZXggYTdh
+MjMwNS4uYWRjZDgyMyAxMDA2NDQKPiAtLS0gYS91Ymlmcy11dGlscy9saWJ1Ymlmcy9scHJvcHMu
+Ywo+ICsrKyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2xwcm9wcy5jCj4gQEAgLTUzLDcgKzUzLDcg
+QEAgc3RhdGljIGludCBnZXRfaGVhcF9jb21wX3ZhbChzdHJ1Y3QgdWJpZnNfbHByb3BzICpscHJv
+cHMsIGludCBjYXQpCj4gICAgKiBpcyBlaXRoZXIgdGhlIGFtb3VudCBvZiBmcmVlIHNwYWNlIG9y
+IHRoZSBhbW91bnQgb2YgZGlydHkgc3BhY2UsIGRlcGVuZGluZwo+ICAgICogb24gdGhlIGNhdGVn
+b3J5Lgo+ICAgICovCj4gLXN0YXRpYyB2b2lkIG1vdmVfdXBfbHB0X2hlYXAoX191bnVzZWQgc3Ry
+dWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyB2b2lkIG1vdmVfdXBfbHB0X2hlYXAodWJpZnNf
+dW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgCQkJICAgICBzdHJ1Y3QgdWJpZnNfbHB0
+X2hlYXAgKmhlYXAsCj4gICAJCQkgICAgIHN0cnVjdCB1Ymlmc19scHJvcHMgKmxwcm9wcywgaW50
+IGNhdCkKPiAgIHsKPiBAQCAtOTEsNyArOTEsNyBAQCBzdGF0aWMgdm9pZCBtb3ZlX3VwX2xwdF9o
+ZWFwKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgICogZ3JlYXRlci4gIEluIHRo
+ZSBjYXNlIG9mIExQVCdzIGNhdGVnb3J5IGhlYXBzLCB0aGUgdmFsdWUgaXMgZWl0aGVyIHRoZSBh
+bW91bnQKPiAgICAqIG9mIGZyZWUgc3BhY2Ugb3IgdGhlIGFtb3VudCBvZiBkaXJ0eSBzcGFjZSwg
+ZGVwZW5kaW5nIG9uIHRoZSBjYXRlZ29yeS4KPiAgICAqLwo+IC1zdGF0aWMgdm9pZCBhZGp1c3Rf
+bHB0X2hlYXAoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyB2b2lkIGFk
+anVzdF9scHRfaGVhcCh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkg
+ICAgc3RydWN0IHViaWZzX2xwdF9oZWFwICpoZWFwLAo+ICAgCQkJICAgIHN0cnVjdCB1Ymlmc19s
+cHJvcHMgKmxwcm9wcywgaW50IGhwb3MsIGludCBjYXQpCj4gICB7Cj4gZGlmZiAtLWdpdCBhL3Vi
+aWZzLXV0aWxzL2xpYnViaWZzL2xwdF9jb21taXQuYyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL2xw
+dF9jb21taXQuYwo+IGluZGV4IDc5ZjdiMTQuLmYyZmIwYTAgMTAwNjQ0Cj4gLS0tIGEvdWJpZnMt
+dXRpbHMvbGlidWJpZnMvbHB0X2NvbW1pdC5jCj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMv
+bHB0X2NvbW1pdC5jCj4gQEAgLTEwMjcsNyArMTAyNyw3IEBAIHN0YXRpYyBpbnQgZ2V0X2xwdF9u
+b2RlX2xlbihjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgaW50IG5vZGVfdHlwZSkKPiAgICAq
+IEBidWY6IGJ1ZmZlcgo+ICAgICogQGxlbjogbGVuZ3RoIG9mIGJ1ZmZlcgo+ICAgICovCj4gLXN0
+YXRpYyBpbnQgZ2V0X3BhZF9sZW4oY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsIF9fdW51c2Vk
+IHVpbnQ4X3QgKmJ1ZiwKPiArc3RhdGljIGludCBnZXRfcGFkX2xlbihjb25zdCBzdHJ1Y3QgdWJp
+ZnNfaW5mbyAqYywgdWJpZnNfdW51c2VkIHVpbnQ4X3QgKmJ1ZiwKPiAgIAkJICAgICAgIGludCBs
+ZW4pCj4gICB7Cj4gICAJaW50IG9mZnMsIHBhZF9sZW47Cj4gQEAgLTE4MDYsNyArMTgwNiw3IEBA
+IHZvaWQgdWJpZnNfZHVtcF9scHRfbGVicyhjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAg
+ICAqIFJldHVybnMgemVybyBpZiBsc2F2ZSBoYXMgbm90IGJlZW4gcG9wdWxhdGVkICh0aGlzIGRl
+YnVnZ2luZyBmZWF0dXJlIGlzCj4gICAgKiBkaXNhYmxlZCkgYW4gbm9uLXplcm8gaWYgbHNhdmUg
+aGFzIGJlZW4gcG9wdWxhdGVkLgo+ICAgICovCj4gLXN0YXRpYyBpbnQgZGJnX3BvcHVsYXRlX2xz
+YXZlKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+ICtzdGF0aWMgaW50IGRiZ19wb3B1
+bGF0ZV9sc2F2ZSh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMpCj4gICB7Cj4gICAJ
+cmV0dXJuIDA7Cj4gICB9Cj4gZGlmZiAtLWdpdCBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL21hc3Rl
+ci5jIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvbWFzdGVyLmMKPiBpbmRleCA1NGQyYTc4Li5lZTc1
+YjdiIDEwMDY0NAo+IC0tLSBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL21hc3Rlci5jCj4gKysrIGIv
+dWJpZnMtdXRpbHMvbGlidWJpZnMvbWFzdGVyLmMKPiBAQCAtMjUsNyArMjUsNyBAQAo+ICAgICog
+VGhpcyBmdW5jdGlvbiBjb21wYXJlcyB0d28gVUJJRlMgbWFzdGVyIG5vZGVzLiBSZXR1cm5zIDAg
+aWYgdGhleSBhcmUgZXF1YWwKPiAgICAqIGFuZCBub256ZXJvIGlmIG5vdC4KPiAgICAqLwo+IC1p
+bnQgdWJpZnNfY29tcGFyZV9tYXN0ZXJfbm9kZShfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+Yywgdm9pZCAqbTEsIHZvaWQgKm0yKQo+ICtpbnQgdWJpZnNfY29tcGFyZV9tYXN0ZXJfbm9kZSh1
+Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsIHZvaWQgKm0xLCB2b2lkICptMikKPiAg
+IHsKPiAgIAlpbnQgcmV0Owo+ICAgCWludCBiZWhpbmQ7Cj4gQEAgLTY1LDkgKzY1LDkgQEAgaW50
+IHViaWZzX2NvbXBhcmVfbWFzdGVyX25vZGUoX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMs
+IHZvaWQgKm0xLCB2b2lkICptMikKPiAgICAqCj4gICAgKiBSZXR1cm5zIDAgaWYgdGhlIGhhc2hl
+cyBhcmUgZXF1YWwsIGEgbmVnYXRpdmUgZXJyb3IgY29kZSBvdGhlcndpc2UuCj4gICAgKi8KPiAt
+c3RhdGljIGludCBtc3Rfbm9kZV9jaGVja19oYXNoKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlm
+c19pbmZvICpjLAo+IC0JCQkgICAgICAgX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX21zdF9u
+b2RlICptc3QsCj4gLQkJCSAgICAgICBfX3VudXNlZCBjb25zdCB1OCAqZXhwZWN0ZWQpCj4gK3N0
+YXRpYyBpbnQgbXN0X25vZGVfY2hlY2tfaGFzaCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gKwkJCSAgICAgICB1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZz
+X21zdF9ub2RlICptc3QsCj4gKwkJCSAgICAgICB1Ymlmc191bnVzZWQgY29uc3QgdTggKmV4cGVj
+dGVkKQo+ICAgewo+ICAgCS8vIFRvIGJlIGltcGxlbWVudGVkCj4gICAJcmV0dXJuIDA7Cj4gZGlm
+ZiAtLWdpdCBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL21pc2MuaCBiL3ViaWZzLXV0aWxzL2xpYnVi
+aWZzL21pc2MuaAo+IGluZGV4IDFiNDQwNGYuLmEwNTI5ZjcgMTAwNjQ0Cj4gLS0tIGEvdWJpZnMt
+dXRpbHMvbGlidWJpZnMvbWlzYy5oCj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvbWlzYy5o
+Cj4gQEAgLTE1NSw3ICsxNTUsNyBAQCBzdHJ1Y3QgdWJpZnNfYnJhbmNoICp1Ymlmc19pZHhfYnJh
+bmNoKGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICAgICogQGM6IHRoZSBVQklGUyBmaWxl
+LXN5c3RlbSBkZXNjcmlwdGlvbiBvYmplY3QKPiAgICAqIEBpZHg6IGluZGV4IG5vZGUKPiAgICAq
+Lwo+IC1zdGF0aWMgaW5saW5lIHZvaWQgKnViaWZzX2lkeF9rZXkoX191bnVzZWQgY29uc3Qgc3Ry
+dWN0IHViaWZzX2luZm8gKmMsCj4gK3N0YXRpYyBpbmxpbmUgdm9pZCAqdWJpZnNfaWR4X2tleSh1
+Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAJCQkJICBjb25zdCBz
+dHJ1Y3QgdWJpZnNfaWR4X25vZGUgKmlkeCkKPiAgIHsKPiAgIAlyZXR1cm4gKHZvaWQgKikoKHN0
+cnVjdCB1Ymlmc19icmFuY2ggKilpZHgtPmJyYW5jaGVzKS0+a2V5Owo+IGRpZmYgLS1naXQgYS91
+Ymlmcy11dGlscy9saWJ1Ymlmcy9vcnBoYW4uYyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL29ycGhh
+bi5jCj4gaW5kZXggYmFhNGRiNy4uMmUwZjY4NiAxMDA2NDQKPiAtLS0gYS91Ymlmcy11dGlscy9s
+aWJ1Ymlmcy9vcnBoYW4uYwo+ICsrKyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL29ycGhhbi5jCj4g
+QEAgLTYzOCw3ICs2MzgsNyBAQCBpbnQgdWJpZnNfbW91bnRfb3JwaGFucyhzdHJ1Y3QgdWJpZnNf
+aW5mbyAqYywgaW50IHVuY2xlYW4sIGludCByZWFkX29ubHkpCj4gICAJcmV0dXJuIGVycjsKPiAg
+IH0KPiAgIAo+IC1zdGF0aWMgaW50IGRiZ19jaGVja19vcnBoYW5zKF9fdW51c2VkIHN0cnVjdCB1
+Ymlmc19pbmZvICpjKQo+ICtzdGF0aWMgaW50IGRiZ19jaGVja19vcnBoYW5zKHViaWZzX3VudXNl
+ZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYykKPiAgIHsKPiAgIAlyZXR1cm4gMDsKPiAgIH0KPiBkaWZm
+IC0tZ2l0IGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvcmVjb3ZlcnkuYyBiL3ViaWZzLXV0aWxzL2xp
+YnViaWZzL3JlY292ZXJ5LmMKPiBpbmRleCA5MDVlMTY0Li5kZDA4NDczIDEwMDY0NAo+IC0tLSBh
+L3ViaWZzLXV0aWxzL2xpYnViaWZzL3JlY292ZXJ5LmMKPiArKysgYi91Ymlmcy11dGlscy9saWJ1
+Ymlmcy9yZWNvdmVyeS5jCj4gQEAgLTEzMTIsNyArMTMxMiw3IEBAIG91dDoKPiAgICAqIEBjOiBV
+QklGUyBmaWxlLXN5c3RlbSBkZXNjcmlwdGlvbiBvYmplY3QKPiAgICAqIEBlOiBpbm9kZSBzaXpl
+IGluZm9ybWF0aW9uIGZvciByZWNvdmVyeQo+ICAgICovCj4gLXN0YXRpYyBpbnQgaW5vZGVfZml4
+X3NpemUoc3RydWN0IHViaWZzX2luZm8gKmMsIF9fdW51c2VkIHN0cnVjdCBzaXplX2VudHJ5ICpl
+KQo+ICtzdGF0aWMgaW50IGlub2RlX2ZpeF9zaXplKHN0cnVjdCB1Ymlmc19pbmZvICpjLCB1Ymlm
+c191bnVzZWQgc3RydWN0IHNpemVfZW50cnkgKmUpCj4gICB7Cj4gICAJLyogRG9uJ3QgcmVtb3Zl
+IGVudHJ5LCBrZWVwIGl0IGluIHRoZSBzaXplIHRyZWUuICovCj4gICAJLyogUmVtb3ZlIHRoaXMg
+YXNzZXJ0aW9uIGFmdGVyIHN1cHBvcnRpbmcgYXV0aGVudGljYXRpb24uICovCj4gZGlmZiAtLWdp
+dCBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL3JlcGxheS5jIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMv
+cmVwbGF5LmMKPiBpbmRleCA5ZDYxMTMzLi5iYmI1OTc0IDEwMDY0NAo+IC0tLSBhL3ViaWZzLXV0
+aWxzL2xpYnViaWZzL3JlcGxheS5jCj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvcmVwbGF5
+LmMKPiBAQCAtNTkzLDggKzU5Myw4IEBAIHN0YXRpYyBpbnQgaXNfbGFzdF9idWQoc3RydWN0IHVi
+aWZzX2luZm8gKmMsIHN0cnVjdCB1Ymlmc19idWQgKmJ1ZCkKPiAgICAqIHRoYXQgY291bGQgYmUg
+YXV0aGVudGljYXRlZCBvciBhIG5lZ2F0aXZlIGVycm9yIGNvZGUuCj4gICAgKi8KPiAgIHN0YXRp
+YyBpbnQgYXV0aGVudGljYXRlX3NsZWIoc3RydWN0IHViaWZzX2luZm8gKmMsIHN0cnVjdCB1Ymlm
+c19zY2FuX2xlYiAqc2xlYiwKPiAtCQkJICAgICBfX3VudXNlZCBzdHJ1Y3Qgc2hhc2hfZGVzYyAq
+bG9nX2hhc2gsCj4gLQkJCSAgICAgX191bnVzZWQgaW50IGlzX2xhc3QpCj4gKwkJCSAgICAgdWJp
+ZnNfdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICpsb2dfaGFzaCwKPiArCQkJICAgICB1Ymlmc191
+bnVzZWQgaW50IGlzX2xhc3QpCj4gICB7Cj4gICAJaWYgKCF1Ymlmc19hdXRoZW50aWNhdGVkKGMp
+KQo+ICAgCQlyZXR1cm4gc2xlYi0+bm9kZXNfY250Owo+IGRpZmYgLS1naXQgYS91Ymlmcy11dGls
+cy9saWJ1Ymlmcy9zYi5jIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvc2IuYwo+IGluZGV4IDIxNDcy
+ODAuLmQ5NjYzZmQgMTAwNjQ0Cj4gLS0tIGEvdWJpZnMtdXRpbHMvbGlidWJpZnMvc2IuYwo+ICsr
+KyBiL3ViaWZzLXV0aWxzL2xpYnViaWZzL3NiLmMKPiBAQCAtMTk3LDcgKzE5Nyw3IEBAIHN0YXRp
+YyBzdHJ1Y3QgdWJpZnNfc2Jfbm9kZSAqdWJpZnNfcmVhZF9zYl9ub2RlKHN0cnVjdCB1Ymlmc19p
+bmZvICpjKQo+ICAgCXJldHVybiBzdXA7Cj4gICB9Cj4gICAKPiAtc3RhdGljIGludCBhdXRoZW50
+aWNhdGVfc2Jfbm9kZShfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArc3RhdGljIGlu
+dCBhdXRoZW50aWNhdGVfc2Jfbm9kZSh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMs
+Cj4gICAJCQkJY29uc3Qgc3RydWN0IHViaWZzX3NiX25vZGUgKnN1cCkKPiAgIHsKPiAgIAl1bnNp
+Z25lZCBpbnQgc3VwX2ZsYWdzID0gbGUzMl90b19jcHUoc3VwLT5mbGFncyk7Cj4gZGlmZiAtLWdp
+dCBhL3ViaWZzLXV0aWxzL2xpYnViaWZzL3ViaWZzLmggYi91Ymlmcy11dGlscy9saWJ1Ymlmcy91
+Ymlmcy5oCj4gaW5kZXggMWM3YmM3Yi4uZTgwMzVmNiAxMDA2NDQKPiAtLS0gYS91Ymlmcy11dGls
+cy9saWJ1Ymlmcy91Ymlmcy5oCj4gKysrIGIvdWJpZnMtdXRpbHMvbGlidWJpZnMvdWJpZnMuaAo+
+IEBAIC0xMzYxLDQwICsxMzYxLDQwIEBAIHZvaWQgdWJpZnNfYmFkX2hhc2goY29uc3Qgc3RydWN0
+IHViaWZzX2luZm8gKmMsIGNvbnN0IHZvaWQgKm5vZGUsCj4gICAJCSAgICBjb25zdCB1OCAqaGFz
+aCwgaW50IGxudW0sIGludCBvZmZzKTsKPiAgIHZvaWQgX191Ymlmc19leGl0X2F1dGhlbnRpY2F0
+aW9uKHN0cnVjdCB1Ymlmc19pbmZvICpjKTsKPiAgICNlbHNlCj4gLXN0YXRpYyBpbmxpbmUgaW50
+IHViaWZzX2luaXRfYXV0aGVudGljYXRpb24oX191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMp
+Cj4gK3N0YXRpYyBpbmxpbmUgaW50IHViaWZzX2luaXRfYXV0aGVudGljYXRpb24odWJpZnNfdW51
+c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjKQo+ICAgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMgaW5s
+aW5lIGludCB1Ymlmc19zaGFzaF9pbml0KF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZv
+ICpjLAo+IC0JCQkJICAgX191bnVzZWQgc3RydWN0IHNoYXNoX2Rlc2MgKmRlc2MpCj4gK3N0YXRp
+YyBpbmxpbmUgaW50IHViaWZzX3NoYXNoX2luaXQodWJpZnNfdW51c2VkIGNvbnN0IHN0cnVjdCB1
+Ymlmc19pbmZvICpjLAo+ICsJCQkJICAgdWJpZnNfdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICpk
+ZXNjKQo+ICAgeyByZXR1cm4gMDsgfQo+IC1zdGF0aWMgaW5saW5lIGludCB1Ymlmc19zaGFzaF91
+cGRhdGUoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkgICAgIF9f
+dW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICpkZXNjLAo+IC0JCQkJICAgICBfX3VudXNlZCBjb25z
+dCB2b2lkICpidWYsCj4gLQkJCQkgICAgIF9fdW51c2VkIHVuc2lnbmVkIGludCBsZW4pIHsgcmV0
+dXJuIDA7IH0KPiAtc3RhdGljIGlubGluZSBpbnQgdWJpZnNfc2hhc2hfZmluYWwoX191bnVzZWQg
+Y29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkgICAgX191bnVzZWQgc3RydWN0IHNo
+YXNoX2Rlc2MgKmRlc2MsCj4gLQkJCQkgICAgX191bnVzZWQgdTggKm91dCkgeyByZXR1cm4gMDsg
+fQo+ICtzdGF0aWMgaW5saW5lIGludCB1Ymlmc19zaGFzaF91cGRhdGUodWJpZnNfdW51c2VkIGNv
+bnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCQkJICAgICB1Ymlmc191bnVzZWQgc3RydWN0
+IHNoYXNoX2Rlc2MgKmRlc2MsCj4gKwkJCQkgICAgIHViaWZzX3VudXNlZCBjb25zdCB2b2lkICpi
+dWYsCj4gKwkJCQkgICAgIHViaWZzX3VudXNlZCB1bnNpZ25lZCBpbnQgbGVuKSB7IHJldHVybiAw
+OyB9Cj4gK3N0YXRpYyBpbmxpbmUgaW50IHViaWZzX3NoYXNoX2ZpbmFsKHViaWZzX3VudXNlZCBj
+b25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkJCSAgICB1Ymlmc191bnVzZWQgc3RydWN0
+IHNoYXNoX2Rlc2MgKmRlc2MsCj4gKwkJCQkgICAgdWJpZnNfdW51c2VkIHU4ICpvdXQpIHsgcmV0
+dXJuIDA7IH0KPiAgIHN0YXRpYyBpbmxpbmUgc3RydWN0IHNoYXNoX2Rlc2MgKgo+IC11Ymlmc19o
+YXNoX2dldF9kZXNjKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjKSB7IHJldHVy
+biBOVUxMOyB9Cj4gLXN0YXRpYyBpbmxpbmUgaW50IF9fdWJpZnNfbm9kZV9jYWxjX2hhc2goX191
+bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJCQkJIF9fdW51c2VkIGNvbnN0
+IHZvaWQgKmJ1ZiwKPiAtCQkJCQkgX191bnVzZWQgdTggKmhhc2gpIHsgcmV0dXJuIDA7IH0KPiAr
+dWJpZnNfaGFzaF9nZXRfZGVzYyh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8g
+KmMpIHsgcmV0dXJuIE5VTEw7IH0KPiArc3RhdGljIGlubGluZSBpbnQgX191Ymlmc19ub2RlX2Nh
+bGNfaGFzaCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQkJ
+IHViaWZzX3VudXNlZCBjb25zdCB2b2lkICpidWYsCj4gKwkJCQkJIHViaWZzX3VudXNlZCB1OCAq
+aGFzaCkgeyByZXR1cm4gMDsgfQo+ICAgc3RhdGljIGlubGluZSBpbnQKPiAtdWJpZnNfbWFzdGVy
+X25vZGVfY2FsY19oYXNoKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+IC0J
+CQkgICAgX191bnVzZWQgY29uc3Qgdm9pZCAqbm9kZSwgX191bnVzZWQgdWludDhfdCAqaGFzaCkK
+PiArdWJpZnNfbWFzdGVyX25vZGVfY2FsY19oYXNoKHViaWZzX3VudXNlZCBjb25zdCBzdHJ1Y3Qg
+dWJpZnNfaW5mbyAqYywKPiArCQkJICAgIHViaWZzX3VudXNlZCBjb25zdCB2b2lkICpub2RlLCB1
+Ymlmc191bnVzZWQgdWludDhfdCAqaGFzaCkKPiAgIHsgcmV0dXJuIDA7IH0KPiAtc3RhdGljIGlu
+bGluZSBpbnQgdWJpZnNfc2lnbl9zdXBlcmJsb2NrX25vZGUoX191bnVzZWQgc3RydWN0IHViaWZz
+X2luZm8gKmMsCj4gLQkJCQkJICAgICBfX3VudXNlZCB2b2lkICpub2RlKQo+ICtzdGF0aWMgaW5s
+aW5lIGludCB1Ymlmc19zaWduX3N1cGVyYmxvY2tfbm9kZSh1Ymlmc191bnVzZWQgc3RydWN0IHVi
+aWZzX2luZm8gKmMsCj4gKwkJCQkJICAgICB1Ymlmc191bnVzZWQgdm9pZCAqbm9kZSkKPiAgIHsg
+cmV0dXJuIDA7IH0KPiAtc3RhdGljIGlubGluZSB2b2lkIHViaWZzX2JhZF9oYXNoKF9fdW51c2Vk
+IGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+IC0JCQkJICBfX3VudXNlZCBjb25zdCB2b2lk
+ICpub2RlLAo+IC0JCQkJICBfX3VudXNlZCBjb25zdCB1OCAqaGFzaCwgX191bnVzZWQgaW50IGxu
+dW0sCj4gLQkJCQkgIF9fdW51c2VkIGludCBvZmZzKSB7fQo+IC1zdGF0aWMgaW5saW5lIHZvaWQg
+X191Ymlmc19leGl0X2F1dGhlbnRpY2F0aW9uKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpj
+KSB7fQo+ICtzdGF0aWMgaW5saW5lIHZvaWQgdWJpZnNfYmFkX2hhc2godWJpZnNfdW51c2VkIGNv
+bnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCQkJICB1Ymlmc191bnVzZWQgY29uc3Qgdm9p
+ZCAqbm9kZSwKPiArCQkJCSAgdWJpZnNfdW51c2VkIGNvbnN0IHU4ICpoYXNoLCB1Ymlmc191bnVz
+ZWQgaW50IGxudW0sCj4gKwkJCQkgIHViaWZzX3VudXNlZCBpbnQgb2Zmcykge30KPiArc3RhdGlj
+IGlubGluZSB2b2lkIF9fdWJpZnNfZXhpdF9hdXRoZW50aWNhdGlvbih1Ymlmc191bnVzZWQgc3Ry
+dWN0IHViaWZzX2luZm8gKmMpIHt9Cj4gICAjZW5kaWYKPiAgIAo+IC1zdGF0aWMgaW5saW5lIGlu
+dCB1Ymlmc19wcmVwYXJlX2F1dGhfbm9kZShfX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywK
+PiAtCQkJCQkgIF9fdW51c2VkIHZvaWQgKm5vZGUsCj4gLQkJCQkJICBfX3VudXNlZCBzdHJ1Y3Qg
+c2hhc2hfZGVzYyAqaW5oYXNoKQo+ICtzdGF0aWMgaW5saW5lIGludCB1Ymlmc19wcmVwYXJlX2F1
+dGhfbm9kZSh1Ymlmc191bnVzZWQgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJCQkJICB1Ymlm
+c191bnVzZWQgdm9pZCAqbm9kZSwKPiArCQkJCQkgIHViaWZzX3VudXNlZCBzdHJ1Y3Qgc2hhc2hf
+ZGVzYyAqaW5oYXNoKQo+ICAgewo+ICAgCS8vIFRvIGJlIGltcGxlbWVudGVkCj4gICAJcmV0dXJu
+IDA7Cj4gQEAgLTE0MTAsOCArMTQxMCw4IEBAIHViaWZzX25vZGVfY2FsY19oYXNoKGNvbnN0IHN0
+cnVjdCB1Ymlmc19pbmZvICpjLCBjb25zdCB2b2lkICpidWYsIHU4ICpoYXNoKQo+ICAgfQo+ICAg
+Cj4gICBzdGF0aWMgaW5saW5lIGludAo+IC11Ymlmc19ub2RlX2NoZWNrX2hhc2goX191bnVzZWQg
+Y29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gLQkJICAgICAgX191bnVzZWQgY29uc3Qgdm9p
+ZCAqYnVmLCBfX3VudXNlZCBjb25zdCB1OCAqZXhwZWN0ZWQpCj4gK3ViaWZzX25vZGVfY2hlY2tf
+aGFzaCh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJICAgICAg
+dWJpZnNfdW51c2VkIGNvbnN0IHZvaWQgKmJ1ZiwgdWJpZnNfdW51c2VkIGNvbnN0IHU4ICpleHBl
+Y3RlZCkKPiAgIHsKPiAgIAkvLyBUbyBiZSBpbXBsZW1lbnRlZAo+ICAgCXJldHVybiAwOwo+IEBA
+IC0xNDI3LDggKzE0MjcsOCBAQCB1Ymlmc19ub2RlX2NoZWNrX2hhc2goX191bnVzZWQgY29uc3Qg
+c3RydWN0IHViaWZzX2luZm8gKmMsCj4gICAgKiBuZWdhdGl2ZSBlcnJvciBjb2RlIG90aGVyd2lz
+ZS4KPiAgICAqLwo+ICAgc3RhdGljIGlubGluZSBpbnQKPiAtdWJpZnNfY2hlY2tfaGFzaChfX3Vu
+dXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiAtCQkgX191bnVzZWQgY29uc3QgdTgg
+KmV4cGVjdGVkLCBfX3VudXNlZCBjb25zdCB1OCAqZ290KQo+ICt1Ymlmc19jaGVja19oYXNoKHVi
+aWZzX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywKPiArCQkgdWJpZnNfdW51c2Vk
+IGNvbnN0IHU4ICpleHBlY3RlZCwgdWJpZnNfdW51c2VkIGNvbnN0IHU4ICpnb3QpCj4gICB7Cj4g
+ICAJLy8gVG8gYmUgaW1wbGVtZW50ZWQKPiAgIAlyZXR1cm4gMDsKPiBAQCAtMTQ0NCw4ICsxNDQ0
+LDggQEAgdWJpZnNfY2hlY2tfaGFzaChfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YywKPiAgICAqIG5lZ2F0aXZlIGVycm9yIGNvZGUgb3RoZXJ3aXNlLgo+ICAgICovCj4gICBzdGF0
+aWMgaW5saW5lIGludAo+IC11Ymlmc19jaGVja19obWFjKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1
+Ymlmc19pbmZvICpjLAo+IC0JCSBfX3VudXNlZCBjb25zdCB1OCAqZXhwZWN0ZWQsIF9fdW51c2Vk
+IGNvbnN0IHU4ICpnb3QpCj4gK3ViaWZzX2NoZWNrX2htYWModWJpZnNfdW51c2VkIGNvbnN0IHN0
+cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCSB1Ymlmc191bnVzZWQgY29uc3QgdTggKmV4cGVjdGVk
+LCB1Ymlmc191bnVzZWQgY29uc3QgdTggKmdvdCkKPiAgIHsKPiAgIAkvLyBUbyBiZSBpbXBsZW1l
+bnRlZAo+ICAgCXJldHVybiAwOwo+IEBAIC0xNDgxLDE3ICsxNDgxLDE3IEBAIHViaWZzX2NvcHlf
+aGFzaChjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgY29uc3QgdTggKmZyb20sIHU4ICp0bykK
+PiAgIH0KPiAgIAo+ICAgc3RhdGljIGlubGluZSBpbnQKPiAtdWJpZnNfbm9kZV9pbnNlcnRfaG1h
+YyhfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywgX191bnVzZWQgdm9pZCAqYnVm
+LAo+IC0JCSAgICAgICBfX3VudXNlZCBpbnQgbGVuLCBfX3VudXNlZCBpbnQgb2ZzX2htYWMpCj4g
+K3ViaWZzX25vZGVfaW5zZXJ0X2htYWModWJpZnNfdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19p
+bmZvICpjLCB1Ymlmc191bnVzZWQgdm9pZCAqYnVmLAo+ICsJCSAgICAgICB1Ymlmc191bnVzZWQg
+aW50IGxlbiwgdWJpZnNfdW51c2VkIGludCBvZnNfaG1hYykKPiAgIHsKPiAgIAkvLyBUbyBiZSBp
+bXBsZW1lbnRlZAo+ICAgCXJldHVybiAwOwo+ICAgfQo+ICAgCj4gICBzdGF0aWMgaW5saW5lIGlu
+dAo+IC11Ymlmc19ub2RlX3ZlcmlmeV9obWFjKF9fdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19p
+bmZvICpjLAo+IC0JCSAgICAgICBfX3VudXNlZCBjb25zdCB2b2lkICpidWYsIF9fdW51c2VkIGlu
+dCBsZW4sCj4gLQkJICAgICAgIF9fdW51c2VkIGludCBvZnNfaG1hYykKPiArdWJpZnNfbm9kZV92
+ZXJpZnlfaG1hYyh1Ymlmc191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8gKmMsCj4gKwkJ
+ICAgICAgIHViaWZzX3VudXNlZCBjb25zdCB2b2lkICpidWYsIHViaWZzX3VudXNlZCBpbnQgbGVu
+LAo+ICsJCSAgICAgICB1Ymlmc191bnVzZWQgaW50IG9mc19obWFjKQo+ICAgewo+ICAgCS8vIFRv
+IGJlIGltcGxlbWVudGVkCj4gICAJcmV0dXJuIDA7Cj4gQEAgLTE1MDYsMjMgKzE1MDYsMjMgQEAg
+dWJpZnNfbm9kZV92ZXJpZnlfaG1hYyhfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJpZnNfaW5mbyAq
+YywKPiAgICAqIGF1dGhlbnRpY2F0aW9uIGlzIGVuYWJsZWQuCj4gICAgKi8KPiAgIHN0YXRpYyBp
+bmxpbmUgaW50Cj4gLXViaWZzX2F1dGhfbm9kZV9zeihfX3VudXNlZCBjb25zdCBzdHJ1Y3QgdWJp
+ZnNfaW5mbyAqYykKPiArdWJpZnNfYXV0aF9ub2RlX3N6KHViaWZzX3VudXNlZCBjb25zdCBzdHJ1
+Y3QgdWJpZnNfaW5mbyAqYykKPiAgIHsKPiAgIAkvLyBUbyBiZSBpbXBsZW1lbnRlZAo+ICAgCXJl
+dHVybiAwOwo+ICAgfQo+ICAgCj4gICBzdGF0aWMgaW5saW5lIGJvb2wKPiAtdWJpZnNfaG1hY196
+ZXJvKF9fdW51c2VkIHN0cnVjdCB1Ymlmc19pbmZvICpjLCBfX3VudXNlZCBjb25zdCB1OCAqaG1h
+YykKPiArdWJpZnNfaG1hY196ZXJvKHViaWZzX3VudXNlZCBzdHJ1Y3QgdWJpZnNfaW5mbyAqYywg
+dWJpZnNfdW51c2VkIGNvbnN0IHU4ICpobWFjKQo+ICAgewo+ICAgCS8vIFRvIGJlIGltcGxlbWVu
+dGVkCj4gICAJcmV0dXJuIHRydWU7Cj4gICB9Cj4gICAKPiAgIHN0YXRpYyBpbmxpbmUgaW50Cj4g
+LXViaWZzX3NoYXNoX2NvcHlfc3RhdGUoX191bnVzZWQgY29uc3Qgc3RydWN0IHViaWZzX2luZm8g
+KmMsCj4gLQkJICAgICAgIF9fdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICpzcmMsCj4gLQkJICAg
+ICAgIF9fdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICp0YXJnZXQpCj4gK3ViaWZzX3NoYXNoX2Nv
+cHlfc3RhdGUodWJpZnNfdW51c2VkIGNvbnN0IHN0cnVjdCB1Ymlmc19pbmZvICpjLAo+ICsJCSAg
+ICAgICB1Ymlmc191bnVzZWQgc3RydWN0IHNoYXNoX2Rlc2MgKnNyYywKPiArCQkgICAgICAgdWJp
+ZnNfdW51c2VkIHN0cnVjdCBzaGFzaF9kZXNjICp0YXJnZXQpCj4gICB7Cj4gICAJLy8gVG8gYmUg
+aW1wbGVtZW50ZWQKPiAgIAlyZXR1cm4gMDsKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXggTVREIGRpc2N1c3Npb24gbWFpbGluZyBs
+aXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtbXRk
+Lwo=
