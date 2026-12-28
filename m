@@ -2,79 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF21606A682
-	for <linux-mtd@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62072606A31F
+	for <linux-mtd@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PJSgQA4u;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=th0Ml0e8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:References:Cc:Subject:To:From:Message-Id:Date:Mime-Version:
+	In-Reply-To:References:From:Cc:Subject:To:Message-Id:Date:Mime-Version:
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tzJI1Xb8vp+k/NvGuh6+xx43SkpQzNlhyg9tffUXARE=; b=PJSgQA4u/uakS7OrNEnaV05EqL
-	ZNegBKGAFtEnQQMEQztHwpfw0AqXNmXfQ2oH1OU9W8sDXiuBJbHPGCkO2j20B8w51xJkE0ISLQvfR
-	jJi4S4U8L+nTFUbcln7iPbDEnueC+HCcfxWc+10M7Cvfh0qBbUVBb+hNoDnJCy0ow2AnTWIJuXLNg
-	znLKmpbyZsIsVDWD2Quagi52EReHh37VSy4dChaOpHJerlMX14b61cyFCgoSCWBcCT3RgWhFWCct6
-	KQjeQlzBVATN7sUh5A+igrwHjOvr70lzN0sUOThTxeWIEjjTZ5/wXVfmHZCYYwdZ9Pc4t4fZuTDNH
-	gICAFVKg==;
+	bh=l4YdTsaOTVT3BB1P2Gv4ALht5TZsGIbPz6wlK4HFcLE=; b=th0Ml0e8GXE9/kDzHUvTFKrOLX
+	Q0df3m6i+AqFAJmN4g6+q8qGhHCmliztSgLGWwfe26UwQmDn4WRrquFTztoxpPc2XG03ua7cSf87B
+	xYbDAgzWlSEBBqgeHx1qpwgBrxiOYwLy3K0ejiQKmltE8pN97lMFVIqYaMSmMKHkK4CTOiT52qdG5
+	6aAF/9TWvNiXMOEQ5lc+T+KLiF/LDEYhkmbOjHa0A//KZnnUP/9EV8AYWnE7+Gg80O92EXhD+F4B1
+	OwXrmIp2oqBZAY3W6LzEKRN3FcxLaENTjoumB35wxu3X0sAVYK9auNaqzUO8dhsKG0XWYgHlUQowI
+	PEYZ6/Pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85W-00000001v83-2ryl;
-	Mon, 28 Dec 2026 10:36:22 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xi89C-00000001wJ2-3WUX;
+	Mon, 28 Dec 2026 10:40:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85T-00000001v6T-3d3m;
-	Mon, 28 Dec 2026 10:36:20 +0000
+	id 1xi893-00000001wDo-06wS;
+	Mon, 28 Dec 2026 10:40:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8945360623;
-	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
-	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 73DBF440FE;
+	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
+	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454178;
-	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
-	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
-	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
-	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
-	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
-	 uKzGkrASPeN1g==
+	s=k20260515; t=1798454400;
+	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
+	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
+	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
+	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
+	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
+	 Km0Rr9xTrxs6Q==
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Date: Mon, 28 Dec 2026 11:36:13 +0100
-Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
- <Takahiro.Kuwano@infineon.com>
+Date: Mon, 28 Dec 2026 11:39:56 +0100
+Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
 Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
  using cycles when relevant
-Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
- <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
- <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
- <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
- <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
- <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
- <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
- <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
- <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
- <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
- <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
- <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
- <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
- <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
- <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
+ <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
+ <conor.dooley@microchip.com>, "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
+ <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
+ Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
+ "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+ <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>,
  <linux-stm32@st-md-mailman.stormreply.com>,
  <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
  <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
  <openbmc@lists.ozlabs.org>
+From: "Michael Walle" <mwalle@kernel.org>
 X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
-In-Reply-To: <874ic3564c.fsf@bootlin.com>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
+In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,78 +93,115 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2476735726622173304=="
+Content-Type: multipart/mixed; boundary="===============5165433820375487061=="
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2476735726622173304==
+--===============5165433820375487061==
 Content-Type: multipart/signed;
- boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
+ boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
  micalg=pgp-sha384; protocol="application/pgp-signature"
 
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
 
-On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
->
->>> >>>>> That being said, there is another angle to this: mode bits. At th=
-e
->>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
->>> >>>>> assuming they are only used for xip, which we don't support or ev=
-er
->>> >>>>> intent to support. *But* the jedec standard says the controller
->>> >>>>> shall tristate their output during dummy cycles, so they are not
->>> >>>>> just wait states but also a turnaround time for bidirectional sig=
-nal
->>> >>>>> lines (so you don't have two drivers on one signal line). So if a
->>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
-ght
->>> >>>>> sample as random values. Thus I think we must not conflate the mo=
-de
->>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
+On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
+> Can you show me how to use those mode bits in the fspi driver? If you
+> can give me a diff that can be applied and writes nmodes and ndummy cycle=
 s
->>> >>>>> to drive a known value on the bus; that is also what the standard
->>
->> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
->> bits match with the pattern, the device enters continuous mode [1].
->
-> Aouch.
->
-> This would require a lot more than just identifying the mode bits. It
-> requires a buffer attached to the dummy operation or, as hinted on the
-> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
+> to the correct fields, I'll have a look. Don't bother about the external
+> details, just assume you get those two u8 variables as part of the
+> op->dummy structure, show me how you would use them.
 
-But that should be part of the controller, because it's clearly a
-workaround for controllers that doesn't support mode bits.
+Totally untested/unverified:
+
+--snip--
+--- a/drivers/spi/spi-nxp-fspi.c
++++ b/drivers/spi/spi-nxp-fspi.c
+@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
+ 		lutidx++;
+ 	}
+
+-	/* dummy bytes, if needed */
+-	if (op->dummy.nbytes) {
+-		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
+LUT_DUMMY,
++	/* mode bits, if needed */
++	if (op->mode.nbits) {
++		u8 lut_op;
++
++		switch (op->mode.nbits) {
++			case 1: lut_op =3D LUT_MODE; break;
++			case 2: lut_op =3D LUT_MODE2; break;
++			case 4: lut_op =3D LUT_MODE4; break;
++			case 8: lut_op =3D LUT_MODE8; break;
++			default:
++				/* should of course go into spi_mem_supports_op() */
++				return -EOPNOTSUPP;
++		}
++
++		if (op->addr.dtr)
++			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
++
++
++		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
++					      LUT_PAD(op->addr.buswidth),
++					      op->mode.value);
++		lutidx++;
++	}
++
++	/* dummy cycles, if needed */
++	if (op->dummy.ncycles) {
+ 		/*
++		 * Can we always use DUMMY_SDR, even if address phase and data
++		 * phase is in DDR mode? That would simplify things.  Assuming
++		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
++		 *
+ 		 * Due to FlexSPI controller limitation number of PAD for dummy
+ 		 * buswidth needs to be programmed as equal to data buswidth.
+ 		 */
++		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
+ 					      LUT_PAD(op->data.buswidth),
+-					      op->dummy.nbytes * 8 /
+-					      op->dummy.buswidth);
++					      op->dummy.ncycles);
+ 		lutidx++;
+ 	}
+--snip--
+
+I wouldn't conflate the mode bits with the dummy cycles. The mode
+bits has an actual value, thus it should be counted in bits along
+with the actual value.
+
+Dummy cycles are really.. just cycles, no matter if SDR or DDR,
+though some controllers as the fspi one might need to convert it to
+DDR half cycles, if you cannot mix SDR mode cycles with DDR
+address/data phases.
 
 -michael
 
-> I will have a look this afternoon, I saw the Cadence xspi also seems to
-> support mode bits. We will see if I can do something useful with it.
-
-
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
-8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
-nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
-=vA2a
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
+ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
+6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
+=YFEw
 -----END PGP SIGNATURE-----
 
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--
 
 
---===============2476735726622173304==
+--===============5165433820375487061==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -165,5 +211,5 @@ ______________________________________________________
 Linux MTD discussion mailing list
 http://lists.infradead.org/mailman/listinfo/linux-mtd/
 
---===============2476735726622173304==--
+--===============5165433820375487061==--
 
