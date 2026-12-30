@@ -2,61 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9C6606A335
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 08:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA884606A691
+	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 10:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s49hOIny;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtMpOvPB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ob7ou1wf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkwWDymw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RdoKsy8ClO713u0hm7gP4MZmTSXCkVkVTFC7pPQYt7o=; b=s49hOInyV5bpphHFzrhm6eiGPh
-	SmgLGD+3BvG9gRuuhd5yGio3S0tG9v7+X14Nuq/TKJX6W6FqJoOamEZBGHM/u2LIeM7E6Ev7nPNDW
-	Tkr1JPFgC2/af+wx4wT5Wk15eJDuZ/l6oQmBvfALatksBSMG58CiE76Y5h7FJPrdwBDqNKHoBX7K5
-	TUr17bOZtjL2XeHCIclkmwiXBjhESG4hbW21UiLWhc8/sdLA8QFcCyVCRc2hIzBpcJejQ33zkLtxx
-	40yZcOBIzVn7YO3/DkhBMdU5qBmFMZCbHcdxKPyyrq+qc1NQTvQ+wblHBHmkBZdxZWWyWIRS3JtSf
-	SDxKxLUA==;
+	bh=nJQjhoFi7VFLrojX6+0H3iTap2yIInp1jpMc0LSRNbE=; b=Ob7ou1wfP8lE+lCKrJONyJHuZV
+	W/b0551ATRTimBHS7EuB1RyEZXV6C94Pl9jzGIBHodggSduCbQZhCccrm89ym8nGNG/pZUc3hl62W
+	fAZrmpExvxkaKUdRn440EIDRn+QZor+4wyLtkDTtgW8wl7/XaVu5P0m6xXz7EjzO/e/ou4Utwx863
+	X3Ua9s9VENnyOIxdP9knB5ccCA51ZjNtsjZqjAN1vlsbeeci+vqwvQWsMiUPjB5D2Xn5nwiLyPuBu
+	/ONkaHEqPW6vWSkZ7Z4zPDEUoPqVQalPzH/UkKDVu9rcjfz0XBbZIxPK7IiyAUIK5s0Di5usC7njn
+	LlGpV9bQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipQD-00000005HHI-44Iz;
-	Wed, 30 Dec 2026 08:52:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xirDu-00000005Tdi-3xaP;
+	Wed, 30 Dec 2026 10:48:02 +0000
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipQC-00000005HH8-0b0M
+	id 1xirDh-00000005TWs-0fH2
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 08:52:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4725E60CEC;
-	Wed, 30 Dec 2026 08:52:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A24E71F000D9;
-	Wed, 30 Dec 2026 08:52:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620755;
-	bh=Kd64ZtESMrwUpWawU4OZAuhZgo+BonjqG+ohjh9I7Cs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AtMpOvPBISZUxvSnPrBbimyL8fI/IH5j4gIbB9KSbIYyM2uYIBL7U0lXZQ+4hJtCj
-	 aR36Aquo3YLR/LVwpP8fzEOZg24kicvdL/7WRZbfQVRcuMSaKaRSInnSilQV7qrxWu
-	 Zh/OPl2UwWP5CsGxDf5dBsjfdJzdaLe0MiaDQTBEq/1A/ULFv4nKlyXw8AxFnvlLuU
-	 dlpLi/Jl1/AYFItY0RKzg/0mU5uRD7GxkfW3dd0nRCJoIN0RW6IwvOiqUoWwEil39O
-	 UaXSbxSZ2vIV9+vlLDWIbm44vZ6nyM60LZ65mlOfB8xxpjBIWYb7S1V9NfsLcTwJOq
-	 9DLCocNT0VNQw==
-Message-ID: <sashiko-outbox-292522@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mtd: rawnand: gpmi: use actual clock rate on
- i.MX8QXP
-To: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>, "Han Xu" <han.xu@nxp.com>, "Miquel
- Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>
-Cc: imx@lists.linux.dev, linux-mtd@lists.infradead.org, Frank.Li@kernel.org
-In-Reply-To: <20261230-gpmi-nand-clk-rate-v3-1-800b7d130ea0@yinhe.ht>
-References: <20261230-gpmi-nand-clk-rate-v3-1-800b7d130ea0@yinhe.ht>
+	Wed, 30 Dec 2026 10:47:50 +0000
+Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cd69954c755so5433880a12.3
+        for <linux-mtd@lists.infradead.org>; Wed, 30 Dec 2026 02:47:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798627668; x=1799232468; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
+        b=mkwWDymwUGXwnd/U/fwJ1dYSMJXhI4jUugEAMW5yZ2U1RQBnUieX7OAqLPEvHYGKrI
+         AOy3cXqKd27rfU7OYJNOt0vwvWaR1h5xKCKsLVxjgFbluvJvaKOW2jf/mNqNaNlWD8wk
+         PfDR9GBWCcOlILicDbcD8g8KhsGfnX+/0D0hjTYhk6g6fc1eG4Auf+l1020lnDpdsdRs
+         Z0KYbqCW1NFo1PXDC/xV0TZGRwMaMFM/DO8KzNFY1xjOVJ6RKX905QZSmJQdD+a218YK
+         /UprO6pZ+8GgeZInvusuCX5ETqcaaYIhVp8X02JctP84x50KO5oO1FluCOqJBw4e5mk/
+         RVLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627668; x=1799232468;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
+        b=a8dmxGCGEeGIb2h8ejJIvoPBsWh45I7RUyzDZm2uQv/8Unn+MFg/clj+VHDTwiMW5j
+         H0xZetLmufwhnhLrEH00U3N2wMS1H6ge0g0vO+sDq+27I4rbR8sZ9hFYddIlBxe9Qoi5
+         dzhP+gdkdBr2o7mPeuHVX2TC4Vxv1D1GPKrfuTLVPx8CGGg7tcMidzCh86oQFLkAxw8X
+         B8JkzAXvQ+IjKPAvwQkU0XEUakHPyUDoEKXZfdRR9oNmsKpTGGTlSEEGZTlOr9ewssJw
+         /UtBnFgjnD5sr5cCewUt5mdkMKcR0owXqnvNXtWCDAhb8jzTwhMSS2hAbOHe7G5JE8Y+
+         74ww==
+X-Forwarded-Encrypted: i=1; AL+hErGflNqRQKIAfOUTaFLu4/MxnGPX0F4yZgsTVtfyPGc6QTHGIgxhjlxwGlxl5xPoRfDcfZ9k2tTHqIM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHzYC615+cxLsUqkLbfUPCrk9Z32sS8z3WdyZWBanR5PP+CgJ5C
+	Uv/WuyQeONYk6rojgIF/rj+Vqal6lOk2lv9D1mmIRAFgpz9HsbG+5qJg
+X-Gm-Gg: AZFdTZfVEKuivg+V5+o5pUSa0Z3mtPQPZ5FX13oFH5WNNJ9HDH+Yrf9XmrESIjxjqMk
+	H4nCVewC/+piupGGQVWCrdBEqAjaHbirDEMPhM8sDMHl9NJ81am5CEAS+8+oC5lbnnrghRMcT+3
+	6dhUo1MJag1L9/AqpLSy1TLh+tiM7aMC94cvSCHGtJgGkCd2fV0C0Nrn2opvy+WdlenLhTkmfEm
+	PpkCNRkfgIby9qUpkxQ2qoimc9hsiNAy2XIhYlAdsa1aqUcf7bpPxoVR7gOAdgoWnYAuHpf+naY
+	1ROHeaeK4pAK0JAkDihVAumhXrEBVWrBoRsV/bi5KN02V6azS2JX+ZVKe8JOtc6filbJozKSDEF
+	1F/gHk2Djr8YdrNRhykGcF36MngR+J2cxn5+GP5mud/rAG7SenXpTowfgiqLZN/gFh2U/zjTXgI
+	fkyRjg1LL0MrDbf/ME9SJI7SGtV8wzaizD+EEwdDBJ15vYX8PF73VQ1Og7K3MWDZR8u58baTczw
+	OMnrA0IFcY1WtmmbHQucV3X4fonlb105pb+Vu/930jmJNKmMW3bUiH7A8x1lOyn7FLv1qiTZhbk
+	wnbD0o1OfCRoy+cHlJLQhlpr8h1xw7SdT4CEMKmqhisOLNmWA5Qe9o7RUsFN
+X-Received: by 2002:a05:6a21:8281:b0:42a:558d:fe6d with SMTP id adf61e73a8af0-430ddb173demr23568633637.52.1798627667420;
+        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4633e8666sm10630440a12.10.2026.12.30.02.47.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Richard Weinberger <richard@nod.at>,
+	Zhihao Cheng <chengzhihao1@huawei.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] ubi: Fix races in volume update and atomic LEB change
+Date: Wed, 30 Dec 2026 18:47:40 +0800
+Message-Id: <20261230104740.428001-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:52:34 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_024749_219638_01DDC79E 
+X-CRM114-Status: GOOD (  24.51  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,160 +100,367 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBtdGQ6IHJhd25hbmQ6IGdw
-bWk6IHJhdGUgcmVqZWN0aW9uIGJyZWFrcyBtb2RlIDAgYW5kIE9ORkkKICBmYWxsYmFjawotIFtN
-ZWRpdW1dIG10ZDogcmF3bmFuZDogZ3BtaTogbGl2ZSBjbG9jayBtdXRhdGlvbiBhbmQgaW5jb21w
-bGV0ZQogIHJvbGxiYWNrIGRpc3R1cmIgRExMCi0gW01lZGl1bV0gbXRkOiByYXduYW5kOiBncG1p
-OiBtaXNzaW5nIHBvc3Qtc2V0IHJhdGUgY2hlY2sgYW5kCiAgTlVMTC1wYXJlbnQgcmVmcmVzaAot
-IFtNZWRpdW1dIG10ZDogcmF3bmFuZDogZ3BtaTogcnVudGltZSBzdXNwZW5kIHJhY2VzIHdpdGgK
-ICBjb21wdXRlX3RpbWluZ3MgY2xrX3NldF9yYXRlCi0gW01lZGl1bV0gbXRkOiByYXduYW5kOiBn
-cG1pOiByZWR1bmRhbnQgc3luY2hyb25vdXMgU0NVIFJQQ3MgaHVydCBPT0IKICB3cml0ZSBsYXRl
-bmN5Ci0gW0xvd10gbXRkOiByYXduYW5kOiBncG1pOiBicml0dGxlIGNsa19nZXRfcGFyZW50KCkg
-Y2FjaGUtcmVmcmVzaAogIHdvcmthcm91bmQKLSBbTG93XSBtdGQ6IHJhd25hbmQ6IGdwbWk6IHJl
-ZHVuZGFudCBwYXJlbnQgY2xrX2dldF9yYXRlKCkgYW5kIGZhbHNlCiAgTFBDRyByYXRpb25hbGUK
-LS0KCmNvbW1pdCA1MmQ5MWZkMzFhYTAwMTA1ZWU5NGNmOWZiZGFjOGNjNmE5ZjU1OTU3CkF1dGhv
-cjogQ2h1bll1WmhpUWlhbmcgPGNodW55dXpoaXFpYW5nQHlpbmhlLmh0PgoKbXRkOiByYXduYW5k
-OiBncG1pOiB1c2UgYWN0dWFsIGNsb2NrIHJhdGUgb24gaS5NWDhRWFAKCk9uIGkuTVg4UVhQLCB0
-aGlzIHBhdGNoIHNldHMgdGhlIEdQTUkgY2xvY2sgaW5zaWRlIGdwbWlfbmZjX2NvbXB1dGVfdGlt
-aW5ncygpCmFuZCByZWFkcyBiYWNrIHRoZSBwYXJlbnQgU0NVIGNsb2NrIHJhdGUgdG8gZGVyaXZl
-IHRpbWluZyByZWdpc3RlcnMgaW5zdGVhZApvZiB1c2luZyBjbGtfcm91bmRfcmF0ZSgpLiAgSXQg
-YWxzbyByZWZyZXNoZXMgdGhlIHBhcmVudCBjbG9jayByYXRlIGJlZm9yZQpzZXR0aW5nIHRoZSBj
-bG9jayBpbiBncG1pX25mY19hcHBseV90aW1pbmdzKCkuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJz
-L210ZC9uYW5kL3Jhdy9ncG1pLW5hbmQvZ3BtaS1uYW5kLmMgYi9kcml2ZXJzL210ZC9uYW5kL3Jh
-dy9ncG1pLW5hbmQvZ3BtaS1uYW5kLmMKPiBpbmRleCAwNjA4MDIwYTBlMGNmLi4wZjAzYWNkY2U4
-NWIwIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL25hbmQvcmF3L2dwbWktbmFuZC9ncG1pLW5h
-bmQuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L2dwbWktbmFuZC9ncG1pLW5hbmQuYwo+
-IEBAIC04NzksMzAgKzg3OSw0OSBAQCBzdGF0aWMgaW50IGdwbWlfbmZjX2NvbXB1dGVfdGltaW5n
-cyhzdHJ1Y3QgZ3BtaV9uYW5kX2RhdGEgKnRoaXMsClsgLi4uIF0KPiArCWlmIChHUE1JX0lTX01Y
-OFFYUCh0aGlzKSkgewo+ICsJCXBhcmVudCA9IGNsa19nZXRfcGFyZW50KHItPmNsb2NrWzBdKTsK
-PiArCQlvbGRfcmF0ZSA9IGNsa19nZXRfcmF0ZShwYXJlbnQgPyBwYXJlbnQgOiByLT5jbG9ja1sw
-XSk7Cj4gKwkJcmV0ID0gY2xrX3NldF9yYXRlKHItPmNsb2NrWzBdLCByYXRlKTsKCltTZXZlcml0
-eTogTWVkaXVtXQpDYW4gY2FsbGluZyBjbGtfc2V0X3JhdGUoKSBpbiBncG1pX25mY19jb21wdXRl
-X3RpbWluZ3MoKSByYWNlIHdpdGgKZ3BtaV9ydW50aW1lX3N1c3BlbmQoKT8KCmdwbWlfc2V0dXBf
-aW50ZXJmYWNlKCkgZG9lcyBub3QgaG9sZCBhIHJ1bnRpbWUgUE0gcmVmZXJlbmNlLiAgRHVyaW5n
-Cm5hbmRfZG9fd3JpdGVfb29iKCkgLT4gbmFuZF9yZXNldCgpIC0+IG5hbmRfcmVzZXRfaW50ZXJm
-YWNlKCksIHRoZSA1MDAgbXMKYXV0b3N1c3BlbmQgdGltZXIgY2FuIGZpcmUgY29uY3VycmVudGx5
-IHdpdGggdGhlIHJhdGUgZHJvcCB0byAyMiBNSHo6CgpDUFUwICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgQ1BVMQpuYW5kX3Jlc2V0X2ludGVyZmFjZSgpCiAgZ3BtaV9uZmNfY29tcHV0ZV90
-aW1pbmdzKCkKICAgIGNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwgMjJNKQogICAgICBjbGtfY2hh
-bmdlX3JhdGUoKSAgICAgICAgICAgLyogaG9sZHMgcHJlcGFyZV9sb2NrICovCiAgICAgICAgY2xr
-X3NjdV9zZXRfcmF0ZSgyMk0pICAgICAvKiBIVyBjbG9jayBub3cgPCAyNCBNSHogKi8KICAgICAg
-ICBjbGtfc2N1X3JlY2FsY19yYXRlKCkgICAgIC8qIHNsZWVwcyBpbiBTQ1UgUlBDICovCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncG1pX3J1bnRpbWVfc3VzcGVuZCgpCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdwbWlfZGlzYWJsZV9jbGsoKQogICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsa19kaXNhYmxlKCkgIC8qIGVuYWJsZV9s
-b2NrIG9ubHkgKi8KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsa19s
-cGNnX3NjdV9kaXNhYmxlKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgY2xrX2h3X2dldF9yYXRlKCkgIDwtLSBzdGFsZSByYXRlCiAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIGxwY2dfZTEwODU4X3dyaXRlbCgpCgpCZWNhdXNlIGNsa19k
-aXNhYmxlKCkgZG9lcyBub3QgdGFrZSBwcmVwYXJlX2xvY2ssIGNsa19scGNnX3NjdV9kaXNhYmxl
-KCkKcmVhZHMgdGhlIHN0YWxlIDgwIG9yIDEwMCBNSHogcmF0ZSBiZWZvcmUgY2xrX2NoYW5nZV9y
-YXRlKCkgdXBkYXRlcyB0aGUKY2hpbGQgTFBDRyBjbG9jay4gIGxwY2dfZTEwODU4X3dyaXRlbCgp
-IHRoZW4gc2tpcHMgdGhlIDQtY3ljbGUgbmRlbGF5KCkKcmVxdWlyZWQgYnkgaS5NWDggZXJyYXR1
-bSBlMTA4NTggd2hlbiBnYXRpbmcgY2xvY2tzIGJlbG93IDI0IE1Iei4KCj4gKwkJaWYgKHJldCkg
-ewo+ICsJCQlkZXZfZXJyKHRoaXMtPmRldiwgImNhbm5vdCBzZXQgY2xvY2sgcmF0ZSB0byAlbHUg
-SHo6ICVkXG4iLAo+ICsJCQkJcmF0ZSwgcmV0KTsKPiArCQkJcmV0dXJuIHJldDsKPiArCQl9Cj4g
-KwkJY2xrX3JhdGUgPSBjbGtfZ2V0X3JhdGUocGFyZW50ID8gcGFyZW50IDogci0+Y2xvY2tbMF0p
-OwoKW1NldmVyaXR5OiBMb3ddCklzIHRoaXMgc2Vjb25kIGNsa19nZXRfcmF0ZSgpIG9uIHRoZSBw
-YXJlbnQgY2xvY2sgbmVlZGVkPwoKVGhlIGVhcmxpZXIgY2xrX2dldF9yYXRlKHBhcmVudCkgYWxy
-ZWFkeSByZWZyZXNoZWQgdGhlIExQQ0cgY2hpbGQgcmF0ZS4KV2hlbiBjbGtfc2V0X3JhdGUoKSBj
-aGFuZ2VzIHRoZSBmcmVxdWVuY3ksIGNsa19jaGFuZ2VfcmF0ZSgpIGNhbGxzCmNsa19zY3VfcmVj
-YWxjX3JhdGUoKSBvbiB0aGUgU0NVIHBhcmVudCBhbmQgcHJvcGFnYXRlcyB0aGF0IHJhdGUgdG8g
-dGhlCkxQQ0cgY2hpbGQgKHdoaWNoIGhhcyBDTEtfU0VUX1JBVEVfUEFSRU5UIGFuZCBubyByZWNh
-bGNfcmF0ZSBvcCkuCgpDYWxsaW5nIGNsa19nZXRfcmF0ZShwYXJlbnQpIGFnYWluIGFkZHMgYSBy
-ZWR1bmRhbnQgU0NVIElQQyByb3VuZC10cmlwIGFuZApjb3VwbGVzIGdwbWktbmFuZCB0byBhIHNp
-bmdsZS1ob3AgTFBDRy1vdmVyLVNDVSB0b3BvbG9neSwgd2hlbgpjbGtfZ2V0X3JhdGUoci0+Y2xv
-Y2tbMF0pIGFscmVhZHkgaG9sZHMgdGhlIGFjdHVhbCBTQ1UgZnJlcXVlbmN5LiAgVGhlCmNvbW1p
-dCBtZXNzYWdlJ3MgZXhwbGFuYXRpb24gdGhhdCByZWFkaW5nIHRoZSBwYXJlbnQgYWZ0ZXIgY2xr
-X3NldF9yYXRlKCkKYXZvaWRzIGEgY2FjaGVkIExQQ0cgcmF0ZSBpcyBhbHNvIGluYWNjdXJhdGUg
-Zm9yIHRoZSBzYW1lIHJlYXNvbi4KCj4gKwl9IGVsc2Ugewo+ICsJCWNsa19yYXRlID0gY2xrX3Jv
-dW5kX3JhdGUoci0+Y2xvY2tbMF0sIHJhdGUpOwo+ICsJfQo+ICsKPiArCWlmIChjbGtfcmF0ZSA8
-PSBtaW5fcmF0ZSB8fAo+ICsJICAgIChHUE1JX0lTX01YOFFYUCh0aGlzKSAmJiBjbGtfcmF0ZSA+
-IHJhdGUpKSB7CgpbU2V2ZXJpdHk6IEhpZ2hdCldpbGwgcmVqZWN0aW5nIGNsa19yYXRlID4gcmF0
-ZSBicmVhayBtYW5kYXRvcnkgT05GSSBNb2RlIDAgYW5kIEVETyBtb2RlCmZhbGxiYWNrIG9uIGku
-TVg4UVhQPwoKRm9yIG5vbi1FRE8gbW9kZXMgMC0zIChyYXRlID0gMjIwMDAwMDApLCBncG1pX25m
-Y19jb21wdXRlX3RpbWluZ3MoKSBkZXJpdmVzCmFsbCB0aW1pbmcgY3ljbGVzIGZyb20gdGhlIGFj
-dHVhbCBody0+Y2xrX3JhdGUgdmlhIFRPX0NZQ0xFUygpLCBzbyBhCnNsaWdodGx5IGhpZ2hlciBT
-Q1Utcm91bmRlZCBmcmVxdWVuY3kgZG9lcyBub3Qgb3ZlcmNsb2NrIHRoZSBOQU5EIGJ1cy4gIElm
-CnRoZSBTQ1Ugcm91bmRzIDIyIE1IeiB1cHdhcmQgKGZvciBleGFtcGxlIHRvIDI0IE1IeiksIHJl
-amVjdGluZyBpdCBmYWlscwpuYW5kX3Jlc2V0X2ludGVyZmFjZSgpIGFuZCBuYW5kX3NjYW4oKSB3
-aXRoIG5vIHNsb3dlciBtb2RlIHRvIGZhbGwgYmFjayB0by4KCkZvciBFRE8gbW9kZXMgNCBhbmQg
-NSwgZ3BtaV9zZXR1cF9pbnRlcmZhY2UoKSByZXR1cm5zIDAgZWFybHkgd2hlbgpjaGlwbnIgPCAw
-IChOQU5EX0RBVEFfSUZBQ0VfQ0hFQ0tfT05MWSksIHNvIG5hbmRfY2hvb3NlX2Jlc3Rfc2RyX3Rp
-bWluZ3MoKQpjYW5ub3QgZmFsbCBiYWNrIHRvIGEgc2xvd2VyIG1vZGUuICBXaGVuIGdwbWlfbmZj
-X2NvbXB1dGVfdGltaW5ncygpIGxhdGVyCnJldHVybnMgLUVOT1RTVVBQIGluc2lkZSBuYW5kX3Nl
-dHVwX2ludGVyZmFjZSgpLCB0aGUgTkFORCBjaGlwIGhhcyBhbHJlYWR5CmJlZW4gc3dpdGNoZWQg
-dmlhIFNFVCBGRUFUVVJFUyBhbmQgcHJvYmUgYWJvcnRzIHdpdGhvdXQgcmVzZXR0aW5nIHRoZSBj
-aGlwLgoKPiArCQlpZiAob2xkX3JhdGUpCj4gKwkJCWNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwg
-b2xkX3JhdGUpOwo+ICsJCWRldl9lcnIodGhpcy0+ZGV2LCAiY2xvY2sgc2V0dGluZzogZXhwZWN0
-ZWQgJWx1LCBnb3QgJWx1XG4iLAo+ICsJCQlyYXRlLCBjbGtfcmF0ZSk7Cj4gIAkJcmV0dXJuIC1F
-Tk9UU1VQUDsKPiAgCX0KCltTZXZlcml0eTogTWVkaXVtXQpEb2VzIG11dGF0aW5nIHRoZSBsaXZl
-IGNsb2NrIGhlcmUgYW5kIHJvbGxpbmcgYmFjayBvbiBlcnJvciBsZWF2ZSB0aGUgR1BNSQpETEwg
-ZGlzdHVyYmVkPwoKRHVyaW5nIGEgcnVudGltZSByZXNldCBzdWNoIGFzIG5hbmRfZG9fd3JpdGVf
-b29iKCkgLT4gbmFuZF9yZXNldCgpIHdoaWxlCmFjdGl2ZSBpbiBFRE8gbW9kZSwgY2xrX3NldF9y
-YXRlKCkgc3RlcHMgdGhlIGxpdmUgY2xvY2sgYXdheSB3aGlsZQpIV19HUE1JX1RJTUlORzAvMSBh
-bmQgSFdfR1BNSV9DVFJMMSBzdGlsbCBob2xkIHRoZSBwcmlvciBtb2RlLiAgT24KcmVqZWN0aW9u
-LCBncG1pX3NldHVwX2ludGVyZmFjZSgpIHJldHVybnMgZWFybHkgd2l0aG91dCBzZXR0aW5nCm11
-c3RfYXBwbHlfdGltaW5ncyA9IHRydWUsIHNvIGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBuZXZl
-ciBydW5zIHRvCmRpc2FibGUvcmUtZW5hYmxlIHRoZSBETEwgYW5kIHdhaXQgNjQgY2xvY2sgY3lj
-bGVzIGZvciBpdCB0byBzZXR0bGUuCgpJbiBhZGRpdGlvbiwgY2xrX3NjdV9yZWNhbGNfcmF0ZSgp
-IHJldHVybnMgMCBvbiBTQ1UgSVBDIGZhaWx1cmUsIGluIHdoaWNoCmNhc2UgaWYgKG9sZF9yYXRl
-KSBza2lwcyByb2xsYmFjayBjb21wbGV0ZWx5IGluc3RlYWQgb2YgZmFsbGluZyBiYWNrIHRvCmh3
-LT5jbGtfcmF0ZSwgYW5kIGFueSBlcnJvciBmcm9tIHRoZSByb2xsYmFjayBjbGtfc2V0X3JhdGUo
-KSBpcyBpZ25vcmVkLgoKWyAuLi4gXQoKPiBAQCAtOTY2LDYgKzk4NiwxMiBAQCBzdGF0aWMgaW50
-IGdwbWlfbmZjX2FwcGx5X3RpbWluZ3Moc3RydWN0IGdwbWlfbmFuZF9kYXRhICp0aGlzKQo+ICAJ
-aWYgKEdQTUlfSVNfTVg2USh0aGlzKSB8fCBHUE1JX0lTX01YNlNYKHRoaXMpKQo+ICAJCWNsa19k
-aXNhYmxlX3VucHJlcGFyZShyLT5jbG9ja1swXSk7Cj4gIAo+ICsJaWYgKEdQTUlfSVNfTVg4UVhQ
-KHRoaXMpKSB7Cj4gKwkJcGFyZW50ID0gY2xrX2dldF9wYXJlbnQoci0+Y2xvY2tbMF0pOwo+ICsJ
-CWlmIChwYXJlbnQpCj4gKwkJCWNsa19nZXRfcmF0ZShwYXJlbnQpOwo+ICsJfQoKW1NldmVyaXR5
-OiBMb3ddClNob3VsZCB0aGUgc3RhbGUgTFBDRyByYXRlIGNhY2hlIGJlIGZpeGVkIGluIGRyaXZl
-cnMvY2xrL2lteC9jbGstbHBjZy1zY3UuYwpyYXRoZXIgdGhhbiB3b3JrZWQgYXJvdW5kIGluIGdw
-bWktbmFuZD8KCkRpc2NhcmRpbmcgdGhlIHJldHVybiB2YWx1ZSBvZiBjbGtfZ2V0X3JhdGUocGFy
-ZW50KSByZWxpZXMgb24gdGhlIGludGVybmFsCkNDRiBzaWRlIGVmZmVjdCB0aGF0IGNsa19jb3Jl
-X2dldF9yYXRlX3JlY2FsYygpIHVwZGF0ZXMgY2hpbGQgY2xvY2sgY2FjaGVzCnZpYSBfX2Nsa19y
-ZWNhbGNfcmF0ZXMoKS4gIEVtYmVkZGluZyBpLk1YOFFYUCBjbG9jay10cmVlIHRvcG9sb2d5IGlu
-IGEKY29uc3VtZXIgZHJpdmVyIGlzIGJyaXR0bGUgaWYgdGhlIGhpZXJhcmNoeSBjaGFuZ2VzIGFu
-ZCBsZWF2ZXMgb3RoZXIKaS5NWDhRWFAgTFBDRyBjb25zdW1lcnMgYWZmZWN0ZWQgYnkgdGhlIG1p
-c3NpbmcgQ0xLX0dFVF9SQVRFX05PQ0FDSEUgZmxhZy4KCltTZXZlcml0eTogTWVkaXVtXQpJcyB0
-aGUgZXh0cmEgU0NVIElQQyBvdmVyaGVhZCBvbiBldmVyeSB0aW1pbmcgdHJhbnNpdGlvbiBhY2Nl
-cHRhYmxlIGZvciBPT0IKd3JpdGVzPwoKRWFjaCByYXRlLWNoYW5naW5nIHRyYW5zaXRpb24gbm93
-IGlzc3VlcyA1IHN5bmNocm9ub3VzIFNDVSBtYWlsYm94IFJQQ3MKaW5zdGVhZCBvZiAyIChhbmQg
-MyBpbnN0ZWFkIG9mIDAgd2hlbiB1bmNoYW5nZWQpLCBpbmNsdWRpbmcgdGhlIHJlZHVuZGFudApj
-bGtfZ2V0X3JhdGUocGFyZW50KSBhZnRlciBjbGtfc2V0X3JhdGUoKSBhbmQgdGhpcyB1bmNvbmRp
-dGlvbmFsIHJlZnJlc2ggaW4KZ3BtaV9uZmNfYXBwbHlfdGltaW5ncygpLiAgQmVjYXVzZSBuYW5k
-X2RvX3dyaXRlX29vYigpIGNhbGxzIG5hbmRfcmVzZXQoKSwKZWFjaCBPT0Igd3JpdGUgZXhlY3V0
-ZXMgMTAgc3luY2hyb25vdXMgU0NVIFJQQ3MgaW5zdGVhZCBvZiA0IHdoaWxlIGhvbGRpbmcKQ0NG
-J3MgZ2xvYmFsIHByZXBhcmVfbG9jayBhbmQgU0NVJ3MgZ2xvYmFsIHNjX2lwYy0+bG9jayBhY3Jv
-c3Mgc2xlZXBzLgoKPiAgCXJldCA9IGNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwgaHctPmNsa19y
-YXRlKTsKPiAgCWlmIChyZXQpIHsKPiAgCQlkZXZfZXJyKHRoaXMtPmRldiwgImNhbm5vdCBzZXQg
-Y2xvY2sgcmF0ZSB0byAlbHUgSHo6ICVkXG4iLCBody0+Y2xrX3JhdGUsIHJldCk7CgpbU2V2ZXJp
-dHk6IE1lZGl1bV0KQ2FuIGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBwcm9ncmFtIHRpbWluZyBy
-ZWdpc3RlcnMgdGhhdCBkbyBub3QgbWF0Y2ggdGhlCmFjdHVhbCBTQ1UgY2xvY2sgcmF0ZT8KCkND
-RidzIGNsa19jaGFuZ2VfcmF0ZSgpIGRpc2NhcmRzIHRoZSByZXR1cm4gdmFsdWUgb2YgY2xrX3Nj
-dV9zZXRfcmF0ZSgpLCBzbwpTQ1UgSVBDIGZhaWx1cmVzIHJldHVybiAwIGZyb20gY2xrX3NldF9y
-YXRlKCkuICBBZnRlciByZXN1bWUgb3IgcmVzZXQsCnJlLXJlcXVlc3RpbmcgYW4gaW50ZWdlci10
-cnVuY2F0ZWQgaHctPmNsa19yYXRlIChmb3IgZXhhbXBsZSA2NjY2NjY2NiBIegpmcm9tIDIwMCBN
-SHogLyAzKSBjYW4gYWxzbyBjYXVzZSBhIGZsb29yLWRpdmlkaW5nIFNDVSB0byBzdGVwIGRvd24g
-dG8gdGhlCm5leHQgZGl2aWRlciB3aXRob3V0IGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBub3Rp
-Y2luZy4KCkFsc28sIHVubGlrZSBncG1pX25mY19jb21wdXRlX3RpbWluZ3MoKSwgdGhlIHJlZnJl
-c2ggYmxvY2sgYWJvdmUgc2tpcHMKY2xrX2dldF9yYXRlKHItPmNsb2NrWzBdKSB3aGVuIHBhcmVu
-dCBpcyBOVUxMLiAgSWYgYSBEVCB3aXJlcyB0aGUKQ0xLX0dFVF9SQVRFX05PQ0FDSEUgU0NVIGNs
-b2NrIGRpcmVjdGx5LCBjbGtfY29yZV9zZXRfcmF0ZV9ub2xvY2soKQpjb21wYXJlcyBhZ2FpbnN0
-IHRoZSBzdGFsZSBjYWNoZWQgcmF0ZSBhbmQgY2FuIGJhaWwgb3V0IGVhcmx5LgoKLS0gClNhc2hp
-a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIzMC1n
-cG1pLW5hbmQtY2xrLXJhdGUtdjMtMS04MDBiN2QxMzBlYTBAeWluaGUuaHQ/cGFydD0xCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgg
-TVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
+get_exclusive() prevents other users from opening a volume, but does
+not serialize operations on the same volume descriptor.
+
+Starting a zero-length volume update during an atomic LEB change
+overwrites vol->upd_buf and frees the new buffer while leaving
+changing_leb set, so vol_cdev_release() frees vol->upd_buf a second
+time. Concurrent writes can also race on vol->upd_buf and
+vol->upd_received.
+
+Serialize volume updates and atomic LEB changes with a per-volume
+mutex and reject new operations while either is in progress. Replace
+the updating, changing_leb, and direct_writes bitfields with booleans
+so flags updated under different locks cannot race.
+
+Free vol->upd_buf and drop exclusive mode if starting an operation
+fails, and clear vol->upd_buf after freeing it. Only notify listeners
+of a zero-length update on success.
+
+Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+Fixes: e653879c2697 ("UBI: implement atomic LEB change ioctl")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ drivers/mtd/ubi/cdev.c | 56 +++++++++++++++++++++++++++++++++---------
+ drivers/mtd/ubi/ubi.h  |  9 ++++---
+ drivers/mtd/ubi/upd.c  | 37 ++++++++++++++++------------
+ drivers/mtd/ubi/vmt.c  |  1 +
+ drivers/mtd/ubi/vtbl.c |  2 ++
+ 5 files changed, 74 insertions(+), 31 deletions(-)
+
+diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+index 8dd005e..64ba4b5 100644
+--- a/drivers/mtd/ubi/cdev.c
++++ b/drivers/mtd/ubi/cdev.c
+@@ -122,19 +122,23 @@ static int vol_cdev_release(struct inode *inode, struct file *file)
+ 	dbg_gen("release device %d, volume %d, mode %d",
+ 		vol->ubi->ubi_num, vol->vol_id, desc->mode);
+ 
++	mutex_lock(&vol->upd_mutex);
+ 	if (vol->updating) {
+ 		ubi_warn(vol->ubi, "update of volume %d not finished, volume is damaged",
+ 			 vol->vol_id);
+ 		ubi_assert(!vol->changing_leb);
+ 		vol->updating = 0;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	} else if (vol->changing_leb) {
+ 		dbg_gen("only %lld of %lld bytes received for atomic LEB change for volume %d:%d, cancel",
+ 			vol->upd_received, vol->upd_bytes, vol->ubi->ubi_num,
+ 			vol->vol_id);
+ 		vol->changing_leb = 0;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
++	mutex_unlock(&vol->upd_mutex);
+ 
+ 	ubi_close_volume(desc);
+ 	return 0;
+@@ -324,12 +328,16 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 			      size_t count, loff_t *offp)
+ {
+ 	int err = 0;
++	ssize_t ret;
+ 	struct ubi_volume_desc *desc = file->private_data;
+ 	struct ubi_volume *vol = desc->vol;
+ 	struct ubi_device *ubi = vol->ubi;
+ 
+-	if (!vol->updating && !vol->changing_leb)
++	mutex_lock(&vol->upd_mutex);
++	if (!vol->updating && !vol->changing_leb) {
++		mutex_unlock(&vol->upd_mutex);
+ 		return vol_cdev_direct_write(file, buf, count, offp);
++	}
+ 
+ 	if (vol->updating)
+ 		err = ubi_more_update_data(ubi, vol, buf, count);
+@@ -339,19 +347,21 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 	if (err < 0) {
+ 		ubi_err(ubi, "cannot accept more %zd bytes of data, error %d",
+ 			count, err);
+-		return err;
++		ret = err;
++		goto out_unlock;
+ 	}
+ 
++	ret = count;
+ 	if (err) {
+ 		/*
+ 		 * The operation is finished, @err contains number of actually
+ 		 * written bytes.
+ 		 */
+-		count = err;
++		ret = err;
+ 
+ 		if (vol->changing_leb) {
+ 			revoke_exclusive(desc, UBI_READWRITE);
+-			return count;
++			goto out_unlock;
+ 		}
+ 
+ 		/*
+@@ -359,8 +369,10 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 		 * as we want to make sure what we wrote was correctly written.
+ 		 */
+ 		err = ubi_check_volume(ubi, vol->vol_id);
+-		if (err < 0)
+-			return err;
++		if (err < 0) {
++			ret = err;
++			goto out_unlock;
++		}
+ 
+ 		if (err) {
+ 			ubi_warn(ubi, "volume %d on UBI device %d is corrupted",
+@@ -372,7 +384,9 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 		revoke_exclusive(desc, UBI_READWRITE);
+ 	}
+ 
+-	return count;
++out_unlock:
++	mutex_unlock(&vol->upd_mutex);
++	return ret;
+ }
+ 
+ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+@@ -413,15 +427,22 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 			break;
+ 		}
+ 
++		mutex_lock(&vol->upd_mutex);
++		if (vol->updating || vol->changing_leb) {
++			err = -EBUSY;
++			goto out_unlock;
++		}
++
+ 		err = get_exclusive(desc);
+ 		if (err < 0)
+-			break;
++			goto out_unlock;
+ 
+ 		err = ubi_start_update(ubi, vol, bytes);
+-		if (bytes == 0) {
++		if (!err && bytes == 0)
+ 			ubi_volume_notify(ubi, vol, UBI_VOLUME_UPDATED);
++		if (err || bytes == 0)
+ 			revoke_exclusive(desc, UBI_READWRITE);
+-		}
++		mutex_unlock(&vol->upd_mutex);
+ 		break;
+ 	}
+ 
+@@ -449,13 +470,20 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 		    req.bytes < 0 || req.bytes > vol->usable_leb_size)
+ 			break;
+ 
++		mutex_lock(&vol->upd_mutex);
++		if (vol->updating || vol->changing_leb) {
++			err = -EBUSY;
++			goto out_unlock;
++		}
++
+ 		err = get_exclusive(desc);
+ 		if (err < 0)
+-			break;
++			goto out_unlock;
+ 
+ 		err = ubi_start_leb_change(ubi, vol, &req);
+-		if (req.bytes == 0)
++		if (err || req.bytes == 0)
+ 			revoke_exclusive(desc, UBI_READWRITE);
++		mutex_unlock(&vol->upd_mutex);
+ 		break;
+ 	}
+ 
+@@ -581,6 +609,10 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 		break;
+ 	}
+ 	return err;
++
++out_unlock:
++	mutex_unlock(&vol->upd_mutex);
++	return err;
+ }
+ 
+ /**
+diff --git a/drivers/mtd/ubi/ubi.h b/drivers/mtd/ubi/ubi.h
+index 8a9ac60..cd76c9d 100644
+--- a/drivers/mtd/ubi/ubi.h
++++ b/drivers/mtd/ubi/ubi.h
+@@ -304,6 +304,7 @@ struct ubi_eba_leb_desc {
+  *                atomic LEB change
+  * @upd_buf: update buffer which is used to collect update data or data for
+  *           atomic LEB change
++ * @upd_mutex: serializes volume update and atomic LEB change operations
+  *
+  * @eba_tbl: EBA table of this volume (LEB->PEB mapping)
+  * @skip_check: %1 if CRC check of this static volume should be skipped.
+@@ -355,15 +356,17 @@ struct ubi_volume {
+ 	long long upd_bytes;
+ 	long long upd_received;
+ 	void *upd_buf;
++	/* Serializes volume update and atomic LEB change state */
++	struct mutex upd_mutex;
+ 
+ 	struct ubi_eba_table *eba_tbl;
+ 	unsigned int skip_check:1;
+ 	unsigned int checked:1;
+ 	unsigned int corrupted:1;
+ 	unsigned int upd_marker:1;
+-	unsigned int updating:1;
+-	unsigned int changing_leb:1;
+-	unsigned int direct_writes:1;
++	bool updating;
++	bool changing_leb;
++	bool direct_writes;
+ 
+ #ifdef CONFIG_MTD_UBI_FASTMAP
+ 	unsigned long *checkmap;
+diff --git a/drivers/mtd/ubi/upd.c b/drivers/mtd/ubi/upd.c
+index 962f693..8cc2ebd 100644
+--- a/drivers/mtd/ubi/upd.c
++++ b/drivers/mtd/ubi/upd.c
+@@ -121,32 +121,29 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	vol->updating = 1;
+ 
+ 	vol->upd_buf = vmalloc(ubi->leb_size);
+-	if (!vol->upd_buf)
+-		return -ENOMEM;
++	if (!vol->upd_buf) {
++		err = -ENOMEM;
++		goto out_free;
++	}
+ 
+ 	err = set_update_marker(ubi, vol);
+ 	if (err)
+-		return err;
++		goto out_free;
+ 
+ 	/* Before updating - wipe out the volume */
+ 	for (i = 0; i < vol->reserved_pebs; i++) {
+ 		err = ubi_eba_unmap_leb(ubi, vol, i);
+ 		if (err)
+-			return err;
++			goto out_free;
+ 	}
+ 
+ 	err = ubi_wl_flush(ubi, UBI_ALL, UBI_ALL);
+ 	if (err)
+-		return err;
++		goto out_free;
+ 
+ 	if (bytes == 0) {
+ 		err = clear_update_marker(ubi, vol, 0);
+-		if (err)
+-			return err;
+-
+-		vfree(vol->upd_buf);
+-		vol->updating = 0;
+-		return 0;
++		goto out_free;
+ 	}
+ 
+ 	vol->upd_ebs = div_u64(bytes + vol->usable_leb_size - 1,
+@@ -154,6 +151,12 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	vol->upd_bytes = bytes;
+ 	vol->upd_received = 0;
+ 	return 0;
++
++out_free:
++	vfree(vol->upd_buf);
++	vol->upd_buf = NULL;
++	vol->updating = 0;
++	return err;
+ }
+ 
+ /**
+@@ -175,15 +178,15 @@ int ubi_start_leb_change(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	if (req->bytes == 0)
+ 		return ubi_eba_atomic_leb_change(ubi, vol, req->lnum, NULL, 0);
+ 
+-	vol->upd_bytes = req->bytes;
+-	vol->upd_received = 0;
+-	vol->changing_leb = 1;
+-	vol->ch_lnum = req->lnum;
+-
+ 	vol->upd_buf = vmalloc(ALIGN((int)req->bytes, ubi->min_io_size));
+ 	if (!vol->upd_buf)
+ 		return -ENOMEM;
+ 
++	vol->upd_bytes = req->bytes;
++	vol->upd_received = 0;
++	vol->ch_lnum = req->lnum;
++	vol->changing_leb = 1;
++
+ 	return 0;
+ }
+ 
+@@ -358,6 +361,7 @@ int ubi_more_update_data(struct ubi_device *ubi, struct ubi_volume *vol,
+ 		vol->updating = 0;
+ 		err = to_write;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
+ 
+ 	return err;
+@@ -414,6 +418,7 @@ int ubi_more_leb_change_data(struct ubi_device *ubi, struct ubi_volume *vol,
+ 		vol->changing_leb = 0;
+ 		err = count;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
+ 
+ 	return err;
+diff --git a/drivers/mtd/ubi/vmt.c b/drivers/mtd/ubi/vmt.c
+index 50192b9..c3df210 100644
+--- a/drivers/mtd/ubi/vmt.c
++++ b/drivers/mtd/ubi/vmt.c
+@@ -175,6 +175,7 @@ int ubi_create_volume(struct ubi_device *ubi, struct ubi_mkvol_req *req)
+ 	vol = kzalloc_obj(struct ubi_volume);
+ 	if (!vol)
+ 		return -ENOMEM;
++	mutex_init(&vol->upd_mutex);
+ 
+ 	device_initialize(&vol->dev);
+ 	vol->dev.release = vol_release;
+diff --git a/drivers/mtd/ubi/vtbl.c b/drivers/mtd/ubi/vtbl.c
+index 06d87a3..15f44e3 100644
+--- a/drivers/mtd/ubi/vtbl.c
++++ b/drivers/mtd/ubi/vtbl.c
+@@ -534,6 +534,7 @@ static int init_volumes(struct ubi_device *ubi,
+ 		vol = kzalloc_obj(struct ubi_volume);
+ 		if (!vol)
+ 			return -ENOMEM;
++		mutex_init(&vol->upd_mutex);
+ 
+ 		vol->reserved_pebs = be32_to_cpu(vtbl[i].reserved_pebs);
+ 		vol->alignment = be32_to_cpu(vtbl[i].alignment);
+@@ -626,6 +627,7 @@ static int init_volumes(struct ubi_device *ubi,
+ 	vol = kzalloc_obj(struct ubi_volume);
+ 	if (!vol)
+ 		return -ENOMEM;
++	mutex_init(&vol->upd_mutex);
+ 
+ 	vol->reserved_pebs = UBI_LAYOUT_VOLUME_EBS;
+ 	vol->alignment = UBI_LAYOUT_VOLUME_ALIGN;
+-- 
+2.34.1
+
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
