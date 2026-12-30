@@ -2,67 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A49606A687
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 08:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9C6606A335
+	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 08:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FwGfsJSc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeJRIyPg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s49hOIny;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtMpOvPB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+tMPopkIPoceTlSVuPPl+jPW3zmPzWEy3YaOMYZ/2EE=; b=FwGfsJSc/m/LBqo3Z1b99nFpxA
-	gkQIBGwGJ+vcl26PalHyKgxCmNgSsxkbpOZA4xwpj2665vvG+W8rwUemid1esc0zFsHigYkvhsMxD
-	sktVg/Nov5WiIjRMK+q4UrieF3Oh7XdD/1KkV7YpSR1JetTxdNwTrxf3rgDfejnxxLV0MFpCv1zac
-	XCYKUqWwsMBl4OQA5jhtS0uG8a2vhJvQz2GGT8yvMrz0LiS97EL7M66xhbq6OT986c1RwTuqP/SA4
-	aRCipZaoSp8eAXqrqDv0//1JpbN40HRlwTiaoxaSREeGQRYXRgOixdXF9PiQDSZg1TlkHQZFkEJeG
-	f0oPHzVg==;
+	bh=RdoKsy8ClO713u0hm7gP4MZmTSXCkVkVTFC7pPQYt7o=; b=s49hOInyV5bpphHFzrhm6eiGPh
+	SmgLGD+3BvG9gRuuhd5yGio3S0tG9v7+X14Nuq/TKJX6W6FqJoOamEZBGHM/u2LIeM7E6Ev7nPNDW
+	Tkr1JPFgC2/af+wx4wT5Wk15eJDuZ/l6oQmBvfALatksBSMG58CiE76Y5h7FJPrdwBDqNKHoBX7K5
+	TUr17bOZtjL2XeHCIclkmwiXBjhESG4hbW21UiLWhc8/sdLA8QFcCyVCRc2hIzBpcJejQ33zkLtxx
+	40yZcOBIzVn7YO3/DkhBMdU5qBmFMZCbHcdxKPyyrq+qc1NQTvQ+wblHBHmkBZdxZWWyWIRS3JtSf
+	SDxKxLUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipF1-00000005Etj-2tJY;
-	Wed, 30 Dec 2026 08:41:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xipQD-00000005HHI-44Iz;
+	Wed, 30 Dec 2026 08:52:37 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipF0-00000005Ese-2cEm
+	id 1xipQC-00000005HH8-0b0M
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 08:41:02 +0000
+	Wed, 30 Dec 2026 08:52:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DA94B618ED;
-	Wed, 30 Dec 2026 08:41:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DC91F00AE9;
-	Wed, 30 Dec 2026 08:40:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4725E60CEC;
+	Wed, 30 Dec 2026 08:52:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A24E71F000D9;
+	Wed, 30 Dec 2026 08:52:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620061;
-	bh=8t+gYJWxE3MlVGkdC+TjD/3d6F3Uo/N2mtQVj9WUKEA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PeJRIyPgoJSUpTytyQfAfHa707dHEMniQVGhWQXGu+OQUubigoEnmXBgWPgCxCaZ0
-	 MMsvs5M9yhK5iw34I50VhhngMxT2o4cEpxuzoVYHPgzqbR18HBCZznheFHs6OjoM5W
-	 AXWqDUV/B8avN2JYx9PpD4M6DpM7SU3a9nFI/Maj2aeQHPjC3KIEjCgW2fKStXt6M/
-	 DMMKz69i1wyeDq2jMc8EdDKi0WfXNnVT7I1i72qo9J65uwEZ9fa8DgFYP1MOYX6Vf+
-	 a9UvEub2uY98jkVD4pzkdlmEwhQ3U0hFSLmrJ9/lJ75CllDnHgwQS4RpUEY+mevqYN
-	 Yuq97NKIsBJeA==
-From: Chao Yu <chao@kernel.org>
-To: linux-fscrypt@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	linux-ext4@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-mtd@lists.infradead.org,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>
-Subject: [PATCH v2 2/2] fscrypt: don't report errors as policy violation in permitted context check
-Date: Wed, 30 Dec 2026 08:40:53 +0000
-Message-ID: <20261230084051.3372853-4-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261230084051.3372853-3-chao@kernel.org>
-References: <20261230084051.3372853-3-chao@kernel.org>
+	s=k20260515; t=1798620755;
+	bh=Kd64ZtESMrwUpWawU4OZAuhZgo+BonjqG+ohjh9I7Cs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AtMpOvPBISZUxvSnPrBbimyL8fI/IH5j4gIbB9KSbIYyM2uYIBL7U0lXZQ+4hJtCj
+	 aR36Aquo3YLR/LVwpP8fzEOZg24kicvdL/7WRZbfQVRcuMSaKaRSInnSilQV7qrxWu
+	 Zh/OPl2UwWP5CsGxDf5dBsjfdJzdaLe0MiaDQTBEq/1A/ULFv4nKlyXw8AxFnvlLuU
+	 dlpLi/Jl1/AYFItY0RKzg/0mU5uRD7GxkfW3dd0nRCJoIN0RW6IwvOiqUoWwEil39O
+	 UaXSbxSZ2vIV9+vlLDWIbm44vZ6nyM60LZ65mlOfB8xxpjBIWYb7S1V9NfsLcTwJOq
+	 9DLCocNT0VNQw==
+Message-ID: <sashiko-outbox-292522@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] mtd: rawnand: gpmi: use actual clock rate on
+ i.MX8QXP
+To: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>, "Han Xu" <han.xu@nxp.com>, "Miquel
+ Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>, "Vignesh
+ Raghavendra" <vigneshr@ti.com>
+Cc: imx@lists.linux.dev, linux-mtd@lists.infradead.org, Frank.Li@kernel.org
+In-Reply-To: <20261230-gpmi-nand-clk-rate-v3-1-800b7d130ea0@yinhe.ht>
+References: <20261230-gpmi-nand-clk-rate-v3-1-800b7d130ea0@yinhe.ht>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 08:52:34 +0000
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,404 +66,160 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chao Yu <chao@kernel.org>
-
-fscrypt_has_permitted_context() falls back to "forbidden" if it fails to
-retrieve encryption context of parent or child, e.g. due to -ENOMEM, then
-its callers, e.g. fscrypt_file_open() and ->lookup() of filesystems, will
-warn "Inconsistent encryption context" and return -EPERM, so a transient
-memory allocation failure will be reported as a permanent encryption policy
-violation to userspace.
-
-It was found by f2fs consistency test w/ memory allocation fault injection:
-
-F2FS-fs (vdd): inject slab alloc in f2fs_kmem_cache_alloc of f2fs_get_context+0x28/0x34
-fscrypt (vdd, inode 29): Error -12 getting encryption context
-F2FS-fs (vdd): Inconsistent encryption contexts: 28/29
-
-Failed to open /mnt/f2fs/atomic_dir/encrypt/f2fs_io/rabort_94.dat: Operation not permitted
-
-Let's introduce fscrypt_check_permitted_context() which returns 0 if
-permitted, -EPERM if forbidden, or another -errno code on error, and
-convert all callers to it, so that they only warn on and report a real
-policy violation, and propagate the real error otherwise.  Access is still
-denied on any error:
-
-- fscrypt_file_open(), ->lookup() of ext4/f2fs/ubifs, and
-  ceph_atomic_open() return the error, and only warn on -EPERM.
-- __fscrypt_prepare_link() and __fscrypt_prepare_rename() map -EPERM to
-  -EXDEV as before, and return other errors as is rather than -EXDEV,
-  which would make userspace, e.g. mv(1), fall back to copy + unlink.
-
-Return value of the check for each case:
-
-  case                                               before      after
-  ---------------------------------------------------------------------
-  unencrypted child in encrypted parent              forbidden   -EPERM
-  error getting context/policy (e.g. -ENOMEM, -EIO)  forbidden   error
-  missing encryption context (e.g. ext4 -ENODATA)    forbidden   error
-  unparseable encryption context (ceph -ENOBUFS)     forbidden   error
-  both have unrecognized policy                      permitted   0
-  only one has unrecognized policy                   forbidden   -EPERM
-  different policies                                 forbidden   -EPERM
-  same policy                                        permitted   0
-
-Export fscrypt_check_permitted_context() with EXPORT_SYMBOL_GPL() since all
-callers are in-tree GPL filesystems, and remove fscrypt_has_permitted_context()
-since it has no users left.
-
-Fixes: 9bd8212f981e ("ext4 crypto: add encryption policy and password salt support")
-Signed-off-by: Chao Yu <chao@kernel.org>
----
-v2:
-- Explicitly list missing encryption context (-ENODATA) and unparseable
-  ceph encryption context (-ENOBUFS) in the commit message table.
-- Mention EXPORT_SYMBOL -> EXPORT_SYMBOL_GPL change in the commit message.
-- Drop Cc: stable@vger.kernel.org due to backport conflicts on v6.12/v6.18
-  and errno behavior changes for invalid/missing contexts.
-- Fix 6 checkpatch --strict parenthesis alignment nits.
-
- fs/ceph/file.c          | 18 ++++++++++-------
- fs/crypto/hooks.c       | 38 +++++++++++++++++++---------------
- fs/crypto/policy.c      | 45 ++++++++++++++++++++++++-----------------
- fs/ext4/namei.c         | 18 ++++++++++-------
- fs/f2fs/namei.c         | 15 ++++++++------
- fs/ubifs/dir.c          | 15 ++++++++------
- include/linux/fscrypt.h |  8 ++++----
- 7 files changed, 93 insertions(+), 64 deletions(-)
-
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 49b6e66d2577..00feca0a5505 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -987,13 +987,17 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 		doutc(cl, "finish_no_open on dn %p\n", dn);
- 		err = finish_no_open(file, dn);
- 	} else {
--		if (IS_ENCRYPTED(dir) &&
--		    !fscrypt_has_permitted_context(dir, d_inode(dentry))) {
--			pr_warn_client(cl,
--				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
--				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
--			err = -EPERM;
--			goto out_req;
-+		if (IS_ENCRYPTED(dir)) {
-+			err = fscrypt_check_permitted_context(dir,
-+							      d_inode(dentry));
-+			if (err) {
-+				if (err == -EPERM)
-+					pr_warn_client(cl,
-+						       "Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
-+						       ceph_vinop(dir),
-+						       ceph_vinop(d_inode(dentry)));
-+				goto out_req;
-+			}
- 		}
- 
- 		doutc(cl, "finish_open on dn %p\n", dn);
-diff --git a/fs/crypto/hooks.c b/fs/crypto/hooks.c
-index 149498bdab94..3e636cc18c47 100644
---- a/fs/crypto/hooks.c
-+++ b/fs/crypto/hooks.c
-@@ -69,12 +69,11 @@ int fscrypt_file_open(struct inode *inode, struct file *filp)
- 	rcu_read_unlock();
- 
- 	dentry_parent = dget_parent(dentry);
--	if (!fscrypt_has_permitted_context(d_inode(dentry_parent), inode)) {
-+	err = fscrypt_check_permitted_context(d_inode(dentry_parent), inode);
-+	if (err == -EPERM)
- 		fscrypt_warn(inode,
- 			     "Inconsistent encryption context (parent directory: %llu)",
- 			     d_inode(dentry_parent)->i_ino);
--		err = -EPERM;
--	}
- 	dput(dentry_parent);
- 	return err;
- }
-@@ -83,6 +82,8 @@ EXPORT_SYMBOL_GPL(fscrypt_file_open);
- int __fscrypt_prepare_link(struct inode *inode, struct inode *dir,
- 			   struct dentry *dentry)
- {
-+	int err;
-+
- 	if (fscrypt_is_nokey_name(dentry))
- 		return -ENOKEY;
- 	/*
-@@ -90,10 +91,10 @@ int __fscrypt_prepare_link(struct inode *inode, struct inode *dir,
- 	 * available, as it's implied by the dentry not being a no-key name.
- 	 */
- 
--	if (!fscrypt_has_permitted_context(dir, inode))
-+	err = fscrypt_check_permitted_context(dir, inode);
-+	if (err == -EPERM)
- 		return -EXDEV;
--
--	return 0;
-+	return err;
- }
- EXPORT_SYMBOL_GPL(__fscrypt_prepare_link);
- 
-@@ -101,6 +102,8 @@ int __fscrypt_prepare_rename(struct inode *old_dir, struct dentry *old_dentry,
- 			     struct inode *new_dir, struct dentry *new_dentry,
- 			     unsigned int flags)
- {
-+	int err;
-+
- 	if (fscrypt_is_nokey_name(old_dentry) ||
- 	    fscrypt_is_nokey_name(new_dentry))
- 		return -ENOKEY;
-@@ -110,16 +113,19 @@ int __fscrypt_prepare_rename(struct inode *old_dir, struct dentry *old_dentry,
- 	 */
- 
- 	if (old_dir != new_dir) {
--		if (IS_ENCRYPTED(new_dir) &&
--		    !fscrypt_has_permitted_context(new_dir,
--						   d_inode(old_dentry)))
--			return -EXDEV;
--
--		if ((flags & RENAME_EXCHANGE) &&
--		    IS_ENCRYPTED(old_dir) &&
--		    !fscrypt_has_permitted_context(old_dir,
--						   d_inode(new_dentry)))
--			return -EXDEV;
-+		if (IS_ENCRYPTED(new_dir)) {
-+			err = fscrypt_check_permitted_context(new_dir,
-+							      d_inode(old_dentry));
-+			if (err)
-+				return err == -EPERM ? -EXDEV : err;
-+		}
-+
-+		if ((flags & RENAME_EXCHANGE) && IS_ENCRYPTED(old_dir)) {
-+			err = fscrypt_check_permitted_context(old_dir,
-+							      d_inode(new_dentry));
-+			if (err)
-+				return err == -EPERM ? -EXDEV : err;
-+		}
- 	}
- 	return 0;
- }
-diff --git a/fs/crypto/policy.c b/fs/crypto/policy.c
-index 6dd510f93e6d..6ed01862302f 100644
---- a/fs/crypto/policy.c
-+++ b/fs/crypto/policy.c
-@@ -642,8 +642,8 @@ int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg)
- EXPORT_SYMBOL_GPL(fscrypt_ioctl_get_nonce);
- 
- /**
-- * fscrypt_has_permitted_context() - is a file's encryption policy permitted
-- *				     within its directory?
-+ * fscrypt_check_permitted_context() - check whether a file's encryption policy
-+ *				       is permitted in its directory
-  *
-  * @parent: inode for parent directory
-  * @child: inode for file being looked up, opened, or linked into @parent
-@@ -658,9 +658,9 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_get_nonce);
-  * malicious offline violations of this constraint, while the link and rename
-  * checks are needed to prevent online violations of this constraint.
-  *
-- * Return: 1 if permitted, 0 if forbidden.
-+ * Return: 0 if permitted, -EPERM if forbidden, or another -errno code on error.
-  */
--int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
-+int fscrypt_check_permitted_context(struct inode *parent, struct inode *child)
- {
- 	union fscrypt_policy parent_policy, child_policy;
- 	int err, err1, err2;
-@@ -668,15 +668,15 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
- 	/* No restrictions on file types which are never encrypted */
- 	if (!S_ISREG(child->i_mode) && !S_ISDIR(child->i_mode) &&
- 	    !S_ISLNK(child->i_mode))
--		return 1;
-+		return 0;
- 
- 	/* No restrictions if the parent directory is unencrypted */
- 	if (!IS_ENCRYPTED(parent))
--		return 1;
-+		return 0;
- 
- 	/* Encrypted directories must not contain unencrypted files */
- 	if (!IS_ENCRYPTED(child))
--		return 0;
-+		return -EPERM;
- 
- 	/*
- 	 * Both parent and child are encrypted, so verify they use the same
-@@ -690,33 +690,42 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
- 	 * such access is even possible), given that any attempted access
- 	 * already causes a fscrypt_context retrieval and keyring search.
- 	 *
--	 * In any case, if an unexpected error occurs, fall back to "forbidden".
-+	 * If an error occurs (e.g. -ENOMEM), return it rather than -EPERM so
-+	 * that a transient failure is not reported as an encryption policy
-+	 * violation.  Access is denied either way.
- 	 */
- 
- 	err = fscrypt_get_encryption_info(parent, true);
- 	if (err)
--		return 0;
-+		return err;
- 	err = fscrypt_get_encryption_info(child, true);
- 	if (err)
--		return 0;
-+		return err;
- 
- 	err1 = fscrypt_get_policy(parent, &parent_policy);
-+	if (err1 && err1 != -EINVAL)
-+		return err1;
- 	err2 = fscrypt_get_policy(child, &child_policy);
-+	if (err2 && err2 != -EINVAL)
-+		return err2;
- 
- 	/*
--	 * Allow the case where the parent and child both have an unrecognized
--	 * encryption policy, so that files with an unrecognized encryption
--	 * policy can be deleted.
-+	 * Now each of err1 and err2 is either 0 or -EINVAL, which means an
-+	 * unrecognized encryption policy.  Allow the case where the parent and
-+	 * child both have an unrecognized encryption policy, so that files with
-+	 * an unrecognized encryption policy can be deleted, but forbid the case
-+	 * where only one of them does.
- 	 */
- 	if (err1 == -EINVAL && err2 == -EINVAL)
--		return 1;
--
--	if (err1 || err2)
- 		return 0;
-+	if (err1 || err2)
-+		return -EPERM;
- 
--	return fscrypt_policies_equal(&parent_policy, &child_policy);
-+	if (!fscrypt_policies_equal(&parent_policy, &child_policy))
-+		return -EPERM;
-+	return 0;
- }
--EXPORT_SYMBOL(fscrypt_has_permitted_context);
-+EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
- 
- /*
-  * Return the encryption policy that new files in the directory will inherit, or
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index 354fc2d22df1..3fb3a67dd3b6 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1792,13 +1792,17 @@ static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsi
- 			return ERR_PTR(-EFSCORRUPTED);
- 		}
- 		if (!IS_ERR(inode) && IS_ENCRYPTED(dir) &&
--		    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--		    !fscrypt_has_permitted_context(dir, inode)) {
--			ext4_warning(inode->i_sb,
--				     "Inconsistent encryption contexts: %llu/%llu",
--				     dir->i_ino, inode->i_ino);
--			iput(inode);
--			return ERR_PTR(-EPERM);
-+		    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+			int err = fscrypt_check_permitted_context(dir, inode);
-+
-+			if (err) {
-+				if (err == -EPERM)
-+					ext4_warning(inode->i_sb,
-+						     "Inconsistent encryption contexts: %llu/%llu",
-+						     dir->i_ino, inode->i_ino);
-+				iput(inode);
-+				return ERR_PTR(err);
-+			}
- 		}
- 	}
- 
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index ce5d536d892b..745db4b17ade 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -538,12 +538,15 @@ static struct dentry *f2fs_lookup(struct inode *dir, struct dentry *dentry,
- 	}
- 
- 	if (IS_ENCRYPTED(dir) &&
--	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--	    !fscrypt_has_permitted_context(dir, inode)) {
--		f2fs_warn(F2FS_I_SB(inode), "Inconsistent encryption contexts: %llu/%llu",
--			  dir->i_ino, inode->i_ino);
--		err = -EPERM;
--		goto out_iput;
-+	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+		err = fscrypt_check_permitted_context(dir, inode);
-+		if (err) {
-+			if (err == -EPERM)
-+				f2fs_warn(F2FS_I_SB(inode),
-+					  "Inconsistent encryption contexts: %llu/%llu",
-+					  dir->i_ino, inode->i_ino);
-+			goto out_iput;
-+		}
- 	}
- out_splice:
- 	if (IS_ENABLED(CONFIG_UNICODE) && !inode && IS_CASEFOLDED(dir)) {
-diff --git a/fs/ubifs/dir.c b/fs/ubifs/dir.c
-index c67954f6bee0..b9026fef1e44 100644
---- a/fs/ubifs/dir.c
-+++ b/fs/ubifs/dir.c
-@@ -279,12 +279,15 @@ static struct dentry *ubifs_lookup(struct inode *dir, struct dentry *dentry,
- 	}
- 
- 	if (IS_ENCRYPTED(dir) &&
--	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--	    !fscrypt_has_permitted_context(dir, inode)) {
--		ubifs_warn(c, "Inconsistent encryption contexts: %llu/%llu",
--			   dir->i_ino, inode->i_ino);
--		iput(inode);
--		inode = ERR_PTR(-EPERM);
-+	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+		err = fscrypt_check_permitted_context(dir, inode);
-+		if (err) {
-+			if (err == -EPERM)
-+				ubifs_warn(c, "Inconsistent encryption contexts: %llu/%llu",
-+					   dir->i_ino, inode->i_ino);
-+			iput(inode);
-+			inode = ERR_PTR(err);
-+		}
- 	}
- 
- done:
-diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
-index 28f2108e29f3..57898af1956f 100644
---- a/include/linux/fscrypt.h
-+++ b/include/linux/fscrypt.h
-@@ -384,7 +384,7 @@ int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg);
- int fscrypt_ioctl_get_policy(struct file *filp, void __user *arg);
- int fscrypt_ioctl_get_policy_ex(struct file *filp, void __user *arg);
- int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg);
--int fscrypt_has_permitted_context(struct inode *parent, struct inode *child);
-+int fscrypt_check_permitted_context(struct inode *parent, struct inode *child);
- int fscrypt_context_for_new_inode(void *ctx, struct inode *inode);
- int fscrypt_set_context(struct inode *inode, void *fs_data);
- 
-@@ -577,10 +577,10 @@ static inline int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg)
- 	return -EOPNOTSUPP;
- }
- 
--static inline int fscrypt_has_permitted_context(struct inode *parent,
--						struct inode *child)
-+static inline int fscrypt_check_permitted_context(struct inode *parent,
-+						  struct inode *child)
- {
--	return 0;
-+	return -EOPNOTSUPP;
- }
- 
- static inline int fscrypt_set_context(struct inode *inode, void *fs_data)
--- 
-2.49.0
-
-
-______________________________________________________
-Linux MTD discussion mailing list
-http://lists.infradead.org/mailman/listinfo/linux-mtd/
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+NyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBtdGQ6IHJhd25hbmQ6IGdw
+bWk6IHJhdGUgcmVqZWN0aW9uIGJyZWFrcyBtb2RlIDAgYW5kIE9ORkkKICBmYWxsYmFjawotIFtN
+ZWRpdW1dIG10ZDogcmF3bmFuZDogZ3BtaTogbGl2ZSBjbG9jayBtdXRhdGlvbiBhbmQgaW5jb21w
+bGV0ZQogIHJvbGxiYWNrIGRpc3R1cmIgRExMCi0gW01lZGl1bV0gbXRkOiByYXduYW5kOiBncG1p
+OiBtaXNzaW5nIHBvc3Qtc2V0IHJhdGUgY2hlY2sgYW5kCiAgTlVMTC1wYXJlbnQgcmVmcmVzaAot
+IFtNZWRpdW1dIG10ZDogcmF3bmFuZDogZ3BtaTogcnVudGltZSBzdXNwZW5kIHJhY2VzIHdpdGgK
+ICBjb21wdXRlX3RpbWluZ3MgY2xrX3NldF9yYXRlCi0gW01lZGl1bV0gbXRkOiByYXduYW5kOiBn
+cG1pOiByZWR1bmRhbnQgc3luY2hyb25vdXMgU0NVIFJQQ3MgaHVydCBPT0IKICB3cml0ZSBsYXRl
+bmN5Ci0gW0xvd10gbXRkOiByYXduYW5kOiBncG1pOiBicml0dGxlIGNsa19nZXRfcGFyZW50KCkg
+Y2FjaGUtcmVmcmVzaAogIHdvcmthcm91bmQKLSBbTG93XSBtdGQ6IHJhd25hbmQ6IGdwbWk6IHJl
+ZHVuZGFudCBwYXJlbnQgY2xrX2dldF9yYXRlKCkgYW5kIGZhbHNlCiAgTFBDRyByYXRpb25hbGUK
+LS0KCmNvbW1pdCA1MmQ5MWZkMzFhYTAwMTA1ZWU5NGNmOWZiZGFjOGNjNmE5ZjU1OTU3CkF1dGhv
+cjogQ2h1bll1WmhpUWlhbmcgPGNodW55dXpoaXFpYW5nQHlpbmhlLmh0PgoKbXRkOiByYXduYW5k
+OiBncG1pOiB1c2UgYWN0dWFsIGNsb2NrIHJhdGUgb24gaS5NWDhRWFAKCk9uIGkuTVg4UVhQLCB0
+aGlzIHBhdGNoIHNldHMgdGhlIEdQTUkgY2xvY2sgaW5zaWRlIGdwbWlfbmZjX2NvbXB1dGVfdGlt
+aW5ncygpCmFuZCByZWFkcyBiYWNrIHRoZSBwYXJlbnQgU0NVIGNsb2NrIHJhdGUgdG8gZGVyaXZl
+IHRpbWluZyByZWdpc3RlcnMgaW5zdGVhZApvZiB1c2luZyBjbGtfcm91bmRfcmF0ZSgpLiAgSXQg
+YWxzbyByZWZyZXNoZXMgdGhlIHBhcmVudCBjbG9jayByYXRlIGJlZm9yZQpzZXR0aW5nIHRoZSBj
+bG9jayBpbiBncG1pX25mY19hcHBseV90aW1pbmdzKCkuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJz
+L210ZC9uYW5kL3Jhdy9ncG1pLW5hbmQvZ3BtaS1uYW5kLmMgYi9kcml2ZXJzL210ZC9uYW5kL3Jh
+dy9ncG1pLW5hbmQvZ3BtaS1uYW5kLmMKPiBpbmRleCAwNjA4MDIwYTBlMGNmLi4wZjAzYWNkY2U4
+NWIwIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbXRkL25hbmQvcmF3L2dwbWktbmFuZC9ncG1pLW5h
+bmQuYwo+ICsrKyBiL2RyaXZlcnMvbXRkL25hbmQvcmF3L2dwbWktbmFuZC9ncG1pLW5hbmQuYwo+
+IEBAIC04NzksMzAgKzg3OSw0OSBAQCBzdGF0aWMgaW50IGdwbWlfbmZjX2NvbXB1dGVfdGltaW5n
+cyhzdHJ1Y3QgZ3BtaV9uYW5kX2RhdGEgKnRoaXMsClsgLi4uIF0KPiArCWlmIChHUE1JX0lTX01Y
+OFFYUCh0aGlzKSkgewo+ICsJCXBhcmVudCA9IGNsa19nZXRfcGFyZW50KHItPmNsb2NrWzBdKTsK
+PiArCQlvbGRfcmF0ZSA9IGNsa19nZXRfcmF0ZShwYXJlbnQgPyBwYXJlbnQgOiByLT5jbG9ja1sw
+XSk7Cj4gKwkJcmV0ID0gY2xrX3NldF9yYXRlKHItPmNsb2NrWzBdLCByYXRlKTsKCltTZXZlcml0
+eTogTWVkaXVtXQpDYW4gY2FsbGluZyBjbGtfc2V0X3JhdGUoKSBpbiBncG1pX25mY19jb21wdXRl
+X3RpbWluZ3MoKSByYWNlIHdpdGgKZ3BtaV9ydW50aW1lX3N1c3BlbmQoKT8KCmdwbWlfc2V0dXBf
+aW50ZXJmYWNlKCkgZG9lcyBub3QgaG9sZCBhIHJ1bnRpbWUgUE0gcmVmZXJlbmNlLiAgRHVyaW5n
+Cm5hbmRfZG9fd3JpdGVfb29iKCkgLT4gbmFuZF9yZXNldCgpIC0+IG5hbmRfcmVzZXRfaW50ZXJm
+YWNlKCksIHRoZSA1MDAgbXMKYXV0b3N1c3BlbmQgdGltZXIgY2FuIGZpcmUgY29uY3VycmVudGx5
+IHdpdGggdGhlIHJhdGUgZHJvcCB0byAyMiBNSHo6CgpDUFUwICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgQ1BVMQpuYW5kX3Jlc2V0X2ludGVyZmFjZSgpCiAgZ3BtaV9uZmNfY29tcHV0ZV90
+aW1pbmdzKCkKICAgIGNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwgMjJNKQogICAgICBjbGtfY2hh
+bmdlX3JhdGUoKSAgICAgICAgICAgLyogaG9sZHMgcHJlcGFyZV9sb2NrICovCiAgICAgICAgY2xr
+X3NjdV9zZXRfcmF0ZSgyMk0pICAgICAvKiBIVyBjbG9jayBub3cgPCAyNCBNSHogKi8KICAgICAg
+ICBjbGtfc2N1X3JlY2FsY19yYXRlKCkgICAgIC8qIHNsZWVwcyBpbiBTQ1UgUlBDICovCiAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncG1pX3J1bnRpbWVfc3VzcGVuZCgpCiAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdwbWlfZGlzYWJsZV9jbGsoKQogICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsa19kaXNhYmxlKCkgIC8qIGVuYWJsZV9s
+b2NrIG9ubHkgKi8KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsa19s
+cGNnX3NjdV9kaXNhYmxlKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgY2xrX2h3X2dldF9yYXRlKCkgIDwtLSBzdGFsZSByYXRlCiAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIGxwY2dfZTEwODU4X3dyaXRlbCgpCgpCZWNhdXNlIGNsa19k
+aXNhYmxlKCkgZG9lcyBub3QgdGFrZSBwcmVwYXJlX2xvY2ssIGNsa19scGNnX3NjdV9kaXNhYmxl
+KCkKcmVhZHMgdGhlIHN0YWxlIDgwIG9yIDEwMCBNSHogcmF0ZSBiZWZvcmUgY2xrX2NoYW5nZV9y
+YXRlKCkgdXBkYXRlcyB0aGUKY2hpbGQgTFBDRyBjbG9jay4gIGxwY2dfZTEwODU4X3dyaXRlbCgp
+IHRoZW4gc2tpcHMgdGhlIDQtY3ljbGUgbmRlbGF5KCkKcmVxdWlyZWQgYnkgaS5NWDggZXJyYXR1
+bSBlMTA4NTggd2hlbiBnYXRpbmcgY2xvY2tzIGJlbG93IDI0IE1Iei4KCj4gKwkJaWYgKHJldCkg
+ewo+ICsJCQlkZXZfZXJyKHRoaXMtPmRldiwgImNhbm5vdCBzZXQgY2xvY2sgcmF0ZSB0byAlbHUg
+SHo6ICVkXG4iLAo+ICsJCQkJcmF0ZSwgcmV0KTsKPiArCQkJcmV0dXJuIHJldDsKPiArCQl9Cj4g
+KwkJY2xrX3JhdGUgPSBjbGtfZ2V0X3JhdGUocGFyZW50ID8gcGFyZW50IDogci0+Y2xvY2tbMF0p
+OwoKW1NldmVyaXR5OiBMb3ddCklzIHRoaXMgc2Vjb25kIGNsa19nZXRfcmF0ZSgpIG9uIHRoZSBw
+YXJlbnQgY2xvY2sgbmVlZGVkPwoKVGhlIGVhcmxpZXIgY2xrX2dldF9yYXRlKHBhcmVudCkgYWxy
+ZWFkeSByZWZyZXNoZWQgdGhlIExQQ0cgY2hpbGQgcmF0ZS4KV2hlbiBjbGtfc2V0X3JhdGUoKSBj
+aGFuZ2VzIHRoZSBmcmVxdWVuY3ksIGNsa19jaGFuZ2VfcmF0ZSgpIGNhbGxzCmNsa19zY3VfcmVj
+YWxjX3JhdGUoKSBvbiB0aGUgU0NVIHBhcmVudCBhbmQgcHJvcGFnYXRlcyB0aGF0IHJhdGUgdG8g
+dGhlCkxQQ0cgY2hpbGQgKHdoaWNoIGhhcyBDTEtfU0VUX1JBVEVfUEFSRU5UIGFuZCBubyByZWNh
+bGNfcmF0ZSBvcCkuCgpDYWxsaW5nIGNsa19nZXRfcmF0ZShwYXJlbnQpIGFnYWluIGFkZHMgYSBy
+ZWR1bmRhbnQgU0NVIElQQyByb3VuZC10cmlwIGFuZApjb3VwbGVzIGdwbWktbmFuZCB0byBhIHNp
+bmdsZS1ob3AgTFBDRy1vdmVyLVNDVSB0b3BvbG9neSwgd2hlbgpjbGtfZ2V0X3JhdGUoci0+Y2xv
+Y2tbMF0pIGFscmVhZHkgaG9sZHMgdGhlIGFjdHVhbCBTQ1UgZnJlcXVlbmN5LiAgVGhlCmNvbW1p
+dCBtZXNzYWdlJ3MgZXhwbGFuYXRpb24gdGhhdCByZWFkaW5nIHRoZSBwYXJlbnQgYWZ0ZXIgY2xr
+X3NldF9yYXRlKCkKYXZvaWRzIGEgY2FjaGVkIExQQ0cgcmF0ZSBpcyBhbHNvIGluYWNjdXJhdGUg
+Zm9yIHRoZSBzYW1lIHJlYXNvbi4KCj4gKwl9IGVsc2Ugewo+ICsJCWNsa19yYXRlID0gY2xrX3Jv
+dW5kX3JhdGUoci0+Y2xvY2tbMF0sIHJhdGUpOwo+ICsJfQo+ICsKPiArCWlmIChjbGtfcmF0ZSA8
+PSBtaW5fcmF0ZSB8fAo+ICsJICAgIChHUE1JX0lTX01YOFFYUCh0aGlzKSAmJiBjbGtfcmF0ZSA+
+IHJhdGUpKSB7CgpbU2V2ZXJpdHk6IEhpZ2hdCldpbGwgcmVqZWN0aW5nIGNsa19yYXRlID4gcmF0
+ZSBicmVhayBtYW5kYXRvcnkgT05GSSBNb2RlIDAgYW5kIEVETyBtb2RlCmZhbGxiYWNrIG9uIGku
+TVg4UVhQPwoKRm9yIG5vbi1FRE8gbW9kZXMgMC0zIChyYXRlID0gMjIwMDAwMDApLCBncG1pX25m
+Y19jb21wdXRlX3RpbWluZ3MoKSBkZXJpdmVzCmFsbCB0aW1pbmcgY3ljbGVzIGZyb20gdGhlIGFj
+dHVhbCBody0+Y2xrX3JhdGUgdmlhIFRPX0NZQ0xFUygpLCBzbyBhCnNsaWdodGx5IGhpZ2hlciBT
+Q1Utcm91bmRlZCBmcmVxdWVuY3kgZG9lcyBub3Qgb3ZlcmNsb2NrIHRoZSBOQU5EIGJ1cy4gIElm
+CnRoZSBTQ1Ugcm91bmRzIDIyIE1IeiB1cHdhcmQgKGZvciBleGFtcGxlIHRvIDI0IE1IeiksIHJl
+amVjdGluZyBpdCBmYWlscwpuYW5kX3Jlc2V0X2ludGVyZmFjZSgpIGFuZCBuYW5kX3NjYW4oKSB3
+aXRoIG5vIHNsb3dlciBtb2RlIHRvIGZhbGwgYmFjayB0by4KCkZvciBFRE8gbW9kZXMgNCBhbmQg
+NSwgZ3BtaV9zZXR1cF9pbnRlcmZhY2UoKSByZXR1cm5zIDAgZWFybHkgd2hlbgpjaGlwbnIgPCAw
+IChOQU5EX0RBVEFfSUZBQ0VfQ0hFQ0tfT05MWSksIHNvIG5hbmRfY2hvb3NlX2Jlc3Rfc2RyX3Rp
+bWluZ3MoKQpjYW5ub3QgZmFsbCBiYWNrIHRvIGEgc2xvd2VyIG1vZGUuICBXaGVuIGdwbWlfbmZj
+X2NvbXB1dGVfdGltaW5ncygpIGxhdGVyCnJldHVybnMgLUVOT1RTVVBQIGluc2lkZSBuYW5kX3Nl
+dHVwX2ludGVyZmFjZSgpLCB0aGUgTkFORCBjaGlwIGhhcyBhbHJlYWR5CmJlZW4gc3dpdGNoZWQg
+dmlhIFNFVCBGRUFUVVJFUyBhbmQgcHJvYmUgYWJvcnRzIHdpdGhvdXQgcmVzZXR0aW5nIHRoZSBj
+aGlwLgoKPiArCQlpZiAob2xkX3JhdGUpCj4gKwkJCWNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwg
+b2xkX3JhdGUpOwo+ICsJCWRldl9lcnIodGhpcy0+ZGV2LCAiY2xvY2sgc2V0dGluZzogZXhwZWN0
+ZWQgJWx1LCBnb3QgJWx1XG4iLAo+ICsJCQlyYXRlLCBjbGtfcmF0ZSk7Cj4gIAkJcmV0dXJuIC1F
+Tk9UU1VQUDsKPiAgCX0KCltTZXZlcml0eTogTWVkaXVtXQpEb2VzIG11dGF0aW5nIHRoZSBsaXZl
+IGNsb2NrIGhlcmUgYW5kIHJvbGxpbmcgYmFjayBvbiBlcnJvciBsZWF2ZSB0aGUgR1BNSQpETEwg
+ZGlzdHVyYmVkPwoKRHVyaW5nIGEgcnVudGltZSByZXNldCBzdWNoIGFzIG5hbmRfZG9fd3JpdGVf
+b29iKCkgLT4gbmFuZF9yZXNldCgpIHdoaWxlCmFjdGl2ZSBpbiBFRE8gbW9kZSwgY2xrX3NldF9y
+YXRlKCkgc3RlcHMgdGhlIGxpdmUgY2xvY2sgYXdheSB3aGlsZQpIV19HUE1JX1RJTUlORzAvMSBh
+bmQgSFdfR1BNSV9DVFJMMSBzdGlsbCBob2xkIHRoZSBwcmlvciBtb2RlLiAgT24KcmVqZWN0aW9u
+LCBncG1pX3NldHVwX2ludGVyZmFjZSgpIHJldHVybnMgZWFybHkgd2l0aG91dCBzZXR0aW5nCm11
+c3RfYXBwbHlfdGltaW5ncyA9IHRydWUsIHNvIGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBuZXZl
+ciBydW5zIHRvCmRpc2FibGUvcmUtZW5hYmxlIHRoZSBETEwgYW5kIHdhaXQgNjQgY2xvY2sgY3lj
+bGVzIGZvciBpdCB0byBzZXR0bGUuCgpJbiBhZGRpdGlvbiwgY2xrX3NjdV9yZWNhbGNfcmF0ZSgp
+IHJldHVybnMgMCBvbiBTQ1UgSVBDIGZhaWx1cmUsIGluIHdoaWNoCmNhc2UgaWYgKG9sZF9yYXRl
+KSBza2lwcyByb2xsYmFjayBjb21wbGV0ZWx5IGluc3RlYWQgb2YgZmFsbGluZyBiYWNrIHRvCmh3
+LT5jbGtfcmF0ZSwgYW5kIGFueSBlcnJvciBmcm9tIHRoZSByb2xsYmFjayBjbGtfc2V0X3JhdGUo
+KSBpcyBpZ25vcmVkLgoKWyAuLi4gXQoKPiBAQCAtOTY2LDYgKzk4NiwxMiBAQCBzdGF0aWMgaW50
+IGdwbWlfbmZjX2FwcGx5X3RpbWluZ3Moc3RydWN0IGdwbWlfbmFuZF9kYXRhICp0aGlzKQo+ICAJ
+aWYgKEdQTUlfSVNfTVg2USh0aGlzKSB8fCBHUE1JX0lTX01YNlNYKHRoaXMpKQo+ICAJCWNsa19k
+aXNhYmxlX3VucHJlcGFyZShyLT5jbG9ja1swXSk7Cj4gIAo+ICsJaWYgKEdQTUlfSVNfTVg4UVhQ
+KHRoaXMpKSB7Cj4gKwkJcGFyZW50ID0gY2xrX2dldF9wYXJlbnQoci0+Y2xvY2tbMF0pOwo+ICsJ
+CWlmIChwYXJlbnQpCj4gKwkJCWNsa19nZXRfcmF0ZShwYXJlbnQpOwo+ICsJfQoKW1NldmVyaXR5
+OiBMb3ddClNob3VsZCB0aGUgc3RhbGUgTFBDRyByYXRlIGNhY2hlIGJlIGZpeGVkIGluIGRyaXZl
+cnMvY2xrL2lteC9jbGstbHBjZy1zY3UuYwpyYXRoZXIgdGhhbiB3b3JrZWQgYXJvdW5kIGluIGdw
+bWktbmFuZD8KCkRpc2NhcmRpbmcgdGhlIHJldHVybiB2YWx1ZSBvZiBjbGtfZ2V0X3JhdGUocGFy
+ZW50KSByZWxpZXMgb24gdGhlIGludGVybmFsCkNDRiBzaWRlIGVmZmVjdCB0aGF0IGNsa19jb3Jl
+X2dldF9yYXRlX3JlY2FsYygpIHVwZGF0ZXMgY2hpbGQgY2xvY2sgY2FjaGVzCnZpYSBfX2Nsa19y
+ZWNhbGNfcmF0ZXMoKS4gIEVtYmVkZGluZyBpLk1YOFFYUCBjbG9jay10cmVlIHRvcG9sb2d5IGlu
+IGEKY29uc3VtZXIgZHJpdmVyIGlzIGJyaXR0bGUgaWYgdGhlIGhpZXJhcmNoeSBjaGFuZ2VzIGFu
+ZCBsZWF2ZXMgb3RoZXIKaS5NWDhRWFAgTFBDRyBjb25zdW1lcnMgYWZmZWN0ZWQgYnkgdGhlIG1p
+c3NpbmcgQ0xLX0dFVF9SQVRFX05PQ0FDSEUgZmxhZy4KCltTZXZlcml0eTogTWVkaXVtXQpJcyB0
+aGUgZXh0cmEgU0NVIElQQyBvdmVyaGVhZCBvbiBldmVyeSB0aW1pbmcgdHJhbnNpdGlvbiBhY2Nl
+cHRhYmxlIGZvciBPT0IKd3JpdGVzPwoKRWFjaCByYXRlLWNoYW5naW5nIHRyYW5zaXRpb24gbm93
+IGlzc3VlcyA1IHN5bmNocm9ub3VzIFNDVSBtYWlsYm94IFJQQ3MKaW5zdGVhZCBvZiAyIChhbmQg
+MyBpbnN0ZWFkIG9mIDAgd2hlbiB1bmNoYW5nZWQpLCBpbmNsdWRpbmcgdGhlIHJlZHVuZGFudApj
+bGtfZ2V0X3JhdGUocGFyZW50KSBhZnRlciBjbGtfc2V0X3JhdGUoKSBhbmQgdGhpcyB1bmNvbmRp
+dGlvbmFsIHJlZnJlc2ggaW4KZ3BtaV9uZmNfYXBwbHlfdGltaW5ncygpLiAgQmVjYXVzZSBuYW5k
+X2RvX3dyaXRlX29vYigpIGNhbGxzIG5hbmRfcmVzZXQoKSwKZWFjaCBPT0Igd3JpdGUgZXhlY3V0
+ZXMgMTAgc3luY2hyb25vdXMgU0NVIFJQQ3MgaW5zdGVhZCBvZiA0IHdoaWxlIGhvbGRpbmcKQ0NG
+J3MgZ2xvYmFsIHByZXBhcmVfbG9jayBhbmQgU0NVJ3MgZ2xvYmFsIHNjX2lwYy0+bG9jayBhY3Jv
+c3Mgc2xlZXBzLgoKPiAgCXJldCA9IGNsa19zZXRfcmF0ZShyLT5jbG9ja1swXSwgaHctPmNsa19y
+YXRlKTsKPiAgCWlmIChyZXQpIHsKPiAgCQlkZXZfZXJyKHRoaXMtPmRldiwgImNhbm5vdCBzZXQg
+Y2xvY2sgcmF0ZSB0byAlbHUgSHo6ICVkXG4iLCBody0+Y2xrX3JhdGUsIHJldCk7CgpbU2V2ZXJp
+dHk6IE1lZGl1bV0KQ2FuIGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBwcm9ncmFtIHRpbWluZyBy
+ZWdpc3RlcnMgdGhhdCBkbyBub3QgbWF0Y2ggdGhlCmFjdHVhbCBTQ1UgY2xvY2sgcmF0ZT8KCkND
+RidzIGNsa19jaGFuZ2VfcmF0ZSgpIGRpc2NhcmRzIHRoZSByZXR1cm4gdmFsdWUgb2YgY2xrX3Nj
+dV9zZXRfcmF0ZSgpLCBzbwpTQ1UgSVBDIGZhaWx1cmVzIHJldHVybiAwIGZyb20gY2xrX3NldF9y
+YXRlKCkuICBBZnRlciByZXN1bWUgb3IgcmVzZXQsCnJlLXJlcXVlc3RpbmcgYW4gaW50ZWdlci10
+cnVuY2F0ZWQgaHctPmNsa19yYXRlIChmb3IgZXhhbXBsZSA2NjY2NjY2NiBIegpmcm9tIDIwMCBN
+SHogLyAzKSBjYW4gYWxzbyBjYXVzZSBhIGZsb29yLWRpdmlkaW5nIFNDVSB0byBzdGVwIGRvd24g
+dG8gdGhlCm5leHQgZGl2aWRlciB3aXRob3V0IGdwbWlfbmZjX2FwcGx5X3RpbWluZ3MoKSBub3Rp
+Y2luZy4KCkFsc28sIHVubGlrZSBncG1pX25mY19jb21wdXRlX3RpbWluZ3MoKSwgdGhlIHJlZnJl
+c2ggYmxvY2sgYWJvdmUgc2tpcHMKY2xrX2dldF9yYXRlKHItPmNsb2NrWzBdKSB3aGVuIHBhcmVu
+dCBpcyBOVUxMLiAgSWYgYSBEVCB3aXJlcyB0aGUKQ0xLX0dFVF9SQVRFX05PQ0FDSEUgU0NVIGNs
+b2NrIGRpcmVjdGx5LCBjbGtfY29yZV9zZXRfcmF0ZV9ub2xvY2soKQpjb21wYXJlcyBhZ2FpbnN0
+IHRoZSBzdGFsZSBjYWNoZWQgcmF0ZSBhbmQgY2FuIGJhaWwgb3V0IGVhcmx5LgoKLS0gClNhc2hp
+a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIzMC1n
+cG1pLW5hbmQtY2xrLXJhdGUtdjMtMS04MDBiN2QxMzBlYTBAeWluaGUuaHQ/cGFydD0xCgpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgg
+TVREIGRpc2N1c3Npb24gbWFpbGluZyBsaXN0Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
+aWxtYW4vbGlzdGluZm8vbGludXgtbXRkLwo=
