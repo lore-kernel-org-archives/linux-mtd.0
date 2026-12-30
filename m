@@ -2,58 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB02606A31F
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 12:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEEB606A31F
+	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 12:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oyANKBWP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kHBTfkOj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Ic3rnCVw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Cc:
-	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EtQd6DmXP8xQhtxrB3GiU9Xc3/edBNnIb5hcFcIDM7E=; b=oyANKBWPI1ddToopAIIkVwWDTe
-	H9JKVz5rwdS4Kgi7NgfT7f0jxWJHWP74tvjodWBB/MnkbAeAxLd3zAroNVro3ElooJv00wI0jP/UR
-	2h613tp3ytPjwLNCxVYCdQ2+xty2ryCtAYCDnaNpDSkCxrERYbJgL8xxZfW5Z88BAEhrMf4acY/ZD
-	sy7+iTFQe2A/yce2YPXp4InWosfzcEA2pVPRRQNUViV/2J0hkXJoHGgwXc4O0o0Xaot/NecHjX2/t
-	hP8JUIUZPKwK2e57gtnOngHrMcVd4dm5RrX4f42gVZRc6WCGCOkTdAa5jk2AINELaqTKKhjGGLBCx
-	1To5x3ug==;
+	bh=to5rGPCsgK+EdlE/i0pQe3VzonY7/ZYJ4xQYag5ZxQs=; b=kHBTfkOjqjgLWfe0dSw1aOS/bK
+	eWXugRh/bfZ2L2dVNcU3o9Lo9BSOd3uh4x/YOJFFmzA3OOvmyIqRmQ8IooleqHVsPaXqWxldDmxGd
+	Si+/FGUMOIjUozatWC4VKm6oL/QkFBf5ttbg5mgOG/eJnj4VIWE3ZREGqAxoflcfLOwFF7okro+VW
+	jguKg8kSAnRSy0zl46uv1DYlBhYkDI0cZKo0g/empB7YEBVjPmrMSWbPDy1FQHiAVvW69OMm5rjPx
+	2Xwh4IrEhxXWUPI5ohwTlVtJ5n8DeSpQWFHtZzmbKYtNBuqGnxzDQDuFwTd+sChcV0oOxV/E6cqPA
+	EONliQsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitA9-00000005eGC-0NqT;
-	Wed, 30 Dec 2026 12:52:17 +0000
-Received: from 0001.3ffe.de ([159.69.201.130])
+	id 1xitAJ-00000005eJz-0wD9;
+	Wed, 30 Dec 2026 12:52:27 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitA5-00000005eCl-46n8
+	id 1xitAH-00000005eIS-0mGH
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 12:52:15 +0000
-Received: from localhost (unknown [IPv6:2a02:810b:4320:1000:4685:ff:fe12:5967])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.3ffe.de (Postfix) with ESMTPSA id 0BC572D5;
-	Wed, 30 Dec 2026 13:52:01 +0100 (CET)
+	Wed, 30 Dec 2026 12:52:26 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so4542635f8f.1
+        for <linux-mtd@lists.infradead.org>; Wed, 30 Dec 2026 04:52:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1798635143; x=1799239943; darn=lists.infradead.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VGJPq6R0Fh+V3CEIG8f4H3YlzDtY915QKYgC7BEK3pk=;
+        b=Ic3rnCVw0KiwjZLIhJpVjN1gGnuGaqRtLzlQ9r7K2VqQw2gYghDj9xli6fVgvrQOi1
+         NdObKsMQOK/A+qW6z74mcHWv7CxG3d3QTjxI1V+ABGHXPga09i17WBouCJMEz6k8E5Gg
+         BbyJr3b6on+FklgpZPwl/mR50IfJ7qbiJZXtV8tdk0ZlD5EzcQVpjnO4dhcJev4YNKRT
+         xNpcARTmiJFjKyHx9nvD/GUpaATLXgijgilP97bs+eiGcxjefNO0sR3XYHkXtEReSa1+
+         DW5+1fsPLHsAkl689szqd2wroeZk4g/32x/SePVWpzJ4i3p5oseHAnIqfZx7ixTmov1w
+         sd4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635143; x=1799239943;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VGJPq6R0Fh+V3CEIG8f4H3YlzDtY915QKYgC7BEK3pk=;
+        b=MMT8muf32pZqyhvHpVsKknj+pG9xfd2WKKC8MJNBBMezJtP6SE3gnOQhJU5msYhHJi
+         TZ+ffuEO8eEMQpWGGvbO1XVwDvoxvc7HLJxYDfqsETEuN3Rl+Bodk1ga7lvdPeI0tmgd
+         cmBlrZMF0QJ3/bKX13bZmgv2v+3+WwRDDBibk3jEtGdEkiNqTd8rAiKJ5AZ0qV2ZKXzW
+         z4dl4ZfXmboacQCooL4Voou7ZsQOinXoeBpRe/2g3c4WORiy11GRvX5YolDSaL9DLEfD
+         LvKezYqz1+0A7FGLQqX6KqzRVOrjU0KZ8ijq48XXbz4V87Zkp2/FePHuNDm/Fums+Ef+
+         lz+Q==
+X-Forwarded-Encrypted: i=1; AL+hErF1AkgUV8bhBwC8L8ff7+90w+Pikyjsd/9U4GRJvFfZOvrcq73NBk7Xq2mwAsHoFCHQjSn5qNFe0PQ=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGe8fG9rzgq5PNPODYjhN9foYHsUNx1XdKfmmLiuHU6+axeRsBy
+	0cv/j+qPZVSCjvyoaOhbwHaKogjs/HA02Rrr51WqC1sRA/bS0x2QHmnvA+s7uJK5fvs=
+X-Gm-Gg: AZFdTZfXcyJENhIXhYceOiWIVot9h1vBnG7an4tF9E3KsVKJLA3WlF3NRUW5oVNHPu+
+	N7n9mErtV0bFejX+u9Bf5hHZacnciAfz5b1Us6VXMKhPZgKqQ3WahIsfhj/8SELYBrfxXZOOy6r
+	+WZacuabfwRqoMddFh9eeWHxlqdisaWR003Qw31jm968gYwhKFp4CmY7xhvh0BkY64MuG17VSVy
+	OQym3FNzKyf+9OE342WQ0DqExAJKTFLb18F2YasyrJY08tuCORDG8gmRmVgAjMLzvoVgK/1VghF
+	juQOIfxqvTIl5ZFdzuR4bkwZSY4H+zLCQp9w4yzunsFdkNFPuPswxjTDkeKRCwSUraAIBW1ly3n
+	LiIpv3dX5hkQW6baRqcjADjY4zoYM6sTEo7qoFtlBt297ET2Zis1vppsLjXSWe09OIWRHop3rSx
+	B2YcTrEwxbp1Tr73QZPa3rY+59tGwCg2vNJ+/lje8DwpSrrSsSmlWGZ/OaAn85tkndMzKIsJzk0
+	Obqew0R+12YUOXOxzJXu/tKTilVZ7+NehV6eH+Ww1ZY8v2Ez80rqgh/REAqek1bJgMlB6w5VWZG
+	1+Lmzh2lXGaUvwnF0k64qr0dkBaG5OpcYXw9UbE4NL7tWoG57pnwUdoQtFW42Q==
+X-Received: by 2002:a05:6000:200d:b0:4dd:4e9b:95fb with SMTP id ffacd0b85a97d-4effe8b88e0mr37382004f8f.53.1798635143191;
+        Wed, 30 Dec 2026 04:52:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f169a5492csm19372475f8f.0.2026.12.30.04.52.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:52:22 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:52:19 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org
+Subject: [bug report] [JFFS2] Switch to using an array of jffs2_raw_node_refs
+ instead of a list.
+Message-ID: <azT-gzvn5GTeoqKZ@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Wed, 30 Dec 2026 13:52:00 +0100
-Message-Id: <DNY2XRI6M0YX.1LUJZW21W9QAF@kernel.org>
-Subject: Re: [PATCH] mtd: spi-nor: do not read the status register on resume
-Cc: "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Richard Weinberger" <richard@nod.at>, "Vignesh Raghavendra"
- <vigneshr@ti.com>, <linux-mtd@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <regressions@lists.linux.dev>,
- <stable@vger.kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: <krokosik@pm.me>, "Mika Westerberg" <westeri@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
-In-Reply-To: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
+MIME-Version: 1.0
+Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_045214_203726_95337815 
-X-CRM114-Status: GOOD (  43.01  )
-X-Spam-Score: -0.7 (/)
+X-CRM114-CacheID: sfid-20261230_045225_425975_B965F570 
+X-CRM114-Status: GOOD (  11.80  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,120 +99,69 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue Dec 29, 2026 at 11:48 AM CET, Wiktor Krokosz via B4 Relay wrote:
-> From: Wiktor Krokosz <krokosik@pm.me>
->
-> Commit b7b63475903c ("mtd: spi-nor: Create a local SR cache") added a
-> read of the status register to spi_nor_init(). The value goes into a
-> cache that is used only by debugfs. The commit message says that the
-> cache is initialized once during early init. However, spi_nor_resume()
-> also calls spi_nor_init(), so the flash is now read on every resume.
+Hello David Woodhouse,
 
-Please not that this is not the only access to the flash in that
-code path depending on configuration and flash. So I'm not sure
-about this patch being correct in all cases.
+Commit 9bfeb691e75b ("[JFFS2] Switch to using an array of
+jffs2_raw_node_refs instead of a list.") from May 26, 2006
+(linux-next), leads to the following Smatch static checker warning:
 
-> On a Surface Pro 8 (Tiger Lake, intel-spi 8086:a0a4, Winbond w25q256jw),
-> this read can delay resume by 5 seconds. If a UEFI variable is written
-> while the system is running, the SPI controller stays busy until the
-> next reboot. The read then waits for the full INTEL_SPI_TIMEOUT, and
-> user space stays frozen during that time.
+	fs/jffs2/wbuf.c:966 jffs2_flash_read()
+	warn: sleeping in atomic context
+
+The call tree is:
+
+jffs2_wbuf_recover() <- disables preempt
+-> jffs2_gc_fetch_inode()
+   -> jffs2_iget()
+      -> jffs2_read_dnode()
+         -> jffs2_flash_read()
+
+fs/jffs2/wbuf.c
+    462 	spin_lock(&c->erase_completion_lock);
+    ...
+    488 		} else if (ic && ic->class == RAWNODE_CLASS_INODE_CACHE) {
+    489 			struct jffs2_raw_node_ref **p = &ic->nodes;
+    490 
+    491 			/* Remove the old node from the per-inode list */
+    492 			while (*p && *p != (void *)ic) {
+    493 				if (*p == raw) {
+    494 					(*p) = (raw->next_in_ino);
+    495 					raw->next_in_ino = NULL;
+    496 					break;
+    497 				}
+    498 				p = &((*p)->next_in_ino);
+    499 			}
+    500 
+    501 			if (ic->state == INO_STATE_PRESENT && !ref_obsolete(raw)) {
+    502 				/* If it's an in-core inode, then we have to adjust any
+    503 				   full_dirent or full_dnode structure to point to the
+    504 				   new version instead of the old */
+--> 505 				f = jffs2_gc_fetch_inode(c, ic->ino, !ic->pino_nlink);
+
+This is called while holding spin_lock(&c->erase_completion_lock).
+jffs2_gc_fetch_inode() calls ilookup() or jffs2_iget(), which reads
+the inode from flash, and it can also wait in sleep_on_spinunlock().
+All of those can sleep.
+
+    506 				if (IS_ERR(f)) {
+    507 					/* Should never happen; it _must_ be present */
+    508 					JFFS2_ERROR("Failed to iget() ino #%u, err %ld\n",
+    509 						    ic->ino, PTR_ERR(f));
+    510 					BUG();
+    511 				}
+    ...
+    564 	spin_unlock(&c->erase_completion_lock);
 
 
-There is a related issue [1]. I wonder if they have the same root
-cause.
-
-[1] https://lore.kernel.org/r/CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com/
-
--michael
-
-> These are the times with pm_print_times enabled.
->
-> Before a UEFI variable is written:
->   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 42 usecs
->
-> On each resume after it is written:
->   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 5000068 usecs
->
-> To reproduce the problem:
->
->   efibootmgr --bootnext XXXX && efibootmgr --delete-bootnext
->   systemctl suspend
->
-> It is probably a firmware bug that the controller stays busy. Even so,
-> the kernel does not need to read this register on resume. Fill the cache
-> in spi_nor_scan() instead, so that the read happens only at probe. The
-> cache is still updated when the locking bits are changed.
->
-> Claude Code was used to find the cause and to write this patch.
->
-> Fixes: b7b63475903c ("mtd: spi-nor: Create a local SR cache")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wiktor Krokosz <krokosik@pm.me>
-> ---
-> I found this on 7.3.1 with the linux-surface patches, which do not
-> change anything in drivers/mtd. I tested the fix on the same kernel.
-> After a UEFI variable was written, mtd_cls_resume took 1 usec in both of
-> the resumes that I tested, and the screen responded immediately.
->
-> The controller was still busy during that test. Reading 4 KiB from
-> /dev/mtd0ro took 3 ms before the variable was written. After the two
-> resumes, the same read failed with ETIMEDOUT after 5 seconds.
->
-> This version is rebased on spi-nor/next. I compiled it there with W=1
-> but have not run it.
->
-> I have not bisected this. In 6.19.8, the resume code does not read the
-> status register of this flash chip.
->
-> I used Claude Code to track down the cause from the system logs and the
-> kernel source, and to write the patch and this text. I ran the tests on
-> the laptop myself.
-> ---
->  drivers/mtd/spi-nor/core.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-> index 91e140f47..0a7015a50 100644
-> --- a/drivers/mtd/spi-nor/core.c
-> +++ b/drivers/mtd/spi-nor/core.c
-> @@ -3169,7 +3169,6 @@ static int spi_nor_init(struct spi_nor *nor)
->  	 * protection bits are volatile. The latter is indicated by
->  	 * SNOR_F_SWP_IS_VOLATILE.
->  	 */
-> -	spi_nor_cache_sr_lock_bits(nor, NULL);
->  	if (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE) ||
->  	    (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE_ON_VOLATILE) &&
->  	     params->flags & SNOR_F_SWP_IS_VOLATILE)) {
-> @@ -3532,6 +3531,12 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
->  	if (ret)
->  		return ret;
->  
-> +	/*
-> +	 * Only debugfs uses this cache, so fill it once here. spi_nor_init() also
-> +	 * runs on resume, where a busy controller stalls the read for 5 seconds.
-> +	 */
-> +	spi_nor_cache_sr_lock_bits(nor, NULL);
-> +
->  	/* Send all the required SPI flash commands to initialize device */
->  	ret = spi_nor_init(nor);
->  	if (ret)
->
-> ---
-> base-commit: ded8be76c0fa9ec26ffa03e8da27c0f60f0c8c1a
-> change-id: 20261229-spi-nor-resume-sr-40441f2e9661
->
-> Best regards,
-> --  
-> Wiktor Krokosz <krokosik@pm.me>
-
+regards,
+dan carpenter
 
 ______________________________________________________
 Linux MTD discussion mailing list
