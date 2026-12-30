@@ -2,95 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA884606A691
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 10:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB02606A31F
+	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 12:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ob7ou1wf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkwWDymw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oyANKBWP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Cc:
+	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nJQjhoFi7VFLrojX6+0H3iTap2yIInp1jpMc0LSRNbE=; b=Ob7ou1wfP8lE+lCKrJONyJHuZV
-	W/b0551ATRTimBHS7EuB1RyEZXV6C94Pl9jzGIBHodggSduCbQZhCccrm89ym8nGNG/pZUc3hl62W
-	fAZrmpExvxkaKUdRn440EIDRn+QZor+4wyLtkDTtgW8wl7/XaVu5P0m6xXz7EjzO/e/ou4Utwx863
-	X3Ua9s9VENnyOIxdP9knB5ccCA51ZjNtsjZqjAN1vlsbeeci+vqwvQWsMiUPjB5D2Xn5nwiLyPuBu
-	/ONkaHEqPW6vWSkZ7Z4zPDEUoPqVQalPzH/UkKDVu9rcjfz0XBbZIxPK7IiyAUIK5s0Di5usC7njn
-	LlGpV9bQ==;
+	bh=EtQd6DmXP8xQhtxrB3GiU9Xc3/edBNnIb5hcFcIDM7E=; b=oyANKBWPI1ddToopAIIkVwWDTe
+	H9JKVz5rwdS4Kgi7NgfT7f0jxWJHWP74tvjodWBB/MnkbAeAxLd3zAroNVro3ElooJv00wI0jP/UR
+	2h613tp3ytPjwLNCxVYCdQ2+xty2ryCtAYCDnaNpDSkCxrERYbJgL8xxZfW5Z88BAEhrMf4acY/ZD
+	sy7+iTFQe2A/yce2YPXp4InWosfzcEA2pVPRRQNUViV/2J0hkXJoHGgwXc4O0o0Xaot/NecHjX2/t
+	hP8JUIUZPKwK2e57gtnOngHrMcVd4dm5RrX4f42gVZRc6WCGCOkTdAa5jk2AINELaqTKKhjGGLBCx
+	1To5x3ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirDu-00000005Tdi-3xaP;
-	Wed, 30 Dec 2026 10:48:02 +0000
-Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
+	id 1xitA9-00000005eGC-0NqT;
+	Wed, 30 Dec 2026 12:52:17 +0000
+Received: from 0001.3ffe.de ([159.69.201.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirDh-00000005TWs-0fH2
+	id 1xitA5-00000005eCl-46n8
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 10:47:50 +0000
-Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cd69954c755so5433880a12.3
-        for <linux-mtd@lists.infradead.org>; Wed, 30 Dec 2026 02:47:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627668; x=1799232468; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
-        b=mkwWDymwUGXwnd/U/fwJ1dYSMJXhI4jUugEAMW5yZ2U1RQBnUieX7OAqLPEvHYGKrI
-         AOy3cXqKd27rfU7OYJNOt0vwvWaR1h5xKCKsLVxjgFbluvJvaKOW2jf/mNqNaNlWD8wk
-         PfDR9GBWCcOlILicDbcD8g8KhsGfnX+/0D0hjTYhk6g6fc1eG4Auf+l1020lnDpdsdRs
-         Z0KYbqCW1NFo1PXDC/xV0TZGRwMaMFM/DO8KzNFY1xjOVJ6RKX905QZSmJQdD+a218YK
-         /UprO6pZ+8GgeZInvusuCX5ETqcaaYIhVp8X02JctP84x50KO5oO1FluCOqJBw4e5mk/
-         RVLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627668; x=1799232468;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
-        b=a8dmxGCGEeGIb2h8ejJIvoPBsWh45I7RUyzDZm2uQv/8Unn+MFg/clj+VHDTwiMW5j
-         H0xZetLmufwhnhLrEH00U3N2wMS1H6ge0g0vO+sDq+27I4rbR8sZ9hFYddIlBxe9Qoi5
-         dzhP+gdkdBr2o7mPeuHVX2TC4Vxv1D1GPKrfuTLVPx8CGGg7tcMidzCh86oQFLkAxw8X
-         B8JkzAXvQ+IjKPAvwQkU0XEUakHPyUDoEKXZfdRR9oNmsKpTGGTlSEEGZTlOr9ewssJw
-         /UtBnFgjnD5sr5cCewUt5mdkMKcR0owXqnvNXtWCDAhb8jzTwhMSS2hAbOHe7G5JE8Y+
-         74ww==
-X-Forwarded-Encrypted: i=1; AL+hErGflNqRQKIAfOUTaFLu4/MxnGPX0F4yZgsTVtfyPGc6QTHGIgxhjlxwGlxl5xPoRfDcfZ9k2tTHqIM=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHzYC615+cxLsUqkLbfUPCrk9Z32sS8z3WdyZWBanR5PP+CgJ5C
-	Uv/WuyQeONYk6rojgIF/rj+Vqal6lOk2lv9D1mmIRAFgpz9HsbG+5qJg
-X-Gm-Gg: AZFdTZfVEKuivg+V5+o5pUSa0Z3mtPQPZ5FX13oFH5WNNJ9HDH+Yrf9XmrESIjxjqMk
-	H4nCVewC/+piupGGQVWCrdBEqAjaHbirDEMPhM8sDMHl9NJ81am5CEAS+8+oC5lbnnrghRMcT+3
-	6dhUo1MJag1L9/AqpLSy1TLh+tiM7aMC94cvSCHGtJgGkCd2fV0C0Nrn2opvy+WdlenLhTkmfEm
-	PpkCNRkfgIby9qUpkxQ2qoimc9hsiNAy2XIhYlAdsa1aqUcf7bpPxoVR7gOAdgoWnYAuHpf+naY
-	1ROHeaeK4pAK0JAkDihVAumhXrEBVWrBoRsV/bi5KN02V6azS2JX+ZVKe8JOtc6filbJozKSDEF
-	1F/gHk2Djr8YdrNRhykGcF36MngR+J2cxn5+GP5mud/rAG7SenXpTowfgiqLZN/gFh2U/zjTXgI
-	fkyRjg1LL0MrDbf/ME9SJI7SGtV8wzaizD+EEwdDBJ15vYX8PF73VQ1Og7K3MWDZR8u58baTczw
-	OMnrA0IFcY1WtmmbHQucV3X4fonlb105pb+Vu/930jmJNKmMW3bUiH7A8x1lOyn7FLv1qiTZhbk
-	wnbD0o1OfCRoy+cHlJLQhlpr8h1xw7SdT4CEMKmqhisOLNmWA5Qe9o7RUsFN
-X-Received: by 2002:a05:6a21:8281:b0:42a:558d:fe6d with SMTP id adf61e73a8af0-430ddb173demr23568633637.52.1798627667420;
-        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4633e8666sm10630440a12.10.2026.12.30.02.47.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Richard Weinberger <richard@nod.at>,
-	Zhihao Cheng <chengzhihao1@huawei.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] ubi: Fix races in volume update and atomic LEB change
-Date: Wed, 30 Dec 2026 18:47:40 +0800
-Message-Id: <20261230104740.428001-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Wed, 30 Dec 2026 12:52:15 +0000
+Received: from localhost (unknown [IPv6:2a02:810b:4320:1000:4685:ff:fe12:5967])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.3ffe.de (Postfix) with ESMTPSA id 0BC572D5;
+	Wed, 30 Dec 2026 13:52:01 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+Date: Wed, 30 Dec 2026 13:52:00 +0100
+Message-Id: <DNY2XRI6M0YX.1LUJZW21W9QAF@kernel.org>
+Subject: Re: [PATCH] mtd: spi-nor: do not read the status register on resume
+Cc: "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Miquel Raynal"
+ <miquel.raynal@bootlin.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Richard Weinberger" <richard@nod.at>, "Vignesh Raghavendra"
+ <vigneshr@ti.com>, <linux-mtd@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <regressions@lists.linux.dev>,
+ <stable@vger.kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: <krokosik@pm.me>, "Mika Westerberg" <westeri@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
+In-Reply-To: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_024749_219638_01DDC79E 
-X-CRM114-Status: GOOD (  24.51  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261230_045214_203726_95337815 
+X-CRM114-Status: GOOD (  43.01  )
+X-Spam-Score: -0.7 (/)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,362 +66,119 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_exclusive() prevents other users from opening a volume, but does
-not serialize operations on the same volume descriptor.
+On Tue Dec 29, 2026 at 11:48 AM CET, Wiktor Krokosz via B4 Relay wrote:
+> From: Wiktor Krokosz <krokosik@pm.me>
+>
+> Commit b7b63475903c ("mtd: spi-nor: Create a local SR cache") added a
+> read of the status register to spi_nor_init(). The value goes into a
+> cache that is used only by debugfs. The commit message says that the
+> cache is initialized once during early init. However, spi_nor_resume()
+> also calls spi_nor_init(), so the flash is now read on every resume.
 
-Starting a zero-length volume update during an atomic LEB change
-overwrites vol->upd_buf and frees the new buffer while leaving
-changing_leb set, so vol_cdev_release() frees vol->upd_buf a second
-time. Concurrent writes can also race on vol->upd_buf and
-vol->upd_received.
+Please not that this is not the only access to the flash in that
+code path depending on configuration and flash. So I'm not sure
+about this patch being correct in all cases.
 
-Serialize volume updates and atomic LEB changes with a per-volume
-mutex and reject new operations while either is in progress. Replace
-the updating, changing_leb, and direct_writes bitfields with booleans
-so flags updated under different locks cannot race.
+> On a Surface Pro 8 (Tiger Lake, intel-spi 8086:a0a4, Winbond w25q256jw),
+> this read can delay resume by 5 seconds. If a UEFI variable is written
+> while the system is running, the SPI controller stays busy until the
+> next reboot. The read then waits for the full INTEL_SPI_TIMEOUT, and
+> user space stays frozen during that time.
 
-Free vol->upd_buf and drop exclusive mode if starting an operation
-fails, and clear vol->upd_buf after freeing it. Only notify listeners
-of a zero-length update on success.
 
-Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
-Fixes: e653879c2697 ("UBI: implement atomic LEB change ioctl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/mtd/ubi/cdev.c | 56 +++++++++++++++++++++++++++++++++---------
- drivers/mtd/ubi/ubi.h  |  9 ++++---
- drivers/mtd/ubi/upd.c  | 37 ++++++++++++++++------------
- drivers/mtd/ubi/vmt.c  |  1 +
- drivers/mtd/ubi/vtbl.c |  2 ++
- 5 files changed, 74 insertions(+), 31 deletions(-)
+There is a related issue [1]. I wonder if they have the same root
+cause.
 
-diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
-index 8dd005e..64ba4b5 100644
---- a/drivers/mtd/ubi/cdev.c
-+++ b/drivers/mtd/ubi/cdev.c
-@@ -122,19 +122,23 @@ static int vol_cdev_release(struct inode *inode, struct file *file)
- 	dbg_gen("release device %d, volume %d, mode %d",
- 		vol->ubi->ubi_num, vol->vol_id, desc->mode);
- 
-+	mutex_lock(&vol->upd_mutex);
- 	if (vol->updating) {
- 		ubi_warn(vol->ubi, "update of volume %d not finished, volume is damaged",
- 			 vol->vol_id);
- 		ubi_assert(!vol->changing_leb);
- 		vol->updating = 0;
- 		vfree(vol->upd_buf);
-+		vol->upd_buf = NULL;
- 	} else if (vol->changing_leb) {
- 		dbg_gen("only %lld of %lld bytes received for atomic LEB change for volume %d:%d, cancel",
- 			vol->upd_received, vol->upd_bytes, vol->ubi->ubi_num,
- 			vol->vol_id);
- 		vol->changing_leb = 0;
- 		vfree(vol->upd_buf);
-+		vol->upd_buf = NULL;
- 	}
-+	mutex_unlock(&vol->upd_mutex);
- 
- 	ubi_close_volume(desc);
- 	return 0;
-@@ -324,12 +328,16 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
- 			      size_t count, loff_t *offp)
- {
- 	int err = 0;
-+	ssize_t ret;
- 	struct ubi_volume_desc *desc = file->private_data;
- 	struct ubi_volume *vol = desc->vol;
- 	struct ubi_device *ubi = vol->ubi;
- 
--	if (!vol->updating && !vol->changing_leb)
-+	mutex_lock(&vol->upd_mutex);
-+	if (!vol->updating && !vol->changing_leb) {
-+		mutex_unlock(&vol->upd_mutex);
- 		return vol_cdev_direct_write(file, buf, count, offp);
-+	}
- 
- 	if (vol->updating)
- 		err = ubi_more_update_data(ubi, vol, buf, count);
-@@ -339,19 +347,21 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
- 	if (err < 0) {
- 		ubi_err(ubi, "cannot accept more %zd bytes of data, error %d",
- 			count, err);
--		return err;
-+		ret = err;
-+		goto out_unlock;
- 	}
- 
-+	ret = count;
- 	if (err) {
- 		/*
- 		 * The operation is finished, @err contains number of actually
- 		 * written bytes.
- 		 */
--		count = err;
-+		ret = err;
- 
- 		if (vol->changing_leb) {
- 			revoke_exclusive(desc, UBI_READWRITE);
--			return count;
-+			goto out_unlock;
- 		}
- 
- 		/*
-@@ -359,8 +369,10 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
- 		 * as we want to make sure what we wrote was correctly written.
- 		 */
- 		err = ubi_check_volume(ubi, vol->vol_id);
--		if (err < 0)
--			return err;
-+		if (err < 0) {
-+			ret = err;
-+			goto out_unlock;
-+		}
- 
- 		if (err) {
- 			ubi_warn(ubi, "volume %d on UBI device %d is corrupted",
-@@ -372,7 +384,9 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
- 		revoke_exclusive(desc, UBI_READWRITE);
- 	}
- 
--	return count;
-+out_unlock:
-+	mutex_unlock(&vol->upd_mutex);
-+	return ret;
- }
- 
- static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
-@@ -413,15 +427,22 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 		}
- 
-+		mutex_lock(&vol->upd_mutex);
-+		if (vol->updating || vol->changing_leb) {
-+			err = -EBUSY;
-+			goto out_unlock;
-+		}
-+
- 		err = get_exclusive(desc);
- 		if (err < 0)
--			break;
-+			goto out_unlock;
- 
- 		err = ubi_start_update(ubi, vol, bytes);
--		if (bytes == 0) {
-+		if (!err && bytes == 0)
- 			ubi_volume_notify(ubi, vol, UBI_VOLUME_UPDATED);
-+		if (err || bytes == 0)
- 			revoke_exclusive(desc, UBI_READWRITE);
--		}
-+		mutex_unlock(&vol->upd_mutex);
- 		break;
- 	}
- 
-@@ -449,13 +470,20 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
- 		    req.bytes < 0 || req.bytes > vol->usable_leb_size)
- 			break;
- 
-+		mutex_lock(&vol->upd_mutex);
-+		if (vol->updating || vol->changing_leb) {
-+			err = -EBUSY;
-+			goto out_unlock;
-+		}
-+
- 		err = get_exclusive(desc);
- 		if (err < 0)
--			break;
-+			goto out_unlock;
- 
- 		err = ubi_start_leb_change(ubi, vol, &req);
--		if (req.bytes == 0)
-+		if (err || req.bytes == 0)
- 			revoke_exclusive(desc, UBI_READWRITE);
-+		mutex_unlock(&vol->upd_mutex);
- 		break;
- 	}
- 
-@@ -581,6 +609,10 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
- 		break;
- 	}
- 	return err;
-+
-+out_unlock:
-+	mutex_unlock(&vol->upd_mutex);
-+	return err;
- }
- 
- /**
-diff --git a/drivers/mtd/ubi/ubi.h b/drivers/mtd/ubi/ubi.h
-index 8a9ac60..cd76c9d 100644
---- a/drivers/mtd/ubi/ubi.h
-+++ b/drivers/mtd/ubi/ubi.h
-@@ -304,6 +304,7 @@ struct ubi_eba_leb_desc {
-  *                atomic LEB change
-  * @upd_buf: update buffer which is used to collect update data or data for
-  *           atomic LEB change
-+ * @upd_mutex: serializes volume update and atomic LEB change operations
-  *
-  * @eba_tbl: EBA table of this volume (LEB->PEB mapping)
-  * @skip_check: %1 if CRC check of this static volume should be skipped.
-@@ -355,15 +356,17 @@ struct ubi_volume {
- 	long long upd_bytes;
- 	long long upd_received;
- 	void *upd_buf;
-+	/* Serializes volume update and atomic LEB change state */
-+	struct mutex upd_mutex;
- 
- 	struct ubi_eba_table *eba_tbl;
- 	unsigned int skip_check:1;
- 	unsigned int checked:1;
- 	unsigned int corrupted:1;
- 	unsigned int upd_marker:1;
--	unsigned int updating:1;
--	unsigned int changing_leb:1;
--	unsigned int direct_writes:1;
-+	bool updating;
-+	bool changing_leb;
-+	bool direct_writes;
- 
- #ifdef CONFIG_MTD_UBI_FASTMAP
- 	unsigned long *checkmap;
-diff --git a/drivers/mtd/ubi/upd.c b/drivers/mtd/ubi/upd.c
-index 962f693..8cc2ebd 100644
---- a/drivers/mtd/ubi/upd.c
-+++ b/drivers/mtd/ubi/upd.c
-@@ -121,32 +121,29 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
- 	vol->updating = 1;
- 
- 	vol->upd_buf = vmalloc(ubi->leb_size);
--	if (!vol->upd_buf)
--		return -ENOMEM;
-+	if (!vol->upd_buf) {
-+		err = -ENOMEM;
-+		goto out_free;
-+	}
- 
- 	err = set_update_marker(ubi, vol);
- 	if (err)
--		return err;
-+		goto out_free;
- 
- 	/* Before updating - wipe out the volume */
- 	for (i = 0; i < vol->reserved_pebs; i++) {
- 		err = ubi_eba_unmap_leb(ubi, vol, i);
- 		if (err)
--			return err;
-+			goto out_free;
- 	}
- 
- 	err = ubi_wl_flush(ubi, UBI_ALL, UBI_ALL);
- 	if (err)
--		return err;
-+		goto out_free;
- 
- 	if (bytes == 0) {
- 		err = clear_update_marker(ubi, vol, 0);
--		if (err)
--			return err;
--
--		vfree(vol->upd_buf);
--		vol->updating = 0;
--		return 0;
-+		goto out_free;
- 	}
- 
- 	vol->upd_ebs = div_u64(bytes + vol->usable_leb_size - 1,
-@@ -154,6 +151,12 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
- 	vol->upd_bytes = bytes;
- 	vol->upd_received = 0;
- 	return 0;
-+
-+out_free:
-+	vfree(vol->upd_buf);
-+	vol->upd_buf = NULL;
-+	vol->updating = 0;
-+	return err;
- }
- 
- /**
-@@ -175,15 +178,15 @@ int ubi_start_leb_change(struct ubi_device *ubi, struct ubi_volume *vol,
- 	if (req->bytes == 0)
- 		return ubi_eba_atomic_leb_change(ubi, vol, req->lnum, NULL, 0);
- 
--	vol->upd_bytes = req->bytes;
--	vol->upd_received = 0;
--	vol->changing_leb = 1;
--	vol->ch_lnum = req->lnum;
--
- 	vol->upd_buf = vmalloc(ALIGN((int)req->bytes, ubi->min_io_size));
- 	if (!vol->upd_buf)
- 		return -ENOMEM;
- 
-+	vol->upd_bytes = req->bytes;
-+	vol->upd_received = 0;
-+	vol->ch_lnum = req->lnum;
-+	vol->changing_leb = 1;
-+
- 	return 0;
- }
- 
-@@ -358,6 +361,7 @@ int ubi_more_update_data(struct ubi_device *ubi, struct ubi_volume *vol,
- 		vol->updating = 0;
- 		err = to_write;
- 		vfree(vol->upd_buf);
-+		vol->upd_buf = NULL;
- 	}
- 
- 	return err;
-@@ -414,6 +418,7 @@ int ubi_more_leb_change_data(struct ubi_device *ubi, struct ubi_volume *vol,
- 		vol->changing_leb = 0;
- 		err = count;
- 		vfree(vol->upd_buf);
-+		vol->upd_buf = NULL;
- 	}
- 
- 	return err;
-diff --git a/drivers/mtd/ubi/vmt.c b/drivers/mtd/ubi/vmt.c
-index 50192b9..c3df210 100644
---- a/drivers/mtd/ubi/vmt.c
-+++ b/drivers/mtd/ubi/vmt.c
-@@ -175,6 +175,7 @@ int ubi_create_volume(struct ubi_device *ubi, struct ubi_mkvol_req *req)
- 	vol = kzalloc_obj(struct ubi_volume);
- 	if (!vol)
- 		return -ENOMEM;
-+	mutex_init(&vol->upd_mutex);
- 
- 	device_initialize(&vol->dev);
- 	vol->dev.release = vol_release;
-diff --git a/drivers/mtd/ubi/vtbl.c b/drivers/mtd/ubi/vtbl.c
-index 06d87a3..15f44e3 100644
---- a/drivers/mtd/ubi/vtbl.c
-+++ b/drivers/mtd/ubi/vtbl.c
-@@ -534,6 +534,7 @@ static int init_volumes(struct ubi_device *ubi,
- 		vol = kzalloc_obj(struct ubi_volume);
- 		if (!vol)
- 			return -ENOMEM;
-+		mutex_init(&vol->upd_mutex);
- 
- 		vol->reserved_pebs = be32_to_cpu(vtbl[i].reserved_pebs);
- 		vol->alignment = be32_to_cpu(vtbl[i].alignment);
-@@ -626,6 +627,7 @@ static int init_volumes(struct ubi_device *ubi,
- 	vol = kzalloc_obj(struct ubi_volume);
- 	if (!vol)
- 		return -ENOMEM;
-+	mutex_init(&vol->upd_mutex);
- 
- 	vol->reserved_pebs = UBI_LAYOUT_VOLUME_EBS;
- 	vol->alignment = UBI_LAYOUT_VOLUME_ALIGN;
--- 
-2.34.1
+[1] https://lore.kernel.org/r/CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com/
 
+-michael
+
+> These are the times with pm_print_times enabled.
+>
+> Before a UEFI variable is written:
+>   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 42 usecs
+>
+> On each resume after it is written:
+>   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 5000068 usecs
+>
+> To reproduce the problem:
+>
+>   efibootmgr --bootnext XXXX && efibootmgr --delete-bootnext
+>   systemctl suspend
+>
+> It is probably a firmware bug that the controller stays busy. Even so,
+> the kernel does not need to read this register on resume. Fill the cache
+> in spi_nor_scan() instead, so that the read happens only at probe. The
+> cache is still updated when the locking bits are changed.
+>
+> Claude Code was used to find the cause and to write this patch.
+>
+> Fixes: b7b63475903c ("mtd: spi-nor: Create a local SR cache")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wiktor Krokosz <krokosik@pm.me>
+> ---
+> I found this on 7.3.1 with the linux-surface patches, which do not
+> change anything in drivers/mtd. I tested the fix on the same kernel.
+> After a UEFI variable was written, mtd_cls_resume took 1 usec in both of
+> the resumes that I tested, and the screen responded immediately.
+>
+> The controller was still busy during that test. Reading 4 KiB from
+> /dev/mtd0ro took 3 ms before the variable was written. After the two
+> resumes, the same read failed with ETIMEDOUT after 5 seconds.
+>
+> This version is rebased on spi-nor/next. I compiled it there with W=1
+> but have not run it.
+>
+> I have not bisected this. In 6.19.8, the resume code does not read the
+> status register of this flash chip.
+>
+> I used Claude Code to track down the cause from the system logs and the
+> kernel source, and to write the patch and this text. I ran the tests on
+> the laptop myself.
+> ---
+>  drivers/mtd/spi-nor/core.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
+> index 91e140f47..0a7015a50 100644
+> --- a/drivers/mtd/spi-nor/core.c
+> +++ b/drivers/mtd/spi-nor/core.c
+> @@ -3169,7 +3169,6 @@ static int spi_nor_init(struct spi_nor *nor)
+>  	 * protection bits are volatile. The latter is indicated by
+>  	 * SNOR_F_SWP_IS_VOLATILE.
+>  	 */
+> -	spi_nor_cache_sr_lock_bits(nor, NULL);
+>  	if (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE) ||
+>  	    (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE_ON_VOLATILE) &&
+>  	     params->flags & SNOR_F_SWP_IS_VOLATILE)) {
+> @@ -3532,6 +3531,12 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
+>  	if (ret)
+>  		return ret;
+>  
+> +	/*
+> +	 * Only debugfs uses this cache, so fill it once here. spi_nor_init() also
+> +	 * runs on resume, where a busy controller stalls the read for 5 seconds.
+> +	 */
+> +	spi_nor_cache_sr_lock_bits(nor, NULL);
+> +
+>  	/* Send all the required SPI flash commands to initialize device */
+>  	ret = spi_nor_init(nor);
+>  	if (ret)
+>
+> ---
+> base-commit: ded8be76c0fa9ec26ffa03e8da27c0f60f0c8c1a
+> change-id: 20261229-spi-nor-resume-sr-40441f2e9661
+>
+> Best regards,
+> --  
+> Wiktor Krokosz <krokosik@pm.me>
 
 
 ______________________________________________________
