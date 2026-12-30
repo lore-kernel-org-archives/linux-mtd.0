@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A61606A31F
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 19:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91006606A31F
+	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 19:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hm2F/2vx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=XFFK4irV;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=sQZB+QPA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jys8lgTb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SS8vZLOi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=PjI4avhT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -15,96 +15,96 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Qt4fVXPPPpUP1kpSXXujCKSPZTH467MTUkE9qQutxVs=; b=hm2F/2vxvVaC/AFr/JPc+LUHOP
-	fjMs4kyuHKjoOEef8NmtgH0/Vr1q+q5SvwCug2LUVyzydcPLwMf9Fqwf1jDLY2F/8B8E8V8nWrUjF
-	sngqOr552bPaiT9c2qdr7UUKG05pLY9Id/w1s4O5AQB2lm0FdELuAY24n1Lc+FtzXeeeC7FSIKFUL
-	s+y37z4PokFIp7DtW2QvfYnMIs+FFPwjCAOQqPcCLonmSB2vyKZrg9TZzdBUbq/iJQ3JXTCperIVh
-	4V0Q4Yi/vytQZcPtanx6wILchd6La4KsCFxYavWFhzTlAKfIt5TM6C9plQ2MszfPiK2lFzxHhZ9q8
-	k4oR9FkA==;
+	bh=93S79E+o4iUHFY+PnIuIke7l0VO8FL4PsIEZSx0bt1g=; b=jys8lgTbQxYStt0ghpNhc3sPz/
+	m/iznI6MSR9ReHpX2j3oCKze9GVSYlNJYwakRaDosgaFjEuR2AAdavcFZB3eYi9YQpPz0hS55OOCz
+	IhVAIXFphaUsr3SqKMP0mw43nIgl5/H+D38TopoVjxySyl80rYXjFHMM7eWlYTwGX0RRqYNd+/AwW
+	LDX1dFlDlNZYt9JlT3AZTopz/Etr/PGkgnLMCeaV4xioJKoVjS4ORysDncb49yx4imWsuQeFoS6JS
+	Qk1UHRkpsTVim0kpdvxSC9W+SHGx5l6Jx0JBdetwPWjXnqZ2hBcO/wPrK0XoYPOG4XhqauAThexyT
+	YQRbDOmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xizHx-00000006HPY-0ytD;
-	Wed, 30 Dec 2026 19:24:45 +0000
+	id 1xizMQ-00000006ICQ-3oXr;
+	Wed, 30 Dec 2026 19:29:22 +0000
 Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xizHt-00000006HPC-2RqB
+	id 1xizMO-00000006IBo-2Tbo
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 19:24:43 +0000
+	Wed, 30 Dec 2026 19:29:21 +0000
 Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGIxuE4046043;
-	Wed, 30 Dec 2026 13:24:29 -0600
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGJ6ck4046245;
+	Wed, 30 Dec 2026 13:29:08 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=mCbLuFrzBdxr0N12jJn80Pix9lcJfE04JU16e9Gpq
-	Pk=; b=XFFK4irVfQ2JxuqyBkD0BwxkV44U8zm3ixSrSnTF2aRc2nb3ntbFSCXWD
-	7RXz4qyeGmAW18Nf7xkc8Q/sFMc9XL+PER28902yRuIxIxBCyHeBKpyBCbTaHhv0
-	R6nC9yGFmF695zT8ISSsx8JHwUAdWUUYThStHLgkxfngTVoKytQoD3cUGbsvjfZj
-	/7/ziT2w6UrWfPxoFcvpkvkYZUn+S6FEu/MuCyJAG+P1GUyiYGF7x0n1lgEutTFI
-	C3xXEFdieFC8cf4RAnQiF4qiROTLYKdS0A+59p/ReQkvlUFJ/hoiLskotxtqiSL0
-	8jnUfsZFYEOltCAu/HQJVDFONDUGw==
-Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11011027.outbound.protection.outlook.com [40.107.208.27])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jvy4xja7x-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 13:24:29 -0600 (CST)
+	proofpoint-05-2026; bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4
+	dg=; b=SS8vZLOitlNcjk8aE7a2PGBXmHZm9917cFfSmLLBXJwBJyGbyMh2LNlCF
+	XxZDd+53xD34tdRbqtPf/ePjuuG3QQ2/HnFcdlrxm+M8y9HGeoCzmqLxbSBYjog8
+	PKqp96bkOPkFTzhGXbVdAqlm3nIwvkpXzIcxxB2SYRs9HsNlvrZD8qI1C+3+cs4k
+	P5funM75gp3BA7UjRWh32u2SwyXhCYJYe8Vx/6mxY7vfJ8pQtIlAY1BtfX2qutPM
+	a5q+Z3bCgVcw+o2AcUtulxHfPECQT5zNL08p14pfSbHmPPKSg/ID25zGCA8USvbT
+	EYalZNzhkO0mbJ8WCCG55yXLWHfEw==
+Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralusazon11011008.outbound.protection.outlook.com [52.101.62.8])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jvy4xjanb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 13:29:08 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ij6AkWBXb0eu5q+6XZwcjut3r63KnTjjA9rRPnlLracQN7iwKD2bUSrDVbxe+ywoJOVjyGAxcMmCvoY0yDD/NcABh8Q2esjMn7Bxf3zoOOKkx77TvjoRCoBDVUrXGY95TifV4LzrCWR8qUBBOGFsnih8nJYAgDHdPGqLudJdMvK9AlViwVqyWsYdhruxM23kTzlFYYcfEQeAgDvthMzlxtTDjr77wGGHaMVye5xaYE4dkUtO1UlBKvonqKC0R8AwivfnXTAf7OUrnJys7DfNz5FVfRyQSpHNJb0+9DTK/P8YVuRNpI2UsQr8OjoK+ypQZ45i3DrJCuAWlgIOnimOfw==
+ b=jBHtv/ynLUzGKQmcpCFG+nZ8FK3b0ClyiEwB5L/SqNyNg+Uw6QwAMiOMhIrf+yu49KOj3H1tOtFVY/XUdy881JRPkvTQPd8fmNp1db9IYl6JlkUp1K9pbFDhsTR+hj5APi4IiAP5D8EQ5e0vakeLS1OV8MmumUIec/frUGy43J/OQBnfSdis+fEbcptMo8n6/xXYeVl5r3nzvvO8mjA/usFeAcrBxvro4AkGspU0qrwRNWkKIBaAxkDeorT85ibdCwyfWcETRTp9nca2s83XAaCBrLqZHDo2xhb1NKNoaPhfrRpvjlhGAL8U6kjbYZrA8XXZM42+08XnaAoW+nhcLQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mCbLuFrzBdxr0N12jJn80Pix9lcJfE04JU16e9GpqPk=;
- b=Hf912G1vVI4aUeeY6WS46IfOEHQgAwA9kQhpu8w+lKK09hZxyvqx09F3swpTAZJX63+75/xcKTjlZX+XmwONAHrs4JYAHawn5e5jkYjasJj7q3jn1ByYm5OpRKzQkwQ9qPQhHLha2jM+DDn9Jnkt6r3pjl4zjIqD0fJUXR0ZqmRI4JbacUJFWxEsQucCLiEOzAgmF2MCwxMV5vMGoAN7xhUXOSj9yJb+LCHDqGN5LTCr7HQ4UGvycfoB2S9U93q/9ZOp8zmqwAl/Q2+NPbnCzwSYfB0u+vkr8I4KLaplr8fN8cP4LqFooPq/H6+VqWZpPpkcUxsDGV+Lx9mNo/ADDw==
+ bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4dg=;
+ b=t12RYQh0MWX6GTsBY6/1ItFMw0bwH+137e+emoBhvSxzMZ8XfMtZsA2zdp9jAnroDR+1qlsN/LVH2oSyNaaw829U2pssfqgrqxAcZpASke5K8ACEmrgiWEd9J9860Px2zA9Z3Ap4vQTFtMh+Y2eGLXWRv6HpgDTQvD0Zj08iAIF7Tb1ugoUU2GoBVyQWlZlqrSu6BXlJxn4mYwtMSk62fEAjYhHsnFwTYzqBNZN5DtGPpThj79QpIoj2BvBf46rQpdieln5zxZYU/dTiF5iZd0r6i9wiSlrLxEYOoxVevRoftDcFJXhCNwpCtU13OnYhm+Vf292LPpUMRt2MQ5+66w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.23.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mCbLuFrzBdxr0N12jJn80Pix9lcJfE04JU16e9GpqPk=;
- b=sQZB+QPAJUR7O6FQkWALfTPBq+AkUivLP8XfDMWI6Fa1hYP07ytxfNfWhTC60faf9Fi7dY0iQL+y2vR5ChXOr+bygX1/2a3gO/i9jKDGKLqZ/LVELA9UuPACl19lN/jEmZamMUF+E5KC5jQ5Od8GC4VwdJ/e44spdjfn6R0hbxs=
-Received: from DS1PR04CA0004.namprd04.prod.outlook.com (2603:10b6:8:44f::19)
- by CY8PR10MB6633.namprd10.prod.outlook.com (2603:10b6:930:57::8) with
+ bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4dg=;
+ b=PjI4avhTLlfjDyM5TobRK3qgMHONRl1im/5PJ0dSEVxA2W8qy2nprn3Uqxi6St0YbFRE7mWD2NQENI+XuMvLrpCpYqKW2E398bcUCiybBkl570P0+lCY/jVsQ/ufVhmNzQFTz9PMyKJ9BD/Hc6BL50179oLJDLXjS8RL17cmUtM=
+Received: from SJ0PR03CA0337.namprd03.prod.outlook.com (2603:10b6:a03:39c::12)
+ by DS4PR10MB997647.namprd10.prod.outlook.com (2603:10b6:8:31f::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 19:24:20 +0000
-Received: from DM3PEPF000265C6.namprd03.prod.outlook.com
- (2603:10b6:8:44f:cafe::56) by DS1PR04CA0004.outlook.office365.com
- (2603:10b6:8:44f::19) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 19:27:57 +0000
+Received: from MW2PEPF00014678.namprd04.prod.outlook.com
+ (2603:10b6:a03:39c:cafe::28) by SJ0PR03CA0337.outlook.office365.com
+ (2603:10b6:a03:39c::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 19:24:20 +0000
+ Dec 2026 19:27:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- DM3PEPF000265C6.mail.protection.outlook.com (10.167.23.187) with Microsoft
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ MW2PEPF00014678.mail.protection.outlook.com (10.167.249.185) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 19:24:19 +0000
-Received: from DFLE202.ent.ti.com (10.64.6.60) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 19:27:56 +0000
+Received: from DLEE207.ent.ti.com (157.170.170.95) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
- 2026 13:23:34 -0600
-Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE202.ent.ti.com
- (10.64.6.60) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:27:37 -0600
+Received: from DLEE202.ent.ti.com (157.170.170.77) by DLEE207.ent.ti.com
+ (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
- 2026 13:23:34 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 13:27:36 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE202.ent.ti.com
+ (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 30 Dec 2026 13:23:34 -0600
+ Transport; Wed, 30 Dec 2026 13:27:36 -0600
 Received: from [10.24.50.21] (santhoshkumark.dhcp.ti.com [10.24.50.21])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BUJNSjm2156899;
-	Wed, 30 Dec 2026 13:23:29 -0600
-Message-ID: <755e2871-d456-4803-8386-f3080cb4a277@ti.com>
-Date: Thu, 31 Dec 2026 00:53:28 +0530
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BUJRUNW3199137;
+	Wed, 30 Dec 2026 13:27:31 -0600
+Message-ID: <4ae48ff1-6386-4934-b727-24b0329795d0@ti.com>
+Date: Thu, 31 Dec 2026 00:57:30 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 12/19] spi: cadence-quadspi: enable PHY for direct
- reads
+Subject: Re: [PATCH v12 16/19] mtd: spinand: negotiate optimal controller
+ operating point before dirmap creation
 To: <sashiko-reviews@lists.linux.dev>, <broonie@kernel.org>, <robh@kernel.org>,
         <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
         <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
@@ -115,51 +115,51 @@ CC: <devicetree@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
         <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
         <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
 References: <20261222203126.648930-1-s-k6@ti.com>
- <20261222203126.648930-13-s-k6@ti.com> <sashiko-outbox-284970@kernel.org>
+ <20261222203126.648930-17-s-k6@ti.com> <sashiko-outbox-284979@kernel.org>
 Content-Language: en-US
 From: Santhosh Kumar K <s-k6@ti.com>
-In-Reply-To: <sashiko-outbox-284970@kernel.org>
+In-Reply-To: <sashiko-outbox-284979@kernel.org>
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265C6:EE_|CY8PR10MB6633:EE_
-X-MS-Office365-Filtering-Correlation-Id: a7fe3230-ab9d-4313-3af7-08df66aa80c7
+X-MS-TrafficTypeDiagnostic: MW2PEPF00014678:EE_|DS4PR10MB997647:EE_
+X-MS-Office365-Filtering-Correlation-Id: 760806f2-3333-4f38-f63d-08df66ab01ea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|261223233116899003|376014|7416014|82310400026|36860700016|23010399003|1800799024|4143699003|56012099006|6133799003|921020|22082099003|18002099003|261026130827099003|261022075727099003|261026140227099003|261021135927099003|261022105027099003|261021123027099003|261021130227099003|261021133027099003|261021121427099003|261022113327099003|261102123227099003|261009223027099003|261022115727099003|261026135527099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: jvJedxs0Lim/mlsH9Mb0HnlJe1jWFgKe4S9WHvp+0o+yMyOsT3Tl50dAlCDf/QMeCj7/YYuupyD+Hj+MOvfueJ07+F762XITsJFDYXj6wL9ApSzppKFflLxOdoryPmPxWiaDgfKgsUJ6/rknzxmXc/f1V8WsOkkXz3mnACeXt1K2G+zHNTIgehuFmVnpFD0xNw9g3Pi+8VE79dauePT0vZ2Clh7ivQ5X7NbTzEcXSZbzgB8A+foNY/gK67TUn82fZGmkwuNJJ2FfzI0RFRB2Wg3m7lZHQnFzWUEkKZ/Ks5i/0ZJ7ZeNih3nO/+N+jT5F0vQrqBOwCdNq9UVSfiHY4WtuZ71jtv50yOrfXT3rLybz+dZJsGd6Ce5BdDCD3e/ke1Z1b2r7mwlLoP+KI8+Ggi5vh2ZCDKIni8T22P8YUwx/6QamIU29WgWnMVQhSM1Yt4XZUVewQH+DuzxPBkGHOLIa4ajPpgS/jROUMlMRai+j9qwKzQ0SpXqyKdpxmUJiSLPdB99N6DZQoJ1eq9ns0fjKBsV++PX610pwWAm1el1nXqpcQ9peBB2SFG/zAhrNEv3ABMnr5kJST8MuuYvC54cRPxH3yy7s7vbedNoA9re8A5XWgko8IFC3Jd12iAO9K/Ljwgv+Er9QafiKpT5YibypLGQATBB7sY5Di0jtNRapDXC5Mcbo5F4t+Bmq/G5qsGtmf1miF1PICyyTdISj9K09knfu63XrdX/iHFwLqpEitW2XPDAT1kRV+KAw7v2o
-X-Forefront-Antispam-Report: CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(4143699003)(56012099006)(6133799003)(921020)(22082099003)(18002099003)(261026130827099003)(261022075727099003)(261026140227099003)(261021135927099003)(261022105027099003)(261021123027099003)(261021130227099003)(261021133027099003)(261021121427099003)(261022113327099003)(261102123227099003)(261009223027099003)(261022115727099003)(261026135527099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|261223233116899003|7416014|82310400026|23010399003|1800799024|22082099003|18002099003|921020|10067099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: vu/j5qk91HWrdtuWrjeG9tFSo3lTl+nguIo1UD1HrdbIn8flarEz8yUACPYSAsgnvlvgFJFx+K5HUjUJilNjAmdOhy+hU1arsqqeYPmBFjewnC7D5fe2ZP4XROnCFRpJfB1nA7gjvR2J1ZLmwAJGIpaoFL7zxRDO9UFHjwnZxEbhVQtPub/IHZYmIDB+U6oAEKJYO5l/wCqlU73LgCv1FGpWxAl/Tj5HynwuJS7jEqTrYKp2XWskcvO3J8RllzWc+AOCn15OEOnOcALLFI3e4eW9f2st9s2DKuZrtOAkRdPITaFYPjOFS2oVlUVzaB3+QIpq6VsVtKVB0Fwek0Ae1eU3jpFKewwG4URQKejCIc2H9dcaGy7S94cdKHQJVJwGTLtx0+0a5li2pR+3rqSZ3dvKvqfRlMEFfP7g2ZCmI+aZzHb7SUuuEXmbD3X0a09xK674pjmDS+L36uNJRXN0lQz8QK9NHLX8GUvPfeVoSB6GtpOt3UAc1M04X9WDGFpyF7no9xOdG0fRBvaKnYwIxzjYZsSQJFf6EUYJ2ZxWwetvrgx/jnw2+WPsrN1KePMCLLhK8XqP5U6914mG7Cz2iwNhk1tpHy2vKu5NnQauZMSbtadbXIR2yyeVhjrukrYijrk0kuZwQQAwaDVcIiaxrvPDK67gCpc5cMFER0J48g5O/fVagaz0Kd4RgwQQq+ITr4YGYbYEJRwp3eunGWf9DouHXkELtYjOrXSA9elxZu93rXYWGmBb4cKTzl0Hxef2
+X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(261223233116899003)(7416014)(82310400026)(23010399003)(1800799024)(22082099003)(18002099003)(921020)(10067099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cVHiHQv3CTTcNMQvapFcBskYXxOA92C/AMrM69u3qMFzxP0jIi3W6r7YQSKwdgj4gGm4dC3bHoheduByBaqpzpe5Cn6HlF4NVeLnA/wdZj81Wv4jZWeDUMeI7IuCj+A7oi5w1sXYUldsT6WpACDUfKMFfHulLRzcqrShKVabm939JkZrLbpnNhdoIOk8JWhN+0IMN+eZ2obJmebdORXNYcPAMZoAJ6vOMZ4WoYPYedFztIV0Z8l5CDzNBS1BGS66+R0LWWEkAf/tAi6+hNyFBWH/y3iglIM2j5ZDxRSsLjO8EkzKdL0aM4L4ZEuHi7d54ygiWcKXEh20z543ua6SIbJIFGg0jPW3TqjJJPdclE226vDMer61l343Yu/gu7acOPNFLEKGjiq4MgMjnxhq8GCJeEpRwZrHS/u0TDJKjpMyyHbuZBsRzTUojBLxM9KF
-X-Exchange-RoutingPolicyChecked: CnmPsq0xypGLaEyn1eWvTk5Msmtfc8uda9Xt33qwUPxqfu6sgtEwKRGJavz21taWSa6YoTsg5g7DxH8E2m0EwxbpUK8vjpsQPVX5WeOAlFsiQtS1GwCpRChZgUFYD9FS0pvIwkVUB1PiTac7u3DrmslelEzGLv+HgnZXrTswbIfH3PUgMaA4fY/eFgYPz4wgl3ISASDaIb3w4awC7BotIbijv1y1pMsdQYJUEIv/wrDdo30aE1omUf2MweTfPvi/TO0QlpAIa3lNgDetlbmyQJWtpjtMl6ckhGFRTWVKcT5sjhcri9/5fAQUrTTSqtIP5fArv+P4Grd40BK3qYZ6vw==
+X-MS-Exchange-AntiSpam-MessageData-0: qWSOv2OQ3+Sb9bdHVfXmVwClqX/1k48JrD69NH6lx/0c5kpRp5qhxji5d4jzETSf+nxKLL6B4FGLQLQLMFnucBLpbeCb2Z8sSOrUlqG8k0U49n7mHIIJe3BBAvB++zefLlZcBbOCG4mgI/YP8KZb8EbIEPZCgiRsJq5b81hZ4w9cRvaPgB3lt9JZPD9seHlbCE3l0wssanqpMcMdngmhiAwjcruIpgy+GV/xMGlkvXIa8y+G+wknF0AnfRpzFBt/8LEeLGlSpsLc4coQYA9htN0RjfcBW7CB7ZfncxOvQeX/Wv1TLu/de43KT2R0b/X1PBY9niDMyEpRmzqJnsRo6LMx5juVlOWqVrqLqDGv7mYSp1pXVL6NPptU0J0Q/TI79+kEcqiGCx2taHBXP5ix/wP1rxTmzQBghvou+OkPqIByYnRX4+3dKvG2Fz/lrAeO
+X-Exchange-RoutingPolicyChecked: g6WFj2PwuIKIDUlTA8yOaY1ZguRDTB8DKLqQ067DfPg7AWMFk74TuEGXy6PBgQobNC1DWxXk56nN6YepIGIAel5lUxPjSVMpcONDT3ZNMXHUjfqrHgDMuCAjLY89EhdmCBQknJ7+P6xKXVzCe4g3a6OE0us/H6shJIP/Ytdi3cb9K/2qe25/cM73iMsii2JoF5CI4X6oHDBYhVA0PuFsYTux5vmuxnV48RHNdehbgjrZMjFAIUUwF9GYugGAUPTYehgXk5THcSImi1PdQ5ywuzxD5tZ8OySRlUuUbwsVN1Snh6lh/gSIXiKvNvKbmEZdMhflZqDxf1IUu76N4j2Z8A==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:24:19.9959
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:27:56.6130
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a7fe3230-ab9d-4313-3af7-08df66aa80c7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 760806f2-3333-4f38-f63d-08df66ab01ea
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265C6.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: MW2PEPF00014678.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR10MB6633
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfXzhKRmSpmpdoM
- Xp1lb7Vz/hE1MpQUoarnoHZux/AhB2Vrer05ISlIcyDtZzxlAoq9jq+pSgZRDxSbfwOMR/j5m6H
- tefD4eR69EQ2ZeBTH+GJNAjRAjJyGdUaxlqQAxB2tczowpuuX6is/Nw5lKTw0NJZc0mdjNZpnkc
- fnMXp+v3/SKmfjPtN5fzNJlr3LgH4I5CMM8zumYZSyHgOTrCM5bc5bq97Sb1P5K/b6AKuxSJ9Zl
- lr/kvzYnm6mQqkQoU6VbL0Y87Qr6x2lUUQU3UF2Ob5mCUxBGA9ci+Doaezwt0jQDpXhz+XkfXJ+
- nlMwq6/zevREn2c41JW4jy8QOZNf2zE9TIK+otU2zwVjLeV+h5yiEcVjj0kvjrw7NYsD00H1nuc
- XIlvbGRnDZsgFyZlU8mtBOM0UZgzuRZ8zAEy7Lkh5M7cqJwx/vUl6awf+JcOYpwM2sk1PwOV0JE
- bTGbqzHdZ2S4b161pRg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfX+XlxC0WhoY8s
- EP3UR+vLxb9vI2gtmiQTUN345eATJX9rfo1K3fyCuInOCeyYPrDBT5CAo+JpjMDCQEppZzC/K39
- wNSofuqQl54iI3wdIvYPYI7uxB6aWek=
-X-Proofpoint-ORIG-GUID: zLz-HJLq45Dy4bkaz3iEOXmAy0xdFEp4
-X-Authority-Analysis: v=2.4 cv=Y81tIReN c=1 sm=1 tr=0 ts=6b355a6d cx=c_pps
- a=iNm6N7YJuWyXLwPauF+ZSw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR10MB997647
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfX+Qd0mroYiiiu
+ GOfX62U7+IXajsVAcIViJJd0sXlM5ilUYUBgrNmd6ajOShoNvMCGPMNCK5rNz8Q3h6V8caIDs5d
+ OSSUZOWou6DGJCKWWoe0RSuqKQj8apxN+FDiJ3ltECYlbD95LZYiZeLg6HEXjZXLT5xQ6ztDEaH
+ 0TEmxDjS376VloMzGCZreQslousVaEqPYLq7TA/klYruvIpt3hyOZjrNX2uCdohVVD4ZgN/7aC9
+ /57ctZKQpM7iodzIJXVCyhuDdOz+Zy3aNqN2LPextKzYeK0/kflNAbVXfKhPY7fxdQL9SyHdJKx
+ dvT8a8RIUOyHD5x0iZP1ZiBeVtQOP17ju1d6sd3eovbn5yzAodsqOW7J3o0BLB1qx9mbGkUL0vH
+ pRgz/otIbC/U4D3T17IzvESq0xy0GFTqM7W5In6xz3S84G8iWOekVwUEFgYHB9nrHhzrHhyMJN6
+ oKm0tUWggYVB/km+2Lw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfXzA1kh1gLl1cV
+ qVUK7EAT6YauNBkt4oYPcHNLqYX1mFaPVwlEIPOX9+SZt8thr3s8R0EtyTa6z0/F8/LKb+nlkGZ
+ z2poxH1cgmIn2/Gkdc3On+RMP3qRLFo=
+X-Proofpoint-ORIG-GUID: vP_hfD-55OYJTSvUcQPzemBwChc7qGkX
+X-Authority-Analysis: v=2.4 cv=Y81tIReN c=1 sm=1 tr=0 ts=6b355b84 cx=c_pps
+ a=fYaSdR3m0whpxnlOBVIaHQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
- a=kovLo370MzuvqgE-e88A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: zLz-HJLq45Dy4bkaz3iEOXmAy0xdFEp4
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=2verlnqNDkQjjw3rlGsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: vP_hfD-55OYJTSvUcQPzemBwChc7qGkX
 X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=12011
  signatures=596817
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
@@ -169,8 +169,8 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612300075
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_112441_757588_CB48EEBE 
-X-CRM114-Status: GOOD (  21.50  )
+X-CRM114-CacheID: sfid-20261230_112920_759972_887AAFB9 
+X-CRM114-Status: GOOD (  21.43  )
 X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -193,256 +193,236 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 23/12/26 02:20, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On 23/12/26 02:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [High] spi: cadence-quadspi: unsafe reclocking in
->    cqspi_direct_read_fallback()
-> - [High] spi: cadence-quadspi: PHY direct reads >= 64 KiB violate K3
->    UDMA alignment
-> - [Medium] spi: cadence-quadspi: global PHY DLL lock state tracked
->    per-CS in f_pdata
-> - [Medium] spi: cadence-quadspi: double reclocking on indirect and
->    fallback reads
+> - [Medium] mtd: spinand: ranked tuning fallback can demote to slower bus
+>    mode
+> - [Medium] mtd: spinand: cont_read_possible stays false after tuning
+>    switches op
+> - [Medium] mtd: spinand: 1S-1S-1S fallback sets W35N0xJW SINGLE_SDR with
+>    octal writes
+> - [Medium] mtd: spinand: missing write enable before
+>    spi_mem_execute_tuning()
+> - [Low] mtd: spinand: write_cache tuned freq applied to mismatched
+>    update_cache
 > --
 > 
-> commit f3a7bfe29b02956a15d00f31139408a8523fccc5
+> commit 126f8c457a26a50219cc71d387c22a08b8932a57
 > Author: Santhosh Kumar K <s-k6@ti.com>
 > 
-> spi: cadence-quadspi: enable PHY for direct reads
+> mtd: spinand: negotiate optimal controller operating point before dirmap creation
 > 
-> This commit adds cqspi_tune_phy_read() to enable the calibrated PHY around
-> eligible direct-mode DMA reads and restore the untuned configuration
-> afterward.  Reads that cannot use the PHY fall back to the base clock rate
-> in cqspi_direct_read_fallback(), cqspi_read(), and cqspi_mem_process().
+> This commit adds spinand_optimize_controller() to tune SPI NAND read and
+> write op frequencies before dirmap creation, falling back through ranked
+> variants and from ODTR to SSDR when a per-op skip occurs.
 > 
->> diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
->> index 0e2f8203422ca..3befc0ff75761 100644
->> --- a/drivers/spi/spi-cadence-quadspi.c
->> +++ b/drivers/spi/spi-cadence-quadspi.c
+>> diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+>> index ebd34903f7f88..ec40b656564b0 100644
+>> --- a/drivers/mtd/nand/spi/core.c
+>> +++ b/drivers/mtd/nand/spi/core.c
 > 
 > [ ... ]
 > 
->> @@ -1079,6 +1083,123 @@ static int cqspi_resync_dll(struct cqspi_st *cqspi)
->>   	return ret;
->>   }
->>   
->> +static int cqspi_phy_reprogram_dll(struct cqspi_flash_pdata *f_pdata)
+>> @@ -1309,6 +1316,8 @@ static int spinand_create_dirmap(struct spinand_device *spinand,
+>>   	info.length = nanddev_page_size(nand) + nanddev_per_page_oobsize(nand);
+>>   	info.primary_op_tmpl = *spinand->op_templates->update_cache;
+>>   	info.primary_op_tmpl.data.ecc = enable_ecc;
+>> +	spinand_apply_tuned_freq(&info.primary_op_tmpl,
+>> +				 spinand->max_write_op.max_freq);
+>>   	desc = devm_spi_mem_dirmap_create(&spinand->spimem->spi->dev,
+>>   					  spinand->spimem, &info);
+>>   	if (IS_ERR(desc))
+> 
+> [Severity: Low]
+> Can spinand_apply_tuned_freq() apply a tuned frequency validated on
+> write_cache to an incompatible update_cache op?
+> 
+> spinand_optimize_controller() and spinand_try_ranked_variant() pass
+> templates->write_cache to spi_mem_execute_tuning(), while
+> spinand_create_dirmap() builds wdesc from op_templates->update_cache.  In
+> drivers/mtd/nand/spi/winbond.c, write_cache_octal_variants includes
+> 1S-1S-8S whereas update_cache_octal_variants does not.
+> 
+> On a controller supporting 1S-1S-8S without 1S-8S-8S, write_cache is 8-bit
+> while update_cache falls back to 1-bit 1S-1S-1S, so the 8-bit tuned rate is
+> applied to the 1-bit op without checking buswidth or DTR compatibility.
+> Checking that update_cache matches write_cache's buswidth and DTR mode
+> before applying the tuned rate would avoid the mismatch.
+
+Not with cadence-quadspi. Here, write_cache and update_cache resolve to
+the same width, and the write op is used only to load the pattern, at
+the base rate. A shape check can be added if another controller needs one.
+
+> 
+> [ ... ]
+> 
+>> @@ -2080,6 +2168,277 @@ static void spinand_cleanup(struct spinand_device *spinand)
+> 
+> [ ... ]
+> 
+>> +static void spinand_pair_cont_read(struct spinand_device *spinand,
+>> +				   struct spinand_mem_ops *templates,
+>> +				   const struct spi_mem_op *read_op,
+>> +				   enum spinand_bus_interface iface)
 >> +{
->> +	struct cqspi_st *cqspi = f_pdata->cqspi;
->> +	void __iomem *reg_base = cqspi->iobase;
->> +	unsigned int reg;
+>> +	if (!spinand->all_cont_read_variants)
+>> +		return;
+>> +
+>> +	templates->cont_read_cache =
+>> +		spinand_find_cont_read_variant(spinand, read_op, iface);
+>> +	if (!templates->cont_read_cache)
+>> +		spinand->cont_read_possible = false;
+>> +}
+> 
+> [Severity: Medium]
+> Can spinand->cont_read_possible remain permanently false after tuning
+> switches to a read_cache variant that supports continuous read?
+> 
+> spinand_cont_read_init() runs inside spinand_init() before
+> spinand_optimize_controller() and only sets cont_read_possible when the
+> initial op_templates->cont_read_cache is non-NULL.  On Winbond W25N01JW, if
+> the pre-selected 1S-1D-2D or 1S-1D-1D read variant (which has no
+> cont_read_cache op) is replaced during tuning by a variant like 1S-2S-2S
+> that does have one, spinand_pair_cont_read() sets
+> templates->cont_read_cache but never re-enables cont_read_possible.
+> 
+> As a result, spinand_create_dirmap() skips the secondary continuous-read
+> template and all multi-page reads fall back to page-by-page transfers.
+> Moving spinand_cont_read_init() after spinand_optimize_controller() would
+> evaluate cont_read_possible against the final op templates.
+
+Right. Rather than moving the init, v13 will re-evaluate
+cont_read_possible whenever tuning re-pairs cont_read_cache, using the
+same rules as spinand_cont_read_init().
+
+> 
+> [ ... ]
+> 
+>> +static int spinand_try_ranked_variant(struct spinand_device *spinand,
+>> +				      struct spi_mem *mem,
+>> +				      enum spinand_bus_interface iface,
+>> +				      u32 *tried_mask)
+>> +{
+>> +	const struct spinand_op_variants *variants = spinand->all_read_variants;
+>> +	struct spinand_mem_ops *templates = iface == ODTR ?
+>> +		&spinand->odtr_op_templates : &spinand->ssdr_op_templates;
+>> +	const struct spi_mem_op *orig = templates->read_cache;
+>> +	const struct spi_mem_op *best;
+>> +	int ret = -ENOENT;
+>> +
+>> +	while ((best = spinand_op_find_best_variant(spinand, variants, iface,
+>> +						    *tried_mask, NULL))) {
+>> +		*tried_mask |= BIT(best - variants->ops);
+>> +
+>> +		templates->read_cache = best;
+>> +		if (spinand_configure_iface(spinand, iface))
+>> +			continue;
+>> +
+>> +		spinand->max_read_op = *best;
+>> +		spinand->max_write_op = *templates->write_cache;
+> 
+> [Severity: Medium]
+> Can switching templates->read_cache to a 1S-1S-1S variant leave Winbond
+> W35N0xJW configured in single-lane mode while writes remain octal?
+> 
+> On W35N0xJW, w35n0xjw_vcr_cfg() sets the flash IO mode VCR solely from
+> ssdr_op_templates.read_cache.  If SSDR ranked iteration walks down to the
+> 1S-1S-1S entries in read_cache_octal_variants, spinand_configure_iface()
+> programs W35N01JW_VCR_IO_MODE_SINGLE_SDR while templates->write_cache and
+> templates->update_cache stay octal (1S-8S-8S or 1S-1S-8S).
+> 
+> That sends octal program load commands to a chip in single-lane mode during
+> tuning, and if 1S-1S-1S tuning succeeds, spinand_create_dirmap() builds an
+> octal write dirmap for a single-lane chip, corrupting later writes.
+
+No, single SDR mode (VCR 0xFF) is the chip's power-on mode, and the chip
+accepts octal program loads in it. Also, with the duration check below
+and the in-tree rates, a 1S-1S-1S candidate will not be tried.
+
+> 
+>> +		ret = spi_mem_execute_tuning(mem, &spinand->max_read_op,
+>> +					     &spinand->max_write_op);
+>> +		if (ret == -EOPNOTSUPP)
+>> +			break;
+>> +		if (ret)
+>> +			dev_dbg(&mem->spi->dev, "%s optimization failed: %d\n",
+>> +				iface == ODTR ? "ODTR" : "SSDR", ret);
+>> +		if (!ret && spinand->max_read_op.max_freq) {
+>> +			spinand_pair_cont_read(spinand, templates, best, iface);
+>> +			return 0;
+>> +		}
+>> +	}
+> 
+> [Severity: Medium]
+> Can this fallback accept a tuned variant that is slower than the untuned
+> pre-selected variant?
+> 
+> Neither spinand_try_ranked_variant() nor spinand_optimize_controller()
+> compares a tuned candidate's transfer duration at post_config_max_speed_hz
+> against the untuned pre-selected op at max_speed_hz.
+> 
+> For example, on Winbond W35N01JW with max_speed_hz at 50 MHz and
+> post_config_max_speed_hz at 80 MHz, a per-op skip on 8D-8D-8D (16
+> bits/cycle, 800 Mbps untuned) falls back to tuned 1S-8S-8S (8 bits/cycle,
+> 640 Mbps) and permanently clears odtr_op_templates; if wider SDR variants
+> fail tuning, the loop can continue down to 1S-1S-1S.
+
+It can. v13 will try a candidate only if it is rated for the post-config
+rate and, once tuned, reads a page faster than the pre-selected variant
+does untuned. The switch to SSDR will be skipped when no SSDR variant
+meets this.
+
+> 
+> Comparing each candidate's duration via spi_mem_calc_op_duration() against
+> the untuned baseline before tuning or accepting it would avoid silently
+> demoting throughput.
+> 
+> [ ... ]
+> 
+>> +static void spinand_optimize_controller(struct spinand_device *spinand,
+>> +					struct spi_mem *mem)
+>> +{
+>> +	enum spinand_bus_interface iface = spinand->bus_iface;
+>> +	u32 tried_mask;
 >> +	int ret;
 >> +
->> +	/* CQSPI_REG_PHY_CONFIG is global; resync if it doesn't match this CS. */
->> +	reg = readl(reg_base + CQSPI_REG_PHY_CONFIG);
->> +	if (!f_pdata->dll_locked ||
->> +	    ((reg >> CQSPI_REG_PHY_CONFIG_RX_DEL_LSB) &
->> +	     CQSPI_REG_PHY_CONFIG_RX_DEL_MASK) != f_pdata->phy_setting.rx ||
->> +	    ((reg >> CQSPI_REG_PHY_CONFIG_TX_DEL_LSB) &
->> +	     CQSPI_REG_PHY_CONFIG_TX_DEL_MASK) != f_pdata->phy_setting.tx) {
->> +		cqspi_set_dll(reg_base, f_pdata->phy_setting.rx,
->> +			      f_pdata->phy_setting.tx);
->> +		ret = cqspi_resync_dll(cqspi);
->> +		if (ret) {
->> +			f_pdata->dll_locked = false;
->> +			/* Calibration fails the point instead; otherwise stop using PHY */
->> +			if (!cqspi->phy_tuning_active) {
->> +				dev_warn(&cqspi->pdev->dev,
->> +					 "PHY DLL resync failed: %d, disabling PHY\n",
->> +					 ret);
->> +				f_pdata->use_tuned_phy = false;
->> +			}
->> +			return ret;
->> +		}
->> +		f_pdata->dll_locked = true;
->> +	}
->> +	return 0;
->> +}
+>> +	/* Skip entirely when no post-config target is configured. */
+>> +	if (!mem->spi->post_config_max_speed_hz)
+>> +		return;
+>> +
+>> +	/* Pass the datasheet ratings in; tuning returns the tuned rate or 0 */
+>> +	spinand->max_read_op = *spinand->op_templates->read_cache;
+>> +	spinand->max_write_op = *spinand->op_templates->write_cache;
+>> +
+>> +	ret = spi_mem_execute_tuning(mem, &spinand->max_read_op,
+>> +				     &spinand->max_write_op);
 > 
 > [Severity: Medium]
-> Should dll_locked live in struct cqspi_st rather than per chip select in
-> struct cqspi_flash_pdata?
+> Does spi_mem_execute_tuning() need spinand_write_enable_op() before running
+> max_write_op, both here and in spinand_try_ranked_variant()?
 > 
-> CQSPI_REG_PHY_CONFIG and the PHY DLL are shared across all chip selects.
-> When cqspi_resync_dll() times out, it has already cleared DLL_RESET and
-> RESYNC while leaving the written rx/tx delays in CQSPI_REG_PHY_CONFIG, so
-> the shared DLL is unlocked.  Clearing only the current CS's
-> f_pdata->dll_locked (and leaving other CSes untouched on error in
-> cqspi_phy_apply_setting()) lets another tuned CS with matching rx/tx taps
-> skip cqspi_resync_dll() and run PHY reads with an unlocked DLL, risking
-> silent read corruption.
+> After spinand_reset_op() (or a VCR write in spinand_configure_iface()), WEL
+> is 0, and controller tuning helpers such as cqspi_write_pattern_to_cache()
+> execute the program load write_op directly without sending write enable.
+> 
+> On flashes that require WEL=1 to accept program load commands (such as the
+> Winbond W25N family), the cache load is ignored, pattern checking fails
+> with -EAGAIN, and spinand_optimize_controller() aborts tuning and leaves
+> the flash at its base speed.
+> 
+> Issuing spinand_write_enable_op() before spi_mem_execute_tuning() and
+> disabling write enable afterward would align tuning with
+> spinand_write_page().
 
-Yes. v13 will track it once in struct cqspi_st and update it on every
-resync, so a failed resync clears it for all chip selects. A CS will
-skip the resync only when the DLL is locked and PHY_CONFIG holds that
-CS's taps.
-
-> 
-> [ ... ]
-> 
->> @@ -1598,25 +1727,88 @@ static int cqspi_direct_read_dma(struct cqspi_flash_pdata *f_pdata, u_char *buf,
->>   	return ret;
->>   }
->>   
->> +static bool cqspi_use_direct_read(const struct cqspi_st *cqspi, loff_t from,
->> +				  size_t len)
->> +{
->> +	return (cqspi->use_direct_mode && ((from + len) <= cqspi->ahb_size)) ||
->> +	       (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE);
->> +}
->> +
->> +/* PHY reads need a direct-mode DMA transfer with 16-byte aligned bounds */
->> +static bool cqspi_phy_read_possible(const struct cqspi_st *cqspi, loff_t from,
->> +				    size_t len)
->> +{
->> +	return cqspi_use_direct_read(cqspi, from, len) && cqspi->rx_chan &&
->> +	       len >= CQSPI_PHY_MIN_DIRECT_READ_LEN &&
->> +	       IS_ALIGNED(from, 16) && IS_ALIGNED(from + len, 16);
->> +}
-> 
-> [Severity: High]
-> Can PHY direct reads of 64 KiB or more violate the 16-byte alignment and
-> minimum-length requirements on TI K3 UDMA?
-> 
-> cqspi_mem_ops does not cap op->data.nbytes, so a standard 64 KiB aligned
-> SPI-NOR read passes len == SZ_64K straight to dmaengine_prep_dma_memcpy().
-> For len >= SZ_64K, k3-udma caps alignment to 8 bytes:
-> 
-> drivers/dma/ti/k3-udma.c:udma_get_tr_counters() {
->      ...
-> 	if (align_to > 3)
-> 		align_to = 3;
-> 
-> realign:
-> 	*tr0_cnt0 = SZ_64K - BIT(align_to);
->      ...
-> 	*tr0_cnt1 = len / *tr0_cnt0;
-> 	*tr1_cnt0 = len % *tr0_cnt0;
->      ...
-> }
-> 
-> For a 64 KiB read, udma_prep_dma_memcpy() splits this into a 65528-byte TR
-> ending at 0xfff8 (not 16-byte aligned) and a trailing 8-byte TR from
-> src + 0xfff8 (neither 16-byte aligned nor >= CQSPI_PHY_MIN_DIRECT_READ_LEN),
-> risking corrupted reads or bus stalls.  PHY direct reads need to be capped
-> below SZ_64K or split into 16-byte-aligned chunks under SZ_64K.
-
-The split is right, but the TRs of one memcpy are contiguous, so the
-controller sees a single sequential read, and cqspi_phy_read_possible()
-checks the bounds of that read. I verified this on AM62Px SK (8D-8D-8D,
-166 MHz) with 200 passes of a 16 MiB readback for each read size:
-65536, 65520, 131056, 196592, 327648, 1M and 4M. All passes matched.
-Splitting reads below 64 KiB costs about 14% throughput, so v13 will
-keep one transfer per read.
-
-> 
->> +static int cqspi_direct_read_fallback(struct cqspi_flash_pdata *f_pdata,
->> +				      const struct spi_mem_op *op,
->> +				      unsigned long max_speed_hz,
->> +				      u32 post_config_max_speed_hz)
->> +{
->> +	struct cqspi_st *cqspi = f_pdata->cqspi;
->> +	loff_t from = op->addr.val;
->> +	size_t len = op->data.nbytes;
->> +	u_char *buf = op->data.buf.in;
->> +	unsigned long configured_sclk = cqspi->sclk;
->> +	bool reclock = op->max_freq == post_config_max_speed_hz &&
->> +		       configured_sclk != max_speed_hz;
->> +	int ret = 0;
->> +
->> +	/* Drop to the safe rate for this untuned transfer; PHY isn't used. */
->> +	if (reclock)
->> +		cqspi_configure(f_pdata, max_speed_hz);
->> +
->> +	if (!cqspi->rx_chan || !virt_addr_valid(buf))
->> +		memcpy_fromio(buf, cqspi->ahb_base + from, len);
->> +	else
->> +		ret = cqspi_direct_read_dma(f_pdata, buf, from, len);
->> +
->> +	if (reclock)
->> +		cqspi_configure(f_pdata, configured_sclk);
->> +
->> +	return ret;
->> +}
-> 
-> [Severity: High]
-> Can the AHB direct read here reorder ahead of the posted APB register
-> writes in cqspi_configure()?
-
-Yes. v13 will drop cqspi_direct_read_fallback() and decide whether to
-use the PHY before the single cqspi_configure() call, so that the clock
-is set before cqspi_read_setup(), whose register read-back orders it
-ahead of the DAC access.
-
-> 
-> cqspi_read_setup() has already run, and cqspi_configure() ends with an
-> unflushed writel() in cqspi_controller_enable(cqspi, 1).  On TI K3 SoCs,
-> where the APB register space and AHB DAC region sit on separate endpoints
-> as described in commit 1ad55767e77a ("spi: cadence-quadspi: Flush posted
-> register writes before DAC access"), the immediate memcpy_fromio() or
-> cqspi_direct_read_dma() can execute while the controller is still disabled
-> or still clocked at post_config_max_speed_hz without PHY.
-> 
-> Also, neither cqspi_configure() call here nor the indirect-mode fallback in
-> cqspi_read() waits for cqspi_wait_idle() before disabling the controller,
-> which can race with a still-draining DAC burst after the read or after a
-> DMA timeout.  Finally, when this fallback runs after a DLL lock failure
-> cleared f_pdata->use_tuned_phy, the trailing cqspi_configure() still
-> restores post_config_max_speed_hz even though the PHY is now disabled.
-
-Both reclocks will go away, so cqspi_configure() will run only at the
-start of an op, as it did before this series. After a DLL lock failure,
-the op will be served untuned at the base rate.
-
-> 
-> [ ... ]
-> 
->> @@ -1647,22 +1843,32 @@ static int cqspi_mem_process(struct spi_mem *mem, const struct spi_mem_op *op)
->>   {
->>   	struct cqspi_st *cqspi = spi_controller_get_devdata(mem->spi->controller);
->>   	struct cqspi_flash_pdata *f_pdata;
->> -
->> -	f_pdata = &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
->> -	cqspi_configure(f_pdata, op->max_freq);
->> -
->> -	if (op->data.dir == SPI_MEM_DATA_IN && op->data.buf.in) {
->> +	unsigned long sclk = op->max_freq;
->> +	bool is_read = op->data.dir == SPI_MEM_DATA_IN && op->data.buf.in;
->>   	/*
->>   	 * Performing reads in DAC mode forces to read minimum 4 bytes
->>   	 * which is unsupported on some flash devices during register
->>   	 * reads, prefer STIG mode for such small reads.
->>   	 */
->> -		if (!op->addr.nbytes ||
->> -		    (op->data.nbytes <= CQSPI_STIG_DATA_LEN_MAX &&
->> -		     !cqspi->disable_stig_mode))
->> +	bool use_stig = is_read &&
->> +			(!op->addr.nbytes ||
->> +			 (op->data.nbytes <= CQSPI_STIG_DATA_LEN_MAX &&
->> +			  !cqspi->disable_stig_mode));
->> +
->> +	f_pdata = &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
->> +
->> +	/* Tuning inactive, or STIG (no PHY handling of its own): use safe rate. */
->> +	if (sclk == mem->spi->post_config_max_speed_hz &&
->> +	    (!f_pdata->use_tuned_phy || use_stig))
->> +		sclk = mem->spi->max_speed_hz;
->> +
->> +	cqspi_configure(f_pdata, sclk);
-> 
-> [Severity: Medium]
-> Does clocking up to post_config_max_speed_hz here before checking PHY
-> eligibility cause two controller disable/reconfigure/re-enable cycles on
-> every indirect or fallback read?
-
-The same change fixes this: PHY eligibility will be check up front,
-and there will be no trailing reclock, so non-PHY ops stay at the base
-rate.
+It does. v13 will send WRITE ENABLE before each tuning attempt. It will
+not send WRITE DISABLE afterwards, because no program execute follows
+the load, and spinand_write_page() does not send one either.
 
 Regards,
 Santhosh.
 
+> 
 
 
 ______________________________________________________
