@@ -2,81 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DE3606A31F
-	for <linux-mtd@archiver.kernel.org>; Wed, 30 Dec 2026 23:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C421F606A68C
+	for <linux-mtd@archiver.kernel.org>; Thu, 31 Dec 2026 02:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kcZpMAfl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eoPD4ta9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cV6p0YI8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuhORmOR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jlpnahFVXGEJFIVzDlvrNr5Va466gkbMjtLSjS1dt8Q=; b=kcZpMAfljKMnfaaAv/JV5xLLo/
-	cGKJjVuNPBqB+H6Mm3v3RJkWU038CxTkLwVBHfxWNcO5ix1BB+7B+NoSY//Q68KMC1YCJm9UiVAdG
-	dF3VsRrkZu6QxDbDVWqKZ7qRx3ApVFFxt0gxiEGCrCk4sT1iCB6FuA19A/gQWiZH84NsslP1mVDto
-	33MEN4YZ9Qj7+3BrRPtwzpPCabMpDbGCA9Bh5Ppu6k5SKa1xBKCgkKOTqXMTQwSQw7xPodMu3XajE
-	xAwt9X3jhCoBhm3E93Ay04/3SW2Q1IYbr3zQ3gFh79ikRLdu7Y2WhfTd2BdYf0OC1zSFuEXF9Abc8
-	1LPUON4Q==;
+	bh=leG6kd6fLjb05C30yUEP6PxjI4da4R+Uw9mE7a9dUxs=; b=cV6p0YI86QMPIKditp7zxCtO23
+	A2a5gp/q2oj/QhhcCMN+UUzxdQXbOpIf/rM4BtMU7+jJ3e/J2NMXabVRYep3BIkAmOqqfa0lp2PWz
+	rMbTJ7xPgAeLX3UHg670o+PgBRVMT87X1onsc7NjKhx1LTiCfBay5pUXKYSPL5hanZDxb1zKd1ddA
+	eSNk4Iqj4SpCfQi2vYS2kxFWKqDxvsDiuW3yIGKDYze+9jwCYje2NO66WHS4j+GaWLP32EqkVXg2g
+	c3gD7fXqHQVXdXTqV9gDCEuS3NXOt3Vo8Htuzj0pXoyJGBabgYuYNE+1WAQgXBMhrrx5XB9k8qaa8
+	aPgE9Q8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2hf-00000006aJK-09mS;
-	Wed, 30 Dec 2026 23:03:31 +0000
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.246.77.92])
+	id 1xj5bM-00000006loL-0DMq;
+	Thu, 31 Dec 2026 02:09:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2hc-00000006aIm-39CS
+	id 1xj5bL-00000006loF-1iau
 	for linux-mtd@lists.infradead.org;
-	Wed, 30 Dec 2026 23:03:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798671808; x=1830207808;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ZvEs93iB7o3y0HCd2xtbS5dU7JH4mAuqQ8HlR3OlU6s=;
-  b=eoPD4ta97NxnjiQLdcwRv5ip0WAoJbfBlRAQEgfH55YLzeKeKeJPbU/0
-   QZMtL619nsu6qQ+iGW8AasiUtruie7HkB7zjyye2dxppG01HLaQ0xj9NQ
-   OrGtgnXT6zXWCWQOxCgwng8Vue+YygfgqpUz0+yp2y7mC8ph9IOhWmgAf
-   uQTc0C9tPJ5FmjoqFbWcwWtQG2XBODYiKQh7l+XgCBE8PgRQ/Rh/tc+fy
-   ZYAC+lSjRdkU1a7OLzzbfKs+HlhuiGSHfssYcjVb5wfEuR5twmZSAw+2o
-   BUpx+0NFJ7fZG+YrbI157pAa/cIxGoEIz44fI0wreQTOShw8xxZyX4xsr
-   w==;
-X-CSE-ConnectionGUID: q3af16qfRaaMIxCh/pKtoA==
-X-CSE-MsgGUID: xrejl9bZRdiq9oHlEJriEw==
-X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38436165"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:03:26 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:22111]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.45.217:2525] with esmtp (Farcaster)
- id 454d0562-2455-4583-a3c7-8c999f3e392b; Wed, 30 Dec 2026 23:03:25 +0000 (UTC)
-X-Farcaster-Flow-ID: 454d0562-2455-4583-a3c7-8c999f3e392b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 23:03:25 +0000
-Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 23:03:25 +0000
-From: Jay Wang <wanjay@amazon.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
-	<richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
-	<linux-mtd@lists.infradead.org>
-CC: <linux-kernel@vger.kernel.org>
-Subject: [PATCH] mtd: mtdswap: parse a copy of the partitions parameter
-Date: Wed, 30 Dec 2026 23:03:23 +0000
-Message-ID: <20261230230323.3316-1-wanjay@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	Thu, 31 Dec 2026 02:09:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BB90B43EE5;
+	Thu, 31 Dec 2026 02:09:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F76F1F000DA;
+	Thu, 31 Dec 2026 02:09:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798682950;
+	bh=1AhV0yZRKHLaYCLwk81Z5TpgaMAInt6WpQrC5mrghTc=;
+	h=From:To:Cc:Subject:Date;
+	b=UuhORmOR5zkgVSBBF1hhaxsA6KdrSMkCjjzSco18sL/wHtUGW1dg/ozhtmCELqGL9
+	 rsVAvRbOpYbsvy3crwuTdADGvRKxqvGZobkYjFqVMTxoJ60X3T3q3mWdSm6YuBzlHt
+	 cDpI0W8b5JdX/RLwyuCbm/EgMwcY6WA8TMndbooDC6jf81XNjdGIfWY7HTTF7G/ErU
+	 of1C/b8+iSHo4EOReSDYJ0+VMtZLMWPNC7qY4L/cQ/ib6A7YeaG/lIMcBo2ScmLw7s
+	 iWdDIXZ6YAepSe0ek0SV4syhaJ3g6m8LNjlaqbtfENSMUtIR3lCDZLXHY2J8wSajYZ
+	 MwsJpbPaRRy/g==
+From: Chao Yu <chao@kernel.org>
+To: linux-fscrypt@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-mtd@lists.infradead.org,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>
+Subject: [PATCH v3 0/2] fscrypt: propagate errors in permitted context check
+Date: Thu, 31 Dec 2026 02:09:03 +0000
+Message-ID: <20261231020902.1116488-4-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_150328_837495_B5E81C9C 
-X-CRM114-Status: GOOD (  15.14  )
-X-Spam-Score: -11.9 (-----------)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,71 +73,65 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_ALL,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The partitions module parameter lists the MTD devices that mtdswap
-should use, for example partitions="1,3,5" as the parameter description
-suggests. mtdswap_add_mtd() runs once for every MTD device and parses
-the list with strsep() directly on the parameter buffer. strsep()
-replaces each ',' it passes with a NUL, so after the first call the
-buffer holds only its first entry and every later device is compared
-against that entry alone.
+Currently, fscrypt_has_permitted_context() returns a boolean and falls back
+to "forbidden" on any error (e.g. -ENOMEM) when retrieving an inode's
+encryption context or policy.  As a result, callers warn about an
+"Inconsistent encryption context" and return -EPERM (or -EXDEV for
+link/rename), turning transient failures into apparent encryption policy
+violations.
 
-As a result mtdswap attaches to at most the first device in the list.
-With nandsim parts=64,64,64,64 and partitions=1,2,3 only /dev/mtdswap1
-is created; the swap devices for mtd2 and mtd3 are silently missing.
+This series fixes an independent bug in ceph_atomic_open() first, and then
+replaces fscrypt_has_permitted_context() with
+fscrypt_check_permitted_context() so callers only warn on and report -EPERM
+for real policy violations while propagating other errors as is:
 
-Copy the parameter into a local buffer and parse the copy, so that
-every call sees the full list. With the change the same setup creates
-/dev/mtdswap1, /dev/mtdswap2 and /dev/mtdswap3.
+- Patch 1 fixes ceph_atomic_open() jumping to out_req with err == 0 on
+  inconsistent encryption context, which triggered a VFS WARN() and
+  returned -EIO instead of -EPERM.
+- Patch 2 introduces fscrypt_check_permitted_context() (exported with
+  EXPORT_SYMBOL_GPL()), converts all callers (fscrypt hooks, ceph, ext4,
+  f2fs, and ubifs), and removes fscrypt_has_permitted_context().
 
-Fixes: a32159024620 ("mtd: Add mtdswap block driver")
-Signed-off-by: Jay Wang <wanjay@amazon.com>
----
- drivers/mtd/mtdswap.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Changes since v2:
+- Rebase onto fscrypt/for-current (86d355d34e65).
+- Add cover letter and base-commit.
 
-diff --git a/drivers/mtd/mtdswap.c b/drivers/mtd/mtdswap.c
-index 92e38ece8931..282707953d6c 100644
---- a/drivers/mtd/mtdswap.c
-+++ b/drivers/mtd/mtdswap.c
-@@ -1335,6 +1335,7 @@ static void mtdswap_add_mtd(struct mtd_blktrans_ops *tr, struct mtd_info *mtd)
- {
- 	struct mtdswap_dev *d;
- 	struct mtd_blktrans_dev *mbd_dev;
-+	char buf[sizeof(partitions)];
- 	char *parts;
- 	char *this_opt;
- 	unsigned long part;
-@@ -1342,10 +1343,16 @@ static void mtdswap_add_mtd(struct mtd_blktrans_ops *tr, struct mtd_info *mtd)
- 	uint64_t swap_size, use_size, size_limit;
- 	int ret;
- 
--	parts = &partitions[0];
--	if (!*parts)
-+	if (!partitions[0])
- 		return;
- 
-+	/*
-+	 * strsep() writes into the string it parses, and this function runs
-+	 * once for every MTD device, so parse a copy of the parameter.
-+	 */
-+	strscpy(buf, partitions);
-+	parts = buf;
-+
- 	while ((this_opt = strsep(&parts, ",")) != NULL) {
- 		if (kstrtoul(this_opt, 0, &part) < 0)
- 			return;
+Changes since v1:
+- Patch 1: Add Reviewed-by and Tested-by tags from Xiubo Li.
+- Patch 2:
+  - Explicitly list missing encryption context (-ENODATA) and unparseable
+    ceph encryption context (-ENOBUFS) in the commit message table.
+  - Mention EXPORT_SYMBOL -> EXPORT_SYMBOL_GPL change in the commit message.
+  - Drop Cc: stable@vger.kernel.org due to backport conflicts on v6.12/v6.18
+    and errno behavior changes for invalid/missing contexts.
+  - Fix 6 checkpatch --strict parenthesis alignment nits.
 
-base-commit: d9b68b04256078f8918d9f6bfeabcc85f98aa83c
+Chao Yu (2):
+  ceph: return -EPERM on inconsistent encryption context in
+    ceph_atomic_open()
+  fscrypt: don't report errors as policy violation in permitted context
+    check
+
+ fs/ceph/file.c          | 17 ++++++++++------
+ fs/crypto/hooks.c       | 38 +++++++++++++++++++---------------
+ fs/crypto/policy.c      | 45 ++++++++++++++++++++++++-----------------
+ fs/ext4/namei.c         | 18 ++++++++++-------
+ fs/f2fs/namei.c         | 15 ++++++++------
+ fs/ubifs/dir.c          | 15 ++++++++------
+ include/linux/fscrypt.h |  8 ++++----
+ 7 files changed, 93 insertions(+), 63 deletions(-)
+
+
+base-commit: 86d355d34e65da9a2d131bbebaa247b6b049823a
 -- 
-2.47.3
+2.49.0
 
 
 ______________________________________________________
