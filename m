@@ -2,94 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25E6606A684
-	for <linux-mtd@archiver.kernel.org>; Thu, 31 Dec 2026 09:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B52606A31F
+	for <linux-mtd@archiver.kernel.org>; Thu, 31 Dec 2026 20:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uu+Pujld;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=PnrqAedT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sFTSX4uc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S//8rLyc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gA8Rx0STQl1uPnqRJ7wZb/VwqhStwdKeHaWn/9CT3Tc=; b=uu+Pujlde6XTT/+FaFRwMvQD2e
-	q5g2QIKaLhOD9KnI55cAJNfK+rjnQpt/HSsWetigHPg4pa0yfdxl0x7JWGuaAupEm8wRda3qOLNM4
-	pLOMjSj8/0KNCLPU1AMnUukN5TJt5eS3bZCG5a36BycA/BsfeOziulRGTNaTvAy1f2VYoMh15ENdF
-	IX4E58Ck7I4YK87gbzeJHpHFDy1Ue5ZNnGFQJY8Py7IeGA1aMwirPiT2QQrzYZvTT7Y3oaetLecK/
-	f+pfFPHV0lK6DTZLz+PcSM4Fj6distHp/wn5LeJ4zhsAhgT3WyFWumAi5sEWwU41EtdQKeNFMkCo9
-	BUnhZqqA==;
+	bh=TvmXp4Say0AZyjI/uu50c4SMyrL1lkJzRZbHHNEKm6c=; b=sFTSX4ucOPyg1FKHE+4rCs+Z0D
+	XqrjnvV3Vw+WYgSG19wclIwurb6EEgiBXoN8pCDxxX78KECw6v9+7kKsxDn+A9lrBh4afJuHVtL5u
+	nCcG03db6S5jpD2Otoe2JSeExsuNw0gogCq9R2MMS6iOH+Dsaz5oEyO1f5sw9I2oKeDjCVElVZR9u
+	2ZkV75X21MdsFdrR4h/7+pilZKXKlnm1baeYhUZ8HTrwIFYWpsj5cQZBQuuS3UwIux+hXqZ2qCBC5
+	uQsfbrGQyHQQZlESRlNRlood6FA3gcnlfOqHuFDluPdR66wnpRN2KDWCorK9uYqtE9I0BRz4BZAfd
+	uVE7WhPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCY2-000000077Jn-2zSS;
-	Thu, 31 Dec 2026 09:34:14 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCXz-000000077JD-1Zsg
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjMmt-00000000VVa-3QKE;
+	Thu, 31 Dec 2026 20:30:15 +0000
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjMmr-00000000VUw-2udX
 	for linux-mtd@lists.infradead.org;
-	Thu, 31 Dec 2026 09:34:12 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so41093505e9.1
-        for <linux-mtd@lists.infradead.org>; Thu, 31 Dec 2026 01:34:10 -0800 (PST)
+	Thu, 31 Dec 2026 20:30:14 +0000
+Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-38a2a394335so11130539eec.1
+        for <linux-mtd@lists.infradead.org>; Thu, 31 Dec 2026 12:30:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798709649; x=1799314449; darn=lists.infradead.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nQqOnimz7qCcZawgx0oArOzB6D/vhSODumKvTqygqpE=;
-        b=PnrqAedTUXhkIhBrOm1Porjx8BABcssWG5gdatMHVTOg0MshYQ2wspoX6HiF5llYwy
-         R5l4gkJKLZ0AApDNXyxAv+YiGowLQb1AzdiOPr6CjhQa/mGNjAC6if4DVgap8ewJBQp2
-         tNhf6605RbPP56S06MNpRnoOZE2TWdOm/yv1quhSr2rcgZ4/3oDRq+W3R0adAFq4fYSy
-         QaDtgxGskg4Ne+sbq3ZI/EEVhDeEbNoeOXzVWvj0MJ5G7VtJrhh/AsvzIaFPlxPFnsSE
-         A+W91z1foHLVdxt5lNYcrAMCh8ZAsMj9xlsAMqBJoz2uZ5rrUyHB1GSpYdLNEbfgrnv1
-         eKFA==
+        d=gmail.com; s=20260707; t=1798749013; x=1799353813; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mMH9DkcrCItBX+a9AupW6kWgXvSOmAPYyf7KGmYOfUw=;
+        b=S//8rLycv7yNWrMVcjXnON1zwngkklwdGolkARN9TQ+tdpwdRRDtfPfLNtPjiY5bAi
+         VgvMZXWFv8ew5EyknlQws1HVdX0EZsl21irpOB8HMINIYAoq9ykoFz03bPqaVEMVIUdK
+         Z93h8hBPIC/GBkh7NARotPcfZcApDsAwCnUYQMxqDDOAepQ4c3Je8mxAb/DG8yVxOhTq
+         AjD8I3XQ3I9uNQDqS7lwMz7iwXUEBH+ajYaVJVM2Csx36pxb7WDX8svpudon4fnq6MmO
+         M2AoW16PGRLxtaeU+gkjXrQK6eRH4evyOf9g19aFibYOe5x8GeMOhNUZLGUlxjSzeXwN
+         t5cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709649; x=1799314449;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798749013; x=1799353813;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nQqOnimz7qCcZawgx0oArOzB6D/vhSODumKvTqygqpE=;
-        b=yCejAXthoqmInaoWjILarpmwPQn+rCcrcAudmVlpzyQc1JwuX0Tsqj2jZlu8ijDlyt
-         iwG6BIzebs5eMkI2OewOhXSXGij+rp6Z9DCTot6tv5C3N82wBbGI1Dgu4h7avbEmzU/B
-         nZr428uYZaVMtzKpt4fckJBoM2Xz7zR/EwwF77CnIacXC+3UkN+RUkCJ0YHW1lf4m9ol
-         IQTVMUPTaci7hXGAM5O+U1k4ReMhuNTivfAsqwswVDXBgibZVVrQZY0WtRigfAVES7vI
-         ro3J3YVLx06fZnm2Ry2rd+kNHRu0vYkKKDobBUsbOK70cSazxl00mAn2FGysXK1zW5Ow
-         JtbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGs2xPZ/aCIDiboQIQXHEGLPgBlGTtxzgNSEs71Z9Wp9LEU3n41Q2fg3zgnaHyKLEXji9SCPgutEvY=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEb46vMgTx+ejNyHNd1fB7fCHFYSZOujPPx/dLH8EFjUgwTGmPY
-	5TFvKlFl2pEDeJDQ1vGRZngGbdY0VoRRzOmzr4mZNemJNAAISFpPqk8+6DZCKPgijgA=
-X-Gm-Gg: AZFdTZcQ0jesoeY2UZhgtvsIWeb46+MoNAQjBZGyT0xrQGBgd4qr75+h7Ez1hV/XKiQ
-	R5jm9n2yY4joRiDiDrBAzqE2+Ut7PMoOcfR/eClTmBLYN/69JRM8VzykzgIfq+n6YdZtbdj97tl
-	b0XwDPeLTwjaIHKW8039uAAXh6+mYQXK1sBiKaLdMYqEjfxXSI0mWUZdSf1xz4LZ88zUxZoDRXx
-	nKBjjZLOuXmCUcYfBAoT4tbmjjCHTR9oHZ0NeZ9S8YL3dAnt12qDorkAArBOBCbNH3LbK6SBDNV
-	DtKcoInj7jjXPsz3EdaA1BzrRppCUeUJjt12ejhNnvmOWhafMEXGrKhU0ydCr0awRKJ5U0KtOtk
-	/UVq/T6ZGVlLAxDttygsfQwyEqWEd45hyQAWw2paYDsJpxIuTJGcOHTVpUOEfWAHjSetHo6xGUB
-	uAWIgA3E+Ekik3cEl2uLcXVer2KlwF9ZqYiSoL47ajMTckRK51/XkA6J/I3Bf6HatCQFIW9Y8LF
-	8Hw7gzlbfb1VFbOBMvVIVdEa9rdnd1dWvn3hCAMXwu79h7YX5QQs8VfQ2e0pSRb1a34MwkEdpLz
-	MGlFBIkq05Anaug2G4mBRo1wn8A07czVr1Z/DMrH
-X-Received: by 2002:a05:600d:2:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bdcf8b1a52mr344976615e9.22.1798709649303;
-        Thu, 31 Dec 2026 01:34:09 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f15dfa20e7sm35636753f8f.4.2026.12.31.01.34.08
+        bh=mMH9DkcrCItBX+a9AupW6kWgXvSOmAPYyf7KGmYOfUw=;
+        b=GN6ftTLny3N1kYUu/pB59kvJXUEOgmrKc57Vr0H3ZhmxAthfKhVjoowGfNM3tlTR1u
+         uFGMALjWqMRcVKxQd9JjhAi9il1epdu0kbfyl4Y/pZjIKhx8I4eZLL7njlNN/G+3+CQs
+         re/YrqcHgPhb8TAa6RgEAJe+SdadtHHt2Rb8A5wx2KfafDH2IRA1RXTlchI7TDZRGXll
+         F/RzhwQxgafdB7RCASbKMh4Uf8rFjyINWf+SHUZN2XWefvHwdFapx7mT3UXgYeb0aYd3
+         A2fKrEEa4tBEikWEtPX6pBBJgrySNTrab3aBfM4vW5Lp8dZzYZCseH3Q2i2kMfbMrhw7
+         TVug==
+X-Gm-Message-State: AB4q+uFLGcTVetuFy6x9MCdoHW7BcM5xCwIPBWu6Ftdd7llizCxMeNqL
+	waMC1i0fBqB5kEcf4s9t1fR5ggwLB7x5F8psbVgexUHT24MkZbDMTbvg
+X-Gm-Gg: AZFdTZcqUdjOGVwb0v0CNvRPiFGtO1efB7BJntatTJMWeooZUCTlqm872Zr8nEZMyHL
+	Mi/jq3ZTXc50KytiMgXH9+TU6jlGAm9cvCseL7XT5m7De9EsXbu/nip2wRGQZ9PqXCRa5CLfTX1
+	g0JclsHCG971Fp2LRTmuW9RGVPJOxI1DQ6QJ3gABIMtMS0MT/eGZ3v/iiPjgXXVaKTlluAUqype
+	/8ghti9csp4u0ZGnyZMQrUNMPOU4yXbRXmF6hHKX74UwnAr0spc4ja9hpFLENHnhO65QQwaIRv4
+	860iyz8WNFebvVrnH0CBUppLlE9dAo2oIPLEEDyG/99EeW/2lKDTaaSqdzqVvQvCCBG5sMRNfB3
+	G/srJ0sEeQcAOnREgf2AnnGG8WHu2myzak24Ui56Dr0dbpitLXSvO80T4ylSqD6DH4LS3ksbh3z
+	fu95gxASketkjm1lpjKYYxCOYwvio3s61V6duQfswmLQo09yaWpXLuaZ/bM6JNZHaYacR7QuzqX
+	I+uP1ZcCiwOiQm9rTVj78/1iJYQOnnWkRIKNX+KFT4oklY/cZGoEdWKPiq33ta9fcOWFFCDyI5O
+	Opb8xrWCtmFof5TDwSm3LQQyIlsAiHRA80c=
+X-Received: by 2002:a05:693c:2d82:b0:38d:5ce7:e0a1 with SMTP id 5a478bee46e88-38d5ce804cemr18332300eec.1.1798749012591;
+        Thu, 31 Dec 2026 12:30:12 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm95710174eec.0.2026.12.31.12.30.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:34:08 -0800 (PST)
-Date: Thu, 31 Dec 2026 12:34:05 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Frank Li <Frank.Li@nxp.com>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org
-Subject: [PATCH] mtd: hyperbus: hbmc-am654: fix NULL dereference in
- am654_hbmc_dma_read()
-Message-ID: <azYhjRN1LPdmxUN8@stanley.mountain>
+        Thu, 31 Dec 2026 12:30:12 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Richard Weinberger <richard@nod.at>
+Cc: linux-mtd@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] jffs2: cancel wbuf delayed work on unmount
+Date: Fri,  1 Jan 2027 04:30:08 +0800
+Message-ID: <20261231203008.3227053-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_013411_426827_B9DA3D86 
-X-CRM114-Status: GOOD (  11.60  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261231_123013_733984_400E678A 
+X-CRM114-Status: UNSURE (   9.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,46 +99,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The priv->rx_chan pointer is NULL when there is no DMA channel.  The
-dmaengine_get_dma_device() call dereferences it before the NULL check.
-Move the call after the check.
+jffs2_kill_sb() frees the jffs2_sb_info after put_super(), but a queued
+wbuf_dwork is only cancelled by jffs2_sync_fs().  A read-only unmount
+does not call sync_fs, so a write-buffer delayed work queued just before
+the filesystem became read-only remains armed after the superblock
+information is freed.  It later runs delayed_wbuf_sync() on freed
+memory.
 
-Fixes: a018524a2ec9 ("mtd: use dmaengine_get_dma_device() instead of chan->device->dev")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
+Cancel wbuf_dwork in jffs2_kill_sb() before freeing c, after stopping
+the GC thread.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/mtd/hyperbus/hbmc-am654.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/jffs2/super.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mtd/hyperbus/hbmc-am654.c b/drivers/mtd/hyperbus/hbmc-am654.c
-index 29898fa9246..12acf2a40da 100644
---- a/drivers/mtd/hyperbus/hbmc-am654.c
-+++ b/drivers/mtd/hyperbus/hbmc-am654.c
-@@ -78,13 +78,15 @@ static int am654_hbmc_dma_read(struct am654_hbmc_device_priv *priv, void *to,
- 	struct dma_chan *rx_chan = priv->rx_chan;
- 	struct dma_async_tx_descriptor *tx;
- 	dma_addr_t dma_dst, dma_src;
--	struct device *rx_dev = dmaengine_get_dma_device(rx_chan);
-+	struct device *rx_dev;
- 	dma_cookie_t cookie;
- 	int ret;
- 
- 	if (!priv->rx_chan || !virt_addr_valid(to) || object_is_on_stack(to))
- 		return -EINVAL;
- 
-+	rx_dev = dmaengine_get_dma_device(rx_chan);
-+
- 	dma_dst = dma_map_single(rx_dev, to, len, DMA_FROM_DEVICE);
- 	if (dma_mapping_error(rx_dev, dma_dst)) {
- 		dev_dbg(priv->ctlr->dev, "DMA mapping failed\n");
+diff --git a/fs/jffs2/super.c b/fs/jffs2/super.c
+index 81396a0..63a01a1 100644
+--- a/fs/jffs2/super.c
++++ b/fs/jffs2/super.c
+@@ -347,6 +347,8 @@ static void jffs2_kill_sb(struct super_block *sb)
+ 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
+ 	if (c && !sb_rdonly(sb))
+ 		jffs2_stop_garbage_collect_thread(c);
++	if (c && jffs2_is_writebuffered(c))
++		cancel_delayed_work_sync(&c->wbuf_dwork);
+ 	kill_mtd_super(sb);
+ 	kfree(c);
+ }
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
-2.55.0
+2.53.0
 
 
 ______________________________________________________
