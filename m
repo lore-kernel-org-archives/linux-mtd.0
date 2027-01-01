@@ -2,59 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03079606A31F
-	for <linux-mtd@archiver.kernel.org>; Thu, 31 Dec 2026 20:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE78606A31F
+	for <linux-mtd@archiver.kernel.org>; Fri,  1 Jan 2027 14:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VvNKuXRM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVcKBYBo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zQNwm0Od;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jTBSsIc5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L8KJNbr+qlhXP/JHCEt6W0j2VeNk0K0nhaylEoBNkO8=; b=VvNKuXRMixL93Rv/puXczEKZV8
-	7PV120/y12/mFtMLQ0z/ZZVaeAZ+a+PewXZVsHnD4e4jlYrLLq8SwDH0ozwGPjAmtO8JTjhpV2pYK
-	8PTuXnrOWMxVg9miXixDySxTIae/LucqS7KQAFTosFeAs7ExzvPGHb21kzykQUFgC/CI3VE2yGoVE
-	9F01Ng98HxD59bCK4JE/de0aVqC3NhsZfsb/FB2vGXZVXUIGoNI2ae5PBETuwkm4g3dNhxqf8yciz
-	K32Qz7UcWs/u2clYhAh1AHLnp9mF3/vaHzA61kRh7Vpf3apvrsKD105XjXwB+0UWQu7LxCruMe2XD
-	Buzf/CZQ==;
+	bh=cT0Kf+wyXrF0Rb7XkQbtPWHPnmgCKsCFIdXRMpf6q0c=; b=zQNwm0OdjL/FEE2vJwNyX/6HOF
+	qfgJI6R3oZUN+YKzebjZ4Y/p+DjbrcFHmoDfLdd8re9/nPq/nHjG5rreR4mHej8wfg+R0Hi3Ru4fg
+	uuIMxlthTWqnC0cf/fTQSLiVVDLBWCSKZrOFPD7Qdzz532FtPIaT4JEjhwjBtRtLf8h4ccJCzuvY1
+	8ciV3DxJZ3eQlro1hvpWUbxBNhbZjTB4Zsc3rz6Q7V+rUvXGPWNT0HSNqYSrG5ciLOz/gACZXLlrS
+	mvsdRWeUpAbyPL4NTadwY2kMvO0xoyOOf/7oMsQvIUrpodigChEhpSNL0ZMAsArbUgwQ1a0+EF0UB
+	S9MJiz3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjMwp-00000000WDC-0eZk;
-	Thu, 31 Dec 2026 20:40:31 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xjdGa-00000001YTX-2ksk;
+	Fri, 01 Jan 2027 14:06:00 +0000
+Received: from m16.mail.163.com ([117.135.210.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjMwn-00000000WD3-2QuZ
-	for linux-mtd@lists.infradead.org;
-	Thu, 31 Dec 2026 20:40:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EFEA4402D0;
-	Thu, 31 Dec 2026 20:40:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B8C1F000C4;
-	Thu, 31 Dec 2026 20:40:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798749628;
-	bh=Zo2EVgvoNfw/uvz1DmLCAKGSgQlITsGE7wQnn3W9g0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JVcKBYBoKaeUS49IpTbjy0Bo2deLWu49U8CkD3tP071cdvwpNvGNojlea8ILiyXhM
-	 XnZAHNh/X6FyFpquCB57j88fTq9BfOgju4U03VUTqrxrRNz7GYfYH/L6GiSI1t4ogN
-	 RX4CwHN0yFEZqmZU3w2NHua1oAyAbTw7U4Js+jPXbAJsGakNDseN23SO3W71m0Lmjx
-	 VHufoVkd8btTK7G03t2olLLUJIVyte8A28FgIUPqrc3oneCL1BJd1mq6ztDqKm+3uA
-	 ic9ap5ed8ElXG2yWjPW+NWQ4J467mNIWTjztomlYFVOv83fMQMWcZpJ0+X6yxLIoPp
-	 yEP1w4SLEPAWA==
-Message-ID: <sashiko-outbox-294250@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] jffs2: cancel wbuf delayed work on unmount
-To: "Yuansheng Yang" <0xbeac@gmail.com>, "David Woodhouse" <dwmw2@infradead.org>, "Richard
- Weinberger" <richard@nod.at>
-Cc: linux-mtd@lists.infradead.org
-In-Reply-To: <20261231203008.3227053-1-0xbeac@gmail.com>
-References: <20261231203008.3227053-1-0xbeac@gmail.com>
+	id 1xjdGU-00000001YRm-31jE;
+	Fri, 01 Jan 2027 14:05:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1T
+	LYoO6RuM9DMPpLasw5eNsp0Fp2cidF8ZhBtud77vc=; b=jTBSsIc5rQEI6ZQsU8
+	KZOeV4uVyic/1jMhcAmOKiuKhFB3pnllGCC37t0HkdtHANmWPUXDPsJBy+OKmR+o
+	D7mtAHV2+4B8UpE9IeYsEtzQLUBUD9lxrrf+EHXL8XI02oedzweVb6EXrd4ohr6C
+	7YDV2rfTIKIlQwLbvjmobsV4g=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3_ySPsjdrMLj2Sg--.64644S2;
+	Fri, 01 Jan 2027 22:05:04 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: richard@nod.at,
+	miquel.raynal@bootlin.com,
+	vigneshr@ti.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: chengzhihao1@huawei.com,
+	linux-mtd@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] UBI: fastmap: reject fastmap with zero EC count PEBs
+Date: Fri,  1 Jan 2027 22:05:03 +0800
+Message-ID: <20270101140503.3171396-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 20:40:28 +0000
+X-CM-TRANSID: _____wD3_ySPsjdrMLj2Sg--.64644S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1rtF4UuF4xAFWfZw4rAFb_yoW8Gw4DpF
+	ZY9rWI9ry8Jw1xJwnrJw1UuFZ8Xw48AFWIkFyft34Yvan8Zr4UCr4rtayUtFWDtFyvya42
+	qrnrW34Dur4kAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGPfdUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BB5DWs3spB4lQAA3P
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_060556_111439_4801E4A7 
+X-CRM114-Status: UNSURE (   8.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,53 +75,60 @@ List-Post: <mailto:linux-mtd@lists.infradead.org>
 List-Help: <mailto:linux-mtd-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-mtd>,
  <mailto:linux-mtd-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-mtd" <linux-mtd-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGpmZnMyOiBidWlsZCBm
-YWlsdXJlIGluIGpmZnMyX2tpbGxfc2IoKSB3aGVuCiAgSkZGUzJfRlNfV1JJVEVCVUZGRVI9bgot
-IFtMb3ddIGpmZnMyOiBGaXhlcyB0YWcgY2l0ZXMgMWRhMTc3ZTRjM2Y0IGluc3RlYWQgb2YgOGJk
-YzgxYzUwNjllCi0tCgpjb21taXQgMDM3M2Y1MGIxYzEzMmE0ZDgwMWZhZGVmZWJiZjY5YmEzNzE5
-OGIyNQpBdXRob3I6IFl1YW5zaGVuZyBZYW5nIDwweGJlYWNAZ21haWwuY29tPgoKPiBqZmZzMjog
-Y2FuY2VsIHdidWYgZGVsYXllZCB3b3JrIG9uIHVubW91bnQKPgo+IGpmZnMyX2tpbGxfc2IoKSBm
-cmVlcyB0aGUgamZmczJfc2JfaW5mbyBhZnRlciBwdXRfc3VwZXIoKSwgYnV0IGEgcXVldWVkCj4g
-d2J1Zl9kd29yayBpcyBvbmx5IGNhbmNlbGxlZCBieSBqZmZzMl9zeW5jX2ZzKCkuICBBIHJlYWQt
-b25seSB1bm1vdW50Cj4gZG9lcyBub3QgY2FsbCBzeW5jX2ZzLCBzbyBhIHdyaXRlLWJ1ZmZlciBk
-ZWxheWVkIHdvcmsgcXVldWVkIGp1c3QgYmVmb3JlCj4gdGhlIGZpbGVzeXN0ZW0gYmVjYW1lIHJl
-YWQtb25seSByZW1haW5zIGFybWVkIGFmdGVyIHRoZSBzdXBlcmJsb2NrCj4gaW5mb3JtYXRpb24g
-aXMgZnJlZWQuICBJdCBsYXRlciBydW5zIGRlbGF5ZWRfd2J1Zl9zeW5jKCkgb24gZnJlZWQKPiBt
-ZW1vcnkuCj4KPiBDYW5jZWwgd2J1Zl9kd29yayBpbiBqZmZzMl9raWxsX3NiKCkgYmVmb3JlIGZy
-ZWVpbmcgYywgYWZ0ZXIgc3RvcHBpbmcKPiB0aGUgR0MgdGhyZWFkLgo+Cj4gRml4ZXM6IDFkYTE3
-N2U0YzNmNCAoIkxpbnV4LTIuNi4xMi1yYzIiKQo+IFNpZ25lZC1vZmYtYnk6IFl1YW5zaGVuZyBZ
-YW5nIDwweGJlYWNAZ21haWwuY29tPgoKW1NldmVyaXR5OiBMb3ddClNob3VsZCB0aGUgRml4ZXMg
-dGFnIHBvaW50IHRvIDhiZGM4MWM1MDY5ZSAoImpmZnMyOiBnZXQgcmlkIG9mCmpmZnMyX3N5bmNf
-c3VwZXIiKSBpbnN0ZWFkPyAgVGhhdCBjb21taXQgaW50cm9kdWNlZCB3YnVmX2R3b3JrIHdpdGhv
-dXQKY2FuY2VsbGluZyBpdCBvbiB1bm1vdW50LCB3aGVyZWFzIDFkYTE3N2U0YzNmNCAoIkxpbnV4
-LTIuNi4xMi1yYzIiKQpwcmVkYXRlcyB3YnVmX2R3b3JrLgoKPiBkaWZmIC0tZ2l0IGEvZnMvamZm
-czIvc3VwZXIuYyBiL2ZzL2pmZnMyL3N1cGVyLmMKPiBpbmRleCA4MTM5NmEwOTJiYTg4Li42M2Ew
-MWExOTVjMWUzIDEwMDY0NAo+IC0tLSBhL2ZzL2pmZnMyL3N1cGVyLmMKPiArKysgYi9mcy9qZmZz
-Mi9zdXBlci5jCj4gQEAgLTM0Nyw2ICszNDcsOCBAQCBzdGF0aWMgdm9pZCBqZmZzMl9raWxsX3Ni
-KHN0cnVjdCBzdXBlcl9ibG9jayAqc2IpCj4gIAlzdHJ1Y3QgamZmczJfc2JfaW5mbyAqYyA9IEpG
-RlMyX1NCX0lORk8oc2IpOwo+ICAJaWYgKGMgJiYgIXNiX3Jkb25seShzYikpCj4gIAkJamZmczJf
-c3RvcF9nYXJiYWdlX2NvbGxlY3RfdGhyZWFkKGMpOwo+ICsJaWYgKGMgJiYgamZmczJfaXNfd3Jp
-dGVidWZmZXJlZChjKSkKPiArCQljYW5jZWxfZGVsYXllZF93b3JrX3N5bmMoJmMtPndidWZfZHdv
-cmspOwoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgdGhpcyBicmVhayB0aGUgYnVpbGQgd2hlbiBD
-T05GSUdfSkZGUzJfRlNfV1JJVEVCVUZGRVIgaXMgZGlzYWJsZWQ/Cgp3YnVmX2R3b3JrIGlzIG9u
-bHkgZGVmaW5lZCB1bmRlciAjaWZkZWYgQ09ORklHX0pGRlMyX0ZTX1dSSVRFQlVGRkVSLAp3aGls
-ZSBqZmZzMl9pc193cml0ZWJ1ZmZlcmVkKGMpIGV4cGFuZHMgdG8gKDApLCBzbyB0aGUgY29tcGls
-ZXIgc3RpbGwKcmVqZWN0cyAmYy0+d2J1Zl9kd29yay4gIEd1YXJkaW5nIHRoaXMgYmxvY2sgd2l0
-aAojaWZkZWYgQ09ORklHX0pGRlMyX0ZTX1dSSVRFQlVGRkVSLCBhcyBqZmZzMl9zeW5jX2ZzKCkg
-ZG9lcywgZml4ZXMgaXQuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtv
-LmRldi8jL3BhdGNoc2V0LzIwMjYxMjMxMjAzMDA4LjMyMjcwNTMtMS0weGJlYWNAZ21haWwuY29t
-P3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fCkxpbnV4IE1URCBkaXNjdXNzaW9uIG1haWxpbmcgbGlzdApodHRwOi8vbGlzdHMuaW5m
-cmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LW10ZC8K
+ubi_attach_fastmap() computes ai->mean_ec via div_u64(ai->ec_sum,
+ai->ec_count) without checking whether ai->ec_count is zero. A
+malformed fastmap image with a valid CRC32 but empty EC lists leaves
+ai->ec_count at zero and triggers a divide-by-zero oops during attach.
+
+Guard the division by rejecting such fastmaps via fail_bad so UBI
+falls back cleanly to a full scan (drivers/mtd/ubi/attach.c already
+guards its mean_ec division with ai->ec_count).
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and verified on x86_64 QEMU with
+KASAN and lockdep against a crafted fastmap image on nandsim (not
+tested on real flash hardware).
+
+Fixes: dbb7d2a88d2a ("UBI: Add fastmap core")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/mtd/ubi/fastmap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mtd/ubi/fastmap.c b/drivers/mtd/ubi/fastmap.c
+index 3f9fb7c18..5afc5d65e 100644
+--- a/drivers/mtd/ubi/fastmap.c
++++ b/drivers/mtd/ubi/fastmap.c
+@@ -685,6 +685,11 @@ static int ubi_attach_fastmap(struct ubi_device *ubi,
+ 			goto fail;
+ 	}
+ 
++	if (!ai->ec_count) {
++		ubi_err(ubi, "bad fastmap: no PEBs in EC lists");
++		goto fail_bad;
++	}
++
+ 	ai->mean_ec = div_u64(ai->ec_sum, ai->ec_count);
+ 	ai->bad_peb_count = be32_to_cpu(fmhdr->bad_peb_count);
+ 
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
+
+______________________________________________________
+Linux MTD discussion mailing list
+http://lists.infradead.org/mailman/listinfo/linux-mtd/
