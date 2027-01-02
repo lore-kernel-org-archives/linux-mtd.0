@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84153606A31F
-	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 07:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77EF606A31F
+	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 07:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1fpUOOfG;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hctZco8i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WXZlNGSh;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qNDdOlYY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,51 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3dMb/4wntQLXQngGKGdmZ8sFYEf59XGdlVN9JubOh/Q=; b=1fpUOOfG29TcnwUCR3pVFhPv5B
-	hkIwPNhvE53kDqAItknJH6MW4C/aPkQzOOuRIUh8q+trNs99xA67GgdonLlWQ+wui6G1XrT4FZGND
-	DLgEi/JWAn9an/LfnNZ0y4Bv+J6pngwPFDZFDaQMvZm1seAFh6u3B2PSkAlJkHkLV/mceDHy4Bucp
-	E0tThrgJkatwPj/QWlBhuFxDCKXTHX++JuvEOuwFrzhWgLj6DfYS9MOa+mBIQiZxTEFsKW1PyKSM5
-	MkmuPOSPxhNziz0XGOt46vvrJ+Mxz26V00e/c03ZthA1eDvhnbKETr7taQn9PKa4OHCEawEhtyE6g
-	hX5ohrFA==;
+	bh=Vyjn6ft6ERF1uA+dv38yVPlEs48TdvEPfGRbnZts+vk=; b=WXZlNGShQvZGZw3baOPcWdd4Rh
+	7mksc9Hp3JZrfkXZGMXIbnVtlHzMuO/Iv3HFmidqzVoFfws4Y4jmjdYLkJV2I5e9jlxs5mBSho67C
+	XqvX/UM+GVLZOWInXb+HgGp0IH/00CetIHVwJpiKgNyCjW7ahXKGJiEjfUsah9nXrTzbr9gw6j+U+
+	2fW7aeWw3T3iUFlCZY6U4RgqEcwGqlBdyYWeMjaDbLIdPHSixBga1lXCY7sUkNEAmdeEOp7X69Jim
+	geF7RxQtjc/+y3ieChK9kSKE8zsrNP6roPef8uRdoqTQK6KZhu0YMVb8dv+/2rTgEyV5gkCXGQmS1
+	Qdl/BIJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtYK-00000002DLW-0VHw;
-	Sat, 02 Jan 2027 07:29:24 +0000
+	id 1xjtgA-00000002Dej-0wNc;
+	Sat, 02 Jan 2027 07:37:30 +0000
 Received: from m16.mail.163.com ([117.135.210.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjtYG-00000002DKz-2XiU
+	id 1xjtg5-00000002DeM-3OOp
 	for linux-mtd@lists.infradead.org;
-	Sat, 02 Jan 2027 07:29:22 +0000
+	Sat, 02 Jan 2027 07:37:29 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wR
-	kOflrKq8kCBwWG3MH5UilteWn2QJStllnhRrPA1yM=; b=hctZco8iNRO3Lo4DYz
-	z83iolb0JBQgGMkpx6tlEZQ7RcvMLpYpWIyyzZ/rxaRysibnpj4RHBnChItn7Dr5
-	tjM9msuLgFGlrYNeIAp/SFKo7xOOj1n08AtdfsF8jJAAEvXWFntU0t0j8cOUtlHn
-	HC6ls4mKGOB1xTUHHiMA54LAY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=z6
+	s59DxvqElmh7SuuR4lYbK3ewFT5rU5seECh8zLY/8=; b=qNDdOlYYGrIlqCsH2C
+	noYQgC04QRLUwB/Qp89o2B6i57E8uQM1VMP2U1BqRkvRWObgHyDx1XhkiTbyxnyU
+	BHa+qqDsghskEgDF9ItZP1doxK2K/vDHwdUFzl0jXquHoDvJjHi60z8eLq/ftlLl
+	locikEU8G9mMJmCUc3BNV5n7A=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD33zE0pzhroeawSg--.27409S2;
-	Sat, 02 Jan 2027 15:28:53 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBnbpcbqThrXboBSA--.15688S2;
+	Sat, 02 Jan 2027 15:36:59 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: richard@nod.at,
-	chengzhihao1@huawei.com
+To: dwmw2@infradead.org,
+	richard@nod.at
 Cc: linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ubifs: avoid empty sleb->nodes dereference in GC
-Date: Sat,  2 Jan 2027 15:28:49 +0800
-Message-ID: <20270102072849.3209870-1-junlin_0118@163.com>
+Subject: [PATCH] jffs2: use per-call buffers in jffs2_compress()
+Date: Sat,  2 Jan 2027 15:36:58 +0800
+Message-ID: <20270102073658.3214610-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD33zE0pzhroeawSg--.27409S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WF1rWw4kCFyrWr48CF18uFg_yoW8CF1fpa
-	1rCa4Ygr4rGr4I9a42qFs7trWaqr4kJFZ8Kr15Aa4Syay3Cr4agw18Kw1Fgr45Aa18CF4U
-	uF4jgr98Kw4UZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkjjgUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BXfc2s4pzWs5wAA3v
+X-CM-TRANSID: _____wBnbpcbqThrXboBSA--.15688S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jry8Wrykur1kCryftF4kXrb_yoW7GFyfp3
+	sxGry3tF48XFnrXrs5Jr48KrySgrW0gF4jgr4xt34ayF4Fqr97Xw18t3s2vrW5JrZaqw1v
+	ya1UJr15Jw4UXF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BtZ7Gs4qRuPyQAA3x
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_232921_352656_D0741D43 
-X-CRM114-Status: GOOD (  10.19  )
+X-CRM114-CacheID: sfid-20270101_233727_747122_EC48A4EA 
+X-CRM114-Status: GOOD (  14.15  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,54 +80,146 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In ubifs_garbage_collect_leb(), the free-LEB fast path is skipped when
-LPT reports lp->free + lp->dirty != c->leb_size. On a corrupted or
-crafted image where that LEB actually contains only empty space or
-padding nodes, ubifs_scan() succeeds with an empty sleb->nodes list.
-ubifs_assert() does not abort execution by default, so list_entry()
-casts &sleb->nodes to struct ubifs_scan_node and reads snod->type out of
-bounds past struct ubifs_scan_leb, triggering a slab-out-of-bounds read
-and type confusion.
+In JFFS2_COMPR_MODE_SIZE and JFFS2_COMPR_MODE_FAVOURLZO,
+jffs2_compress() stores scratch output buffers on the shared struct
+jffs2_compressor and drops jffs2_compressor_list_lock while freeing,
+allocating, and compressing into this->compr_buf. Concurrent writers
+and GC threads can race on the same pointer, causing double-free,
+use-after-free, NULL dereferences, data corruption, or memory leaks.
 
-Replace the assertion-only check with an explicit list_empty() check
-that logs the inconsistency and returns -EUCLEAN via out so the caller
-handles the corruption safely (switching to read-only or failing
-recovery mount).
+Allocate per-call work_buf and best_buf buffers with GFP_NOFS (avoiding
+recursive reclaim under f->sem), swap them when a better compression
+result is found, and remove the now-unused compr_buf and compr_buf_size
+fields from struct jffs2_compressor.
 
 Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- fs/ubifs/gc.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/jffs2/compr.c | 48 +++++++++++++++++-------------------------------
+ fs/jffs2/compr.h |  2 --
+ 2 files changed, 17 insertions(+), 33 deletions(-)
 
-diff --git a/fs/ubifs/gc.c b/fs/ubifs/gc.c
-index 933c79b5cd6b..a2c81d728203 100644
---- a/fs/ubifs/gc.c
-+++ b/fs/ubifs/gc.c
-@@ -537,8 +537,13 @@ int ubifs_garbage_collect_leb(struct ubifs_info *c, struct ubifs_lprops *lp)
- 	if (IS_ERR(sleb))
- 		return PTR_ERR(sleb);
+diff --git a/fs/jffs2/compr.c b/fs/jffs2/compr.c
+index 764f19d..baac8f3 100644
+--- a/fs/jffs2/compr.c
++++ b/fs/jffs2/compr.c
+@@ -152,7 +152,7 @@ uint16_t jffs2_compress(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
+ 	int ret = JFFS2_COMPR_NONE;
+ 	int mode, compr_ret;
+ 	struct jffs2_compressor *this, *best=NULL;
+-	unsigned char *output_buf = NULL, *tmp_buf;
++	unsigned char *work_buf, *best_buf;
+ 	uint32_t orig_slen, orig_dlen;
+ 	uint32_t best_slen=0, best_dlen=0;
  
--	ubifs_assert(c, !list_empty(&sleb->nodes));
--	snod = list_entry(sleb->nodes.next, struct ubifs_scan_node, list);
-+	if (list_empty(&sleb->nodes)) {
-+		ubifs_err(c, "empty LEB %d (free %d, dirty %d)",
-+			  lnum, lp->free, lp->dirty);
-+		err = -EUCLEAN;
-+		goto out;
-+	}
-+	snod = list_first_entry(&sleb->nodes, struct ubifs_scan_node, list);
- 
- 	if (snod->type == UBIFS_IDX_NODE) {
- 		struct ubifs_gced_idx_leb *idx_gc;
--- 
-2.43.0
+@@ -172,38 +172,25 @@ uint16_t jffs2_compress(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
+ 	case JFFS2_COMPR_MODE_FAVOURLZO:
+ 		orig_slen = *datalen;
+ 		orig_dlen = *cdatalen;
++		work_buf = kmalloc(orig_slen, GFP_NOFS);
++		best_buf = kmalloc(orig_slen, GFP_NOFS);
++		if (!work_buf || !best_buf) {
++			pr_warn("No memory for compressor allocation. (%d bytes)\n",
++				orig_slen);
++			kfree(work_buf);
++			kfree(best_buf);
++			break;
++		}
+ 		spin_lock(&jffs2_compressor_list_lock);
+ 		list_for_each_entry(this, &jffs2_compressor_list, list) {
+ 			/* Skip decompress-only backwards-compatibility and disabled modules */
+-			if ((!this->compress)||(this->disabled))
++			if (!this->compress || this->disabled)
+ 				continue;
+-			/* Allocating memory for output buffer if necessary */
+-			if ((this->compr_buf_size < orig_slen) && (this->compr_buf)) {
+-				spin_unlock(&jffs2_compressor_list_lock);
+-				kfree(this->compr_buf);
+-				spin_lock(&jffs2_compressor_list_lock);
+-				this->compr_buf_size=0;
+-				this->compr_buf=NULL;
+-			}
+-			if (!this->compr_buf) {
+-				spin_unlock(&jffs2_compressor_list_lock);
+-				tmp_buf = kmalloc(orig_slen, GFP_KERNEL);
+-				spin_lock(&jffs2_compressor_list_lock);
+-				if (!tmp_buf) {
+-					pr_warn("No memory for compressor allocation. (%d bytes)\n",
+-						orig_slen);
+-					continue;
+-				}
+-				else {
+-					this->compr_buf = tmp_buf;
+-					this->compr_buf_size = orig_slen;
+-				}
+-			}
+ 			this->usecount++;
+ 			spin_unlock(&jffs2_compressor_list_lock);
+ 			*datalen  = orig_slen;
+ 			*cdatalen = orig_dlen;
+-			compr_ret = this->compress(data_in, this->compr_buf, datalen, cdatalen);
++			compr_ret = this->compress(data_in, work_buf, datalen, cdatalen);
+ 			spin_lock(&jffs2_compressor_list_lock);
+ 			this->usecount--;
+ 			if (!compr_ret) {
+@@ -212,22 +199,23 @@ uint16_t jffs2_compress(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
+ 					best_dlen = *cdatalen;
+ 					best_slen = *datalen;
+ 					best = this;
++					swap(work_buf, best_buf);
+ 				}
+ 			}
+ 		}
+ 		if (best_dlen) {
+ 			*cdatalen = best_dlen;
+ 			*datalen  = best_slen;
+-			output_buf = best->compr_buf;
+-			best->compr_buf = NULL;
+-			best->compr_buf_size = 0;
+ 			best->stat_compr_blocks++;
+ 			best->stat_compr_orig_size += best_slen;
+ 			best->stat_compr_new_size  += best_dlen;
+ 			ret = best->compr;
+-			*cpage_out = output_buf;
++			*cpage_out = best_buf;
++			best_buf = NULL;
+ 		}
+ 		spin_unlock(&jffs2_compressor_list_lock);
++		kfree(work_buf);
++		kfree(best_buf);
+ 		break;
+ 	case JFFS2_COMPR_MODE_FORCELZO:
+ 		ret = jffs2_selected_compress(JFFS2_COMPR_LZO, data_in,
+@@ -306,8 +294,6 @@ int jffs2_register_compressor(struct jffs2_compressor *comp)
+ 		pr_warn("NULL compressor name at registering JFFS2 compressor. Failed.\n");
+ 		return -1;
+ 	}
+-	comp->compr_buf_size=0;
+-	comp->compr_buf=NULL;
+ 	comp->usecount=0;
+ 	comp->stat_compr_orig_size=0;
+ 	comp->stat_compr_new_size=0;
+diff --git a/fs/jffs2/compr.h b/fs/jffs2/compr.h
+index 3716b6b..42ec8ac 100644
+--- a/fs/jffs2/compr.h
++++ b/fs/jffs2/compr.h
+@@ -56,8 +56,6 @@ struct jffs2_compressor {
+ 			  uint32_t cdatalen, uint32_t datalen);
+ 	int usecount;
+ 	int disabled;		/* if set the compressor won't compress */
+-	unsigned char *compr_buf;	/* used by size compr. mode */
+-	uint32_t compr_buf_size;	/* used by size compr. mode */
+ 	uint32_t stat_compr_orig_size;
+ 	uint32_t stat_compr_new_size;
+ 	uint32_t stat_compr_blocks;
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
 
 ______________________________________________________
