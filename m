@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C774A606A31F
-	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 06:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CFE606A31F
+	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 06:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AmbFWfuy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJGxpvjn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=39QePENg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvgHFrcL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nH/RddzGdtD3DvoB2E+YIsCZbeGSjzIhi++pn3qC/fE=; b=AmbFWfuy5LYRECjv66XZF215pn
-	cMQvXKfnaspyegmgVoh5HYQMXln0l2aXeFUMCTN8fEkmI8vPvvc99CgzZh+gmRQGWDnVW9tZaufVf
-	1I+UPDBC6PnTHFNs8c7VVgywkFUeBREE4T2Q2JPbeOclCWY3caxZze1Y2HR0qgMK9Eoz+18ullkaJ
-	ogn2LxfBVmXFJrxmBrHKgzIzZFaNcz01KzqXH/ybDRoLhHILR4rvF24P4tWl9n+BPyReeOGL/Z6BS
-	cJMQXNUum0aFgnOJuCO/FPw8TlVRdSL/+yKla/AaYKPbg9l+zzSXUbt4nHDf0dtvj3lDlD5KUkc2z
-	ekdWNsfA==;
+	bh=zdzi76XPS4TAilL1S4YkNro7SHRVFh9hIVCnEB7HoGs=; b=39QePENggK+Er7Pzdk2UaK3N0h
+	Ac4aTrXbb4csZlaHeN2bfFjnYopLTSyg2CznFOInrbVobKRIlykyTJDMNudbJrS8Zcv/12f/F10ZM
+	w9j/k1DWcWnH8JhrplArnsqkimxfYyZn+56ZdVU0eLIHhd9g32mfVr5BBnbOoK5siQe3PPyXUhsPj
+	dKEpBMHaCHzzCGL2kj4LXKiYsqoCTp+Impyx+lFTyhS769jFYf5t8xDbVI4GKmnQfqgKC0KZmmgnK
+	sZ81VG10hRrzEISCFDpU4z4MyAzCZNWeQX/b3WYdpYhS6pGKTtIbD3TlNP90vJEjWnaFq9AJfhNsg
+	mDZtQ66A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjsMa-00000002A89-3F2W;
-	Sat, 02 Jan 2027 06:13:12 +0000
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+	id 1xjsMf-00000002ABl-41iX;
+	Sat, 02 Jan 2027 06:13:17 +0000
+Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjsMX-00000002A6P-2QR2
+	id 1xjsMb-00000002A8a-2J6X
 	for linux-mtd@lists.infradead.org;
-	Sat, 02 Jan 2027 06:13:11 +0000
-Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-89d3a4c9fe6so728402b3a.1
-        for <linux-mtd@lists.infradead.org>; Fri, 01 Jan 2027 22:13:09 -0800 (PST)
+	Sat, 02 Jan 2027 06:13:16 +0000
+Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-ce486604cdbso188781a12.0
+        for <linux-mtd@lists.infradead.org>; Fri, 01 Jan 2027 22:13:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798870389; x=1799475189; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798870392; x=1799475192; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PYAQc0iutv1YmPW/5J2f8MaeedS1BfZ6k0Uy98vnTBY=;
-        b=SJGxpvjnzzRiQdJSKEZTsUGxx6C3DktWoqo0WQjANIT74oAM2qGmAAIXM+V+RQVBrY
-         94iLABZa26NdjxMuYvNpDkIx3rzyjiQdnDkXozvubKEdaZBW2oMb+XeDIDO+h/reX2Na
-         Mn3qgRXqrUIZQgdlBuI4st3ibc4fWISwOZhd/VnRox47lBdsYbxB0n4BQk1FzOq1DKtJ
-         reK8fO2+fjLLNLJgMUZOjnNygqBIr++ylWqmdYzmheKaj8rmduW8/smzYOlOj1tOr+0k
-         t9cXLPQnq95YLalREJbGeKuonBN+EDxzsGEI5Pk0YRTJFfhg5UAcGE0QRmoHkgTZUubZ
-         5Krg==
+        bh=TX8gp8Rv8SbF788l0QkSA5h6epM2sczCcyuO0zwPKdc=;
+        b=mvgHFrcL/J53+c0KCtfRA7gVt8Cizko4CwWnV8agi6oENlQyy0D/BPgfLpwj0XGmzX
+         phEMwCMhyDMYA1q8mswlqsKpsWtIFzTzYw6fixFOunLBgw0bpjabhiEYojhtosIDVrHO
+         4z11vwJ+ja6F76nLTxYQQTaCykTjXjimkodoCfwRN3qoZ7xXPdFqrcNd7HpK+whTSVrp
+         LxGMwfwnD2Kqi2IMfvL/VYo/wiR4rPx/6uRzmTvPj5X3+Oi3lHhOJIEb5k4YTFBqSNby
+         4HMRlbmscN/pkCQEREAIkZXivIV+2aUJqUr9a1SuY+a2ucNctysjB5etB22QFqn4odLu
+         FhgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798870389; x=1799475189;
+        d=1e100.net; s=20260707; t=1798870392; x=1799475192;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PYAQc0iutv1YmPW/5J2f8MaeedS1BfZ6k0Uy98vnTBY=;
-        b=XMNQ4Jp/N5x2rwmJjCKjbf4kUt+SljVrPyssaurQcptTqejqFEP4muG9omSUslSrqp
-         D7PN5tUHH+/qoqf7tOYBZosGmkIvKTLlRS++6Z20QoHBzMmMhWvhd2Uxksdc4rmgxPzV
-         06rlkGPdk4QvcKh9fa9bh2E5FGZb/BqCj6zPzCerfzLYRopy+H9+sZPVleq2A3QrSl9f
-         yTAM+IsAaC60fG74DQyBK+slanuQIU039BzqOrJ9SeqG727wnwuKKOMuZgE4+VqanlHk
-         o1hKF93N/3olUTqtl7vHF2buvHhJd6WPvklTVvJ3l/orH5dl32fbRC1h97QaWGwwHQQ+
-         vPJw==
-X-Forwarded-Encrypted: i=1; AL+hErF5hrAh8EyCPOA+MLq8Fl9xTtttO1Y5dHqYkSL/iUzcbY9Fj5m8Cibs1YS0kzHJIw7OczcmdMzxC+Q=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHqmNyULnvkLhr75BgDHhW+5tAlOiy75YX3k6kngSPipM7g70dc
-	8Tn6TSht7hi6Kpxk9gPCwE0SaUlAJD5YZBmb6FXfoMPjX9KEeB87Q4iMR3uAiQ==
-X-Gm-Gg: AZFdTZdOHA0VDCdEoLahyEfawDcXcUC3IeSNPof7BuRtKwX6DQnvJ6K4OevoADH1jNr
-	x5n3GQE2FfLC2mqgFvMcy+9nvaV/T7an9UhewYovavHYu85+Kff91vtFpW1mGnHbY5ji56VC/ZP
-	DkkkjQD99/VuwncdSZoq078PUypTYR58rs1D9JJU0BF9iGI7L+ojk8OkapnOttqp3Q+24T2ZRVN
-	0vDgMFisSSUCj9HsSSsWaQk2QY3gQjyiqUgNctwQjRL8tcrRp10TM8Ut8+ibNXksqmItIC39LVN
-	v9T53ANjwDYaedub1NGLh80smDwsIFUxti0urqp5lHFD9/+Ib1AWbhb6Zqs8EvMgVlmyFoNYAoe
-	7wL/0iyO3G+J3FzT9yKE4U60TQI7AcpdgxyfgtSmCFNBQYCfBeG6t4qc4LTW2eb3kY4c8Nj1Jwv
-	MKcMcmDY6/8H/KqMSWazqAmNGkNrFXiZuq+0+ec62nr6bwP4z0HMhS6SOsSuF1xWyBGiTobxr5T
-	2OmXi2Ry3EGXnEEUFOBdkTCyacT0LLDzt6iRRwm2T/HrWGGZZJRmDkhLpQns3L3Oo5FrjNs252C
-	QbbTxHJy0y75TAcDJh7PiLfmVxJNkFN/pAz2sBCCmir8H7EyezbkZXN/r09u597GBiN9artob8E
-	bdLZ1EpQGudpuouVfz6DpodWqMBXU
-X-Received: by 2002:a05:6a00:816:b0:8f2:7d65:66fd with SMTP id d2e1a72fcca58-8f27d656b95mr44558592b3a.0.1798870388523;
-        Fri, 01 Jan 2027 22:13:08 -0800 (PST)
+        bh=TX8gp8Rv8SbF788l0QkSA5h6epM2sczCcyuO0zwPKdc=;
+        b=cIECNi0DtuiJC+4hWxcoATqh6MCttjKJ31PbI6yczETCLLpOxbKz7Tr2s9eWewZijb
+         9pLANIp+qI497KFXXQ3R8DA41fqTx9erd8ctk7qUPDeLb2OyBqtExJKmy9lOG3hDj1sK
+         Fazor7jXEwkQgsTxgMMsLR65PsfvtCHCvRHYL55TR3Hi4dwXq6+ySE7nftmU1rKMiUSf
+         jGIJrBfENeR0g/uRbNVXSgDyJj+EMVEVcPLVo/AGfju6PCjp7a1dMieyGHNK7MXaIhTk
+         0d/0Zw62ijW6CSaGdnqhN+Lt8ej249D8lzxlHa978eX4LpO5XAWyWCK/2x50IZXsvmuk
+         ke4w==
+X-Forwarded-Encrypted: i=1; AL+hErEwcnB78yAUjboifPOTKTw2MmGt/YNDwd9//OP+GIensPUF6hZL4BKimPavJvy2Vs2LEZHNaaLgG6Q=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHun00NJspGxYJtqMhqJeLDo1tt7NkXzGqTFgLKMeeClsUjIj5p
+	747PY4vomvRviPZ/FH1oYjKC5GPV8yb5cOczFsEp2z4a/x0TPpG76GxP
+X-Gm-Gg: AZFdTZex5is5ow348TOwCHhOmI8URQnKi13T654jYPJ3ly9KLXvmFxR92ZOz1puN0qs
+	Lg8T4XBEjVX9J01iOaKXrs8+CXmKmWYiWcIwfvtpEAsu8ZfXCDFca4U3CsBskJg0SAkp69fPVFh
+	HeMBrRqleAQLGXe3N4Mecx+fP6zfbUJF+S4hZ9+LZYVAHCHTXGpcCDPKy8P6nppDTvid5dasY5y
+	6UMG37cKXQIdrSupmfO3aZDsHCkpcqcOx05Bt7RlRVWEmRINqdiPiBQdMAV4Im1YsCg2V6i4gPL
+	2uon8GkgT/kSdN0iDTqo7YfVCvL+o3uhcSvUJ4YVTppLejc6nN0Xw3XlIr9h6XwwdStMeie9gPR
+	MJZILPrpjOPTYJ8BXqE4aRZzpUxHT+N+oYU7G2rsDYb7EqYr9DJ5xG9AC7LpmwMtv1fYJ7v8tMF
+	CmdEQalnwJ82hUi22Ql8H2ke360Ia5IvRRapkGuX4dahrBAkjK3Irj7a9saDKGwtbBAOvZ7/xVb
+	AaAvMT2Ah/z+jEYc94LLnhUwdDnPEnqR99mhBXhj4d9/2wjnqE/E2YDKZqq+8M7LgWF3cyT/fJB
+	oo30IOegRCm6Ooagz4m5PAIyMt/w+I9gh3nk7Famc4i5+/cvHcSqG3xeHMBhq1O25M4cRblbdp5
+	27i/ihJEpcZBKIcKJJcck8H3uUW9T
+X-Received: by 2002:a05:6a00:21ca:b0:8e0:8d65:9615 with SMTP id d2e1a72fcca58-8f274df21efmr44219721b3a.3.1798870392500;
+        Fri, 01 Jan 2027 22:13:12 -0800 (PST)
 Received: from lima-ssd.tail011d47.ts.net ([49.216.105.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.13.05
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.13.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:13:08 -0800 (PST)
+        Fri, 01 Jan 2027 22:13:12 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Richard Weinberger <richard@nod.at>
 Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
@@ -82,17 +82,17 @@ Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
 	Artem Bityutskiy <dedekind1@gmail.com>,
 	linux-mtd@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH 5/9] ubifs: don't un-map old orphan LEBs
-Date: Sat,  2 Jan 2027 14:12:00 +0800
-Message-ID: <20270102061205.4041-6-zwwe1f@gmail.com>
+Subject: [PATCH 6/9] ubifs: don't un-map the master node LEBs
+Date: Sat,  2 Jan 2027 14:12:01 +0800
+Message-ID: <20270102061205.4041-7-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102061205.4041-1-zwwe1f@gmail.com>
 References: <20270102061205.4041-1-zwwe1f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_221310_181533_F3995699 
-X-CRM114-Status: GOOD (  26.60  )
+X-CRM114-CacheID: sfid-20270101_221314_634376_5DD93A4C 
+X-CRM114-Status: GOOD (  17.60  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,29 +114,20 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The orphan area has the same problem as the log. UBIFS un-maps the LEBs
-of this area when it mounts a file system that was cleanly un-mounted,
-and it un-maps the unused ones after it has consolidated the orphans. If
-the power is cut shortly after UBI has started to erase one of them, UBI
-may map the LEB again, but with garbage in it.
+When the two master node LEBs are full, ubifs_write_master() un-maps the
+first one, writes the master node to its beginning, and then does the
+same with the second one. The background thread of UBI may start to
+erase the old PEB before the new one has got its VID header. If the
+power is cut shortly after the start of this erase, UBI may map the old
+PEB again, but with garbage in all its pages. The recovery accepts only
+one corrupted page. So the mount fails, although the other LEB has a
+good master node, and so does every later mount:
 
-This is not noticed at once, because the new orphans go to the first LEB
-of the area. But after the next unclean reboot kill_orphans() reads the
-area until it finds old orphan nodes. If it finds garbage instead, the
-mount fails, and so does every later one:
+  ubi0 error: ubi_io_read: error -74 (ECC error) while reading 129024 bytes from PEB 29:2048, read 129024 bytes
+  UBIFS error (ubi0:0 pid 18292): ubifs_recover_master_node: failed to recover master node
 
-  UBIFS error (ubi0:0 pid 945): ubifs_scan: garbage
-  UBIFS error (ubi0:0 pid 945): ubifs_recover_leb: LEB 9 scanning failed
-
-Don't un-map the old orphan LEBs. The old nodes do no harm:
-kill_orphans() knows from their commit numbers that they are out of
-date. And ubifs_write_node() replaces them atomically when it writes to
-the beginning of the LEB.
-
-If the orphans of one commit need two nodes, and the power is cut before
-the second one is written, kill_orphans() takes the old nodes behind the
-first one as valid. This is harmless as well. It only deletes inodes
-which have no links, and inode numbers are never used again.
+Don't un-map the LEBs. ubifs_write_node_hmac() atomically replaces the
+old master nodes when it writes to the beginning of the LEB.
 
 I use Claude Code. It found this in a test which cuts the power of a
 simulated NAND, and wrote this patch.
@@ -145,144 +136,44 @@ Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- fs/ubifs/orphan.c | 59 ++++++++++++-----------------------------------
- fs/ubifs/super.c  |  4 +---
- fs/ubifs/ubifs.h  |  2 +-
- 3 files changed, 17 insertions(+), 48 deletions(-)
+ fs/ubifs/master.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/fs/ubifs/orphan.c b/fs/ubifs/orphan.c
-index 04e6fa266f..ac2f70ee2b 100644
---- a/fs/ubifs/orphan.c
-+++ b/fs/ubifs/orphan.c
-@@ -255,24 +255,10 @@ static int tot_avail_orphs(struct ubifs_info *c)
-  */
- static int do_write_orph_node(struct ubifs_info *c, int len, int atomic)
- {
--	int err = 0;
--
--	if (atomic) {
--		ubifs_assert(c, c->ohead_offs == 0);
--		ubifs_prepare_node(c, c->orph_buf, len, 1);
--		len = ALIGN(len, c->min_io_size);
--		err = ubifs_leb_change(c, c->ohead_lnum, c->orph_buf, len);
--	} else {
--		if (c->ohead_offs == 0) {
--			/* Ensure LEB has been unmapped */
--			err = ubifs_leb_unmap(c, c->ohead_lnum);
--			if (err)
--				return err;
--		}
--		err = ubifs_write_node(c, c->orph_buf, len, c->ohead_lnum,
--				       c->ohead_offs);
+diff --git a/fs/ubifs/master.c b/fs/ubifs/master.c
+index a148760fa4..352a64bfc8 100644
+--- a/fs/ubifs/master.c
++++ b/fs/ubifs/master.c
+@@ -446,12 +446,13 @@ int ubifs_write_master(struct ubifs_info *c)
+ 	offs = c->mst_offs + c->mst_node_alsz;
+ 	len = UBIFS_MST_NODE_SZ;
+ 
+-	if (offs + UBIFS_MST_NODE_SZ > c->leb_size) {
+-		err = ubifs_leb_unmap(c, lnum);
+-		if (err)
+-			return err;
++	/*
++	 * If there is no space left, start from the beginning. The first node
++	 * atomically replaces all the old ones, so at any time there is a
++	 * valid master node in both LEBs.
++	 */
++	if (offs + UBIFS_MST_NODE_SZ > c->leb_size)
+ 		offs = 0;
 -	}
--	return err;
-+	/* The first node of a LEB atomically replaces old orphan nodes */
-+	ubifs_assert(c, !atomic || c->ohead_offs == 0);
-+	return ubifs_write_node(c, c->orph_buf, len, c->ohead_lnum,
-+				c->ohead_offs);
- }
  
- /**
-@@ -356,16 +342,6 @@ static int write_orph_nodes(struct ubifs_info *c, int atomic)
- 		if (err)
- 			return err;
- 	}
--	if (atomic) {
--		int lnum;
--
--		/* Unmap any unused LEBs after consolidation */
--		for (lnum = c->ohead_lnum + 1; lnum <= c->orph_last; lnum++) {
--			err = ubifs_leb_unmap(c, lnum);
--			if (err)
--				return err;
--		}
--	}
- 	return 0;
- }
+ 	c->mst_offs = offs;
+ 	c->mst_node->highest_inum = cpu_to_le64(c->highest_inum);
+@@ -464,11 +465,6 @@ int ubifs_write_master(struct ubifs_info *c)
  
-@@ -492,25 +468,21 @@ int ubifs_orphan_end_commit(struct ubifs_info *c)
- }
+ 	lnum += 1;
  
- /**
-- * ubifs_clear_orphans - erase all LEBs used for orphans.
-+ * ubifs_clear_orphans - forget the orphans which are recorded on the media.
-  * @c: UBIFS file-system description object
-  *
-  * If recovery is not required, then the orphans from the previous session
-- * are not needed. This function locates the LEBs used to record
-- * orphans, and un-maps them.
-+ * are not needed. This function makes sure that new orphan nodes replace them.
-+ *
-+ * Note, the LEBs are not un-mapped. If the power was cut while UBI erases one
-+ * of them, UBI could map it again, but with corrupted data, and then
-+ * 'kill_orphans()' would fail. The old orphan nodes, on the other hand, are
-+ * harmless: 'kill_orphans()' knows that they are out of date.
-  */
--int ubifs_clear_orphans(struct ubifs_info *c)
-+void ubifs_clear_orphans(struct ubifs_info *c)
- {
--	int lnum, err;
--
--	for (lnum = c->orph_first; lnum <= c->orph_last; lnum++) {
+-	if (offs == 0) {
 -		err = ubifs_leb_unmap(c, lnum);
 -		if (err)
 -			return err;
 -	}
- 	c->ohead_lnum = c->orph_first;
- 	c->ohead_offs = 0;
--	return 0;
- }
+ 	err = ubifs_write_node_hmac(c, c->mst_node, len, lnum, offs,
+ 				    offsetof(struct ubifs_mst_node, hmac));
  
- /**
-@@ -658,9 +630,8 @@ static int kill_orphans(struct ubifs_info *c)
- 	}
- 	/*
- 	 * Orph nodes always start at c->orph_first and are written to each
--	 * successive LEB in turn. Generally unused LEBs will have been unmapped
--	 * but may contain out of date orphan nodes if the unmap didn't go
--	 * through. In addition, the last orphan node written for each commit is
-+	 * successive LEB in turn. Unused LEBs may contain out of date orphan
-+	 * nodes. In addition, the last orphan node written for each commit is
- 	 * marked (top bit of orph->cmt_no is set to 1). It is possible that
- 	 * there are orphan nodes from the next commit (i.e. the commit did not
- 	 * complete successfully). In that case, no orphans will have been lost
-@@ -727,7 +698,7 @@ int ubifs_mount_orphans(struct ubifs_info *c, int unclean, int read_only)
- 	if (unclean)
- 		err = kill_orphans(c);
- 	else if (!read_only)
--		err = ubifs_clear_orphans(c);
-+		ubifs_clear_orphans(c);
- 
- 	return err;
- }
-diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-index 3897278681..252c18d484 100644
---- a/fs/ubifs/super.c
-+++ b/fs/ubifs/super.c
-@@ -1695,9 +1695,7 @@ static int ubifs_remount_rw(struct ubifs_info *c)
- 	} else {
- 		/* A readonly mount is not allowed to have orphans */
- 		ubifs_assert(c, c->tot_orphans == 0);
--		err = ubifs_clear_orphans(c);
--		if (err)
--			goto out;
-+		ubifs_clear_orphans(c);
- 	}
- 
- 	if (!(c->mst_node->flags & cpu_to_le32(UBIFS_MST_DIRTY))) {
-diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
-index b32ef20063..fb8262883d 100644
---- a/fs/ubifs/ubifs.h
-+++ b/fs/ubifs/ubifs.h
-@@ -1953,7 +1953,7 @@ void ubifs_delete_orphan(struct ubifs_info *c, ino_t inum);
- int ubifs_orphan_start_commit(struct ubifs_info *c);
- int ubifs_orphan_end_commit(struct ubifs_info *c);
- int ubifs_mount_orphans(struct ubifs_info *c, int unclean, int read_only);
--int ubifs_clear_orphans(struct ubifs_info *c);
-+void ubifs_clear_orphans(struct ubifs_info *c);
- 
- /* lpt.c */
- int ubifs_calc_lpt_geom(struct ubifs_info *c);
 -- 
 2.53.0
 
