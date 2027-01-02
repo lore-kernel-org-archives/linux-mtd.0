@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E44606A31F
-	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 06:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D99B606A31F
+	for <linux-mtd@archiver.kernel.org>; Sat,  2 Jan 2027 06:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vwbUTe+p;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cAFbkpZH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qpPt0JWp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MtMuiUv4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+5w3+/51N1AqVC+kfVdPXLGBDQc1P1dLd8N9Sq6xqYE=; b=vwbUTe+pZimuYO98kAGIwBSEwc
-	N0obf+iHe21ufPJaSUbx4O8PTuLzlyFfwktwxEowkyJAOe7vStENfrCNQhAEH0ap7ORNIgcAy0pr+
-	ucw66dzGgk2aG5Rtv7kcENOutHY5+o25sBKnqFTUNofBrtOASaDK/QS37WZUWqIdBx9P0sXyK71m1
-	e/FKEQQM85dolokuxsmwu36K1S5ztRaQC6GJCd/gG6gzZArQlikcknJqCd30Bn2te0jycoCdRdJP/
-	z7eNhnSDWuCcn2ykO2ifJdKqihcndjtfW9JKfKtzcIs/P+JmmlQK1Z8UlRT2P2pnhMZVWVfu30cio
-	0Dq1ELPA==;
+	bh=0v8fU0lX7dVjn8VmWBI91IxN6a7Nu23uiNKc2riDXXQ=; b=qpPt0JWpGzfVxwQNT+8cOM59SW
+	FSrgwdQIQnH1iDqraSVUjJckBYu2J5hjTmD5WdQWytuaJnV+GLKeVXc/C7730FiloKaUWItJYCUCE
+	4AiqX3BJ/zrILfpS9doy4o+e03q0DUm8CPoQWgAFc1yIyWMGW4NZjXs2nvL3O7aSiiMkVuwEiWFO+
+	9zKkU+Y8/BVg2GvPg2tCc6eD9U7sIefMCOtH9bEZjKd3mIQw5pCS5Ax7YebduxFJ26XNtj95uIJMi
+	5qspxPknxucopAzMTwCRnwVyq9H90mIieVDvPuOPcqT1NjTNwwbx38jcLsWQx5Zd6EqtkHjw74YTn
+	k6Cn9hnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjsMM-00000002A0L-0LNx;
-	Sat, 02 Jan 2027 06:12:58 +0000
-Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a])
+	id 1xjsMQ-00000002A2U-157V;
+	Sat, 02 Jan 2027 06:13:02 +0000
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjsMJ-000000029zi-1wEB
+	id 1xjsMN-00000002A0v-2zgr
 	for linux-mtd@lists.infradead.org;
-	Sat, 02 Jan 2027 06:12:56 +0000
-Received: by mail-pg1-x52a.google.com with SMTP id 41be03b00d2f7-ce476c706a9so279190a12.2
-        for <linux-mtd@lists.infradead.org>; Fri, 01 Jan 2027 22:12:55 -0800 (PST)
+	Sat, 02 Jan 2027 06:13:01 +0000
+Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3bce92c0a86so258717a91.3
+        for <linux-mtd@lists.infradead.org>; Fri, 01 Jan 2027 22:12:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798870374; x=1799475174; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798870379; x=1799475179; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hGaHKCrm0+tc5ooQUca0UafDoB0ok9UDedevzRcS/1U=;
-        b=cAFbkpZHp7Nt1jspgu74KmGGz0M12Lpx12XE7IPkW8rOa1QErWV6/XSSgEJ428CTBk
-         r/2ASA/9b1TudGtIsHgPO9pdevHbqL9nL/hc2aGw3ZX8wuXRiLYJTODvtKqdeOFA3BB5
-         jRWUAUOzASeXrISXmMK40NjKHUeSrbGQnoo9WDAsKEMGBWBkdela1nPVSPFXm7lnY/1r
-         SEt1TbXJ9X53zpAigvSltCwNODnLopfFMvpZ+zJLXwnuW5WhXKL25/QIwntFvUU97ngH
-         QgSpDkWA45r39XVIyzi57EOo0g7MyfoIycFFqqnAxJE7QdhWYhm1otJtIsrH78M+1LBv
-         mRow==
+        bh=ZJKjQJG8nXWegD/I51H9FcgF7boZCg3lMC3OknCyES0=;
+        b=MtMuiUv4/RiFu6gB10hamwIu+mZqsvYdItKU8eJz13UWz2WeKgdYyM+ERrAWnZ3vUT
+         0oGeaJtbuG875oqeCU+6p567iPVzbyWMc3IcQyN2JJ5Ago1sDbfFWVuPi4ryN8kMnVzM
+         AtNjgNSeKICD++z3PnBoDThyYRQnoS/NuDgkTSgCuEAUrCOoiOrXqXsllm3Xxheji1EO
+         SfgErMhVkW2qXrVrVaxXL0rjQXBKbQhPTNctRTlF4MyrVrEnMo0fpAWZ0ZE8k3SccJbp
+         JKRAuupdxPoZt7kR7B69f/KtJepbi78s9bKq90p+0UcFQX9lBbBe2zt8RswkHSDgI/xP
+         SeEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798870374; x=1799475174;
+        d=1e100.net; s=20260707; t=1798870379; x=1799475179;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hGaHKCrm0+tc5ooQUca0UafDoB0ok9UDedevzRcS/1U=;
-        b=ev/V+iXW+P6TDzX0pcG/tuMdQOORn4BPkhPTmd5V0Cjnqb6k6KCMzoV1mZc55JIKwP
-         bcPcXwEQgYfeY7hduA2qIJTuRHATrL8InezvrnX3cr8FU0u/ts4oqI0jpRT97t53lUo+
-         V8D4jxmC3y2PbDp35NVHsfwhgfQmGx07MeV7sI33AgGdGD7yTBYW+SaoL0r3PEmoUPTW
-         IP77WBCiLb0F4AHTIP6Meu8uTdw25vNqPZNPtmaR37xVD30FTaAEFlBAsf+Yk618HY/Y
-         q8jrePUE9ZAZfWEfUnwlEzqIJSBt/U1DaYM//EzIFnyyKYPoud0GDTh4iDa0KUuSTetx
-         5rPg==
-X-Forwarded-Encrypted: i=1; AL+hErEn/MldxqB1VlNV5zWCLfV+8aGqCsT46vdfsui2hR3WmCAAqbxmIeQYdy3xiDySjNhE9zW3P3erdys=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFYRMolSstpfnweI7s4wi9JXZ1KBA66yn7xQUgmCsvN42jRHsz5
-	N8fmWUwOcW1ssb/2FKrwRPDOw5wewLDogm1CUhcRXeQ1gg7HziRqnLcO
-X-Gm-Gg: AZFdTZcsItSOXS1msGpoJlLX4i/vy2K1gzpeT9QiI4fGActAyHSAJD6Bv6YxoWFZme5
-	3p4eiGmbNPW4IoEwjKYjFOZ6ilvkJbQUibHZAc4pmNw6fBhKnHj3lehrm53VDJ9ixlqo3yqu3xA
-	2Hz6I7Z903+Qoj5PwVCOBfXsze4h5ieNFkb6lfc3X0cTN/YOVQ+loJ40nkQ41CXdFUJ6bvhJqld
-	zPdZxSxINWS1d4q0R6rBJHFbZJZo1WX3YYaN8HJCEk/Kof4ISFv+iHQ/2uXmNRMblllF06vhJZD
-	AlSk/YmwNcY2N24+LVv4yAe2qlD9NIh5mYlTryGsZ8vItMzFKQVhBc4uUd6ag/Hxzni4h70nhhz
-	lwGbEJviVQ0RfOx3pqWIFVWw8yBSI039Age/PGyQ1kKc5J7ryIjzoB0jc1+tK2hEVCUcE/WCPlt
-	nLGPxpt3PPR/FuvrG8BEDvDnA/g1Ix/61r73wyKHM2G5rzgxeDNyl0PGltUQ8DqebhXTxrSXj2v
-	1lluaIwrK1bgpsERYm/nlvIgn52drcRpwK/2eKROtRH6iHS6a9DLyi6UD4QIGU7H1NknXLxKD7L
-	73pL8+SQHU8fl9nc3PedKWP/LfNgGUOvgXkk9Mc4YA5jaIOC5W4/sPdcIUniM5eOhKfleWfUjjG
-	EAzHUpOXoJZhwYq9NHYZr3s1pN02a
-X-Received: by 2002:a05:6a00:8895:20b0:8e0:75d3:12b5 with SMTP id d2e1a72fcca58-8f274c092ecmr33635490b3a.1.1798870374391;
-        Fri, 01 Jan 2027 22:12:54 -0800 (PST)
+        bh=ZJKjQJG8nXWegD/I51H9FcgF7boZCg3lMC3OknCyES0=;
+        b=rKwgYKxfllTPUFCLWDUxysOx5TLBNTdCBTrscpgpfaNBnJxLea0p+WSFVoMG6eAW0J
+         ty4ZWK+iKSs2TdHIB/fZtNYEpHitpfCAmHoqEurq7/fczmDqEoqBN8FwdRhnQVPcIX0G
+         AqmVn+uxkiX+mEghbErVWCro0DXyZ7xcUjsYmpMiPJSKOrNE7ZCepJg1v8NmpRFg3rNN
+         FPbT6CXN2URcKngDsRsEaCR9EGOHaf2uasa26sc7ZltZzJ5LRLykD6a+Pj3nk0rfNWEl
+         UUVAh0jBusB54S4VrPLyQzjRQQgJdIsRukO4NcyQhmNuMEPmRgP3hYNdz5P/H0enHNtl
+         0HRg==
+X-Forwarded-Encrypted: i=1; AL+hErHzp1gd/2qyA7tANEB4Xf7PoT+peIS8rLhhYQ1+ouPPT2SBldky0fLwXH2iSudhERefim68Jw6PxqU=@lists.infradead.org
+X-Gm-Message-State: AB4q+uH9q6Dbo8Fn0fgDz/5v5ZWItfXXHVJb2c07LQAmVlmKt4mYppq8
+	KiE5cv7761rjOYbGHrCaAxBeM1EFyBoJPHliTmqc6s2jB4/O0WtrncMn
+X-Gm-Gg: AZFdTZdmUjpExIE6m4hOrodLjbRL2R1ceTyU7Zt3omsaXX9SIM8zxntetCcRZP3g2io
+	UNsM0BS3xlPxs4mjQKyi54k4hAimuk/kIMH75E+jo7+05cBDOX8y1y4hfUZ3vX55ALhloEIYinc
+	+0pizMP/leke1V1mrVx4HnYZgK0niz19uZUYywSw3q5f7azYQSKk1N14cXqzpP5iPhRVX+OXGk5
+	43pIWJgaFvunIKJ07wCsG3sViagGHYhzZtPNujCDkUpFU+WXeXjiZI1WVDYo87yi1/GDGcNAlF4
+	ar550TDM4z3nnnytOXalhwI/4RlFeuQ2V2EFE3ruu83RNFNir5mWgfcNhVj8NXQn+7MSEp4RKJ0
+	MoI6x7LGh5R6i5/tl+IBoT0mBpOPkTCj2vawUQGtXx0FG1tOyDse9YNQKREDT7DbWqdAvNWMfa3
+	CBl3j83/c4nPccfABYtcFEwQTze+tdjSjZLE978FuVua6Aq9f0t7wlSEreF+sPlW2lTIidcewPc
+	t+Ekxr38YdBbe5+MvQPqAOatFU40IcLCbof/iC7xBquIm5KeZdbcMdkN4Iv9o6B1PWAZuRPhn0O
+	VkQc6h94UqE3DmvP0obbpXYYlbX8zqMl0sdWTsuF5FdZEy7KDl9WRaS+9A/v5eTf3Wr2aZxy/lo
+	pjxyDmpxr8rkRRsoF9qCSmHpGTYvP
+X-Received: by 2002:a17:903:230f:b0:2f7:2cbc:7532 with SMTP id d9443c01a7336-2f7722e55ebmr410652545ad.2.1798870378714;
+        Fri, 01 Jan 2027 22:12:58 -0800 (PST)
 Received: from lima-ssd.tail011d47.ts.net ([49.216.105.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.12.51
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.12.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:12:54 -0800 (PST)
+        Fri, 01 Jan 2027 22:12:58 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Richard Weinberger <richard@nod.at>
 Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
@@ -82,17 +82,17 @@ Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
 	Artem Bityutskiy <dedekind1@gmail.com>,
 	linux-mtd@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/9] ubifs: don't un-map LEBs with nodes of the current log
-Date: Sat,  2 Jan 2027 14:11:57 +0800
-Message-ID: <20270102061205.4041-3-zwwe1f@gmail.com>
+Subject: [PATCH 3/9] ubifs: recovery: an orphan may be gone already
+Date: Sat,  2 Jan 2027 14:11:58 +0800
+Message-ID: <20270102061205.4041-4-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102061205.4041-1-zwwe1f@gmail.com>
 References: <20270102061205.4041-1-zwwe1f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_221255_529988_56600227 
-X-CRM114-Status: GOOD (  21.30  )
+X-CRM114-CacheID: sfid-20270101_221259_766044_1F06D508 
+X-CRM114-Status: GOOD (  23.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-mtd@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,90 +114,109 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every commit which does not finish makes the log one LEB longer. If it
-fills all its LEBs this way, the next mount calls
-ubifs_consolidate_log(). It copies the log to fewer LEBs, and un-maps
-the ones behind the new log head.
+kill_orphans() deletes the inodes which were deleted while they were
+open. It only removes them from the TNC, and nothing in the journal says
+so. Then the recovery runs a commit. If such an inode was the last valid
+node in its LEB, ubifs_gc_start_commit() un-maps the LEB. If the power
+is cut before this commit is finished, the next mount starts with the
+old index again, and kill_orphans() looks up the same inode. But now
+there is nothing in its LEB. So the mount fails, and so does every later
+one:
 
-But these LEBs still have nodes of the current log. After a power cut
-they may be back, because UBI erases them in the background. Usually
-this does no harm, the replay finds the same references twice. But the
-next thing which this mount writes to the log is a commit start node, to
-the first one of these LEBs. If the power is cut during this write, the
-LEB is corrupted. ubifs_recover_log_leb() accepts this only at the end
-of the log, but now the LEB behind it has nodes of the current log. So
-the mount fails, and so does every later one:
+  UBIFS error (ubi0:0 pid 1): ubifs_read_node: bad node type (255 but expected 0)
+  UBIFS error (ubi0:0 pid 1): ubifs_read_node: bad node at LEB 13:27072, LEB mapping status 0
 
-  UBIFS error (ubi0:0 pid 1): ubifs_recover_log_leb: unrecoverable log corruption in LEB 5
+This is so since kill_orphans() checks the link count of the inodes.
+Before, it did not read them. Commit 4ab25ac8b2b5 ("ubifs: Fix
+ubifs_tnc_lookup() usage in do_kill_orphans()") fixed the case that the
+inode is not in the index any more. Here it is still in the index, but
+not on the flash.
 
-With a log of three LEBs this takes three power cuts in a row: two in a
-commit, and one in this write.
-
-Atomically replace these LEBs with padding. UBI erases the old PEB only
-when the padding is on the flash. So the old nodes can't come back, and
-the log ends at the new head.
-
-Start with the last one of these LEBs. Then a power cut in the middle of
-this only leaves a longer log. The other way around it leaves a gap in
-the log: the replay stops there, and does not see the nodes behind it,
-nor their sequence numbers. So the next commit start node may get a
-smaller number, and then these old nodes look like the next part of the
-new log.
-
-This costs one page write for each of these LEBs, and only in a mount
-after commits which did not finish.
+There can be dangling branches here, as in the replay, and for the same
+reason. So set @c->replaying in kill_orphans() too, and let
+ubifs_tnc_locate() return -ENOENT if there is no node behind a branch.
+If there is no inode node any more, delete the inode once more.
 
 I use Claude Code. It found this in a test which cuts the power of a
 simulated NAND, and wrote this patch.
 
-Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
+Fixes: ee1438ce5dc4 ("ubifs: Check link count of inodes when killing orphans.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- fs/ubifs/log.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ fs/ubifs/orphan.c | 10 +++++++++-
+ fs/ubifs/tnc.c    |  7 +++++++
+ fs/ubifs/ubifs.h  |  2 +-
+ 3 files changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ubifs/log.c b/fs/ubifs/log.c
-index c6edcbf35e..0215392b9c 100644
---- a/fs/ubifs/log.c
-+++ b/fs/ubifs/log.c
-@@ -702,20 +702,27 @@ int ubifs_consolidate_log(struct ubifs_info *c)
- 			goto out_free;
- 		offs = ALIGN(offs, c->min_io_size);
+diff --git a/fs/ubifs/orphan.c b/fs/ubifs/orphan.c
+index 85e467646e..04e6fa266f 100644
+--- a/fs/ubifs/orphan.c
++++ b/fs/ubifs/orphan.c
+@@ -601,8 +601,10 @@ static int do_kill_orphans(struct ubifs_info *c, struct ubifs_scan_leb *sleb,
+ 			/*
+ 			 * Check whether an inode can really get deleted.
+ 			 * linkat() with O_TMPFILE allows rebirth of an inode.
++			 * If there is no inode node, a previous recovery has
++			 * deleted this orphan, but did not finish its commit.
+ 			 */
+-			if (err == 0 && ino->nlink == 0) {
++			if (err == -ENOENT || ino->nlink == 0) {
+ 				dbg_rcvry("deleting orphaned inode %lu",
+ 					  (unsigned long)inum);
+ 
+@@ -664,7 +666,12 @@ static int kill_orphans(struct ubifs_info *c)
+ 	 * complete successfully). In that case, no orphans will have been lost
+ 	 * due to the way that orphans are written, and any orphans added will
+ 	 * be valid orphans anyway and so can be deleted.
++	 *
++	 * A previous recovery may have deleted the same orphans and un-mapped
++	 * their LEBs, and then failed to finish its commit. So there may be
++	 * dangling branches here, as in the replay.
+ 	 */
++	c->replaying = 1;
+ 	for (lnum = c->orph_first; lnum <= c->orph_last; lnum++) {
+ 		struct ubifs_scan_leb *sleb;
+ 
+@@ -691,6 +698,7 @@ static int kill_orphans(struct ubifs_info *c)
+ 		}
+ 		ubifs_scan_destroy(sleb);
  	}
--	destroy_done_tree(&done_tree);
--	vfree(buf);
- 	if (write_lnum == c->lhead_lnum) {
- 		ubifs_err(c, "log is too full");
--		return -EINVAL;
-+		err = -EINVAL;
-+		goto out_free;
++	c->replaying = 0;
+ 	return err;
+ }
+ 
+diff --git a/fs/ubifs/tnc.c b/fs/ubifs/tnc.c
+index c9d8935f66..2a9830cdb1 100644
+--- a/fs/ubifs/tnc.c
++++ b/fs/ubifs/tnc.c
+@@ -1504,6 +1504,13 @@ int ubifs_tnc_locate(struct ubifs_info *c, const union ubifs_key *key,
+ 		err = tnc_read_hashed_node(c, zt, node);
+ 		goto out;
  	}
--	/* Unmap remaining LEBs */
--	lnum = write_lnum;
-+	/*
-+	 * The remaining LEBs still have nodes of this log. Atomically replace
-+	 * them with padding, so that the log ends at the new head. To un-map
-+	 * them is not enough: after an unclean reboot they may be back. Start
-+	 * with the last one, so that the log never has a gap.
-+	 */
-+	ubifs_pad(c, buf, c->min_io_size);
-+	lnum = c->lhead_lnum;
- 	do {
--		lnum = ubifs_next_log_lnum(c, lnum);
--		err = ubifs_leb_unmap(c, lnum);
-+		err = ubifs_leb_change(c, lnum, buf, c->min_io_size);
- 		if (err)
--			return err;
--	} while (lnum != c->lhead_lnum);
-+			goto out_free;
-+		lnum = lnum == UBIFS_LOG_LNUM ? c->log_last : lnum - 1;
-+	} while (lnum != write_lnum);
-+	destroy_done_tree(&done_tree);
-+	vfree(buf);
- 	c->lhead_lnum = write_lnum;
- 	c->lhead_offs = offs;
- 	dbg_rcvry("new log head at %d:%d", c->lhead_lnum, c->lhead_offs);
++	if (c->replaying) {
++		/* The branch may be dangling, and then there is no node */
++		err = fallible_read_node(c, key, zt, node);
++		if (err >= 0)
++			err = err ? 0 : -ENOENT;
++		goto out;
++	}
+ 	if (safely) {
+ 		err = ubifs_tnc_read_node(c, zt, node);
+ 		goto out;
+diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
+index b85b45a056..a6e1cabe0c 100644
+--- a/fs/ubifs/ubifs.h
++++ b/fs/ubifs/ubifs.h
+@@ -1246,7 +1246,7 @@ struct ubifs_debug_info;
+  *
+  * @empty: %1 if the UBI device is empty
+  * @need_recovery: %1 if the file-system needs recovery
+- * @replaying: %1 during journal replay
++ * @replaying: %1 during journal replay and orphan recovery
+  * @mounting: %1 while mounting
+  * @probing: %1 while attempting to mount if SB_SILENT mount flag is set
+  * @remounting_rw: %1 while re-mounting from R/O mode to R/W mode
 -- 
 2.53.0
 
